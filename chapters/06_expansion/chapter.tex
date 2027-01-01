@@ -1,0 +1,832 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\Mb}{\bar M}
+\newcommand{\cR}{{\cal R}}
+\newcommand{\gt}{\tilde g}
+\newcommand{\sv}{\mathbf s}
+\newcommand{\Jv}{\mathbf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ks}{{\cal K}}
+\newcommand{\Ar}{{\cal A}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{The expansion of space}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+Space expands while pairs of spins find partners, and this expansion is inflation. Pairs that share a common rotation are free. When their spins form singlets with the spins of a partner, the pairs become coupled. The free pairs determine the horizon radius of an observer, while the coupled pairs form the frames by which matter measures length. If the coupled fraction is $\lambda$, the free pairs supply a term $\mu^2(1-\lambda)^2$ to the square $H^2$ of the expansion rate, with a constant $\mu$. The changing size of a frame supplies the kinetic energy of a scalar field $\varphi=-\sqrt6\,\Mb\ln\lambda$, which is the inflaton. Its potential is $3\mu^2\Mb^2(1-\lambda)^2$. As long as few pairs are coupled the expansion slows down only gradually, with $H\simeq\mu(1-\lambda)$, and each free pair finds a partner at the rate $\frac13H\sigma^2$, where $\sigma$ is the ratio of coupled to free pairs. Inflation ends soon after the frames fit inside the horizon.
+\end{abstract}
+
+\maketitle
+
+\section{The expansion of space as pairs find partners}
+\label{sec:question}
+
+Chapter \ch{gravity} described space as it is around us, as frames of pairs that are connected to their neighbors by singlets. In the state $\Phi$, however, all pairs are equivalent and share a common rotation, and there is no distance between them. This chapter shows how the first grows out of the second. Pairs find partners, and space expands while they do.
+
+In cosmology the rapid expansion of the early Universe is called inflation. It is usually explained by a scalar field, the inflaton, whose potential energy drives the expansion while the field moves slowly toward its minimum. What this field is remains unknown, and its potential is chosen such that the result agrees with the observations. Here the inflaton is not a new field. It describes how many of the pairs of space have found a partner, and its potential can be calculated.
+
+The change of a distance depends on the ruler with which it is measured. Matter measures distance in units of the size of a frame. A horizon measures area by the number of entries on its boundary. The two measurements have a fixed ratio in the vacuum of coupled pairs, but the ratio changes while partners form. The field that describes this change acts as the inflaton.
+
+A pair is free if it shares the rotation of all other free pairs, and coupled if its spins are in singlets with those of a partner. The two kinds contribute to the entries of a horizon in different ways. Coupled pairs connect only the two sides of a surface. If all pairs are coupled and the surface is wider than a frame, their number of entries is proportional to its area. This is what area means in chapter \ch{gravity}, one entry for each $G$. Free pairs are correlated with those far away. All of them inside a surface contribute, and their number of entries is proportional to the volume.
+
+For a small sphere the area gives the larger number, and for a large sphere the volume (Fig.~\ref{fig:horizon}). The two are equal at one radius, and this is the horizon of a space that expands at the rate
+\begin{equation}
+ H=G\,\nu_{\rm f}=\mu\,(1-\lambda) , \label{eq:idea}
+\end{equation}
+where $\nu_{\rm f}$ is the density of the free pairs, $\lambda$ the fraction of the pairs that are coupled and $\mu$ a constant. Equation~(\ref{eq:idea}) gives the expansion driven by the free pairs at fixed $\lambda$. Its square determines the potential. When $\lambda$ varies, the motion of the frames contributes to $H^2$ as well.
+
+\begin{figure}
+\includegraphics[width=.95\columnwidth]{fig_horizon}
+\caption{Number of entries for a sphere of radius $r$, in units of $n_\mu^2=4\pi/G\mu^2$. The gray curve is the area over $G$, the number for a space in which all pairs are coupled. The other curves are the numbers for the free pairs inside, $3(1-\lambda)$ for each pair. The horizon is the sphere on which the two are equal (dots), $r=1/[\mu(1-\lambda)]$.}
+\label{fig:horizon}
+\end{figure}
+
+The coupled pairs form frames as well, with the radius $1/(\mu\lambda)$. If few pairs are coupled these frames are larger than the horizon, and an observer sees no space with parts. As more pairs find partners the frames shrink and the horizon grows. Inflation ends soon after the frames fit into the horizon. When the largest structures that are observed today left the horizon, $\lambda$ was 0.0475, the rate was 95\% of $\mu$ and the frames were 20 times larger than the patch. Inflation ended when $\lambda$ had reached 0.73. At $\lambda=1$ there are no free pairs, and empty space does not expand on their account. What is left is the dark energy of chapter \ch{darkenergy}.
+
+The rate at which pairs find partners can be calculated in two ways. One follows from the action of gravity with the metrics of space and of matter. The other follows the lowest mode of a frame. The damping of this mode also determines the fluctuations of the field (Sec.~\ref{sec:growth}).
+
+Section~\ref{sec:state} describes free and coupled pairs, and Sec.~\ref{sec:entries} their frames. Section~\ref{sec:matter} finds the metric in which matter moves, and Sec.~\ref{sec:friedmann} the equations of the expansion. Section~\ref{sec:growth} contains the rate of pairing and its fluctuations, and Sec.~\ref{sec:solutions} the solutions.
+
+\subsection*{The argument in brief}
+
+\textit{Free and coupled pairs.} The spins of one species add up to zero in the whole. What a spin has in correlation with all others is therefore fixed, $\sum_bc_{ab}=1$, and only its distribution can change. A free pair has the same correlation with all other free pairs. The spins of a coupled pair are in singlets with those of a partner. The fraction $\lambda$ of the pairs is coupled (Sec.~\ref{sec:state}).
+
+\textit{The horizon.} Pairs whose partners are elsewhere give a region three entries each. A frame of $K$ pairs has $n^2=3K$ entries and the radius $R=nL$ with $4\pi L^2=G$, so that its radius follows from the density of its pairs,
+\[
+ R=\frac1{G\nu} .
+\]
+The free pairs around an observer share one rotation and are a single frame. Its surface is the horizon, and the Hubble rate is $H=G\nu_{\rm f}$ (Sec.~\ref{sec:entries}).
+
+\textit{Two radii.} Pairs join space only as it grows, and a pair that finds a partner is taken from one kind and added to the other. In a section that is at rest the coupled fraction can change and the number of pairs in a volume cannot. The density of all pairs is thus constant, $\mu/G$, and
+\[
+ H=\mu\,(1-\lambda),\qquad R_{\rm c}=\frac1{\mu\lambda}
+\]
+are the rate of expansion and the radius of the frames of coupled pairs.
+
+\textit{Two metrics.} Areas are counted in entries, each with the area $G$. Matter consists of spins and knows only the frames of the coupled pairs. All its lengths are multiples of $R_{\rm c}$, and it moves in the metric $\lambda^2g_{\mu\nu}$. The difference between the two metrics is the kinetic energy of $\lambda$ (Secs.~\ref{sec:matter} and \ref{sec:friedmann}),
+\[
+ H^2=\Bigl(\frac{\dot\lambda}\lambda\Bigr)^2+\mu^2(1-\lambda)^2 .
+\]
+This is general relativity with an inflaton $\varphi\propto\ln\lambda$.
+
+\textit{The end of inflation.} For slow changes the free fraction obeys
+\[
+ \frac{d^2(1-\lambda)}{dt^2}+3H\,\frac{d(1-\lambda)}{dt}=-\frac{1-\lambda}{R_{\rm c}^2} .
+\]
+It is the amplitude of the lowest mode of a frame, damped by the expansion. As long as the frames are larger than the horizon a free pair finds a partner only at the small rate $\frac13H\sigma^2$, with $\sigma=\lambda/(1-\lambda)$. Inflation ends soon after the frames fit into the horizon (Secs.~\ref{sec:growth} and \ref{sec:solutions}).
+
+\subsection*{The plateau of the potential}
+
+The potential of the inflaton is nearly constant at the beginning, and this is why inflation lasts long. For $\lambda\ll1$ a large fractional change in the coupled population hardly affects the number of free pairs. The field $\varphi$ can therefore travel a large distance with little change in potential energy. As $\lambda$ grows, each new coupling removes a larger fraction of the remaining free pairs, and the potential steepens.
+
+The Starobinsky potential \cite{starobinsky} and the potentials of the $\alpha$-attractors \cite{klr} also approach a constant. In those models the shape follows from a curvature term in the action or from the geometry of field space. In the spin description the two populations fix the shape and the scale $\mu$ fixes the height (chapter \ch{scales}). Verlinde \cite{verlinde16} proposed a competition between volume and area contributions at a horizon. Here the free pairs supply the volume contribution and the coupled pairs the area contribution.
+
+\section{The density and geometry of pairs}
+\label{sec:used}
+
+The chapter uses the following results. We set $\hbar=c=k_B=1$ and use Newton's constant $G$, the reduced Planck mass $\Mb=(8\pi G)^{-1/2}$ and the signature $(-+++)$.
+
+\textit{Chapter \ch{singlet}.} The $A$ spins of $\Phi$ have total spin zero, and so do the $B$ spins. $\Phi$ is the only such state that is invariant under permutations of the $N$ pairs. For $N\to\infty$ a set of $k$ pairs has the density matrix
+\begin{equation}
+ \rho^\Phi_k=\int\!dg\,\bigl(\ket g\bra g\bigr)^{\otimes k} , \label{eq:rhoPhi}
+\end{equation}
+where $\ket g$ is the singlet of a pair in which the spin $A$ has been rotated by $g$ in SU(2). The permutation of two spins of a species is $P_{ab}=\frac12+2\,\sv_a\cdot\sv_b$.
+
+\textit{Chapter \ch{time}.} The time of a subsystem $C$ is its modular flow, generated by $-\ln\rho_C$. For many equivalent spins at each place this is an exchange interaction $2\sum j_{ab}(P_{ab}-\frac12)$, up to corrections that are inversely proportional to their number, with the couplings $j=c/(1-c)$ as a function of the matrix $c$ of the correlations. If the correlations of a spin within $C$ add up to much less than 1, the couplings are proportional to them. An exchange with opposite couplings for $A$ and $B$ leaves $\Phi$ unchanged.
+
+\textit{Chapter \ch{spacetime}.} The light cones are given by the zeros of $\det(1-u'^\dagger u)$, the inverse of the overlap of the states of two points $u$ and $u'$. A position belongs to a pair and not to a single spin. Spins of a region that are in no singlet with another spin of their species in it are called unpaired. The unpaired spins of one point are bosons, because they are in a symmetric state, and a particle with one spin in excess is a fermion.
+
+\textit{Chapter \ch{gravity}.} The entries of a horizon are the transitions between the states of the total spin of the interior, in thermal equilibrium at the temperature $T$ of the horizon. The entries of one species are counted, because one species is enough to shift a place. Each entry has the energy $\frac14T$ and the entropy $\frac14$, and the area $G$ on every horizon, that of de Sitter space as well as a small piece of a local horizon. Einstein's equation holds. In empty space the energy of the entries is the source of the curvature, and the cosmological constant $12\pi/Gn^2$ vanishes if their number has no bound. Heat that crosses a horizon obeys $\delta Q=T\,\delta S$. A frame is a set of equivalent pairs without partners among each other. A frame with the dimension $n$ of its total spin has $K=\frac13n^2$ pairs and the radius $R=nL$, where $4\pi L^2=G$. The smallest length of its fields is $R/\sqrt\pi$.
+
+The parameters are the initial Hubble rate $\mu$, which chapter \ch{scales} calculates, and the initial value of the coupled fraction, which chapter \ch{condensate} calculates and which determines only how long inflation lasts.
+
+\section{Free and coupled pairs}
+\label{sec:state}
+
+The difference between free and coupled pairs lies in how the correlations of their spins are distributed. This section describes the two kinds and their contributions to the spin of a region.
+
+\subsection{The sum rule}
+
+The correlation of two spins of one species, normalized to 1 for a singlet, is
+\begin{equation}
+ c_{ab}=-\tfrac43\,\langle\sv_a\cdot\sv_b\rangle . \label{eq:c}
+\end{equation}
+If the total spin of the species is zero, $\sum_{b\ne a}\sv_b=-\sv_a$ and therefore
+\begin{equation}
+ \sum_{b\ne a}c_{ab}=1 \label{eq:sum}
+\end{equation}
+for every spin $a$. In $\Phi$ all correlations are $1/(N-1)$. In a product of singlets $c_{ab}$ is 1 for the spin with which $a$ forms a singlet and 0 for all others. The total is fixed, and only its distribution over the other spins can change.
+
+\subsection{Pairs with known partners}
+\label{sec:partners}
+
+By chapter \ch{singlet} (Proposition~2) the pairs of $\Phi$ can be found in the following state. Certain couples of $A$ spins are in singlets, the $B$ spins of each couple are in a singlet as well, and all other pairs are together in the state $\Phi$. The two pairs of such a couple are called partners, and each of them is a coupled pair. The other pairs are free. With $N$ pairs in $q$ couples and $k=N-2q$ free pairs the coupled fraction is
+\begin{equation}
+ \lambda=\frac{2q}N . \label{eq:known}
+\end{equation}
+Two partners have the correlation 1 and two free spins $1/(k-1)$, and a free spin has none with a coupled one. The sum rule holds for every spin.
+
+The partial measurement of elementary singlets in chapter \ch{time} gives this conditional state for a specified list. The fraction $\lambda$ is not a property of the whole. It belongs to a record of the partners. If only the number of couples is known, the state of the whole is $\Phi$ as before (chapter \ch{singlet}). The description by a superposition of all arrangements of the partners, which Proposition~3 uses, is given in Appendix~\ref{app:orbitals}. It has the same total spins and correlations.
+
+\textit{What is recorded.} The record that all parts of the world share says how many partners the spins of one set of pairs have in another. This is how the frames of space are connected. It does not say which spin is the partner of which. For a given number of couples we use the partial measurement of chapter \ch{time}, adding the effects for all lists with these counts before taking the positive square root. This gives a pure state of both species, unchanged by exchanges within each set. In each species it gives precisely the mean over the lists. The count measurement is essential here. Symmetry alone allows the second state of the triangle in chapter \ch{time}. The partner is the spin with which a spin is found in a singlet. Two pairs of which the $A$ spins are found in a singlet have their $B$ spins in one as well, up to the fraction $3/4K$ of the cases for two sets with $K$ couples, and in this sense one can go on speaking of couples of pairs. A spin whose partner is one of $m$ equivalent spins has the correlation $1/m$ with each of them, in place of 1 with a single one. The sums of its correlations are the same, and with them $\lambda$ and the mean spin of every region [Eq.~(\ref{eq:count})], so that the simpler state with known partners can be used for them. The modular Hamiltonian is not the same. With known partners all its levels for the couples are equal, and nothing would evolve (chapter \ch{time}). The mean over the arrangements has the couplings that Sec.~\ref{sec:flow} uses.
+
+\subsection{The spin of a region}
+\label{sec:subsystem}
+
+The dimension of the total spin of a subsystem $C$ has the mean square
+\begin{equation}
+ \langle(2J+1)^2\rangle=\langle4\Jv^2+1\rangle=1+3\sum_{a\in C,\;b\notin C}c_{ab} , \label{eq:count}
+\end{equation}
+because the spins outside have the opposite total spin. Let $C$ contain a small part of the whole with $N_C$ pairs, and let $\phi$ be the probability that the partner of a coupled pair in $C$ is also in $C$. Then
+\begin{equation}
+ \langle(2J+1)^2\rangle=1+3(1-\lambda)N_C+3\lambda(1-\phi)N_C . \label{eq:region}
+\end{equation}
+The first of the two terms with $N_C$ belongs to the free pairs and is the same for every shape of the region. The second belongs to the couples that its surface divides. If the region contains the partners of all its coupled pairs,
+\begin{equation}
+ n^2=3\,(1-\lambda)\,N_C \label{eq:n2small}
+\end{equation}
+for large $N_C$. In any region the free pairs are in the state $\rho^\Phi$ of chapter \ch{singlet}, with equal total spins of $A$ and $B$.
+
+\section{The frames of free and of coupled pairs}
+\label{sec:entries}
+
+Free pairs and coupled pairs both form frames. The size of the first is the horizon of an observer, and the size of the second is the unit of length for matter.
+
+\subsection{Radius and density}
+\label{sec:density}
+
+A frame with the dimension $n$ has $K=\frac13n^2$ pairs, the radius $R=nL$ and the volume $\frac43\pi R^3$ (chapter \ch{gravity}). The density of its pairs is therefore
+\begin{equation}
+ \nu=\frac{n^2}{4\pi n^3L^3}=\frac1{GR} ,\qquad R=\frac1{G\nu} . \label{eq:radius}
+\end{equation}
+The radius of a frame is the inverse of the density of its pairs in units of $G$. (For a cell of another shape with the volume ${\cal V}$ and the surface $\Ar$ the radius stands for $3{\cal V}/\Ar$.)
+
+This law holds for both kinds of pairs. The coupled pairs form frames in each of which all pairs have their partners in neighboring frames. With the density $\nu_{\rm c}$ of the coupled pairs these frames have the radius $R_{\rm c}=1/G\nu_{\rm c}$. The free pairs of a patch share one rotation, and form a single frame. Its surface is the horizon. With their density $\nu_{\rm f}$ its radius is $1/G\nu_{\rm f}$.
+
+\subsection{Hubble rate}
+\label{sec:rate}
+
+The radius of the horizon is $1/H$, and hence
+\begin{equation}
+ H=G\,\nu_{\rm f} . \label{eq:rho}
+\end{equation}
+Einstein's equation gives the same rate. Each free pair of a patch has three entries with the energy $\frac14T$ at the temperature $T=H/2\pi$, so that the energy density of empty space is $\frac34\nu_{\rm f}T$, and this is equal to $3H^2/8\pi G$ for $H=G\nu_{\rm f}$.
+
+The free pairs carry all of this energy. With known partners the state is a product of the couples and of the state $\Phi$ of the free pairs (Sec.~\ref{sec:partners}). The generator $-\ln\rho$ of a region is then a sum. A couple in its interior is in a pure state and contributes zero. A couple that its surface divides contributes $2\ln2$, whatever the state of the region is, and a number in the generator is not an energy (chapter \ch{gravity}). The part of the free pairs is the only one that is left. If the partners are not recorded the generator is different. The couples have the same area and the same spins then, and we take it that they carry no energy either. The entries of the couples define the area of a surface. In a space without free pairs nothing limits the size of a region, and it is flat, up to the constant of integration of chapter \ch{gravity}, which is the dark energy (chapter \ch{darkenergy}). An accelerated observer in it finds the entries of the local horizon excited at the Unruh temperature, and its energy-momentum tensor is zero.
+
+\subsection{The density of all pairs}
+\label{sec:allpairs}
+
+At a constant ratio of free to coupled pairs empty space has no distinguished point, direction or time. Nothing then relates a direction of the $A$ spins to one of the $B$ spins, and couples stay closed (chapter \ch{gravity}). A spacetime with this symmetry that expands is de Sitter space, and both densities are constant in it. New space contains free and coupled pairs in the ratio that is there. If a free pair finds a partner, one density decreases by as much as the other increases. The sum of the two is the same at every ratio,
+\begin{equation}
+ \nu_{\rm f}+\nu_{\rm c}=\frac\mu G , \label{eq:density}
+\end{equation}
+and this defines the rate $\mu$.
+
+\textit{Lemma on the density.} Let the density $\nu$ of all pairs at one time be a function of $\lambda$ alone, and let pairs join space only as it grows. Then $\nu$ is constant, for every motion of $\lambda$, and the pairs that join have the density of those that are there.
+
+\textit{Proof.} The number of the pairs in a region changes in one way. The exchange interaction permutes spins and leaves the number of the pairs as it is, also when a free pair finds a partner. The generator that adds pairs is that of the growth of the section [Eq.~(\ref{eq:cosh})]. Take a closed homogeneous section of the radius $a$ at the moment at which it is at rest. Einstein's equation requires that its energy density is $3/8\pi Ga^2$. For every $\lambda$ there are such sections with every rate of change of $\lambda$, since this rate adds a positive energy and the radius is free. At this moment the volume does not change, and no pair joins. The density then does not change either, while $\lambda$ does. Hence $d\nu/d\lambda=0$ at every $\lambda$. If $\nu$ is constant, a volume that grows by $dV$ takes up $\nu\,dV$ pairs. $\square$
+
+Section~\ref{sec:growth} obtains the same density from the lowest mode of a frame, and the two agree for no other function $\nu(\lambda)$.
+
+\textit{Lemma on new pairs.} Let a property of a pair be anything that the state says about it, for example whether it is free, whether it is the end of a chain with an unpaired spin, or how a field acts on it. In a set of equivalent pairs every property is found with the same frequency among the pairs that have entered later and among those that were there. In particular the number of unpaired spins for each pair stays the same while the vacuum grows, and a field acts on a new couple as on an old one.
+
+\textit{Proof.} The state $\Phi$ does not change if two pairs are exchanged (chapter \ch{singlet}). The record contains the numbers of couples between sets of pairs and no names within a set (chapter \ch{time}, Lemma on the partners). The time at which a pair has entered would be such a name. If two pairs of a set are exchanged, neither the state nor the record changes, so that the frequency of a property is the same for both. Sets do not consist of old or of new pairs. The density of the pairs is constant and a frame has a definite number of them, so that a frame divides when pairs join, and its parts contain both. The interaction of a field with a couple follows from the state of the two (chapter \ch{time}), which is the same for the two couples. $\square$
+
+The Lemma concerns the vacuum. A particle is a record at a place, and its number is conserved, so that particles are diluted when space grows. With the coupled fraction $\lambda$ the densities are $\nu_{\rm f}=(1-\lambda)\mu/G$ and $\nu_{\rm c}=\lambda\mu/G$, and
+\begin{equation}
+ H=\mu\,(1-\lambda)\qquad(\lambda={\rm const}),\qquad R_{\rm c}=\frac1{\mu\lambda} . \label{eq:rate}
+\end{equation}
+On a flat spatial section the patch contains
+\begin{equation}
+ K_{\rm H}=\frac{4\pi}{3H^3}\,\frac\mu G \label{eq:KH}
+\end{equation}
+pairs. The free ones have
+\begin{equation}
+ n_{\rm H}^2=3\,(1-\lambda)\,K_{\rm H}=\frac{4\pi}{GH^2} \label{eq:identity}
+\end{equation}
+entries, one for each area $G$ of the horizon, as in Fig.~\ref{fig:horizon}. With $n_\mu=\sqrt{4\pi/G\mu^2}$ the dimensions of the two kinds of frames are
+\begin{equation}
+ n_{\rm H}=\frac{n_\mu}{1-\lambda},\qquad n_{\rm c}=\frac{n_\mu}\lambda . \label{eq:nH}
+\end{equation}
+The horizon thus grows as $n_{\rm H}=n_\mu+\lambda n_{\rm H}$. The radius $\lambda/H$ that matter measures is added to the initial radius $1/\mu$. Chapter \ch{inflation} reads this as the growth of one matrix by new rows and columns.
+
+The ratio of the coupled to the free pairs,
+\begin{equation}
+ \sigma=\frac\lambda{1-\lambda}=\frac{1/H}{R_{\rm c}} , \label{eq:sigma}
+\end{equation}
+is also that of the radius of the horizon to the radius of a frame of coupled pairs. For $\sigma<1$ a patch is smaller than such a frame.
+
+At the beginning of a level there are in addition entries of the singlets of the level before (chapter \ch{scales}). The space of that level keeps its size and its singlets, and new space opens between its parts. After an expansion by the factor $a$ it is the fraction $a^{-3}$ of the volume, and a surface runs through it with the same fraction of its area. The number $\beta_{\rm s}$ of its entries per unit of area thus falls as $a^{-3}$. Then
+\begin{equation}
+ \frac{\nu_{\rm f}}H+\beta_{\rm s}=\frac1G . \label{eq:arealaw}
+\end{equation}
+The free pairs replace the entries that the earlier singlets lose. This gives $\nu_{\rm f}=(H/G)(1-G\beta_{\rm s})$, and a density that begins at zero reaches 95\% of its final value after one $e$-fold.
+
+\textit{Which pairs enter.} That new space contains both kinds in the ratio that is there, and that free pairs take the place of the singlets of an earlier level, are two cases of one rule. Let empty space expand at a constant rate $H$ on account of its energy. The energy-momentum tensor of the vacuum is $-\rho\,g_{\mu\nu}$ (chapter \ch{gravity}), and by its conservation a volume that is added has the energy $\rho\,dV$, supplied by the pressure $-\rho$. The pairs that were there cannot carry it, because their number in the added volume is zero. A couple has no energy, since it is a factor of the state that consists of one state (Lemma in Sec.~\ref{sec:patch}). Hence pairs without a partner enter with the added volume. Each has three entries with $\frac14T$, so that they reach the density $\rho/\frac34T=H/G$, whatever has carried the energy before. If they have this density, as during a level, it stays constant, and by the Lemma on the density new space contains free and coupled pairs in the ratio that is there. If there are fewer, as at the beginning of a level, where the energy is still that of the unpaired spins of the level before, the pairs that enter are free until the density is reached. If space has no such energy, the added volume carries none, and the pairs that enter have partners. A free share that is zero stays zero, because Eq.~(\ref{eq:lowest}) is linear in it. This is the case in the space after inflation and in the interior of a black hole (chapter \ch{blackholes}). The constant of integration of chapter \ch{gravity} is not an energy of the pairs, and the rule says nothing about it.
+
+\subsection{Energy of a broken singlet}
+\label{sec:patch}
+
+The modular Hamiltonian of chapter \ch{time} gives the couplings of the spins per unit of modular time. What energy is needed to break a singlet in the proper time of an observer follows from chapter \ch{spacetime}. The closed spatial section of the patch is a three-sphere. At the moment when it is at rest [$t=0$ in Eq.~(\ref{eq:cosh}) below] its radius is $R=1/H$, and the proper time is $dt=R\,d\eta$, where the phase $\eta$ of the pairs is the time on the unit three-sphere. In this time a particle with $N_A$ and $N_B$ unpaired spins has the energy $[\frac12(N_A+N_B)+1]/R$.
+
+Let two spins $a$ and $b$ of one species in the patch be known to form a singlet. The three operators $\sigma_i^{(a)}$ take it into the three states with total spin 1. This leaves two unpaired spins of one species, $N_A=2$ and $N_B=0$ or the reverse. They are a particle of helicity $\pm1$ in its lowest mode, which also has three states, and its energy is
+\begin{equation}
+ \frac1R\Bigl(\frac{2+0}2+1\Bigr)=\frac2R . \label{eq:broken}
+\end{equation}
+Each unpaired spin contributes $1/2R$, and $1/R$ is the zero-point energy. That it has to be counted, and that the singlet has no energy, follows from the symmetry.
+
+\textit{Lemma.} Let the generator of the time $\eta$ in a closed region of radius $R$ be a generator of the conformal group with positive energies, as in chapter \ch{spacetime}. (a) Two spins of one species that are known to form a singlet have the energy zero. The same holds for every definite number of spins with total spin zero in each species. (b) Two unpaired spins of one species have at least the energy $2/R$, and in their lowest states they have this energy. (c) One unpaired spin has at least the energy $3/2R$, and one unpaired spin of each species has at least $3/R$. In their lowest states they have these energies, the second pair if the two spins are not correlated.
+
+\textit{Proof.} (a) Two spins that are known to form a singlet are a factor of the state, and this factor is a single state. Each generator of SU(2,2) is a sum of commutators of others and therefore vanishes in a representation that consists of one state. The same follows from the state: a pure factor adds nothing to $-\ln\rho$, which generates the time (chapter \ch{time}). A definite number of spins has a finite number of states with total spin zero, and a unitary representation of SU(2,2) with a finite number of states is a sum of representations with one state. (b) The two spins have three states with $J_A=1$ and $J_B=0$, or the reverse. Let their energy be $E/R$. The four generators that raise the energy by $1/R$ have $J_A=J_B=\frac12$. They lead to states with $J_A=\frac32$ and to states with $J_A=\frac12$, and the norm of the second ones is proportional to $E-2$ \cite{mack77}. Hence $E\ge2$. The generators add one whole pair. In a state with $J_A=\frac12$ its $A$ spin would be in a singlet with one of the two spins, and spins in singlets are not counted (chapter \ch{spacetime}). These states are therefore absent, their norm is zero, and $E=2$. (c) From the states of one unpaired $A$ spin the generators lead to states with $J_A=0$ and $J_B=\frac12$, with a norm proportional to $E-\frac32$. In them the added $A$ spin is in a singlet with the first one, and they are absent as in (b). Representations whose lowest states have $J_A=J_B=\frac12$ have at least $E=3$, because the norm of the state with $J_A=J_B=0$ is proportional to $E-3$. Two spins that are not correlated are two particles, whose energies add to this value (chapter \ch{spacetime}). $\square$
+
+The same rule gives the energies without unpaired spins. The first two norms are proportional to $E$ and $E(E-1)$, so that $E$ is zero or at least 1. The value 1 belongs to a particle in its lowest mode, the state $\ket0$ of chapter \ch{spacetime}. It has no unpaired spin either, but it is one of infinitely many states that the generators connect, for which the number of its pairs has to be unknown. The two spins of a known singlet have a definite number and one state. If every couple were a particle in its lowest mode, the couples of a closed section of level 4 would have $10^{13}$ times the energy of its two patches. Breaking a singlet for $1/R$ would need a particle that is there before. This is the case for a spin that is added to the free pairs of a patch, which are one subsystem. It changes their energy by $\pm1/2R$ (chapter \ch{spacetime}). A spin that is alone has $3/2R$. The mass of the $W$ tests both values, the first one in the levels before it (chapter \ch{scales}) and the second one for the last unpaired spin (chapter \ch{condensate}). The expectation value of the Higgs field tests the energy $2/R$.
+
+A Hamiltonian of two spins that is invariant under rotations is a multiple of $\sv_a\cdot\sv_b$, up to a constant. With Eq.~(\ref{eq:broken}) as the energy of the triplet above the singlet it is
+\begin{equation}
+ \frac2R\,\sv_a\cdot\sv_b=\frac1R\bigl(P_{ab}-\tfrac12\bigr) . \label{eq:two}
+\end{equation}
+
+If a third spin is not correlated with the two in the state that determines the interaction, Eq.~(\ref{eq:two}) does not contain it. The triplet has the same energy, whatever total spin it forms with the third spin afterward. This is the case at a site (chapter \ch{forces}).
+
+\textit{More than two spins.} If $k$ equivalent spins of one species exchange only with each other, all pairs have the same coupling (chapter \ch{time}), and the sum of Eq.~(\ref{eq:two}) over the pairs is
+\begin{equation}
+ H_R=\frac2R\sum_{a<b}\sv_a\cdot\sv_b=\frac1R\bigl[J(J+1)-\tfrac34k\bigr] , \label{eq:patch}
+\end{equation}
+where $J$ is their total spin. This is the energy of spins at different places. If the $2J$ unpaired spins are one particle, they are at one point, and the energy $(J+1)/R$ is linear in their number. For $J=1$ the two agree. The masses of chapters \ch{forces} to \ch{condensate} use the triplet of two spins alone. By the Lemma any number of spins with total spin zero has no energy, and no other state of many spins is needed there.
+
+Equation~(\ref{eq:patch}) holds for spins that exchange only with each other, such as those of a site (chapter \ch{forces}). It does not apply to the unpaired spins of a free particle. The size of its subsystem is not fixed, and by Proposition~4 of chapter \ch{spacetime} their phase is linear in their number. A term that is quadratic in it with the strength $1/R$ would destroy the light cones of chapter \ch{spacetime}. Nor is $2/R$ the coupling $4/(N-k)$ that the $k$ spins of a subsystem have in $\Phi$ per unit of modular time (chapter \ch{time}), which is much smaller if this unit is $2\pi/H$ as in Sec.~\ref{sec:matter}. If all spins of the closed system interacted in this way, $J=0$ and the energy (\ref{eq:patch}) would be a constant without observable effect (Proposition 1 below).
+
+\textit{Three energies of a singlet.} The couplings of this chapter and of chapter \ch{time} give three energies for the triplet of two spins above their singlet. They answer different questions, and all three hold at $\lambda=1$.
+
+(i) For two spins that are known to be partners, with the correlation $c$, the modular Hamiltonian of these two spins alone gives $T\ln[(1+3c)/(1-c)]$ (chapter \ch{time}). It measures how improbable the triplet is in the given state, and it has no limit for $c\to1$. A state of a region whose interior consists of singlets is pure in its interior. No measurement outside of it prepares a state in which one of these singlets is broken, and the modular Hamiltonian contains no exchange with a spin outside. In this sense the triplets of coupled pairs are absent, and not only heavy (chapter \ch{scales}).
+
+(ii) If a spin $a$ is turned in the time of the patch, its singlet is broken, with the energy (\ref{eq:broken}). For spins that interact by Eq.~(\ref{eq:patch}) and any state with rotational invariance the energy is
+\begin{equation}
+ \frac{2C_a}R,\qquad C_a=\sum_{b\in P}c_{ab} , \label{eq:turn}
+\end{equation}
+because the average over the three Pauli matrices is $\sigma_i\,\sv_a\,\sigma_i=-\frac13\,\sv_a$. The sum extends over the spins of the patch $P$. It is 1 if the partner of $a$ is in the patch, whether or not the partner is known, and the energy is at most $2/R$. This is the energy of the spins of a site and of the quanta that are exchanged between them (chapter \ch{forces}).
+
+(iii) The couplings of a coupled spin in a large region add up to $\mu/2\pi$ in the time of matter [Eq.~(\ref{eq:onelaw}) below]. This is not the energy of a singlet. If it is not known which of many equivalent spins is the partner, the modular energy of a turn of one spin, $4T\sum_bj_{ab}c_{ab}$, is inversely proportional to their number.
+
+\section{The metric of matter}
+\label{sec:matter}
+
+Matter consists of spins and interacts with the vacuum through exchanges. To find the lengths and times that it measures, we ask which of these exchanges have an observable effect.
+
+\subsection{Exchange that does not depend on distance}
+\label{sec:closed}
+
+Consider the exchange interaction in the closed system. Its couplings can have a part that depends on the distance between two spins and a part that does not. We allow both to change with time, and write the Hamiltonian of the $N$ spins of a species as
+\begin{equation}
+ \sum_{a<b}\bigl[\eta_a(t)+\eta_b(t)\bigr]P_{ab}+\Ks(t) . \label{eq:Hex}
+\end{equation}
+The first term is the distance-independent part, in which each spin has its own rate $\eta_a$, and $\Ks$ contains the short-range couplings.
+
+\textit{Proposition 1.} On states with total spin zero the evolution under the Hamiltonian (\ref{eq:Hex}) is that under $\Ks(t)$ alone, times the phase
+\begin{equation}
+ \exp\Bigl[-\frac i2(N-4)\int\!dt\sum_a\eta_a(t)\Bigr] . \label{eq:phase}
+\end{equation}
+
+\textit{Proof.} For every $a$ one has $\sum_{b\ne a}P_{ab}=\frac12(N-1)+2\,\sv_a\cdot(-\sv_a)=\frac12(N-4)$ (chapter \ch{time}), and the first term of Eq.~(\ref{eq:Hex}) is $\sum_a\eta_a$ times this number. $\Ks(t)$ conserves the total spin, so that the state stays at total spin zero and the first term contributes only the phase. $\square$
+
+A distance-independent exchange within a species has no observable effect in a closed system, for any rates that differ from spin to spin and change with time. The exchange that is observable is that of short range.
+
+\subsection{Rulers and clocks}
+
+The coupled pairs define the length that matter can use. By chapter \ch{gravity} the fields of the vacuum have a smallest length, which is the radius of a frame of coupled pairs over $\sqrt\pi$. With Eq.~(\ref{eq:rate}) it is
+\begin{equation}
+ \varepsilon=\frac{R_{\rm c}}{\sqrt\pi}=\frac1{\sqrt\pi\,\mu\lambda} . \label{eq:range}
+\end{equation}
+Free pairs define no length besides the horizon, and by Proposition 1 their exchange has no effect. In empty space $R_{\rm c}$ is therefore the only length for matter. The Planck length does not appear beside it. Matter consists of spins, and what it receives from the vacuum is the exchange with the coupled pairs. Each of them has its partner in a neighboring frame, and a singlet is the same state wherever its two spins are. If distances are counted in frames, the state of the coupled pairs is thus the same for every $\lambda$. Only the number $\frac13n_{\rm c}^2$ of the pairs of a frame is different. It enters the exchange with corrections of the relative order $1/n_{\rm c}^2$ (chapter \ch{time}), which is less than $10^{-12}$ during inflation. For the same reason the length that counts is that of the frames at the place of the matter, with the $\lambda$ of this place. A field that comes from an earlier level brings a length of its own with it (chapter \ch{forces}). It is a multiple of $R_{\rm c}$ as well, which stays the same during the level and has the value that it takes at $\lambda=1$. All lengths of matter are thus fixed multiples of $R_{\rm c}$, and a given length in the Einstein frame is proportional to $\lambda$ if it is measured with rulers of matter.
+
+\textit{The light cone when all pairs have partners.} At $\lambda=1$ there are no free pairs, and the direction of a light ray has to be specified by coupled ones. A single couple is invariant under a common rotation of its two spins of either species. A frame, however, has a measured pattern of connections to other frames. When the partners of its $K$ pairs are outside and their names are unrecorded, its state is the rotational average
+\[
+ \rho_K=\int dg\,\bigl(\ket g\bra g\bigr)^{\otimes K}.
+\]
+Here $\ket g$ is a normalized pair with relative rotation $g$ and $dg$ is the normalized invariant measure. Indeed the $A$ spins have the state $2^{-K}\one$. In the symmetric space of whole pairs the two species have equal spin $J$ and each such joint representation occurs once. Rotational invariance and this marginal fix the weight of the representation to $(2J+1)m_J(K)/2^K$, as in chapter \ch{gravity}. The same weights occur in the integral. The fully coupled frame thus supplies a reference rotation.
+
+The second system in the comparison is a probe. Its possible states relative to the frame give the overlap of chapter \ch{spacetime}. For angular separation $\chi$ and phase difference $\Delta\eta$, write $z=e^{-\epsilon+i\Delta\eta}$ with a positive regulator $\epsilon$. The overlap is
+\[
+ \sum_{n=0}^\infty z^n\frac{\sin[(n+1)\chi]}{\sin\chi}
+ =\frac{1}{(1-ze^{i\chi})(1-ze^{-i\chi})}.
+\]
+Here $n$ counts unpaired spins of each species in the probe. The sum runs over the possible sizes of this subsystem even when the background contains no free pairs. As $\epsilon$ tends to zero the local singularity is at $\Delta\eta=\pm\chi$. Thus the cone describes where a disturbance can travel even in the vacuum.
+
+The common null directions determine the metric up to a factor. In an orthonormal frame for $g$, evaluate the second quadratic form on $(1,\pm\mathbf n)$ for every unit vector $\mathbf n$. Subtraction makes its time-space terms vanish, and addition makes the spatial part isotropic with coefficient opposite to the time component. The matter ruler found above fixes the remaining factor for $\lambda>0$. Matter therefore moves in the metric
+\begin{equation}
+ \gt_{\mu\nu}=\lambda^2\,g_{\mu\nu} \label{eq:metric}
+\end{equation}
+of the Jordan frame, which is normalized to agree with the Einstein frame at $\lambda=1$. The state thus defines two metrics, the metric $g_{\mu\nu}$, in which an entry has the area $G$, and the metric $\gt_{\mu\nu}$, in which the frames of the coupled pairs have the constant radius $1/\mu$. A clock made of matter measures the time
+\begin{equation}
+ d\tau=\lambda\,dt , \label{eq:tau}
+\end{equation}
+where $t$ is the time in the Einstein frame, and all frequencies of matter are proportional to $\lambda$ in the time $t$.
+
+\subsection{The same time from the modular flow}
+\label{sec:flow}
+
+The time $\tau$ can be compared with the modular flow of chapter \ch{time}, here for the spins of one species. In a region that is large compared with $R_{\rm c}$ the correlations of a spin with its possible partners add up to $\lambda$ in the mean, and its couplings to $\lambda/(1-\lambda)$, whatever the distribution of the partners is. By chapter \ch{time} such regions agree on one time. The patch of an observer is smaller than a frame during inflation, and the flow that acts on a spin of matter is that of a larger region, the complement of another patch. By chapter \ch{time} the modular times of a patch and of its complement have the same unit and run in opposite directions (Theorem~1), which is $2\pi/H$ of the proper time $t$. This holds for the two species together, and we use the same unit for one of them. The couplings of a spin per unit of the time $t$ add up to
+\begin{equation}
+ \sum_b j_{ab}\,\frac H{2\pi}=\frac\lambda{1-\lambda}\cdot\frac{\mu\,(1-\lambda)}{2\pi}=\lambda\,\frac\mu{2\pi} . \label{eq:onelaw}
+\end{equation}
+The couplings grow with $\lambda$, the temperature falls, and the factor $1-\lambda$ cancels. In the time $d\tau=\lambda\,dt$ the sum has the constant value $\mu/2\pi$ at every $\lambda$. The time $\tau$ was derived in Eq.~(\ref{eq:tau}) from the size of a frame and the light cones. The flow and the temperature agree with it. The generator is that of the state with a given $\lambda$ (Sec.~\ref{sec:partners}). During inflation, except at its end, $\lambda$ changes little in the time $1/H$. The state and its generator then follow it, and the sum is the same, with the rate (\ref{eq:rate}) of this state in the place of $H$.
+
+This argument is for slow changes. Section~\ref{sec:follows} shows that matter follows $\lambda$ at every rate.
+
+\section{The Friedmann equation}
+\label{sec:friedmann}
+
+The expansion rate is now known for a constant coupled fraction. This section finds the action that describes a changing fraction, and from it the equations of the expansion.
+
+\subsection{Action}
+
+At constant $\lambda$ the energy density $3H^2/8\pi G$ of empty space is, with Eq.~(\ref{eq:rate}),
+\begin{equation}
+ V=\frac{3\mu^2(1-\lambda)^2}{8\pi G} . \label{eq:V}
+\end{equation}
+This function of $\lambda$ is the potential. It contains the temperature $\mu(1-\lambda)/2\pi$ of the state at constant $\lambda$, also when $\lambda$ changes, and all energy that depends on the rate of change belongs to the kinetic term.
+
+Now let $\lambda$ change with time or from place to place. In Regge's form \cite{regge} the action of gravity is a sum over the triangles of a triangulated spacetime, each with its area times its deficit angle over $8\pi G$. Both factors follow from the results above. The area over $G$ is the number of entries, which is given by the couples that are connected across the triangle, and it is counted in the metric $g_{\mu\nu}$. A triangle that has the area $\tilde A$ in the Jordan frame has $\tilde A/(\lambda^2G)$ entries. The deficit angle is found by parallel transport around the triangle, which the couples between the frames carry out (chapter \ch{gravity}). Only the interaction of coupled spins transports a spin state, because by Proposition 1 that of the free ones only multiplies it by a phase, which does not rotate the spin. A couple transports the spin from one frame to the next in the same way whatever number of pairs the frames have. The angle thus depends on how the frames are arranged and not on their radii in the metric $g_{\mu\nu}$. It is that of the metric $\gt_{\mu\nu}$, in which all frames have the same radius.
+
+In the continuum the action is therefore
+\begin{equation}
+ I=\int\!d^4x\,\sqrt{-\gt}\,\left[\frac{\tilde\cR}{16\pi G\,\lambda^2}-\frac V{\lambda^4}\right]+I_{\rm m}[\gt_{\mu\nu}] , \label{eq:jordan}
+\end{equation}
+where $\tilde\cR$ is the Ricci scalar of $\gt_{\mu\nu}$ and $I_{\rm m}$ is the action of matter. It is the theory of Brans and Dicke \cite{bransdicke} with the parameter $\omega=0$ and a potential.
+
+At constant $\lambda$ the rate (\ref{eq:rate}) is exact, and the entropy and the area of an entry exclude terms of second order in the curvature (Appendix~\ref{app:corrections}).
+
+In the Einstein frame, with $x=\ln\lambda$,
+\begin{equation}
+ \sqrt{-\gt}\,\frac{\tilde\cR}{\lambda^2}=\sqrt{-g}\,\bigl[\cR-6\,\Box x-6\,(\partial x)^2\bigr] , \label{eq:conf}
+\end{equation}
+and the term $\Box x$ is a total derivative. The kinetic term of $\lambda$ arises because the area is counted in one metric and the angle in the other. With the field
+\begin{equation}
+ \varphi=-\sqrt6\,\Mb\ln\lambda \label{eq:phi}
+\end{equation}
+the action becomes
+\begin{align}
+ I&=\int\!d^4x\,\sqrt{-g}\,\Bigl[\frac{\Mb^2}2\cR-\frac12(\partial\varphi)^2-V(\varphi)\Bigr]+I_{\rm m} , \nonumber\\
+ V&=3\mu^2\Mb^2\bigl(1-e^{-\varphi/\sqrt6\,\Mb}\bigr)^2 , \label{eq:einsteinframe}
+\end{align}
+which is general relativity with a scalar field, the inflaton. The potential has an exponential plateau.
+
+\subsection{The kinetic term}
+\label{sec:kinetic}
+
+In empty space the transport of the spins has no torsion, because a torsion has a single direction of the $A$ spins and nothing there has one (chapter \ch{gravity}). A gradient of $\lambda$ is a displacement and has such a direction. Let $e$ be the one-form of an orthonormal frame of $g_{\mu\nu}$ with the connection $\omega$. The transport can then have the torsion
+\begin{equation}
+ de+\omega\wedge e=-c\,dx\wedge e \label{eq:torsion}
+\end{equation}
+with a number $c$. It is the transport without torsion of the metric $\lambda^{2c}g_{\mu\nu}$, since $d(\lambda^ce)+\omega\wedge\lambda^ce=0$. With areas that are counted in $g_{\mu\nu}$ the action contains
+\begin{equation}
+ \cR-6\,c\,\Box x-6\,c^2(\partial x)^2 , \label{eq:kinc}
+\end{equation}
+and $c$ is the strength of the kinetic term. The state of the couples gives $c=1$.
+
+\textit{Proposition 2.} A spin that passes from frame to frame through couples of $\Phi$ is not rotated, whatever the numbers of pairs in the frames are. Hence $c=1$.
+
+\textit{Proof.} The couples that are found in $\Phi$ are singlets of the $A$ spins and singlets of the $B$ spins with respect to one common choice of axes (Sec.~\ref{sec:partners}). Nothing in this depends on how many couples the record finds between two frames. The rotation of each contact (chapter \ch{gravity}) is 1, and so is their product along every closed path. Let the frames be connected as in flat space, with any $\lambda(x)$. The metric in which areas are counted is then $g_{\mu\nu}=\lambda^{-2}\eta_{\mu\nu}$ with the flat metric $\eta_{\mu\nu}$, and the connection that belongs to $c$ is that of $\lambda^{2(c-1)}\eta_{\mu\nu}$, with the curvature scalar
+\begin{equation}
+ -6\,(c-1)\,\lambda^{2-2c}\Bigl[\frac{\Box\lambda}\lambda+(c-2)\,\frac{(\partial\lambda)^2}{\lambda^2}\Bigr] . \label{eq:nocurvature}
+\end{equation}
+It vanishes for every $\lambda(x)$ only for $c=1$. The numbers of the pairs have no weight of their own beside the angles, as is shown below for frames that grow. Couples that join are a separate factor of the state and leave all else as it is, and to the generator of a region they contribute only a number (Sec.~\ref{sec:rate}). A term $\omega\,(\partial F)^2/F$ in the action, with $F=\lambda^{-2}$, would be such a weight. It would give $c^2=1+\frac23\omega$, and hence $\omega=0$. $\square$
+
+\textit{Frames that grow.} The proof holds for a $\lambda$ that changes with time as well. A singlet of two spins is unchanged by a common boost, as it is by a common rotation, so that couples of $\Phi$ show no motion of the frames against each other either. Couples that join while a spin is on its way do not change what it finds. In homogeneous space the result also follows from the couples that join alone. The terms with rates of change are $c^2\dot x^2-H^2$ in units of $3/8\pi G$. If space grows and $\lambda$ falls such that $\lambda a$ is constant, every length keeps its value in units of the frames, the frames stay where they are, and only the number of pairs in each of them grows. What is left is $(c^2-1)\,\dot x^2$. This would be the energy of the motion, and it is zero. The state consists of two factors. The spins of the frames have the correlations $c_{xy}=m_{xy}/n$ (chapter \ch{time}, Theorem~4), which stay the same if all numbers of couples grow in proportion to the numbers of pairs, and with them the generator stays the same up to the relative order $1/n$. Each couple that joins is a factor with a single state, whose energy is zero (Lemma in Sec.~\ref{sec:patch}). The energies of factors add, and hence $(c^2-1)\,\dot x^2=0$ for every $\dot x$, which is $c^2=1$. A motion that nothing can record has no kinetic energy.
+
+The lowest mode of a frame is a test. The free fraction oscillates with the frequency $\mu\lambda/c$, and the lowest mode of a frame of radius $1/\mu\lambda$ has the frequency $\mu\lambda$ (Sec.~\ref{sec:growth}). The two agree if the smallest sets that are recorded are whole frames, and with $c=1$ this follows. The inflaton is thus the part of the transport of spins that remains where the size of the frames varies.
+
+\subsection{Homogeneous space}
+
+For flat homogeneous space with the scale factor $a(t)$ and $H=\dot a/a$, Eqs.~(\ref{eq:jordan}) and (\ref{eq:conf}) give, with a lapse ${\cal N}$ and up to a total derivative,
+\begin{equation}
+ I=\frac3{8\pi G}\int\!dt\,a^3\Bigl[\frac{\dot x^2-H^2}{\cal N}-{\cal N}\mu^2(1-\lambda)^2\Bigr] . \label{eq:mini}
+\end{equation}
+The variation of ${\cal N}$ and of $x$ gives
+\begin{align}
+ H^2&=\dot x^2+\mu^2(1-\lambda)^2 , \label{eq:F1}\\
+ \ddot x+3H\dot x&=\mu^2\lambda(1-\lambda) , \label{eq:F2}\\
+ \dot H&=-3\,\dot x^2 , \label{eq:F3}
+\end{align}
+where the third equation follows from the first two. The constant of integration of chapter \ch{gravity} adds a term $1/\ell^2$ to Eq.~(\ref{eq:F1}) and leaves the other two as they are. It is negligible in this chapter. Equation~(\ref{eq:F1}) is the Friedmann equation. At constant $\lambda$ it is Eq.~(\ref{eq:rate}).
+
+In the time $\tau$ Eq.~(\ref{eq:F2}) is an equation for the free fraction,
+\begin{equation}
+ \frac{d^2(1-\lambda)}{d\tau^2}+\frac{3H}\lambda\,\frac{d(1-\lambda)}{d\tau}=-\mu^2(1-\lambda) , \label{eq:oscillator}
+\end{equation}
+a harmonic oscillator with the frequency $\mu$ and with friction. The number of pairs in a comoving volume is proportional to $a^3$, so that the action (\ref{eq:mini}) is a sum over the pairs with the same contribution from each. The friction is due to the pairs that join. They join with the current value of $\lambda$ and with $\dot\lambda=0$, so that the momentum $a^3\dot x$ is distributed over more pairs.
+
+\subsection{Energy and heat}
+
+Equation~(\ref{eq:identity}) holds at constant $\lambda$. While $\lambda$ changes the area of the horizon is $4\pi/H^2$, with $H$ from Eq.~(\ref{eq:F1}), and the energy of the patch is $1/(2GH)$. The free pairs, with the energy density $V$, account for the fraction $\mu^2(1-\lambda)^2/H^2$ of it, and the kinetic energy of $\lambda$ for the rest, $\dot x^2/H^2$.
+
+Equation~(\ref{eq:F3}) is the relation $\delta Q=T\,\delta S$ of chapter \ch{gravity} for the horizon of the patch. The kinetic energy of the field crosses it as heat. The sum of the energy density and the pressure of the field is $\dot\varphi^2=6\Mb^2\dot x^2$, and through the area $4\pi/H^2$
+\begin{equation}
+ \frac{\delta Q}{\delta t}=\frac{4\pi}{H^2}\cdot\frac{6\,\dot x^2}{8\pi G}=\frac{3\,\dot x^2}{GH^2} . \label{eq:heat}
+\end{equation}
+On the other hand $S=\pi/GH^2$ and $T=H/2\pi$ give $T\dot S=-\dot H/GH^2$. The two are equal by Eq.~(\ref{eq:F3}).
+
+\subsection{Matter when the coupled fraction changes}
+\label{sec:follows}
+
+The two arguments for the time $\tau$ in Sec.~\ref{sec:matter} compare states at fixed coupled fraction $\lambda$. After inflation $\lambda$ oscillates at the frequency $\mu$, the inverse radius of a frame at $\lambda=1$. During a single oscillation the microscopic arrangement of partners changes. The following proposition shows that matter cannot distinguish such an oscillation from a change of the metric.
+
+\textit{Proposition 3.} Consider two homogeneous histories with metrics $g_{\mu\nu}$ and $g'_{\mu\nu}$ and coupled fractions $\lambda$ and $\lambda'$. If
+\[
+ \lambda^2g_{\mu\nu}=\lambda'^2g'_{\mu\nu}
+\]
+at all times, matter evolves in the same way in the two histories up to relative corrections of order $1/n_{\rm c}^2$. The vacuum and a single particle obey this relation for arbitrary rates of change. For several particles it holds through first order in the free fraction. In particular, setting $\lambda'=1$ describes the evolution in terms of a metric $\gt_{\mu\nu}=\lambda^2g_{\mu\nu}$ with all pairs coupled.
+
+\textit{Proof.} The radius of a frame is $1/(\mu\lambda)$ in $g_{\mu\nu}$ and $1/\mu$ in $\gt_{\mu\nu}$. At any instant the two histories therefore have the same frames and the same pattern of connections. They may differ in the number of free pairs and the number of couples linking each pair of neighboring frames. We first compare the generators at that instant and then follow the addition of a frame.
+
+(i) Free pairs contribute only a phase (Proposition~1).
+
+(ii) Adding a couple between two frames already connected multiplies the state by a separate factor. It adds a constant to the generator of the region and leaves the contact rotation at 1 (Proposition~2). A frame presents only its total spin to its surroundings (chapter \ch{scales}, Proposition~1). The dependence on the number of couples therefore enters at relative order $1/n_{\rm c}^2$ (chapter \ch{time}).
+
+(iii) A new frame can form from free pairs finding partners, or from couples entering with new space. In the first case, conditioning on a couple among the free pairs leaves the couple itself and $\Phi$ for the remaining pairs (Sec.~\ref{sec:partners}). This is precisely the state obtained by adding the couple from outside. The numbers of couples between the sets of pairs agree, and these numbers exhaust the information in the arrangement of partners (chapter \ch{time}, Lemma on the partners). Any quantum emitted in forming the singlet belongs to matter. The two constructions also give the same contents of the new frame. For either origin of the pairs, $\Phi$ is the equal sum over its divisions into blocks with one unpaired spin each (chapter \ch{scales}, Proposition~2).
+
+(iv) A dependence on the past history of $\lambda$ requires a further system correlated both with matter and with $\lambda$ (chapter \ch{time}). The relevant systems are the couples and, when several particles refer to it, the common rotation of the free pairs. For spatially uniform $\lambda\le1$ the vacuum has one state at each number of pairs (Theorem~1 in Appendix~\ref{app:orbitals}), and we use the same for a single particle in it. Nothing in these sectors can then lag behind $\lambda$. Their generator depends on the instantaneous state for any rate of change. $\square$
+
+\textit{Several particles.} A uniform variation of $\lambda$ commutes with the rotations of the orbitals of Appendix~\ref{app:orbitals}, so it preserves each particle's position and momentum. Its rate enters the relative phases of sectors of different pair number. Exchanges within one species conserve this number and are insensitive to the phases.
+
+With one unpaired $A$ spin and one unpaired $B$ spin there are two states at the same pair number. They differ in the relation of the two spins to the common rotation of the free pairs. This rotation can retain a record of the change, as in part (iv). For many free pairs the history of $\lambda$ can change the mean of $\sv_a\cdot\sv_b$ by about $0.2$ on three to six orbitals.
+
+Starting instead from a state in which every pair has a partner gives only one new state to first order, whatever particles are present. Rate dependence then first enters at second order in the free fraction. Its square is at most $(H/\mu)^2$ after inflation and $10^{-24}$ when the inflaton decays (chapter \ch{inflation}). The orbital construction covers $\lambda\leq1$.
+
+For $\lambda>1$ the spins of a frame are partly aligned (Sec.~\ref{sec:solutions}). Parts (i) to (iii) of the proof use only the radius and the total spin of the frames, and these pass through $\lambda=1$ without a break. Part (iv) is continued to $\lambda>1$ on this ground.
+
+\textit{The unit of energy.} (a) Quantities preserved in an expansion remain fixed when $\lambda$ changes. Examples include the strengths of fields and exchanges, the number of unpaired spins per frame and a mass in units of $1/R_{\rm c}$. The common unit of energy changes in direct proportion to $\lambda$. The density of all pairs is constant in $g_{\mu\nu}$ [Eq.~(\ref{eq:density})], that of the contents of the frames in $\gt_{\mu\nu}$. For constant $\lambda$ the metrics differ only by a fixed choice of units.
+
+(b) To the order of Proposition~3, $\lambda$ and its rate of change enter the matter action entirely through $\gt_{\mu\nu}$.
+
+(c) Consider a spatially constant amplitude $h$ that costs no energy, with one value per frame, as for the light scalar field of chapter \ch{condensate}. The mean amplitude and the sum $P$ of the momenta are conjugate. When $n$ frames become $n+1$, an entering couple adds the same energy at every constant $h$. It exerts no force on the amplitude and $P$ is conserved. By equivalence of the frames the momentum per frame changes from $P/n$ to $P/(n+1)$. The amplitude stays fixed. Removing one of the equivalent frames preserves the mean of the others, and adding a frame reverses that operation.
+
+Between additions the generator is that of space at rest with the current set of frames. Alternating these steps gives the wave equation for $h$ in $\gt_{\mu\nu}$ without a curvature coupling, for any rate of change. Conserving $\lambda h$ instead would make the Higgs field decrease during expansion.
+
+\textit{From place to place.} Now let $\lambda=1+\delta(x)$ vary from place to place in a flat vacuum, also within a few frames.
+
+\textit{Proposition 4.} To first order in $\delta$ matter depends on $\lambda$ through $\gt_{\mu\nu}$ alone, for every wavelength above the smallest length of the fields, Eq.~(\ref{eq:range}).
+
+\textit{Proof.} To first order the action of matter changes by $\int d^4x\,\delta(x)\,O(x)$ with an operator $O$ of matter at the place $x$. For the metric $\gt_{\mu\nu}$ alone it would be the trace $T=T^\nu{}_\nu$. Let $D=O-T$. By Proposition~3 the part of $D$ that belongs to a $\delta$ that depends on the time alone vanishes for every frequency. The vacuum is the same for observers that move with respect to each other, so that this holds for all of them. All parts of $D$ with a timelike momentum therefore vanish. Because the energy is positive for every observer, the state $D(x)|0\rangle$ could contain only light-like ones besides. An operator of this kind is a free massless field, and neither $O$ nor $T$ contains one by itself. Hence $D(x)|0\rangle=0$, and an operator that belongs to a place and gives zero on the vacuum is zero, by the theorem of Reeh and Schlieder \cite{reeh}. $\square$
+
+The part of $O$ with spacelike momenta, which a mass at rest sees, is thus determined by what an oscillation in time does. In the second order terms can remain that vanish for every $\lambda(t)$, such as $(\Box\delta)^2-(\partial_\mu\partial_\nu\delta)^2$. For the ripples of the inflaton they are smaller by a factor of $10^{-12}$ or less.
+
+\textit{A force.} The inflaton couples to matter with $\varphi\,T/\sqrt6\,\Mb$ at every distance. Between two masses at rest it adds the part
+\begin{equation}
+ \tfrac13\,e^{-\mu r} \label{eq:force}
+\end{equation}
+to their attraction by gravity. Masses closer to each other than the radius of a frame, $7\times10^{-30}$~m, and farther than the smallest length of the fields attract each other $\frac43$ times as strongly as by Newton's law, and light is not affected. At all distances that can be observed the part is zero for all purposes.
+
+\section{The rate at which free pairs find partners}
+\label{sec:growth}
+
+The equations of the last section say how the coupled fraction changes. They can be read as the motion of one mode of a frame, which the expansion damps. This gives the rate of pairing and its random part.
+
+\subsection{The lowest mode of a frame}
+
+The modular flow of a region conserves the total spin of every frame in it, because the exchange interaction does. No region connects its frames by its own flow. The couples form by a motion of the density of the free pairs as a whole. For slow changes Eq.~(\ref{eq:F2}) reads, with the free fraction $1-\lambda$ and the time $t$,
+\begin{equation}
+ \frac{d^2(1-\lambda)}{dt^2}+3H\,\frac{d(1-\lambda)}{dt}=-\frac{1-\lambda}{R_{\rm c}^2} . \label{eq:lowest}
+\end{equation}
+The energy is quadratic in the density of the free pairs, and the density oscillates with the frequency $1/R_{\rm c}=\mu\lambda$.
+
+This frequency is known from chapter \ch{spacetime}. A particle on a three-sphere of radius $R$ has the energy $[\frac12(N_A+N_B)+1]/R$. The lowest mode has no unpaired spin and is the same at all points of the frame, and its frequency is $1/R$. For a frame of coupled pairs it is $1/R_{\rm c}$, the frequency in Eq.~(\ref{eq:lowest}).
+
+\textit{Why it is this mode.} That the free fraction is the amplitude of the lowest mode of a frame of coupled pairs follows in three steps. (a) \textit{The mode.} The free pairs are together in the state $\Phi$ (Sec.~\ref{sec:partners}), in which the total spin of each species is zero. For $k$ pairs $\Phi$ is the part of $\ket g^{\otimes k}$ without unpaired spins, the same for every position $g$. By chapter \ch{spacetime} this is the state $\ket0$, a particle in its lowest mode. No other single quantum is possible. The free fraction has no direction of $A$ or of $B$ spins, and the quanta of the entries always have one, of their own spin or of the two spins that they are exchanged between (chapter \ch{gravity}). (b) \textit{The sphere.} The free pairs have a sphere of their own, with the radius $1/G\nu_{\rm f}$. It has no limit when the oscillation passes $\lambda=1$, where no free pair is left. The mode exists there as well, so that its sphere is that of the coupled pairs, with the radius $R_{\rm c}$. (c) \textit{The amplitude.} A quantity to which $p$ quanta of the mode contribute at a time oscillates with the frequency $p/R_{\rm c}$, and it is proportional to the power $p/2$ of the energy. The energy of the free pairs is quadratic in their density, since the number of their entries and the temperature are both proportional to it. Hence $p=1$. That the motions of a frame are those of the particles of chapter \ch{spacetime} follows from its state. A frame of coupled pairs is in the same state as the same number of free pairs with one common rotation (chapter \ch{gravity}). It thus serves as the reference that chapter \ch{spacetime} uses. The free pairs in it, of which there is no list, have a rotation relative to it, an angle $\chi$ of this rotation is the distance $R_{\rm c}\chi$, and by the light cones a phase $\eta$ is the time $R_{\rm c}\eta$.
+
+The two results have different origins. Equation~(\ref{eq:lowest}) follows from the action of gravity with two metrics, and the lowest mode from the spectrum of a frame. In a spacetime with $d$ dimensions the kinetic term from the two metrics has the factor $(d-1)(d-2)$, and so does the energy density at a given $H$. The frequency of the free pairs is $1/R_{\rm c}$ in every dimension. The lowest mode of a massless field on the sphere has the frequency $(d-2)/2R_{\rm c}$. The two agree only for $d=4$, the dimension that follows from the spin $\frac12$.
+
+\textit{The density of the pairs.} The lowest mode gives the density of all pairs a second time. The state at one time is determined by $\lambda$ alone (Sec.~\ref{sec:partners}), up to the constant of integration, which exerts no force on $\lambda$, so that the sum of the two densities can only be a function of $\lambda$. Let it be unknown, with $u=G\nu_{\rm f}$ and $w=G\nu_{\rm c}=1/R_{\rm c}$. The metric in which the frames have the radius 1 is $w^2g_{\mu\nu}$, and the energy density of the free pairs is $3u^2/8\pi G$. For slow changes the steps of Sec.~\ref{sec:friedmann} lead to the Lagrangian $a^3[(d\ln w/dt)^2-H^2-u^2]$. In the time $ds=w\,dt$ of this metric the equations of motion are, without the expansion,
+\begin{equation}
+ \frac{d^2w}{ds^2}=-u\,\frac{du}{dw},\qquad\frac{d^2u}{ds^2}=-u\Bigl(\frac{du}{dw}\Bigr)^2+\frac{d^2u}{dw^2}\Bigl(\frac{dw}{ds}\Bigr)^2 . \label{eq:unknown}
+\end{equation}
+The lowest mode of a frame of radius 1 has the frequency 1. The state is determined by $w$, and the amplitude of the mode is some function $h(w)$ that vanishes with $u$, with $d^2h/ds^2=-h$ for every motion. With the first of Eqs.~(\ref{eq:unknown}) this is $h''\,(dw/ds)^2-h'\,u\,du/dw=-h$. It holds for every velocity $dw/ds$ only if $h''=0$. The amplitude is then proportional to $w-w_0$, where $w_0$ is the value at $u=0$, and the rest of the equation gives $u^2=(w-w_0)^2$. Free pairs become coupled ones, and hence $u+w$ is constant and $u$ itself is the amplitude. It is the rate $\mu$ of Eq.~(\ref{eq:density}). As a function of $\lambda$ alone it has this value for fast changes as well, and in a contraction.
+
+\textit{The recorded sets are the frames.} The mode belongs to the smallest sets of pairs that the record contains, since the pairs of such a set are equivalent and share one rotation. Let these sets have the fraction $1/m$ of the pairs of a frame of radius $1/G\nu_{\rm c}$. By $R=nL$ and $n^2=3K$ (chapter \ch{gravity}) their radius is smaller by the factor $1/\sqrt m$. Consider a small free fraction at $\lambda\simeq1$, where space is flat, in a wave of small amplitude whose wavelength is much larger than $1/\mu$. Its energy is of second order in the amplitude, and so is the change of any volume. In first order no pairs join. The number of pairs is then conserved, and a change of $\lambda$ that is uniform over many lengths $1/\mu$ cannot change their density $\nu$. With $u=G(\nu-\nu_{\rm c})$ and $d\ln w=d\ln\nu_{\rm c}$ the Lagrangian $(d\ln w/dt)^2-u^2$ gives the frequency
+\begin{equation}
+ \omega=G\nu \label{eq:anyarea}
+\end{equation}
+for every $m$, since a constant factor in the radius of the sets does not change $d\ln w$. The constant $G$ in it is that of Einstein's equation, which is the same everywhere (chapter \ch{gravity}). The free fraction has no direction of the $A$ or of the $B$ spins. An observable without a direction connects only states of a set that have the same spins, and by chapter \ch{spacetime} the energies $\frac12(N_A+N_B)+1$ of these states, for one quantum and for several, differ by whole numbers in units of the inverse radius. The set can thus oscillate only with whole multiples of the frequency $\sqrt m\,G\nu$. The frequency $G\nu$ is among them only for $m\le1$. A set larger than a frame would not have all its partners outside. Hence
+\begin{equation}
+ m=1,\qquad R_{\rm c}=\frac1{G\nu_{\rm c}} . \label{eq:samearea}
+\end{equation}
+The record contains no smaller sets than the frames, and no larger ones. Homogeneous space does not show this directly. Its rate of expansion is of first order in the amplitude, and as many pairs join during an oscillation as change from one kind to the other.
+
+\textit{Any rate of change.} The mode also says what the action is for fast changes. Its phase is linear in the number of the pairs (chapter \ch{spacetime}), and the exchange of the free pairs among each other has no effect (Proposition 1). The levels of the mode therefore have equal distances, and its frequency is the same for every amplitude. For slow changes only the time $s$ of the frame enters. We take the equation $d^2u/ds^2=-u$ in this time to hold at every rate. Its conserved energy depends on $u^2+(du/ds)^2$ alone. At rest it is $u^2$ in units of $3/8\pi G$, so that it is
+\begin{equation}
+ u^2+\Bigl(\frac{du}{ds}\Bigr)^2=\mu^2(1-\lambda)^2+\dot x^2 \label{eq:exact}
+\end{equation}
+for every rate. The Lagrangian with this energy that is invariant under a reversal of time has the pressure $(du/ds)^2-u^2$. The pairs that join are equivalent to those that are there, and each contributes the same. Einstein's equation then gives Eqs.~(\ref{eq:F1}) to (\ref{eq:F3}) without the action (\ref{eq:jordan}).
+
+\subsection{The rate of pairing}
+
+The expansion damps the oscillation. As long as $R_{\rm c}$ is larger than the horizon the damping dominates, and Eq.~(\ref{eq:lowest}) gives $3H\,d(1-\lambda)/dt=-(1-\lambda)/R_{\rm c}^2$. A free pair finds a partner at the rate
+\begin{equation}
+ \Gamma=\frac1{3HR_{\rm c}^2}=\frac H3\,\sigma^2 , \label{eq:gamma}
+\end{equation}
+where $\sigma$ is the ratio of coupled to free pairs. The square comes from the overdamped motion and the 3 from the dimension of space. The rate is small as long as few pairs are coupled, and it grows with their number. This is why inflation lasts long and why it ends. No number in Eq.~(\ref{eq:gamma}) is free. The slow-roll parameter of inflation is $\epsilon=-\dot H/H^2=\Gamma/H=\frac13\sigma^2$, and the tilt of the primordial perturbations in chapter \ch{inflation} is that of the square.
+
+\subsection{The noise}
+\label{sec:noise}
+
+A motion that is damped also fluctuates. The patch is in equilibrium at the temperature $T=H/2\pi$ of its horizon (chapter \ch{gravity}), which is the KMS condition of chapter \ch{time} for its modular flow. The motion of the density is slow compared with $1/T$, and for such a motion the damping and the temperature determine the noise \cite{kubo66}. In terms of $\varphi$ the density of the free pairs in a patch with the volume $V_{\rm p}=4\pi/3H^3$ obeys
+\begin{equation}
+ V_{\rm p}\,(\ddot\varphi+3H\dot\varphi+V')=\xi,\quad\langle\xi(t)\,\xi(t')\rangle=6HV_{\rm p}T\,\delta(t-t') . \label{eq:noise}
+\end{equation}
+With the number $N_{\rm f}=\nu_{\rm f}V_{\rm p}$ of the free pairs of the patch the random part of one $e$-fold is
+\begin{equation}
+ \langle\delta\varphi^2\rangle=\frac{2T}{3H^2V_{\rm p}}=\left(\frac H{2\pi}\right)^{\!2},\qquad\frac{\delta\lambda}\lambda=\frac2{3\sqrt{N_{\rm f}}} . \label{eq:spread}
+\end{equation}
+The relative change of the coupled fraction is thus of the order of the inverse square root of the number of free pairs.
+
+This is the amplitude that is known for light fields in de Sitter space \cite{staryok}, and that it is a Brownian motion at the temperature of the horizon is known as well \cite{rigopoulos13,rigopoulos16}. Usually it is calculated from waves that begin far inside the horizon. Here the temperature, the volume and the damping are those of the patch as a whole, and no shorter length occurs. The smallest length (\ref{eq:range}) of the fields of matter does not enter, because the density of the free pairs is not a field of matter. The patch is one frame, and $\lambda$ has one value in it.
+
+\textit{Entropy.} Drift and noise are related by the entropy $S=\pi/GH^2$ of the horizon. With Eqs.~(\ref{eq:gamma}) and (\ref{eq:spread}) the mean change in one $e$-fold is
+\begin{equation}
+ \frac{d\varphi}{d\ln a}=\frac12\left(\frac H{2\pi}\right)^{\!2}\frac{dS}{d\varphi} , \label{eq:drift}
+\end{equation}
+and the random part of the entropy has the variance
+\begin{equation}
+ \langle\delta S^2\rangle=2\,\frac{dS}{d\ln a} . \label{eq:variance}
+\end{equation}
+These are the relations for a system that moves at random between states with a probability proportional to their number $e^S$. A change of the entropy by $\delta S$ is more frequent than the opposite one by the factor $e^{\delta S}$. Free pairs find partners because there are more states with partners. The rate (\ref{eq:gamma}), which was obtained from the action, is the mean of this random motion. By chapter \ch{time} the direction of time points away from an outcome, toward larger entropies of the parts. Here the outcome is a patch with few coupled pairs, and the growth of $\lambda$ is this direction.
+
+\section{Inflation from beginning to end}
+\label{sec:solutions}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig_solution}
+\caption{Numerical solution of Eqs.~(\ref{eq:F1}) and (\ref{eq:F2}). (a) The coupled fraction and the Hubble rate against the number of $e$-folds before the end of inflation. The dot is at 52 $e$-folds, when the modes observed today left the horizon (chapter \ch{inflation}). (b) The end of inflation, at $t=0$, and the first oscillations of $\lambda$ about 1, in the time $t$ of the Einstein frame.}
+\label{fig:solution}
+\end{figure*}
+
+\textit{Beginning.} At $\lambda=0$ the right-hand side of Eq.~(\ref{eq:F2}) vanishes, and space expands at the constant rate $\mu$. In the superposition of all arrangements $\lambda$ is not exactly zero in a finite system (Appendix~\ref{app:orbitals}), and from any $\lambda_0>0$ it grows. The value of $\lambda_0$, which chapter \ch{condensate} calculates, determines only the total number of $e$-folds. The evolution at later times does not depend on it.
+
+\textit{Slow roll.} While $\ddot x$ is small, $3H\dot x=\mu^2\lambda(1-\lambda)$ and $H=\mu(1-\lambda)$. With $N_{\rm e}$ the number of $e$-folds still to come
+\begin{equation}
+ -\frac{d\lambda}{dN_{\rm e}}=\frac{\lambda^2}{3\,(1-\lambda)},\qquad N_{\rm e}=\frac3\lambda+3\ln\lambda+{\rm const} . \label{eq:slow}
+\end{equation}
+The number of $e$-folds from a small $\lambda_0$ is $3/\lambda_0$ to leading order.
+
+\textit{End of inflation.} The expansion accelerates as long as $3\dot x^2<H^2$. The numerical solution (Appendix~\ref{app:numerics}) reaches $3\dot x^2=H^2$ at
+\begin{equation}
+ \lambda=0.734,\qquad H=0.326\,\mu . \label{eq:end}
+\end{equation}
+Table~\ref{tab:solution} and Fig.~\ref{fig:solution} show the last $e$-folds. The frames of the coupled pairs are larger than the horizon during most of inflation, by a factor of 20 when the observed modes left. At the end the horizon has 2.3 times the radius of a frame. Of the pairs in a comoving volume when $\lambda$ first reaches 1, 1.6\% were already there at $\lambda=\frac12$. The others joined later.
+
+\begin{table}
+\caption{Numerical solution before the end of inflation: $e$-folds $N_{\rm e}$ still to come, Hubble rate, slow-roll parameter $\epsilon=-\dot H/H^2$, number $K_{\rm H}$ of pairs in the patch over its value at $\lambda=0$, and radius of a frame of coupled pairs over the radius of the horizon, $R_{\rm c}H$. The observed modes left the horizon at $\lambda=0.0475$.}
+\label{tab:solution}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$\lambda$ & $N_{\rm e}$ & $H/\mu$ & $\epsilon$ & $K_{\rm H}/K_{\rm H}(0)$ & $R_{\rm c}H$ \\
+\colrule
+0.02 & 136.5 & 0.980 & 0.00014 & 1.06 & 49 \\
+0.0475 & 52.0 & 0.953 & 0.0008 & 1.16 & 20 \\
+0.1 & 20.8 & 0.901 & 0.0040 & 1.37 & 9.0 \\
+0.3 & 3.7 & 0.706 & 0.054 & 2.84 & 2.4 \\
+0.5 & 1.0 & 0.522 & 0.24 & 7.05 & 1.0 \\
+0.734 & 0 & 0.326 & 1 & 28.9 & 0.44 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{After inflation.} For $\lambda$ near 1 Eq.~(\ref{eq:oscillator}) describes an oscillation with the frequency $\mu$ that is damped by the expansion. The field $\varphi$ behaves as nonrelativistic matter, particles at rest with the mass
+\begin{equation}
+ m_\varphi=\mu , \label{eq:mass}
+\end{equation}
+since $V''=\mu^2$ at the minimum. This is the lowest mode of the frames of the vacuum, whose radius is $1/\mu$. The number $\mu$ belongs to the density of the pairs in the vacuum that is there. It is the rate with which the level begins, and it keeps this value after the end of the level, because the density of the pairs stays constant (chapter \ch{scales}). Its mean pressure vanishes and its energy density falls as $a^{-3}$. The Hubble rate goes to zero, and with it the energy of the free pairs. The constant of integration is left.
+
+\textit{A coupled fraction above 1.} In the first oscillation $\lambda$ reaches 1.12. Equation~(\ref{eq:oscillator}) is linear in $1-\lambda$ and passes through $\lambda=1$, while known partners have $\lambda\le1$. In general $\lambda$ is the sum of the correlations of a spin with the spins of the neighboring frames, and by the sum rule (\ref{eq:sum}) its correlations with all others add up to $1-\lambda$. For a frame of $K$ pairs with the total spin $J$ Eq.~(\ref{eq:count}) gives
+\begin{equation}
+ 4J(J+1)=3\lambda K . \label{eq:aligned}
+\end{equation}
+Spins that are not correlated with each other within the frame have $\lambda=1$. If they are partly aligned, $J$ and $\lambda$ are larger, up to $\lambda=\frac13(K+2)$ for $J=\frac12K$. Two frames of two spins with $J=1$ and total spin zero are an example. The correlations of each spin with those of the other frame add up to $\frac43$, and that with the spin of its own frame is $-\frac13$. Such correlations are common in antiferromagnets. For an infinite chain of spins with exchange between neighbors the correlations of a spin with its two neighbors add up to $\frac83(\ln2-\frac14)=1.182$, which follows from the ground-state energy found by Hulth\'en \cite{sakai}.
+
+For $\lambda>1$ the sum $1-\lambda$ of the other correlations is negative, and this limits how far they can extend. A ball of radius $r$ divides couples with $4\pi r^2/G$ entries, one for each area $G$ of its surface. If the other correlations extend beyond the ball,
+\begin{equation}
+ \langle(2J+1)^2\rangle=1+\frac{4\pi r^2}G\,\bigl[1+\mu\,(1-\lambda)\,r\bigr] . \label{eq:reach}
+\end{equation}
+This is at least 1, so that they extend at most to $r=1/\mu(\lambda-1)$. By the Friedmann equation (\ref{eq:F1}) $H\ge\mu|1-\lambda|$, and this distance is never smaller than the radius of the horizon. A patch thus has room for these states at every moment of the oscillation. At the turning point, where $\dot\lambda=0$, the two are equal. Correlations that reached as far as this would leave the patch without a total spin. In the examples above they stay within a frame.
+
+\textit{The equation of motion for $\lambda>1$.} The steps that lead to it hold for these states as well. A frame with $n^2=3\lambda K$, the density $\mu/G$ of the pairs and $R=nL$ has the radius $1/\mu\lambda$ for every $\lambda$. The metric (\ref{eq:metric}) and the kinetic term, which follow from this radius, are therefore the same. With $\dot x=d\lambda/d\tau$ Eq.~(\ref{eq:F1}) is
+\begin{equation}
+ H^2=\Bigl[\frac{d(1-\lambda)}{d\tau}\Bigr]^2+\mu^2(1-\lambda)^2 , \label{eq:amplitude}
+\end{equation}
+the energy of an oscillator with the amplitude $1-\lambda$ and the frequency $\mu$ in the time $\tau$. The lowest mode of a frame has the frequency $1/R_{\rm c}=\mu\lambda$ in the time $t$ (Sec.~\ref{sec:growth}), which is $\mu$ in the time $\tau$ on both sides of $\lambda=1$. Together with the kinetic term this frequency determines the potential, and Eq.~(\ref{eq:V}) holds for $\lambda>1$. The free fraction is the amplitude of this mode, and like every amplitude it takes both signs.
+
+\section{Worked examples}
+\label{sec:examples}
+
+\subsection{A patch during inflation}
+
+When the observed modes left the horizon $\lambda$ was 0.0475. With the value $\mu=2.96\times10^{13}$ GeV of chapter \ch{scales} the Hubble rate was $H=2.82\times10^{13}$ GeV, and the patch had the radius $7.0\times10^{-30}$ m and the temperature $4.5\times10^{12}$ GeV. It contained $8.2\times10^{11}$ pairs, compared with $7.1\times10^{11}$ at $\lambda=0$. Each of them supplied $3\cdot0.9525$ entries. The horizon had $2.4\times10^{12}$ entries, one for each area $G$. The coupled pairs, 4.75\% of all, formed frames with the radius $1.4\times10^{-28}$ m, 20 times that of the patch. A free pair found a partner at the rate $\Gamma=0.0008\,H$. After 1200 $e$-folds at this rate a fraction $1/e$ of the free pairs would be left. The rate grew, and inflation ended after 52.
+
+\subsection{Pairs and the size of space}
+
+In the oscillators of chapter \ch{spacetime} the translations of the static time of an observer in de Sitter space are generated by $\frac12H\sum_\alpha(a^\dagger_\alpha b^\dagger_\alpha+a_\alpha b_\alpha)$, up to a phase of $a_\alpha$, where $a^\dagger_\alpha$ and $b^\dagger_\alpha$ create the $A$ and $B$ spins of a point. This operator creates pairs. If the state at $t=0$ has no pairs and $n=1$, the mean of $n$ at the time $t$ is
+\begin{equation}
+ \langle n\rangle=\cosh Ht . \label{eq:cosh}
+\end{equation}
+This is the radius of the closed spatial section of de Sitter space at the proper time $t$ of the observer, in units of $1/H$. The section grows as pairs join it.
+
+\section{Comparison with other work}
+\label{sec:comparison}
+
+\textit{Area and volume at the horizon.} Van Raamsdonk \cite{vanraamsdonk} proposed that regions of space are connected by the entanglement between them. Verlinde \cite{verlinde16} describes the horizon of de Sitter space as the place where a thermal entropy proportional to the volume overtakes the area law of the vacuum. Figure~\ref{fig:horizon} has the same competition. Here the two terms belong to coupled and to free pairs, and the volume part goes to zero when inflation ends. In Ref.~\cite{verlinde16} it persists and is related to the dark energy and to the motion of stars in galaxies.
+
+\textit{Scalar-tensor gravity.} The action (\ref{eq:jordan}) belongs to the theories of Brans and Dicke \cite{bransdicke}, in which Newton's constant is a field. In the metric of matter it is proportional to $\lambda^2$. That lengths of matter and the Planck length can change relative to each other, and that only their ratio is observable, was emphasized by Wetterich \cite{wetterich}, in whose model of the Universe all particle masses grow with the Planck mass. Here the field is the fraction of the pairs that have partners. It has the largest value 1 in the states of Sec.~\ref{sec:state}, and Newton's constant in the metric of matter is the largest there.
+
+\textit{Fluctuations.} In stochastic inflation the waves that leave the horizon act as a noise on the longer ones, and the distribution of a light field approaches one with the weight $e^S$ \cite{staryok}. Rigopoulos obtained the relation of this noise to the Hubble friction and the temperature, for a field that is averaged over a patch \cite{rigopoulos13,rigopoulos16}. In Eq.~(\ref{eq:noise}) the patch is not an average. It is the smallest part of space that exists at this time.
+
+\textit{Inflation on a plateau.} In the model of Starobinsky \cite{starobinsky} and in the $\alpha$-attractors of Kallosh, Linde and Roest \cite{klr} the potential of the inflaton approaches a constant exponentially, as in Eq.~(\ref{eq:einsteinframe}). There the plateau results from a term with the square of the curvature or from the geometry of the space of the fields, and its height is a parameter. Here the constant is the energy of the state $\Phi$, which is flat in $\ln\lambda$ because a small coupled fraction hardly changes the density of the free pairs. The exponent is half that of Starobinsky's model. Chapter \ch{inflation} compares the consequences with the data.
+
+\section{Summary}
+\label{sec:results}
+
+Free pairs drive the expansion of space, and it slows down as they find partners. For a frame made of pairs of density $\nu$ the radius is $1/(G\nu)$. Applied to the two populations, this gives the horizon radius of the free pairs and the length unit of matter. Their ratio determines the inflaton, and the free pairs supply its potential energy. The free fraction oscillates in the lowest mode of a frame, with damping due to expansion. The damping rate and the horizon temperature determine the fluctuations (Table~\ref{tab:results}). Inflation ends soon after the frames fit inside the horizon. The initial value of $\lambda$, which chapter \ch{condensate} calculates, fixes the duration. Chapter \ch{scales} calculates $\mu$, and chapter \ch{inflation} follows the fluctuations to the primordial spectrum. The same density and frame radius also bound the contraction of a black hole interior (chapter \ch{blackholes}).
+
+\begin{table*}
+\caption{From the two populations of pairs to the expansion and its fluctuations. Here $x=\ln\lambda$ and $\Mb=(8\pi G)^{-1/2}$. Numbers in parentheses refer to chapters.}
+\label{tab:results}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.39\textwidth}>{\raggedright\arraybackslash}p{.55\textwidth}}
+Result & Rests on \\
+\colrule
+Radius $1/G\nu$ of a frame, Eq.~(\ref{eq:radius}) & three entries for each pair, $R=nL$ (\ch{gravity}) \\
+Hubble rate $H=G\nu_{\rm f}$, Eq.~(\ref{eq:rho}) & the free pairs of a patch are one frame; couples carry no energy (\ch{gravity}) \\
+Constant density of all pairs, Eq.~(\ref{eq:density}) & exchanges conserve the number of pairs (\ch{time}); pairs join as space grows (\ch{spacetime}) \\
+Energy $2/R$ of a broken singlet, Eq.~(\ref{eq:broken}) & the time as a conformal generator, positive energies (\ch{spacetime}) \\
+Metric of matter $\gt_{\mu\nu}=\lambda^2g_{\mu\nu}$, Propositions~3 and 4 & smallest length of the fields (\ch{gravity}); light cones (\ch{spacetime}) \\
+Friedmann equation and the inflaton with the mass $\mu$, Eqs.~(\ref{eq:F1}), (\ref{eq:einsteinframe}) & the state of the couples, Proposition~2; the lowest mode of a frame (\ch{spacetime}) \\
+Rate of pairing and its fluctuations, Eqs.~(\ref{eq:gamma}), (\ref{eq:spread}) & the damping by the expansion; the temperature of the horizon (\ch{gravity}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\appendix
+
+\section{Orbitals}
+\label{app:orbitals}
+
+\subsection{The state without a record of the partners}
+
+A second description does not refer to particular partners. It treats the state as a superposition of all arrangements, and it allows all numbers of Sec.~\ref{sec:state} to be calculated in closed form. Each couple takes the two places of an orbital. Let every $A$ spin be a fermion on one of $D$ orbitals, orthonormal one-particle wave functions $\ket m$ with $m=1,\dots,D$, and every $B$ spin a fermion on one of the complex conjugate orbitals. A change of the basis of orbitals by a matrix $U$ in U($D$) acts on the $A$ spins with $U$ and on the $B$ spins with $U^*$. If it is found how many pairs each orbital has, the superposition is reduced to the state of Sec.~\ref{sec:partners}, in which the pairs that share an orbital are coupled and the pairs that are alone in an orbital are free [Eq.~(\ref{eq:orbital}) below]. The total spins and the correlations are the same in both descriptions.
+
+\textit{Theorem 1.} For every even $N\le2D$ there is, up to a phase, exactly one state of $N$ pairs that is invariant under $\text{SU(2)}_A\times\text{SU(2)}_B$ and under U($D$). It is a maximally entangled state of the $A$ and the $B$ spins,
+\begin{equation}
+ \ket{\Phi_{N,D}}=\frac1{\sqrt{d_{N,D}}}\sum_{i}\ket i_A\ket{\bar\imath}_B , \label{eq:PhiMD}
+\end{equation}
+where $\ket i$ is an orthonormal basis of the states of $N$ fermions on $D$ orbitals with total spin zero.
+
+\textit{Proof.} The states of $N$ fermions with spin $\frac12$ on $D$ orbitals are $\bigoplus_JV_J\otimes W_J$, where rotations act on $V_J$, of dimension $2J+1$, and U($D$) acts on $W_J$. The $W_J$ are irreducible and inequivalent, as shown at the end of this appendix. The rotations require $J=0$ for both species, which leaves $W_0\otimes W_0^*$. By Schur's lemma this product contains one vector that is invariant under $U\otimes U^*$, and it is Eq.~(\ref{eq:PhiMD}). $\square$
+
+This is the theorem of chapter \ch{singlet} on the singlet $\Phi$, with the rotations of the orbitals in place of the permutations of the pairs. For $D\to\infty$ at fixed $N$ no two pairs share an orbital, and the spins are in the state $\Phi$. For $N=2D$ all orbitals are filled, $W_0$ has one dimension, and the $A$ spins form a singlet in every orbital, as do the $B$ spins.
+
+\subsection{Correlations between orbitals}
+
+Let $c(m,m')$ be the sum of the correlations of a spin in the orbital $m$ with the spins in the orbital $m'$, so that $\sum_{m'}c(m,m')=1$ for the orbitals of a basis.
+
+\textit{Theorem 2.} In the state $\Phi_{N,D}$
+\begin{equation}
+ c(m,m')=\lambda\,|\braket m{m'}|^2+\frac{1-\lambda}D ,\quad\lambda=\frac{\frac12DN-1}{D^2-1} , \label{eq:lambda}
+\end{equation}
+for any two orbitals, orthogonal or not.
+
+\textit{Proof.} By the sum rule two $A$ spins have the correlation $1/(N-1)$ on average. They are in a singlet with probability $\frac14[1+3/(N-1)]$, and their orbital state is then symmetric. Otherwise they are in a triplet, and it is antisymmetric. The reduced density matrix of two spins is invariant under U($D$) and therefore proportional to the identity on the $\frac12D(D+1)$ symmetric and on the $\frac12D(D-1)$ antisymmetric orbital states. The probabilities of finding one spin in $m$ and the other in $m'$ are $\frac12(1\pm|\braket m{m'}|^2)$ divided by these numbers. A singlet has the correlation $1$ and a triplet $-\frac13$, there are $N-1$ other spins, and the first is in $m$ with probability $1/D$. The sum of the two terms is Eq.~(\ref{eq:lambda}). $\square$
+
+Every spin thus has two kinds of correlation at once. A fraction $1-\lambda$ is the same for all orbitals and does not depend on distance. A fraction $\lambda$ is in addition with the other spin of its species in the same orbital, its partner. For large $D$
+\begin{equation}
+ \lambda=\frac N{2D} , \label{eq:filling}
+\end{equation}
+the filling factor of the orbitals, which is the mean number of pairs in an orbital over its maximum 2 (Fig.~\ref{fig:state}). It agrees with Eq.~(\ref{eq:known}), because the fraction $\lambda$ of the pairs shares an orbital with another pair [Eq.~(\ref{eq:alone})]. For a given number of pairs a larger $\lambda$ means a state on fewer orbitals. Two pairs on $D$ orbitals have $\lambda=1/(D+1)$. This is the smallest value, so that $\lambda$ is never exactly zero in a closed system with a finite number of orbitals.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_state}
+\caption{Pairs on twelve orbitals for three values of the coupled fraction $\lambda$, in a typical term of the state (\ref{eq:product}). Each orbital has two places for $A$ spins (upper gray dash, blue dots) and two for $B$ spins (lower dash, red dots). The $A$ and the $B$ spin of a pair that is alone in its orbital are entangled with each other (vertical line). Two pairs in one orbital form a singlet of the $A$ spins and one of the $B$ spins (horizontal lines).}
+\label{fig:state}
+\end{figure}
+
+\subsection{The state of one orbital}
+
+For large $N$ and $D$ the state is a product over the orbitals, up to the projection on total spin zero. Let $a^\dagger_{m\sigma}$ create an $A$ spin in the orbital $m$, and $b^\dagger_{m\sigma}$ the $B$ spin with which it forms the singlet of a pair, summed over $\sigma=1,2$. Then
+\begin{align}
+ \Phi_\lambda&\propto\int\!dg\,R_A(g)\,\ket{\lambda} , \nonumber\\
+ \ket\lambda&=\prod_{m\sigma}\Bigl(\sqrt{1-\lambda}+\sqrt\lambda\;a^\dagger_{m\sigma}b^\dagger_{m\sigma}\Bigr)\ket0 , \label{eq:product}
+\end{align}
+where $R_A(g)$ rotates all $A$ spins. $\ket\lambda$ is a state of the Bardeen-Cooper-Schrieffer type, with pairs of one $A$ and one $B$ spin. It is invariant under U($D$), because the product is proportional to the exponential of $\sum a^\dagger_{m\sigma}b^\dagger_{m\sigma}$ [Eq.~(\ref{eq:expo})], and by Theorem 1 the part of $\Phi_\lambda$ with $N$ pairs is proportional to $\Phi_{N,D}$. After the rotation by $g$ the state of one orbital is
+\begin{equation}
+ (1-\lambda)\ket0+\sqrt{2\lambda(1-\lambda)}\;\ket g+\lambda\,\ket s_A\ket s_B , \label{eq:orbital}
+\end{equation}
+where $\ket s_A$ is the singlet of two $A$ spins and $\ket s_B$ that of two $B$ spins. An orbital is empty with probability $(1-\lambda)^2$, has one pair with probability $2\lambda(1-\lambda)$ and two with probability $\lambda^2$. Of all pairs, the fraction
+\begin{equation}
+ \frac{2\lambda(1-\lambda)}{2\lambda(1-\lambda)+2\lambda^2}=1-\lambda \label{eq:alone}
+\end{equation}
+is alone in an orbital. These pairs are in the state $\ket g$, with one rotation $g$ for all of them. Together they are in the state $\Phi$, and each orbital with two pairs contains a singlet of $A$ spins and one of $B$ spins. This is the state of known partners. If a second pair joins the orbital, the entanglement of $A$ with $B$ is replaced by that of $A$ with $A$ and of $B$ with $B$. The state is a superposition of these cases, and each spin takes part in both.
+
+\subsection{Whole orbitals}
+
+\textit{Theorem 3.} Let a subsystem $C$ consist of $D_C$ of the orbitals, with all spins in them. In the state $\Phi_{N,D}$ the $A$ and the $B$ spins of $C$ have the same number and the same total spin $J$. The reduced density matrix is
+\begin{equation}
+ \rho_C=\bigoplus_{N',J}p_{N'\!J}\;\ket{\Omega_{N'\!J}}\bra{\Omega_{N'\!J}}\otimes\frac{\one}{(2J+1)^2} , \label{eq:rhoC}
+\end{equation}
+where $\ket{\Omega_{N'\!J}}$ is a maximally entangled state of the orbital parts of $A$ and $B$, and the identity acts on the $(2J+1)^2$ states of the two total spins. With $N_C$ the mean number of pairs in $C$
+\begin{equation}
+ \langle(2J+1)^2\rangle=1+3\,(1-\lambda)\,N_C\Bigl(1-\frac{D_C}D\Bigr) . \label{eq:n2}
+\end{equation}
+
+\textit{Proof.} The state is invariant under the rotations U($D_C$) of the orbitals of $C$ alone. By the argument of Theorem 1 the orbital parts $W_J(N')$ of the $A$ spins and $W_{J'}(N'')^*$ of the $B$ spins of $C$ contain an invariant vector only for $J=J'$ and $N'=N''$, and it is the maximally entangled one. Since the total number of pairs is fixed, there is no interference between different $N'$. The density matrix commutes with $\text{SU(2)}_A\times\text{SU(2)}_B$, which gives the identity on the spin states. For any subset $C$ of the spins of a species whose total spin is zero
+\begin{equation}
+ \langle(2J+1)^2\rangle=\langle4\Jv^2+1\rangle=1+3\sum_{a\in C,\;b\notin C}c_{ab} , \label{eq:countorb}
+\end{equation}
+and by Eq.~(\ref{eq:lambda}) each spin of $C$ has the correlation $(1-\lambda)(D-D_C)/D$ with the orbitals outside. $\square$
+
+The coupled pairs do not enter. Their correlations connect two spins in the same orbital, which are both in $C$ and form a singlet that adds nothing to $J$. This holds exactly, for a state in which every spin has both kinds of correlation. All entanglement of $C$ with the rest of the system is in the numbers $N'$ and $J$ and in the $(2J+1)^2$ spin states. They are the entries of chapter \ch{gravity}, with $n=2J+1$. For a subsystem that is large, but a small part of the whole,
+\begin{equation}
+ n^2=3\,(1-\lambda)\,N_C , \label{eq:n2orb}
+\end{equation}
+where $n^2$ stands for the mean of $(2J+1)^2$. Every pair accounts for $3(1-\lambda)$ entries.
+
+With known partners the calculation takes one line. If $C$ contains both pairs of each of its couples and $k$ of the $n$ free pairs, only the free pairs contribute to $J$, and Eq.~(\ref{eq:countorb}) gives
+\begin{equation}
+ \langle(2J+1)^2\rangle=1+3k\,\frac{n-k}{n-1} . \label{eq:knownn2}
+\end{equation}
+For a small part of the whole this is $3k=3(1-\lambda)N_C$.
+
+\subsection{Orbitals that are cut}
+\label{sec:cutorbitals}
+
+Two pairs that share an orbital are at different points, and a surface between them cuts the orbital. During most of inflation this is the case for nearly all orbitals, because the frames of the coupled pairs are larger than the horizon. A subsystem then contains one of the two pairs that share an orbital. Consider $k$ pairs, chosen at random among all pairs and from $k$ different orbitals, and trace over everything else.
+
+\textit{Theorem 4.} For $N,D\to\infty$ at fixed $\lambda$ the reduced density matrix of the $k$ pairs is
+\begin{align}
+ \rho_k&=\int\!dg\,\Bigl[(1-\lambda)\ket g\bra g+\lambda\,\frac{\one}4\Bigr]^{\otimes k} \nonumber\\
+ &=\sum_{{\cal Q}}(1-\lambda)^{k-|{\cal Q}|}\lambda^{|{\cal Q}|}\;\rho^\Phi_{k-|{\cal Q}|}\otimes\Bigl(\frac{\one}4\Bigr)^{\!\otimes{\cal Q}} , \label{eq:mixture}
+\end{align}
+where the sum is over the subsets ${\cal Q}$ of the $k$ pairs.
+
+\textit{Proof.} The terms of Eq.~(\ref{eq:orbital}) with one and with two pairs leave the rest of the orbital, which is traced out, in orthogonal states, and do not interfere. A pair that was alone is in the state $\ket g$. Of an orbital with two pairs one keeps one $A$ and one $B$ spin, one from each of the two singlets, which leaves the identity on four states. The probabilities are those of Eq.~(\ref{eq:alone}). The second line is the expansion of the product. With known partners the same matrix follows for $k$ pairs that are chosen at random. Each is coupled with probability $\lambda$, and its partners are then outside. $\square$
+
+The spins that remain outside determine in which of the states ${\cal Q}$ the subsystem is. In each of these states there are two sorts of pairs. The pairs that were alone are in the state $\rho^\Phi$ of chapter \ch{singlet}, with equal total spins $J$ of $A$ and $B$. Their number is $(1-\lambda)k$, up to relative fluctuations of order $k^{-1/2}$, and $n^2=3(1-\lambda)k$ as in Eq.~(\ref{eq:n2small}). Each of the others has the density matrix $\frac14\one$, as a separate tensor factor in which $A$ and $B$ are independent. The entries count one species (chapter \ch{gravity}, Sec.~VII\,A), so that $K$ of these pairs contribute $3K$ entries, as $K$ free pairs do.
+
+\subsection{Decomposition of the states}
+
+The antisymmetric states of $N$ particles in the space $\mathbb C^2\otimes\mathbb C^D$ of spin and orbitals decompose under $\text{U(2)}\times\text{U($D$)}$ into products of irreducible representations with transposed Young diagrams, each once \cite{howe}. The diagrams of U(2) have two rows of lengths $\frac12N\pm J$. Those of U($D$) have two columns of these lengths, so that $\frac12N+J\le D$. Different $J$, and different $N$, have different diagrams. This is the decomposition used in Theorems 1 and 3. The dimension of $W_0$ is
+\begin{equation}
+ d_{N,D}=\binom D{N/2}^{\!2}-\binom D{N/2-1}\binom D{N/2+1} , \label{eq:dMD}
+\end{equation}
+for example 3 for $N=D=2$, 6 for $N=2$ or 4 and $D=3$ and 20 for $N=D=4$.
+
+The product form (\ref{eq:product}) follows from
+\begin{equation}
+ \prod_{m\sigma}\Bigl(1+z\,a^\dagger_{m\sigma}b^\dagger_{m\sigma}\Bigr)=\exp\Bigl(z\sum_{m\sigma}a^\dagger_{m\sigma}b^\dagger_{m\sigma}\Bigr) \label{eq:expo}
+\end{equation}
+with $z^2=\lambda/(1-\lambda)$. The term with $N$ pairs is invariant under U($D$) and under common rotations of $A$ and $B$. The integral over $g$ makes it invariant under both rotations, and by Theorem 1 it is $\Phi_{N,D}$. The number of pairs has the mean $2D\lambda$ and the variance $2D\lambda(1-\lambda)$, so that its relative fluctuations vanish for large $D$.
+
+\section{Corrections to the action}
+\label{app:corrections}
+
+For a general curvature with the radius ${\cal L}$ Einstein's equation has corrections of the relative order $(\varepsilon/{\cal L})^2$ (chapter \ch{gravity}). During inflation $\varepsilon H$ is not small, 11 at $\lambda=0.0475$ and 0.25 at the end, where $\lambda=0.734$ and $H=0.326\,\mu$. At constant $\lambda$ Eq.~(\ref{eq:rate}) is exact, so that a correction of Eq.~(\ref{eq:jordan}) has to vanish in every de Sitter space. We consider corrections of second order in the curvature. They are combinations of $\tilde\cR^2$, the square of the Weyl tensor and the topological term. The square of the Weyl tensor vanishes in homogeneous space. With the coefficient $-\Mb^2/4m^2$ it would divide the power of the tensor perturbations of chapter \ch{inflation} by $1+2H^2/m^2$ and leave that of the scalar ones unchanged \cite{salvio}.
+
+The coefficients follow from the entropy of an entry. By chapter \ch{gravity} it is $\frac14$, and the entry has the area $G$, on every horizon. Let the corrections be $a\tilde\cR^2$, $b$ times the square of the Weyl tensor and $c$ times the topological term. The metric of Schwarzschild and de Sitter solves the field equations also with them. By Wald's formula \cite{wald} the entropy of a horizon of the radius $r$ in it then differs from $\Ar/4G$ by $64\pi^2[6aH^2r^2+b\,(1-H^2r^2)+c]$. This vanishes for every radius only if $b=-c=6a$. What is left is the square of the traceless Ricci tensor, which is zero on all these horizons. On the horizon of a charged black hole it is not. There it changes the entropy by $-384\pi^2aQ^2/r^2$ with the length $Q$ that belongs to the charge. All three coefficients are therefore zero. The area of an entry does not depend on the curvature, because it is the unit in which a frame measures its own radius. The tensor power is thus $16$ divided by the entropy of the horizon, as in general relativity.
+
+\section{Numerical solution}
+\label{app:numerics}
+
+Equations~(\ref{eq:F1}) and (\ref{eq:F2}) are integrated in units of $1/\mu$ from the slow-roll solution at $\lambda=0.01$ with a relative accuracy of $10^{-11}$. In the next order of the slow-roll expansion the coefficient of $\ln\lambda$ in Eq.~(\ref{eq:slow}) is $\frac83$ instead of 3. With it the formula gives the number of $e$-folds between $\lambda=0.02$ and 0.05 as 87.56, in agreement with the integration. At 52 $e$-folds before the end the rate (\ref{eq:gamma}) differs by 0.6\% from that of the full equations.
+
+\begin{thebibliography}{99}
+\bibitem{reeh} H. Reeh and S. Schlieder, Bemerkungen zur Unit\"ar\"aquivalenz von Lorentzinvarianten Feldern, Nuovo Cimento \textbf{22}, 1051 (1961); R. F. Streater and A. S. Wightman, \textit{PCT, Spin and Statistics, and All That} (Benjamin, New York, 1964), Sec. 4-2; see also P. G. Federbush and K. A. Johnson, Phys. Rev. \textbf{120}, 1926 (1960).
+\bibitem{regge} T. Regge, General relativity without coordinates, Nuovo Cimento \textbf{19}, 558 (1961).
+\bibitem{bransdicke} C. Brans and R. H. Dicke, Mach's principle and a relativistic theory of gravitation, Phys. Rev. \textbf{124}, 925 (1961).
+\bibitem{sakai} K. Sakai, M. Shiroishi, Y. Nishiyama, and M. Takahashi, Third-neighbor correlators of a one-dimensional spin-$\frac12$ Heisenberg antiferromagnet, Phys. Rev. E \textbf{67}, 065101(R) (2003), \arx{cond-mat/0302564}.
+\bibitem{vanraamsdonk} M. Van Raamsdonk, Building up spacetime with quantum entanglement, Gen. Relativ. Gravit. \textbf{42}, 2323 (2010), \arx{1005.3035}.
+\bibitem{verlinde16} E. Verlinde, Emergent gravity and the dark universe, SciPost Phys. \textbf{2}, 016 (2017), \arx{1611.02269}.
+\bibitem{wetterich} C. Wetterich, Universe without expansion, Phys. Dark Universe \textbf{2}, 184 (2013), \arx{1303.6878}.
+\bibitem{starobinsky} A. A. Starobinsky, A new type of isotropic cosmological models without singularity, Phys. Lett. B \textbf{91}, 99 (1980).
+\bibitem{klr} R. Kallosh, A. Linde, and D. Roest, Superconformal inflationary $\alpha$-attractors, J. High Energy Phys. \textbf{11} (2013) 198, \arx{1311.0472}.
+\bibitem{mack77} G. Mack, All unitary ray representations of the conformal group SU(2,2) with positive energy, Commun. Math. Phys. \textbf{55}, 1 (1977).
+\bibitem{howe} R. Howe, Remarks on classical invariant theory, Trans. Am. Math. Soc. \textbf{313}, 539 (1989).
+\bibitem{salvio} A. Salvio, Inflationary perturbations in no-scale theories, Eur. Phys. J. C \textbf{77}, 267 (2017), \arx{1703.08012}.
+\bibitem{wald} R. M. Wald, Black hole entropy is the Noether charge, Phys. Rev. D \textbf{48}, R3427 (1993), \arx{gr-qc/9307038}.
+\bibitem{kubo66} R. Kubo, The fluctuation-dissipation theorem, Rep. Prog. Phys. \textbf{29}, 255 (1966).
+\bibitem{staryok} A. A. Starobinsky and J. Yokoyama, Equilibrium state of a self-interacting scalar field in the de Sitter background, Phys. Rev. D \textbf{50}, 6357 (1994), \arx{astro-ph/9407016}.
+\bibitem{rigopoulos13} G. Rigopoulos, Fluctuation-dissipation and equilibrium for scalar fields in de Sitter, \arx{1305.0229}.
+\bibitem{rigopoulos16} G. Rigopoulos, Thermal interpretation of infrared dynamics in de Sitter, J. Cosmol. Astropart. Phys. \textbf{07} (2016) 035, \arx{1604.04313}.
+\end{thebibliography}
+\end{document}

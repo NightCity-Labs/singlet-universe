@@ -1,0 +1,1191 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,array,graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\s}{\mathbf s}
+\newcommand{\MP}{M_{\rm Pl}}
+\newcommand{\MR}{M_{W_R}}
+\newcommand{\BL}{B\!-\!L}
+\newcommand{\yq}{y_q}
+\newcommand{\yo}{y_1}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\MSb}{$\overline{\rm MS}$}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\nineFamilies}{1}   % 09_gauge_forces th:families
+\newcommand{\nineOrthogonal}{8} % 09_gauge_forces prop:orthogonal
+\newcommand{\elevenMass}{1}     % 11_condensate prop:mass
+\newcommand{\elevenTime}{2}     % 11_condensate prop:time
+\newcommand{\elevenLight}{4}    % 11_condensate prop:light
+\newcommand{\elevenReal}{5}     % 11_condensate prop:real
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{The top quark and the Higgs boson}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+The masses of quarks and leptons come from their interaction with the Higgs field. This chapter calculates it for the heaviest family, and with it the strengths of the three forces at the energies at which they are measured. The Higgs field replaces a spin of one species by a spin of the other. The strength of a fermion's coupling to the field measures the change in its internal state when its spin is exchanged with one in the vacuum. A lepton occupies the vacuum direction, so the direct and exchange amplitudes cancel at this order. A quark couples as strongly as the $W$. The condensate then selects the upper member of the right-handed doublet, the top quark. Running the couplings down from the unified scale gives $1/\alpha=127.91(6)$, $\sin^2\theta_W=0.2311(1)$ and $\alpha_s=0.1189(6)$ at the mass of the $Z$, compared with 127.94, 0.2312 and 0.1180(9) measured. The masses of the top quark and the Higgs boson are $173.0\pm0.4$ and $124.8\pm0.4$~GeV, compared with 172.6 and 125.1~GeV. They change by less than 0.6~GeV when all couplings are calculated together (chapter \ch{comparison}).
+\end{abstract}
+
+\maketitle
+
+\section{The large coupling of the top quark}
+\label{sec:used}
+
+The gauge symmetry of the preceding chapters forbids mass terms for the quarks and leptons. Their masses must therefore come from their interaction with the vacuum, and they measure its strength. This chapter finds the interaction for the heaviest family.
+
+The observed masses extend over many orders of magnitude. The top quark has a mass of 172.6 GeV. The bottom quark is about forty times lighter, and the electron more than three hundred thousand times lighter. In the Standard Model these ratios enter through independent Yukawa couplings to the Higgs field, which are free parameters. The theory gives no reason why one quark couples so much more strongly than every other fermion.
+
+The vacuum and the particles consist of the same spins. The Higgs field replaces an unpaired spin of one species by one of the other. A fermion couples to this excitation by exchanging its spin with one in the vacuum. Its coupling depends on how much the exchange changes the state.
+
+For a lepton the internal state coincides with that of the vacuum. The exchange leaves it unchanged and the two amplitudes cancel. A quark occupies one of the three orthogonal color states. The exchange changes this state, giving the quark the same coupling strength as the $W$ boson.
+
+The difference between the top and the bottom quark arises at a lower energy, from the condensate. All condensed spins have the same component of the right-handed weak isospin, $T_{3R}=\frac12$. An exchange with them is possible for the top quark, which obtains $\frac43$ of the coupling of a condensed spin, and not for the bottom quark. The mass of the bottom quark has a different origin, which is the subject of chapter \ch{quarks}.
+
+There are two matching scales. At $M_3$ the six vectors that connect leptons and quarks become heavy. Between $M_3$ and $\MR$ gluons increase the quark coupling relative to the color-singlet coefficient. At $\MR$ the completed exchange with the condensate fixes the share that goes to the top quark. Running down from that scale gives its mass and, through the quartic coupling, the mass of the Higgs boson. The same calculation gives the three gauge couplings at low energies.
+
+Section~\ref{sec:yukawa} contains the couplings to the Higgs field, Sec.~\ref{sec:missing} the corrections at $1/R_3$ and Sec.~\ref{sec:unification} the running of the gauge couplings. Sections~\ref{sec:top} to \ref{sec:errors} contain the masses of the top quark and the Higgs boson, the expectation value of the Higgs field and the errors, for the measured gauge couplings. Section~\ref{sec:planck} replaces the measured gauge couplings by the calculated ones. Section~\ref{sec:linked} also feeds back the masses used in the evolution. Section~\ref{sec:oneloop} contains the whole calculation at one loop, in the simplest form.
+
+\subsection*{The argument in brief}
+
+\textit{The form of the coupling.} Let $P$ interchange the spin of the fermion and the spin of the vacuum, with everything that distinguishes them. An exchange changes the state by an amount proportional to $1-P$, and this is the coupling to the Higgs field,
+\[
+ {\cal Y}=y\,(1-P)
+\]
+(Sec.~\ref{sec:yukawa}). A lepton has the internal state of the vacuum. For it $P=1$, and the coupling is zero. The state of a quark is orthogonal to that of the vacuum. The mean value of $P$ is zero, and the coupling is $y$.
+
+\textit{Its strength.} A quark gets its mass as the $W$ does, because it is absorbed and emitted again by the spins of the vacuum. The two would have the same mass, which means
+\[
+ y=\frac g{\sqrt2}\qquad\text{at }M_3=2.97\times10^{16}\text{ GeV}
+\]
+(Sec.~\ref{sec:strength}). The coupling $g$ is that of chapter \ch{forces}. The Higgs field has no quartic coupling at this scale, because the energy of a region does not depend on how many of its spins have been replaced.
+
+\textit{Splitting of the gauge couplings.} Above $M_3$ sixteen states pass between each two sites, and their loops cancel. A state that turns a spin against the force has the mass $2\alpha/R_2=\frac43M_3$, and the states that do not balance the numbers of spins are absent in loops with less energy than $1/R_3$ (Sec.~\ref{sec:missing}). These energies enter the matching prescription of Sec.~\ref{sec:thresholds}, and the three gauge couplings that follow agree with the measured ones with no parameter adjusted.
+
+\textit{The top quark.} Below the mass of the right-handed $W$, $7.05\times10^{10}$ GeV, the spin of the vacuum is a condensed one. It is present at the site of the quark itself, and the exchange interchanges two pairs of this site. In the mean over the colors it has the value $-\frac13$ for a quark. The factor $1-P$ becomes $\frac43$ (Theorem~\ref{th:yukawa}). All condensed spins have $T_{3R}=\frac12$, so that only the top quark can receive one, and the bottom quark does not couple.
+
+\textit{The masses in the separate calculation.} The renormalization group connects these conditions with low energies. The top quark obtains the mass $173.0\pm0.4$ GeV. Its loops produce the quartic coupling that the Higgs field does not have at the beginning, and with it the mass $124.8\pm0.4$ GeV of the Higgs boson (Secs.~\ref{sec:top}, \ref{sec:higgs} and \ref{sec:planck}).
+
+\subsection*{Boundary values of the quartic coupling}
+
+The condensate fixes the quartic coupling at $\MR$. We can therefore use its value there to test the evolution from $M_3$ after calculating the Yukawa corrections from the heavy spectrum. Alternatively, imposing both boundary values determines the common part of the Yukawa correction to the two sources. Section~\ref{sec:joint} compares the two calculations at fixed gauge thresholds, then repeats the comparison with the thresholds inferred from the measured gauge couplings. This separates the change due to the family projections from the change due to the upper boundary. Section~\ref{sec:linked} then follows the change in the small couplings back into the sum for the top.
+
+Froggatt and Nielsen calculated both masses from a vanishing quartic coupling at the Planck scale \cite{froggatt}. Higgs parity makes the coupling vanish at the scale of SU(2)$_R$ breaking \cite{hall18}. In gauge-Higgs unification a quark couples with the strength of the $W$ \cite{gogoladze}. Here the quartic and Yukawa conditions arise from the same replacement of a spin in the vacuum. Chapters \ch{scales}, \ch{forces} and \ch{condensate} fix the scales and the unified coupling.
+
+\subsection*{Results from the preceding chapters}
+
+The chapter uses the following results, with $\hbar=c=1$ and $\MP=G^{-1/2}$.
+
+\textit{Chapters \ch{spacetime} and \ch{expansion}.} An unpaired spin in a closed region of the radius $R$ has the energy $1/2R$. The exchange interaction that is equal for all spins of a region depends only on their total spin and has no effect in a closed system.
+
+\textit{Chapter \ch{scales}.} The spins of a patch of level 3 have formed singlets with partners in the same patch, a closed three-sphere with the radius $R_3$. The scale is
+\begin{equation}
+ M_3=\frac1{R_3}=\frac\MP{\varsigma^7}=2.97\times10^{16}\ {\rm GeV},\qquad \varsigma=\frac{4\sqrt\pi}3 . \label{eq:M3}
+\end{equation}
+It follows from the preceding one by $R_3=\frac23n_2R_2$, where $n_2$ is the number of spin states of a patch of level 2.
+
+\textit{Chapter \ch{forces}.} A site is a couple with the unpaired spins beside it, with three $A$ and three $B$ spins (full) or with one spin fewer (types $L$ and $R$). They have 4, 2 and 2 internal states. A quantum between two sites changes the internal state from $m'$ to $m$. For each of the 64 entries $mm'$ there are 16 states, a vector, four Weyl fermions and six real scalars, generated by four fermionic modes. The fields are those of $\mathcal N=4$ super-Yang-Mills theory with the gauge group U(8), whose coupling does not run. At energies below $M_3$ the numbers of spins of each site are definite, and 168 of the 1024 states remain. These are the gauge fields of SU(4)$\,\times\,$SU(2)$_L\,\times\,$SU(2)$_R$ and of three U(1) factors, which are not among the quanta (chapter \ch{families}), three families of quarks and leptons, and three heavy bidoublets $\Xi_i$. All couplings are equal at $M_3$. Their strength is that of level 2, because the forces pass through the frames that this level has left,
+\begin{equation}
+ \frac1\alpha=n_2=\frac{128\pi^2}{27}=46.79 . \label{eq:n2}
+\end{equation}
+In these frames two spins of a species have the energy $(\alpha/R_2)(P-\frac12)$, where $P$ is their permutation. There is no force between sites of different types. The full sites of the vacuum are in the lepton state $\ket\Omega$, which breaks SU(4) to SU(3)$_c\,\times\,$U(1)$_{\BL}$ at $M_3$.
+
+\textit{Chapter \ch{families}.} The transported spins form three families of $(4,2,1)$ and $(4,1,2)$. The electric charge is $Q_{\rm em}=T_{3L}+T_{3R}+\frac12(\BL)$, and $\sin^2\theta_W=\frac38$ at $M_3$.
+
+\textit{Chapter \ch{condensate}.} A condensate of right-handed neutrinos with $T_{3R}=\frac12$ breaks SU(2)$_R\,\times\,$U(1)$_{\BL}$ to U(1)$_Y$. It gives the masses
+\begin{align}
+ \MR&=\sqrt{\frac e3}\,\frac\MP{\varsigma^{22}}=7.05\times10^{10}\ {\rm GeV},\nonumber\\
+ M_N&=\MR/\sqrt e=0.61\,\MR \label{eq:MR}
+\end{align}
+to the right-handed $W$ and the right-handed neutrinos. The vacuum consists of neutral blocks with one unpaired spin each, a full site in the state $\ket\Omega$ with a site of type $L$ or $R$. The light Higgs field $h$ replaces the unpaired $A$ spin of such a block by a $B$ spin. It is a single real bidoublet without a mass or a quartic coupling at $M_3$, because spins in singlets have no energy, whichever species they are. Two spins whose states are split by the energy $\Delta$ have changed places after the time $\pi/\Delta$. The rate $M^2/\varsigma\,\MP$ belongs to a mass $M$, and the bonds of the condensate break at the rate that belongs to $\MR$. The condensed spins have the internal state $v$ of a site of type $R$. The expectation value of the field is $v_L=238.7$~GeV when the field is normalized at $M_3$.
+
+\section{Light fields below \texorpdfstring{$1/R_3$}{1/R3}}
+\label{sec:model}
+
+Between $\MR$ and $M_3$ the gauge group is SU(3)$_c\,\times\,$SU(2)$_L\,\times\,$SU(2)$_R\,\times\,$U(1)$_{\BL}$. The coupling $g_B$ of U(1)$_{\BL}$ is defined with the generator $\sqrt{3/8}\,(\BL)$, which has the normalization of the generators of SU(4). The light fields are the gauge fields, three families
+\begin{equation}
+ \begin{aligned}
+ Q_L&\sim(3,2,1)_{1/3},&\quad Q_R&\sim(3,1,2)_{1/3},\\
+ L_L&\sim(1,2,1)_{-1},&\quad L_R&\sim(1,1,2)_{-1},
+ \end{aligned} \label{eq:fermions}
+\end{equation}
+with $\BL$ as the subscript, and the bidoublet
+\begin{equation}
+ h=\frac1{\sqrt2}\,(h_0+i\,h_k\sigma_k)=(\tilde H,H) , \label{eq:h}
+\end{equation}
+whose four real components $h_a$ form the Higgs doublet $H$ of the Standard Model, with $\tilde H=i\sigma_2H^*$. The $\Xi_i$ are heavy (chapter \ch{forces}). No scalar field is needed to break SU(2)$_R$. The Yukawa coupling of the heaviest quarks and the potential are
+\begin{equation}
+ -{\cal L}\supset\yq\,\bar Q_Lh\,Q_R+{\rm H.c.}+\lambda_H\,(H^\dagger H)^2 , \label{eq:lagrangian}
+\end{equation}
+with $H^\dagger H=\frac12h_ah_a$. The quartic coupling is called $\lambda_H$ to distinguish it from the coupled fraction $\lambda$ of chapter \ch{expansion}. Below $\MR$ and $M_N$ the fields are those of the Standard Model.
+
+\section{The couplings of the heaviest family}
+\label{sec:yukawa}
+
+A Yukawa coupling to $h$ replaces a transported $B$ spin by an $A$ spin. This section finds how strongly each member of the heaviest family couples to $h$, first between $M_3$ and $\MR$ and then below $\MR$.
+
+\subsection{Direct and exchange amplitude}
+
+Exchanges conserve the numbers of $A$ and of $B$ spins. A fermion can therefore replace its transported $B$ spin by an $A$ spin only if a block of the vacuum releases its unpaired $A$ spin and receives a $B$ spin. A block that has been changed in this way is a quantum of the light field $h$ (chapter \ch{condensate}). The coupling of a fermion to $h$ is thus the amplitude of this exchange. When the unpaired $A$ spin of the block has been replaced by a $B$ spin, this spin and the transported $B$ spin belong to one species. (For the reverse process both are $A$ spins.) They differ in their partners and in the internal states of their sites. Let $P$ interchange the two with everything that distinguishes them. If the sites are in the same internal state, this is an exchange of two whole pairs, which leaves $\Phi$ as it is (chapter \ch{singlet}). An exchange interaction with the splitting $\Delta$ that acts for the time $t$ changes their state by the operator $e^{-i\Delta t(1+P)/2}$ (chapter \ch{condensate}, Proposition~\elevenTime). With the common phase chosen such that nothing changes for $P=1$ it is
+\begin{equation}
+ {\cal U}=1-a\,(1-P),\qquad a=\tfrac12\bigl(1-e^{i\Delta t}\bigr) . \label{eq:unitary}
+\end{equation}
+The amplitude for a change of the state is $1-{\cal U}=a\,(1-P)$. It is the difference of a direct term, in which each of the two keeps its place, and of an exchange term of equal strength. For a completed exchange $a=1$. Unitarity thus fixes the form $1-P$, which Appendix~\ref{app:thresholds} uses again. The coupling to $h$ has the same form,
+\begin{equation}
+ {\cal Y}=y\,(1-P) , \label{eq:direct}
+\end{equation}
+with a strength $y$.
+A fermion in the same state as the spins of the vacuum has $P=1$. The interchange changes nothing, and it does not couple, whatever $a$ is. The direct term is the same for the four internal states of a site at $M_3$, because $h$ is a singlet of SU(4) and the lepton state enters only through $P$.
+
+\subsection{The strength of the coupling}
+\label{sec:strength}
+
+The mass acquired by forward scattering determines $y$. Consider a quantum in the entry $\ket m\bra{m'}$. A condensed spin at a site in state $m'$ can absorb the quantum, changing the site to state $m$, and then emit it again. The amplitudes from all such spins add in the forward direction. The resulting dispersion relation is $\omega^2=k^2+M^2$. For the $W$, Proposition~\elevenMass\ of chapter \ch{condensate} gives
+\begin{equation}
+ M^2=2g^2\,\frac{\bra vT^2\ket v}{E}\,n , \label{eq:forward}
+\end{equation}
+where $T$ generates the transition, $E$ is the energy of the excited site and $n$ the density of condensed spins. The absorption and emission involve the same spin operator $\sigma_I$ for each occupied mode. Since $\sigma_I^2=1$ and the 16 states of the entry have a common coupling (chapter \ch{forces}), the dependence on mode occupancy drops out. To compare a quark with a $W$ we therefore need just two quantities, $\bra vT^2\ket v$ and $E$.
+
+\textit{Matrix element.} For either of the SU(2)$_L$ generators that change the state $v$ the squared matrix element is $\bra vT^2\ket v=\frac14$. A quark supplies a $B$ spin to a site of type $L$ in the state $v$, producing a full site in one of the three colors. With the same normalization $\tr T^2=\frac12$, the generator connecting these two states gives $\bra vT^2\ket v=\frac14$ again.
+
+\textit{Excitation energy.} For the $W$ the energy is $2/R_3$. For the quark, only spins 1 and 2 of each species are correlated in $v$. By Proposition~\nineOrthogonal\ of chapter \ch{forces} these are the spins that interact. Up to a constant common to the initial and final states, the interaction is
+\[
+ H_{\rm int}=\frac{P_{12}^A+P_{12}^B}{R_3}.
+\]
+Both pairs are singlets in $v$, so the initial energy is $-2/R_3$. On the full site the vacuum distinguishes $\ket\Omega$ from the three-dimensional color space and treats the three colors alike. Their common energy is therefore the mean over that space,
+\[
+ \frac{\tr H_{\rm int}-\bra\Omega H_{\rm int}\ket\Omega}{3}=0 .
+\]
+The trace over the four states and the expectation in $\ket\Omega$ vanish separately for every choice of $v$. The added spin contributes nothing to the difference. It has no correlation with the spins of the site (chapter \ch{time}) and remains unpaired, first in the quantum and then at the site. Thus the quark transition costs $0-(-2/R_3)=2/R_3$. Both entries in Eq.~(\ref{eq:forward}) agree with those of the $W$.
+
+\textit{Chirality.} A left-handed quark now obeys the massive dispersion relation $\omega^2=k^2+M^2$. In a Lorentz invariant vacuum one can reverse the momentum of a massive particle by changing frames. Its spin-$\frac12$ representation must therefore contain both helicities. In the chiral basis the mass term connects the left- and right-handed quark with amplitude $M$. This is the same mass that enters the forward scattering calculation.
+
+The mass of a quark at $M_3$ is thus $\frac12gv_L$. With the coupling $y$ of Eq.~(\ref{eq:lagrangian}) it is $yv_L/\sqrt2$, and
+\begin{equation}
+ y=\frac g{\sqrt2}\qquad{\rm at}\ M_3 . \label{eq:y}
+\end{equation}
+The same value follows if $h$ takes the place of one of the fields $\Xi_i$ in the Lagrangian of chapter \ch{families}. Their Yukawa coupling is $g$ for the kinetic term $\tr\partial\Xi_i^\dagger\partial\Xi_i$. The real field $h$ has half of this term, so it enters as $h/\sqrt2$.
+
+\begin{proposition}
+\label{prop:above}
+Between $M_3$ and $\MR$ the direct replacement (\ref{eq:direct}) couples $h$ to the upper and the lower quark of one family with the same strength $y_q$, which is $g/\sqrt2$ at $M_3$, and it does not couple $h$ to the leptons.
+\end{proposition}
+
+\begin{proof}
+A block that contains a transported lepton consists of a full site in the state $\ket\Omega$ and a site of type $L$ or $R$, as the neutral blocks of the vacuum do (chapter \ch{condensate}). In this state a full site consists of three whole pairs (chapter \ch{forces}). The interchange of the two spins with their partners then changes nothing, so that $P=1$ and ${\cal Y}=0$. In a block with a transported quark the full site is in a state orthogonal to $\ket\Omega$. After the interchange another block has this state, so $\langle P\rangle=0$ and ${\cal Y}=y$. The internal states of the sites of type $R$ are not selected above $\MR$, SU(2)$_R$ is unbroken, and $h$ is real (chapter \ch{condensate}, Proposition~\elevenReal), so the two members of a doublet have the same coupling.
+
+By chapter \ch{forces} (Theorem~\nineFamilies) the three families are the three states in which four spins have total spin 1. Let $\ket j$ with $j=1,2,3$ be an orthonormal basis of them. They are states of a multiplicity space of the spins of the fermion, in which these have the total spin $\frac12$ for every $j$. By chapter \ch{scales} (Proposition~1) all other pairs are correlated with these spins only through their total spin. The vacuum therefore contains no information on which of the three states is present, and this holds for its unpaired spin in both terms of Eq.~(\ref{eq:direct}). The amplitude for the state $j$ before and $k$ after the transition is a product $b_ka_j$ of two normalized states, a matrix of rank one. One family couples, and it does so with the whole strength $y$. The factor $\epsilon_{ijk}$ of chapter \ch{families} belongs to the fields $\Xi_i$.
+\end{proof}
+
+\subsection{Exchange with a condensed spin}
+
+Below $\MR$ the exchanges with the condensed spins are completed. The $A$ spin that a fermion receives is then a condensed one, and two properties of the condensate enter the coupling. The condensed spins have the internal state $v$ with $T_{3R}=\frac12$. A single condensed spin is not located in one block. Within a distance $1/\MR$ all condensed spins have the same internal state, and the state contains no information on their positions, because the completed exchanges leave no record of which spin came from which block (chapter \ch{condensate}). A ball of the radius $1/\MR$ contains $2.6\times10^7$ of them. A condensed spin is therefore present at every site with equal amplitude. A full site with a transported quark then contains pairs of the quark and of the vacuum, and $P$ is an exchange on this site. Of the exchanges $\Pi\otimes1$, $1\otimes\Pi$ and $\Pi\otimes\Pi$ only the last one, the exchange of two pairs, leaves the lepton state invariant, as $P=1$ for the lepton requires. A vertex with the colorless field $h$ contains only the part of $P$ that is invariant under SU(3)$_c$.
+
+\begin{proposition}
+\label{prop:color}
+The part of the exchange of two pairs of a full site that is invariant under \textup{SU(3)}$_c$, its average over the gauge transformations, is
+\begin{equation}
+ \overline{\Pi\otimes\Pi}=-(\BL) , \label{eq:P}
+\end{equation}
+which is $1$ for a lepton and $-\frac13$ for a quark.
+\end{proposition}
+
+\begin{proof}
+It is a linear combination of the projector $\ket\Omega\bra\Omega$ on the lepton state and of the projector $1-\ket\Omega\bra\Omega$ on the three colors. The lepton state is $(\ket1\ket1+\ket2\ket2)/\sqrt2$ with the $A$ and the $B$ spins in the same state. The reflection $\Pi$ is real and orthogonal, so $\Pi\otimes\Pi$ leaves $\ket\Omega$ invariant, and the first coefficient is 1. The trace is $(\tr\Pi)^2=0$, so the second coefficient is $-\frac13$.
+\end{proof}
+
+\subsection{One spin at a vertex}
+\label{sec:onespin}
+
+Beside the exchange with the condensed spins there are others, above all the transitions of chapters \ch{leptons} and \ch{quarks}, in which two spins of one species form a singlet. A lemma on many exchanges says when their strengths add up and when they are parts of one.
+
+\textit{Lemma.} Let the spins of a fermion and of the vacuum be exchanged for some time, in any order and with any strengths. The change of the state is a sum ${\cal U}=\sum_\pi c_\pi\,\pi$ over the permutations $\pi$ of the spins. The common phase is chosen as in Eq.~(\ref{eq:unitary}), such that nothing changes in a state that is symmetric in all spins. Let $c_x$ be the sum of the $c_\pi$ for which the fermion has the spin $x$ afterwards, and $c_0$ the one for its own spin.
+(a) The amplitudes add up to 1, so that
+\[
+ 1-{\cal U}=\sum_\pi c_\pi\,(1-\pi),\qquad \sum_{x\ne0}c_x=1-c_0 .
+\]
+(b) If the exchange with $N$ condensed spins is completed and leaves no record, $c_0$ is of the order $1/N$, whatever else acts. What another exchange gives to the fermion is then missing in the amplitude of the condensed spins. (c) In a time that is short compared with the times of the exchanges each $c_x$ with $x\ne0$ is the same as without the others. The strengths add up, and $c_0$ makes up for them.
+
+\textit{Proof.} (a) Exchange interactions are sums of permutations, and so are all their products. Each permutation has the value 1 in a state that is symmetric in all spins. There ${\cal U}$ is $\sum_\pi c_\pi$, and by the choice of the phase it is 1. (b) If no record shows which spin came from which place, the fermion has its own spin with the same amplitude as each of the $N$ condensed ones. By (a) this is $1/(N+1)$ of what the other exchanges leave of 1. (c) To first order in the time ${\cal U}-1$ is the sum of the interactions, and each of them contributes to it by itself. $\square$
+
+Below $\MR$ part (b) holds with $N=2.6\times10^7$, and between $\MR$ and $M_3$ part (c).
+
+\subsection{The couplings at \texorpdfstring{$\MR$}{MR}}
+
+\begin{theorem}
+\label{th:yukawa}
+At $\MR$ the exchange with a condensed spin couples $h$ to one family, with the strength
+\begin{equation}
+ {\cal Y}_0=y_1\,\bigl[1+(\BL)\bigr]\,\bigl(\ket v\bra v\bigr)_R \label{eq:Y0}
+\end{equation}
+in the space of the four internal states of a full site and the doublet of \textup{SU(2)}$_R$. This is $\frac43y_1$ for each color of the upper quark and zero for the neutrino, the lower quark, and the charged lepton. The strength $y_1$ of the direct term is $g/\sqrt2$ at $M_3$ and is renormalized down to $\MR$ like the coupling of a color singlet with the charges of $\nu_L$ and $\nu_R$. If the spin that the fermion receives is not always a condensed one, a part of this coupling goes to the other members of the family, and the sum over the eight states remains exactly the same,
+\begin{equation}
+ 3y_t+3y_b+y_\tau+y_\nu=4y_1\qquad{\rm at}\ \MR . \label{eq:sumrule}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textit{Strength.} Below $\MR$ the exchange with the condensed spin is completed, so both terms of Eq.~(\ref{eq:direct}) have the same strength $y_1$. By Proposition~\ref{prop:color} their sum is $y_1(1-\overline{\Pi\otimes\Pi})=y_1[1+(\BL)]$. The right-handed fermion takes over the internal state of the condensed spin, which is $v$ and has $T_{3R}=\frac12$. A fermion with $T_{3R}=-\frac12$ is orthogonal to the condensed spins and receives none of them.
+
+\textit{One family.} The condensed spins are equivalent, and the one that the fermion receives does not depend on the family state $j$. The amplitude is again a product $b_ka_j$, a matrix of rank one.
+
+\textit{The coupling $y_1$.} The spin that $h$ replaces is the condensed one. Its charges are those of the neutrino. Between $M_3$ and $\MR$ we follow the amplitude for this replacement before summing over the exchanges of the received spin. The coefficient therefore runs as the response to a single color-singlet insertion (Sec.~\ref{sec:top}).
+
+\textit{The sum.} At a vertex one quantum of $h$ is absorbed or emitted, and the fermion receives one $A$ spin. This is so in a transition by singlets as well. Two $B$ spins without a partner, that of the fermion and that of a block, go into singlets, and two $A$ spins lose their partners, one for the fermion and one for the block. The block has changed from a $B$ to an $A$ spin, which is one quantum of $h$. The strength $y_1$ belongs to this quantum and to the replacement of the transported spin. Both are the same whichever exchange brings the spin, and the coupling is $y_1$ times the change $1-{\cal U}$ of the state, as in Eq.~(\ref{eq:direct}). The field $h$ is real and is absorbed and emitted with the same amplitude, so only the Hermitian part of $1-{\cal U}$ counts, with the real parts of the amplitudes. By part (b) of the Lemma these add up to 1 for the received spins. Let the exchange $P_k$ on the site have the share $w_k$ in them, and let the received spin have in it an internal state with the density matrix $\rho_k$ in the doublet of SU(2)$_R$. Then
+\begin{equation}
+ {\cal Y}=y_1\sum_kw_k\,(1-P_k)\otimes\rho_k . \label{eq:trace}
+\end{equation}
+Every $P_k$ is an exchange of two spins of one species or of two pairs, $\Pi\otimes1$, $1\otimes\Pi$ or $\Pi\otimes\Pi$, and its trace over the four internal states is zero because $\tr\Pi=0$. With $\tr\rho_k=1$ and $\sum_kw_k=1$ the trace of ${\cal Y}$ over the eight states is $4y_1$. This does not depend on the strength of an exchange or on the number of possibilities. An exchange can also change the state of the family. In the mean value in one such state this factor stands beside $\tr\Pi=0$ and drops out, so that Eq.~(\ref{eq:sumrule}) holds for the mean values in the state that the condensed spins couple. The condensed spin alone, with $\overline{\Pi\otimes\Pi}$ and $\rho=\ket v\bra v$, gives Eq.~(\ref{eq:Y0}).
+\end{proof}
+
+\textit{The family in the sum.} The sum in Eq.~(\ref{eq:sumrule}) runs over color and weak isospin at a fixed family direction. In that equation $y_f$ denotes the matrix element of $Y_f$ in the family state selected by the exchange, the direction of the tau in chapters \ch{leptons} and \ch{quarks}. Transitions in which two spins of one species form a singlet can give a share of the sum to the bottom quark, the tau and the neutrino. Whatever these three receive reduces the share left to the top quark. Replacing each matrix element by the largest eigenvalue gives the reference estimate of 2.6\% for the three smaller terms together. The projection matters most for the neutrino, whose heaviest state has a substantial component outside the tau direction. We evaluate the two prescriptions separately in Table~\ref{tab:joint}.
+
+\textit{Above $\MR$.} Here the exchange with the condensed spins is not completed. The transitions by singlets need singlets and the unpaired spin of a block, but no condensate, and they take place as well. By part (c) of the Lemma their strengths are added to the direct coupling of Proposition~\ref{prop:above}, and no sum restricts them. Products of two strengths are the loops of $h$, which the renormalization group contains.
+
+\textit{The state of the family.} The site is symmetric under the interchange of the species, so that $b_j=a_j$, and the coupling that comes from the exchange with a condensed spin is proportional to a projector in the space of the families. The exchange couples one state. Chapter \ch{quarks} identifies it with the state of the tau.
+
+\textit{The matrix element in the sum.} Let $C$ move the three positions in order and put $\omega=\exp(2\pi i/3)$. In the vacuum in which the tau belongs to the eigenvalue $\omega$, its projector is
+\[
+ P_-=\tfrac13(I+\omega^*C+\omega C^2).
+\]
+On a state of eigenvalue $1,\omega,\omega^*$ this has eigenvalue $0,1,0$, respectively. The other vacuum conjugates the projector. The short distance coupling we use for the replacement of a spin acts on this direction at both ends. Its family matrix is proportional to $P_-$. The cyclic symmetry alone would allow an independent coupling for each of the three characters. The selection of one is the physical content of the replacement. In particular a scalar of the parent theory which couples two families with equal strength would give a different loop (Sec.~\ref{sec:variants}).
+
+At the lower transition the trace in Eq.~(\ref{eq:trace}) is taken at fixed family. For a matrix $Y_f$ the entry in Eq.~(\ref{eq:sumrule}) is therefore $\tr(P_-Y_f)$. In the eigenbasis of $Y_f$ this is a sum of its eigenvalues weighted by the squared overlaps with the tau. Taking just the largest eigenvalue is a useful first calculation. Section~\ref{sec:invert} compares the two choices at the same scales and gauge inputs.
+
+\textit{Example.} At $\MR$ the coupling $g_L/\sqrt2$ is 0.395 at one loop. With $y_1$ equal to this value the top quark has $y_t=\frac43y_1=0.53$. With the measured mass of the top quark the Standard Model has $y_t=0.54$ at this scale at one loop. The small couplings of the bottom quark and the tau reduce $y_t$ by 2\%, and the coupling $y_1$ differs from $g_L/\sqrt2$ by its running. Section~\ref{sec:top} calculates both with two loops.
+
+\textit{The other masses.} The bottom quark, the charged leptons, and the two lighter families get no mass from the exchange with a condensed spin. A fermion whose $A$ spin is not taken over from the condensate can still change its chirality. Its $B$ spin forms a singlet with another $B$ spin, and it takes an $A$ spin from a singlet. Chapter \ch{leptons} describes this transition and the masses of the leptons, and chapter \ch{quarks} those of the quarks, for which it can also take a spin out of the condensate.
+
+\subsection{The transition at \texorpdfstring{$\MR$}{the mass of the right-handed W}}
+\label{sec:transition}
+
+The factor $\frac43$ and the restriction to $T_{3R}=\frac12$ both come from the exchange with condensed spins. A quark with a momentum $k$ above $\MR$ is not in contact with a condensed spin long enough for the exchange to be completed, and its own spin is replaced, with the coupling $y_q$ of Proposition~\ref{prop:above}. The probability of the exchange follows from the mass of the right-handed $W$. A right-handed quark that keeps its own spin is absorbed and emitted by the condensed spins like every other quantum (Sec.~\ref{sec:strength}). It gets the mass of the right-handed $W$ in this way, and between two vertices it has the weight $1/(k^2+\MR^2)$ at the Euclidean momentum $k$. A quark that has taken over a condensed spin is in the same state as the spins of the vacuum. The interchange changes nothing for it, and it has no such mass. The two possibilities together are the propagation of the quark, with the weight $1/k^2$, so that the second one has the part
+\begin{equation}
+ F(k^2)=1-\frac{k^2}{k^2+\MR^2}=\frac{\MR^2}{k^2+\MR^2} . \label{eq:F}
+\end{equation}
+\textit{The same from two rates.} The condensate offers a spin at the rate at which its bonds break, which is $\MR^2/\varsigma\,\MP$ by the relation between a mass and a rate (chapter \ch{condensate}). To the wave number $k$ the same relation assigns the rate $k^2/\varsigma\,\MP$. The first of the two comes first with the probability $F(k^2)$, and the constant $\varsigma\,\MP$ cancels.
+
+By Eq.~(\ref{eq:unitary}) the probability $|a|^2$ of an exchange is equal to ${\rm Re}\,a=\sin^2\frac12\Delta t$, the part of the amplitude that is in phase with the unchanged state. The same probability $F(k^2)$ therefore multiplies the amplitude at a vertex with a quark at rest and the square of the coupling in the propagation between two vertices. For the lower quark, whose $A$ spin has no exchange with the condensed spins, the direct coupling also ends at $\MR$, because all unpaired $A$ spins that the vacuum can supply have $T_{3R}=\frac12$.
+
+\subsection{The conditions for the masses}
+\label{sec:conditions}
+
+The rest of the chapter uses three results. At $M_3$
+\begin{equation}
+ \yq=\yo=\frac g{\sqrt2},\qquad\lambda_H=0 , \label{eq:boundary}
+\end{equation}
+where the quartic coupling vanishes because the energy of a region of blocks does not depend on the number of replaced spins (chapter \ch{condensate}, Proposition~\elevenLight). A quark would then have the mass of the $W$. For $h_0\ll\MR$ the two masses are $\yq h_0/\sqrt2$ and $gh_0/2$. At $\MR$ the sum rule (\ref{eq:sumrule}) determines the coupling of the top quark, and the probability (\ref{eq:F}) the threshold corrections (Appendix~\ref{app:thresholds}).
+
+\section{The states that are missing below \texorpdfstring{$1/R_3$}{1/R3}}
+\label{sec:missing}
+
+At high energies the contributions of all states to the running of the couplings cancel. The couplings of the forces differ at low energies because some of the states are missing there. This section finds the energies at which they drop out.
+
+\subsection{Sets of sixteen states}
+
+A state with the helicity $\eta$ in an entry with the charge $q$ contributes $(-1)^{2\eta}\,2(\frac1{12}-\eta^2)\,q^2$ to the coefficient $b$ of the running. For the 16 states of one entry, two with $|\eta|=1$, eight with $|\eta|=\frac12$ and six with $\eta=0$,
+\begin{equation}
+ -\tfrac{11}3+\tfrac83+1=0 . \label{eq:sixteen}
+\end{equation}
+The sum vanishes for every entry separately. A coupling changes only where such a set is incomplete.
+
+\textit{Example.} The 24 entries between sites of the same type contain 384 states. The numbers of spins allow 48 of them, the vectors, and exclude 336. The 40 entries between sites of different type contain 640 states, of which 120 are allowed, the quarks and leptons and the $\Xi_i$, and 520 are excluded. The quarks and leptons contribute $b=4$ to each of the four couplings. The other states of their entries contribute $-4$.
+
+\subsection{Two reasons for a state to be missing}
+\label{sec:kinds}
+
+The loops with the 856 excluded states are complete at high energies and absent at low energies. In a loop two quanta occur together, which we call a loop pair. A state can be missing for two reasons. It can have an energy of its own, and then it leaves the loops at this energy like every heavy particle. Or only the numbers of the spins exclude it, and then the total energy of the loop pair decides.
+
+\textit{The energy of a turned state.} A quantum with one or two filled triplet modes takes the two spins between which it is exchanged from their singlet into their triplet. It is called a turned state. Between two sites of the same type the exchange that is the force acts on these spins with the energy $(\alpha/R_2)(P-\frac12)$. It is $-\frac32\alpha/R_2$ in the singlet and $\frac12\alpha/R_2$ in the triplet. With $\alpha=1/n_2$ and $R_3=\frac23n_2R_2$ a turned state has the mass
+\begin{equation}
+ m=\frac{2\alpha}{R_2}=\tfrac43\,M_3 . \label{eq:turned}
+\end{equation}
+This is the mass of the six scalars and of three of the four fermions of these entries (chapter \ch{forces}). The fourth fermion, with the singlet mode, turns nothing and has no mass. Between sites of different types there is no force, and a turned state costs nothing.
+
+\textit{The six vectors.} The vectors between quarks and leptons are among the 168 states. They are heavy because the full sites are in the state $\ket\Omega$. A field of these vectors turns the sites against each other, which breaks their bonds (chapter \ch{forces}). The mass follows from the rate at which level 4 expands. It is the mass of the particle,
+\begin{equation}
+ m_X=0.986\,M_3 , \label{eq:mx}
+\end{equation}
+whatever its interactions are. The loops contain the mass in the Lagrangian, with dimensional reduction and at this scale. The two differ by the self-energy on the mass shell, $24.8\,\alpha/4\pi$ of the squared mass. The gluons and the vector of $\BL$ beside the $X$ give 18.4 of it, for every gauge of these vectors, and the quarks and leptons, whose pairs are alone below $1/R_3$, 14.2. The fourth fermion gives $-13.9$, and the turned fermions and scalars 3.9 and 2.2. The mass in the loops is thus $0.966\,M_3$. The measured couplings require 0.95(2). The gap of the next paragraph does not give it, because the six vectors change no number of spins (chapter \ch{forces}).
+
+\textit{The numbers of spins} alone exclude the fourth fermion of the entries between sites of the same type, and between sites of different types all states but the quarks, the leptons, and the $\Xi_i$. The numbers are definite for a frame of the radius $R_3$. A definite number of spins with the total spin zero has the energy zero, and every other state of a closed region of the radius $R$ has at least the energy $1/R$ (chapter \ch{expansion}, Sec.~IV\,D). For total spin zero this follows from the norms of the states to which the generators of SU(2,2) lead. They are proportional to $E$ and to $E(E-1)$ for the energy $E/R$, so that $E=0$ or $E\ge1$. With unpaired spins $E$ is at least $\frac32$. A state in which the number is not definite therefore costs at least $1/R_3$, and a frame has no state in between. A loop pair with a total energy $\Omega$ below $1/R_3$ therefore leaves the numbers of every frame as they are. Its extension is $1/\Omega$, so that it lies in several frames, and the states that do not balance the numbers are absent. For $\Omega>1/R_3$ there are divisions of the spins into frames in which the pair is within one frame, and $\Phi$ is the sum of all divisions with equal amplitudes (chapter \ch{scales}). Within the frame the pair changes neither the numbers of its spins nor its total spin, and all 16 states take part. The states that only the numbers exclude are thus present in pairs with energies above
+\begin{equation}
+ \Omega=\frac1{R_3} . \label{eq:unlike}
+\end{equation}
+The exchange of the free spins of level 3, which gives the $\Xi_i$ the mass $2/R_3$, costs nothing within a frame either, because it depends on the total spin alone. The turned states between sites of the same type are not affected by this end, since a pair of them has at least the energy $2m=\frac83M_3$.
+
+\textit{What this end means.} Loops of massless fermions with pair energies up to $\Omega$ change the strength of the exchange of a quantum with the momentum $q$ by $(b/4\pi)\ln(1+\Omega^2/q^2)$ in $1/\alpha$. For $q\ll\Omega$ this is $(b/2\pi)\ln(\Omega/q)$, the same as if the strength had its value without loops at $q=\Omega$. The end (\ref{eq:unlike}) thus says that $1/n_2$ is the strength of the force for the momentum $1/R_3$, with the loops of the light fermions in it. It also holds for the light field $h$, which replaces unpaired spins of such frames, and for the loops of $h$ itself.
+
+\textit{Why the forces part at this scale.} The next scale after $M_2$ is $\frac32M_2/n_2$ (chapter \ch{scales}), and this is the energy $3\alpha/2R_2$ with which the exchange of the force binds a singlet. The two are the same number. When the expansion of level 3 begins and the numbers of the spins become definite, the energy no longer suffices to open these singlets. The turned states and the states of the wrong numbers are therefore lost at the same scale. Above it all 16 states of every entry take part and the forces are equal, and below it they part.
+
+\begin{table}
+\caption{Reasons for which states are missing at low energies. The last column is the value that the measured gauge couplings require if the other two are given, with the errors of the second order at $M_3$ (Appendix~\ref{app:thresholds}) and of 1\% in $\MR$.}
+\label{tab:missing}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.34\columnwidth}cc}
+State & Calculated & Required \\
+\colrule
+Turned, between sites of the same type & mass $\frac43M_3$ & 1.32(2) \\
+Vector between lepton and quark & mass $0.966\,M_3$ in the loops & 0.95(2) \\
+Excluded by the numbers of spins & pairs above $M_3$ & 1.05(4) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{The dependence on the rule.} Equation~(\ref{eq:unlike}) counts a pair if one division has it within one frame. The other possibility is that it counts with the share of the divisions that have it there. A loop connects two points. Pairs of points at distances above $r_0$ contribute as much as pairs of quanta with a total energy below $e^{1-\gamma}/r_0=1.526/r_0$, where $\gamma=0.577$ is Euler's constant. A patch is one half of a closed section (chapter \ch{scales}), and two points at the distance $s$ are in the same half with the probability $1-s/\pi R_3$. The mean of $\ln s$ over the distances at which they are divided is $\ln(\pi R_3)-1$, so that the pairs begin effectively at
+\begin{equation}
+ \Omega=\frac{e^{2-\gamma}}{\pi R_3}=\frac{1.32}{R_3} . \label{eq:share}
+\end{equation}
+This second rule cannot be the sum over the states of a loop. It gives a pair with the total energy $\Omega$ the weight $1-4/\pi^2\Omega R_3$, which is 0.19 at $\Omega=0.5/R_3$, where a frame has no state, and negative below $0.41/R_3$. A state is there or it is not.
+
+That a pair counts in full if one division allows it follows from the state. A frame has no state between the energies 0 and $1/R_3$, so that below $1/R_3$ no division allows a pair that changes the numbers. Above it some divisions do. The space $\Phi$ is one state, and each division is a way to write it (chapter \ch{scales}). The states that are allowed therefore form one linear space, which contains the allowed states of every division. A state that lies in the part of one division lies in the whole space, and its projection on this space is the state itself. The sum over the states of a loop is the trace over this space, in which it has the weight one. A mean over the divisions would be a sum over cases that something has recorded, and nothing records the division. A third reading, in which the two quanta are modes of one closed frame, is excluded by the couplings. The lowest magnetic mode of a gauge field makes pairs with the energies 4, 6, $8,\ldots/R_3$ there, and they act like all pairs above $2e^{3/4-\gamma}/R_3=2.38/R_3$. The quanta are not confined to the frame. Only its number is not definite.
+
+\textit{Every pair above the end is there.} The gap could act in two ways. Either the pair itself is the excitation of the frame, and only pairs with $\Omega>1/R_3$ are there. Or a pair of any energy $\Omega$ occurs together with the least excitation of a frame, so that the state has the energy $\Omega+1/R_3$. The forces do not distinguish the two. The strength of a coupling at long distances contains the polarization by pairs, $\int|\bra\Omega\rho\ket0|^2d\Omega/E(\Omega)$ with the energy $E$ of the state. For a slowly varying field the matrix element of the charge density has the same strength at every $\Omega$. The integrals $\int_{1/R_3}^\Lambda d\Omega/\Omega$ and $\int_0^\Lambda d\Omega/(\Omega+1/R_3)$ are equal for large $\Lambda$, and the end is $1/R_3$ in both.
+
+The light field $h$ distinguishes them. In the reference matching a constant $h$ costs nothing at $M_3$. The reference loop calculation gives the same shift $x$ to the squared masses of all 16 states of an entry, whose energies then cancel. In the second case they do not. The term with $x^2$ contains the energy of a pair once for bosons and three times for fermions. With $\Omega+1/R_3$ in place of $\Omega$ the bosons act like all pairs above $1/R_3$ and the fermions like those above $e^{3/2}/R_3$. This gives the quartic coupling $-0.014$ to $-0.019$ at $M_3$, 40 times what the two ways to it leave open (Sec.~\ref{sec:higgs}), and a mass that grows with the highest energy. All 16 states of an entry are therefore there above one common energy and none below it.
+
+The forces exclude other combinations. If all pairs below the gap were lifted to it the end would be $0.37/R_3$, with $\sin^2\theta_W=0.2294$, and with one excitation for each of the two quanta it would be $2/R_3$. The couplings disfavor both.
+
+The measured couplings prefer Eq.~(\ref{eq:unlike}) to the share of Eq.~(\ref{eq:share}). They require $1.05(4)/R_3$ if the two masses are given. If all beginnings are larger by the factor of Eq.~(\ref{eq:share}), the values of Sec.~\ref{sec:planck} change by $+0.3$ for $1/\alpha(M_Z)$, $+0.0005$ for $\sin^2\theta_W$, $-0.0008$ for $\alpha_s$, $-0.1$~GeV for $M_t$ and $+0.7$~GeV for $m_H$. The sum of the three squared deviations of the couplings is then 30 instead of 2.8. The form of the frames matters more. For a flat ball of the radius $R_3$ the share would give $2.9/R_3$, which the couplings exclude. We use the threshold in Eq.~(\ref{eq:unlike}).
+
+\textit{Comparison with the measured couplings.} The three gauge couplings that follow from the Planck mass (Sec.~\ref{sec:planck}) depend on these three energies. Table~\ref{tab:missing} shows what the measured couplings require. With the energy $2/R_3$ of the free spins in place of Eq.~(\ref{eq:turned}) $\alpha_s(M_Z)$ would be 0.131. If none of these states had a mass and the pairs of all of them began at $1/R_3$, the measured couplings would meet at $8\times10^{16}$~GeV with $1/\alpha=46.07$, if the second order is left as it is.
+
+In the following the missing states are the 856 excluded ones, the six vectors, and the $\Xi_i$.
+
+\subsection{Threshold corrections}
+\label{sec:thresholds}
+
+A state with the mass $m$ decouples from the running at the scale $m$. Pairs of massless states above the total energy $\Omega$ contribute like a field that decouples in the \MSb\ scheme at the mass $\Omega\,e^{-5/6}$ (fermions) or $\Omega\,e^{-4/3}$ (scalars). The parent theory is regularized by dimensional reduction, which preserves its supersymmetry. The number $1/n_2$ is its coupling in this form, because chapter \ch{forces} obtains it from the exact distribution of the action of a charge, in which the coupling of the Lagrangian occurs. The \MSb\ couplings $\alpha_i$ of the light fields at $M_3$ are then $\alpha_i^{-1}(M_3)=n_2-\Delta_i$ with
+\begin{equation}
+ \Delta_i=\frac1{2\pi}\Bigl[\frac{10}3+\frac{2w_i}9+C^0_i\Bigl(3\ln\tfrac43-\frac59\Bigr)-\frac{C_i}6\Bigr] . \label{eq:Delta}
+\end{equation}
+For $i=\BL$, $L$, $R$, 3 the numbers $C^0=4,2,2,4$ are the quadratic Casimir operators of SU(4), SU(2)$_L$, SU(2)$_R$, and SU(4), those of the light vectors are $C=0,2,2,3$, and the index of $h$ is $w=0,1,1,0$. The first term is the loop of the three families, which the other states of their entries cancel above $1/R_3$. The second is that of $h$. The third is due to the partners of the vectors, $\frac23$ for each of the three turned fermions and 1 for the six scalars times the logarithm of their mass, and $-\frac23\cdot\frac56$ for the fourth fermion. The six vectors with the mass $M_3$ give no contribution in this form. The last term is the change to the \MSb\ scheme. The result is
+\begin{equation}
+ \Delta=(0.73,\,0.61,\,0.61,\,0.65) . \label{eq:Deltanum}
+\end{equation}
+This is the first order for $m_X=M_3$. With the mass (\ref{eq:mx}) in the loops and the second order at $M_3$ (Appendix~\ref{app:thresholds}) the numbers are $(0.74,0.62,0.62,0.63)$. They are nearly equal. The missing states change the unified coupling by 1.4\% and leave the scales at which the couplings meet almost as they are. The partners of the vectors have the same effect as if all 16 states of their entries ended at the total energy $(\frac43e)^{9/11}/R_3=2.87/R_3$.
+
+The missing states also change the couplings of the Higgs field (Appendix~\ref{app:thresholds}). In the \MSb\ scheme at $M_3$, with $g^2=4\pi/n_2$,
+\begin{align}
+ \yq&=\frac g{\sqrt2}\Bigl(1+2.8\,\frac{g^2}{16\pi^2}\Bigr),\qquad\yo=\frac g{\sqrt2}\Bigl(1+5.5\,\frac{g^2}{16\pi^2}\Bigr) ,\nonumber\\
+ \lambda_H&=0 . \label{eq:matchY}
+\end{align}
+The corrections of the Yukawa couplings are 0.5 and 0.9\%.
+
+\textit{A turned state beside a missing vector.} The energy $V=4M_3/3$ at rest belongs to the turned state. Suppose the same particle propagates on two different lines. A pair of them has the energy $2\sqrt{k^2+V^2}$ in its rest frame. With one massless partner the energy is $\sqrt{k^2+V^2}+k$. The latter exceeds $2k$ by only $V^2/(2k)$ at high momentum. Its first particle still has the same pole mass. The matrix element of the current, on the other hand, depends on the partner.
+
+A generator that joins sites of different types changes the site charge. It cannot be an unbroken charge acting on the projected light particles alone. Extending its point coupling through the mass splitting gives a term in the inverse propagator proportional to $18V^2g^2/(16\pi^2)$ or two thirds of it, times a logarithm. This term depends on the continuation of the vertex through the splitting. The projected light spectrum has no corresponding long-range gauge field. The reference calculation uses the moments of massless pairs with the stated beginnings for the complete mixed response. Section~\ref{app:source} constructs those moments with a massive turned particle. Section~\ref{sec:joint} shows how to dispense with the common line moment as an input to the mass calculation. The first possible effect of the mixed transition on a light gauge coupling is at the second loop (Sec.~\ref{sec:splitcomparison}).
+
+\textit{Finite matching terms.} For the reference calculation take the cancellation of the vertex correction of a superpotential \cite{grisaru} to extend to the short distance replacement. Its corrections then come from the normalizations of three fields, the two chiralities of the quark and the light field. For each of these fields all 1024 states together give no correction. The ratio of the two couplings is $1-2.7\,g^2/16\pi^2=0.9954$, because only the light vectors and the six vectors distinguish a quark from a lepton.
+
+\textit{Pair thresholds on a mixed line.} In the reference matching we use the least energies on the closed section as the thresholds of the corresponding pairs in the loop. The common part of the two corrections depends on the energies at which the missing states begin. The free pairs of a frame that share one rotation are one particle (chapter \ch{spacetime}). For given numbers of spins it has one sequence of states, each of them once. Such a set with the charges of a quark therefore has the states of the quark and no others. A loop with a missing state needs a second set of pairs. Different sets have no spin in common, so that their energies add, and the least one is a closed set with $1/R_3$. This holds for the vacuum as well. It has no set, and the first one gives Eq.~(\ref{eq:unlike}). On the line of a quark there is one unpaired spin with at least $3/2R_3$ (chapter \ch{expansion}, Lemma), and the pairs begin at
+\begin{equation}
+ \Omega_q=\frac3{2R_3}+\frac1{R_3}=\frac5{2R_3} . \label{eq:lineend}
+\end{equation}
+A quantum of the light field is one replaced spin. It consists of two sets, with an unpaired $A$ and an unpaired $B$ spin, because these carry the doublets of the two weak forces, and no closed state of one set has both. They have the energy $3/R_3$ (chapter \ch{condensate}), and the pairs begin at
+\begin{equation}
+ \Omega_h=\frac3{R_3}+\frac1{R_3}=\frac4{R_3} . \label{eq:fieldend}
+\end{equation}
+The number for the quark is then 2.8, and it is 5.5 for a color singlet (Appendix~\ref{app:thresholds}). These are the numbers in Eq.~(\ref{eq:matchY}).
+
+\textit{A test.} The quartic coupling is zero at $M_3$, and chapter \ch{condensate} gives its value at $\MR$. Between the two it depends on $\yq$. This determines the same number without the mass of the top quark or of the Higgs boson (Sec.~\ref{sec:higgs}). The number for the quark is $3.9\pm1.8$, and the count gives 2.8. If all pairs began at $1/R_3$ on both lines the count would give $-10.3$, which is excluded.
+
+\textit{The error.} To test the sensitivity to the mixed response, retain the energy $V$ in the propagator of the turned state. For example, with momentum $\frac34 M_3$ the pair of a turned and a massless state has energy $2.28/R_3$. If the extra weight ends at $3.6/R_3$ the number for the quark is 2.4. If it persists it is 3.5. Half of this range gives the estimate 0.55.
+
+We impose the same upper condition on the quartic coupling, zero at $M_3$. It belongs to a constant field, which is an even number of replaced spins in singlets and has no unpaired spin, so that the pairs begin at $1/R_3$. Two contributions of $3g^4/16\pi^2$ cancel. The field $h$ adds the same amount to the squared masses of all 16 states of an entry. The scalars and the fermions then compensate each other, and the loops of the vectors end where the fourth fermion appears, at the same energy as those of the quarks.
+
+\textit{Which coupling $1/n_2$ is.} The charge from which chapter \ch{forces} obtains the coupling interacts with a scalar field as strongly as with the vector field, and the energy of its fields has no corrections in $g^2/4\pi$. The result is the coupling in the Lagrangian of the $\mathcal N=4$ theory with dimensional reduction. The couplings at low energies follow from it by the loops of the missing states alone. A definition by the force between two charges at rest that do not interact with the scalars leads to the same comparison. The loops of the vectors then have a different constant \cite{schroder}, and the $\mathcal N=4$ theory has the correction $-4C_i\alpha/4\pi$, which compensates it.
+
+\section{Unification of the gauge couplings}
+\label{sec:unification}
+
+The three forces have one strength at $M_3$. We now follow them to the energies at which they are measured, and back from the measured values.
+
+\subsection{Running of the gauge couplings}
+
+At one loop $d\alpha_i^{-1}/d\ln\mu=-b_i/2\pi$ with
+\begin{align}
+ (b_1,b_2,b_3)&=\bigl(\tfrac{41}{10},-\tfrac{19}6,-7\bigr) , \nonumber\\
+ (b_B,b_L,b_R,b_3)&=\bigl(4,-\tfrac{19}6,-\tfrac{19}6,-7\bigr) \label{eq:oneloop}
+\end{align}
+below and above $\MR$. With one light bidoublet SU(2)$_L$ and SU(2)$_R$ have equal coefficients, so that $\alpha_R=\alpha_L$ between $\MR$ and $M_3$. At $\MR$
+\begin{equation}
+ \alpha_1^{-1}(\MR)=\tfrac35\,\alpha_R^{-1}+\tfrac25\,\alpha_B^{-1}-\frac1{10\pi} , \label{eq:matchR}
+\end{equation}
+where the last term is the threshold correction of the right-handed $W$ in the \MSb\ scheme \cite{weinberg,hall81}.
+
+\textit{Example.} The coefficients of SU(2)$_L$ and SU(3)$_c$ are the same below and above $\MR$, so $\alpha_2$ and $\alpha_3$ alone determine the scale $M$ at which they meet. At 200~GeV $\alpha_2^{-1}=30.04$ and $\alpha_3^{-1}=9.45$. At one loop
+\begin{equation}
+ \ln\frac M{200\,{\rm GeV}}=\frac{2\pi\,(30.04-9.45)}{\frac{23}6}=33.7 , \label{eq:example}
+\end{equation}
+which is $M=9\times10^{16}$~GeV, and $1/\alpha=30.04+\frac{19}{6}\cdot33.7/2\pi=47.0$. The third coupling, $\alpha_1^{-1}=58.54$ at 200~GeV, must reach the same value. Its coefficient is $\frac{41}{10}$ below $\MR$ and $\frac35(-\frac{19}6)+\frac25\cdot4=-\frac3{10}$ above it. This requires $\ln(\MR/200\,{\rm GeV})=18.7$, or $\MR=3\times10^{10}$~GeV.
+
+\textit{Other fields above $\MR$.} The same calculation shows what the fields contribute. Without the light Higgs field above $\MR$ the couplings meet at $2\times10^{17}$~GeV with $1/\alpha=47.8$. If SU(4) were broken together with SU(2)$_R$ and there were no scalar field, the scales would be $\MR=5\times10^{13}$ and $M=3\times10^{15}$~GeV, with $1/\alpha=45.3$. The value of $1/\alpha$ depends little on the fields. The scale $M$ depends on them strongly, and a change of $\alpha_3^{-1}$ by one unit changes it by a factor of 5.
+
+\textit{From above.} Chapters \ch{scales} and \ch{forces} give $1/\alpha=46.79$ at $M_3$, and the couplings at low energies can be calculated from this (Fig.~\ref{fig:above}). SU(2)$_L$ has the same coefficient below and above $\MR$. At the mass of the $Z$ boson one obtains $\alpha_2^{-1}=46.79-16.84=29.95$ and $\alpha_3^{-1}=9.56$, where 29.58 and 8.47 are measured. The coupling of U(1)$_Y$ agrees with the measured $\alpha_1^{-1}=59.0$ for $\MR=3\times10^{10}$~GeV, and it is 59.5 for the $7.05\times10^{10}$~GeV of chapter \ch{condensate}. With the higher loops of the next section the differences for SU(2)$_L$ and SU(3)$_c$ become equal, 0.6 for both, which is 1.3\% of $1/\alpha$. The missing states give 0.61 and 0.65 [Eq.~(\ref{eq:Deltanum})].
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_above}
+\caption{Inverse gauge couplings at one loop. The solid lines start from $1/\alpha=46.79$ at $M_3=2.97\times10^{16}$~GeV and run down, with $\MR$ chosen such that $\alpha_1$ agrees with its measured value. The dashed lines start from the measured values at the mass of the $Z$ boson (circles, with errors smaller than the symbols) and run up to the scale at which they meet, $M=1\times10^{17}$~GeV.}
+\label{fig:above}
+\end{figure}
+
+\subsection{Scales from the measured couplings}
+
+We take the couplings of the Standard Model at 200~GeV from the interpolation formulas of Alam and Martin \cite{alam}. The inputs are the Fermi constant, the fine-structure constant with the hadronic contribution $\Delta\alpha^{(5)}_{\rm had}(M_Z)=0.02783(6)$ to its running, $M_Z=91.1879(20)$~GeV, and $\alpha_s(M_Z)=0.1180(9)$ \cite{pdg}. They are evolved with three-loop equations below $\MR$ \cite{buttazzo} and two-loop equations above it (Appendix~\ref{app:rge}).
+
+Equation~(\ref{eq:Delta}) with the unknown coupling $1/\alpha$ in the place of $n_2$ and the unknown scale $M$ in the place of $M_3$ connects them with the coupling and the scales at which the forces begin. The three measured couplings determine the three numbers $\alpha$, $M$ and $\MR$.
+
+\begin{table}
+\caption{Unified coupling and the scales $M$, in units of $10^{16}$~GeV, and $\MR$, in units of $10^{10}$~GeV, from the three measured gauge couplings, at one loop, with higher loops, and with the threshold corrections (\ref{eq:matchR}) and (\ref{eq:Delta}). In the third row the first error is due to $\alpha_s$ and the second is theoretical. The last row gives the results of chapters \ch{scales}, \ch{forces}, and \ch{condensate}.}
+\label{tab:gauge}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & $1/\alpha$ & $M$ & $\MR$ \\
+\colrule
+One loop & 47.07 & 9.3 & 2.5 \\
+Higher loops & 46.19 & 2.9 & 6.2 \\
+Missing states & 46.79(5)(5) & 2.8(3)(2) & 7.1(4)(5) \\
+\colrule
+Chapters \ch{scales}, \ch{forces}, \ch{condensate} & 46.79 & 2.97 & 7.05 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:gauge} and Fig.~\ref{fig:running}(a) show the results. The higher loops reduce $M$ by a factor of 3, and the missing states change $1/\alpha$. All three numbers agree with those of chapters \ch{scales}, \ch{forces} and \ch{condensate}, which were obtained from the Planck mass without the measured couplings.
+
+\textit{Threshold uncertainties.} Varying the radius of a frame by 3\% shifts all pair thresholds together. We also allow 1\% in each of the masses (\ref{eq:turned}) and (\ref{eq:mx}). The difference between the energy of a turned state at rest and its mass in the Lagrangian, 1.2 and 2.5\%, is part of the second order. This order is calculated in Appendix~\ref{app:thresholds} and included. It changes $\alpha_B^{-1}$, $\alpha_L^{-1}=\alpha_R^{-1}$ and $\alpha_3^{-1}$ by 0.065, $-0.005$ and 0.035. The energy of a turned state beside a missing vector, which may be there at low momenta (Sec.~\ref{sec:thresholds}), is worth $\pm(0.034,\,-0.002,\,0.034)$, and we allow for $\pm0.015$ in each of them for the parts that are not calculated. The condensate adds nothing to this. Its only charged excitation near $\MR$ is the right-handed $W$ itself, because a condensed spin that is turned has the energy $2/R_3$ (chapter \ch{condensate}).
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig_running}
+\caption{(a) Inverse gauge couplings. The dotted lines mark $\MR$ and $M$. Above $\MR$ the coupling of U(1)$_Y$ is replaced by those of U(1)$_{\BL}$ and SU(2)$_R$, and the latter is equal to that of SU(2)$_L$. (b) Yukawa couplings of the heaviest quarks above $\MR$ ($\yq$), of a condensed spin ($\yo$), and of the top quark below $\MR$ ($y_t$), and $g_L/\sqrt2$ (dashed). The arrow shows the step from $\yo$ to $y_t$ given by the sum rule (\ref{eq:sumrule}). (c) Quartic coupling of the Higgs field.}
+\label{fig:running}
+\end{figure*}
+
+\section{The top quark}
+\label{sec:top}
+
+In this section and the next three we first infer the scales and the unified coupling from the measured gauge couplings (third row of Table~\ref{tab:gauge}). We use the reference line integrals and the largest eigenvalues in the family sum. Section~\ref{sec:planck} then fixes the scales from the Planck mass.
+
+\textit{The running of the color-singlet coefficient.} For a lepton the direct term in Eq.~(\ref{eq:direct}) cancels its exchange partner. To follow the direct replacement through the upper interval, introduce a real source $j$ for $\bar L_L h L_R$ and its Hermitian conjugate, with both members of the right-handed doublet present. In the coupled family put $Y_\ell=j\yo$ and retain the response linear in $j$,
+\[
+ \beta_{\yo}=\left.\frac{\partial}{\partial j}
+                     \beta_{Y_\ell}\right|_{j=0}.
+\]
+An open lepton line can carry one insertion. A closed lepton loop in the scalar self-energy would require two and drops out of this derivative. This explains how the replacement can run while the direct and exchanged terms still sum to zero. We neglect the small singlet couplings in this evolution.
+
+At the upper end we identify the local insertion with the direct replacement in Eq.~(\ref{eq:boundary}). At the lower end its coefficient multiplies the completed exchange in Eq.~(\ref{eq:Y0}), before the finite corrections at each threshold. These matching conditions fix the normalization. The running between them follows from the charges. At one loop the gauge term for each group is $-3$ times the sum of the two fermion Casimirs, in units of its squared coupling divided by $16\pi^2$. The sum of the two squared normalized $\BL$ charges is $3/4$ for a lepton and $1/12$ for a quark. Color contributes $2(4/3)$ for the quark. Thus
+\begin{align}
+ \frac{d\ln\yq}{d\ln\mu}&=\frac1{16\pi^2}\Bigl[6\yq^2-\tfrac94(g_L^2+g_R^2)-\tfrac14g_B^2-8g_3^2\Bigr] , \nonumber\\
+ \frac{d\ln\yo}{d\ln\mu}&=\frac1{16\pi^2}\Bigl[6\yq^2-\tfrac94(g_L^2+g_R^2)-\tfrac94g_B^2\Bigr] . \label{eq:yukawa}
+\end{align}
+The term $6\yq^2$ is due to the quark loop in the self-energy of $h$. The vertex and quark self-energy diagrams with $h$ exchange cancel, because the couplings of the upper and the lower quark are equal. Both couplings start at $M$ from Eq.~(\ref{eq:matchY}) with $g_U/\sqrt2=0.366$, where $g_U$ is the unified coupling. From $M$ to $\MR$ the coupling $\yq$ increases by a factor of 1.28, mainly through the strong interaction, and $\yo$ by a factor of 1.07.
+
+\textit{Example.} The coupling $\yo$ runs at nearly the same rate as $g_L$. At one loop and for $g_R=g_L$
+\begin{equation}
+ \frac d{d\ln\mu}\ln\frac{\yo}{g_L}=\frac1{16\pi^2}\Bigl[6\yq^2-\tfrac43g_L^2-\tfrac94g_B^2\Bigr] , \label{eq:ratio}
+\end{equation}
+where the bracket changes from $-0.16$ at $M$ to 0.39 at $\MR$. The ratio of $\yo$ to $g_L/\sqrt2$ stays within 1\% of one at all scales in between [Fig.~\ref{fig:running}(b)]. A condensed spin thus keeps the coupling for which a fermion has the mass of the $W$. The top quark has $\frac43$ of it, reduced by 3\%.
+
+At $\MR$ we find $\yo=0.3958$, $g_L/\sqrt2=0.3976$ and $\yq=0.470$. The gluon loop reduces the right-hand side of Eq.~(\ref{eq:sumrule}) by $g_3^2/12\pi^2=0.33\%$ [Eq.~(\ref{eq:gluon})]. The couplings of the lighter members of the family are the subject of chapters \ch{leptons} and \ch{quarks}. Here we use the measured masses, which give $y_b=0.0073$ and $y_\tau=0.0100$ at $\MR$. The coupling of the neutrino follows from the seesaw relation $m_\nu=y_\nu^2(246\,{\rm GeV})^2/2M_N$ \cite{minkowski} with $M_N$ from Eq.~(\ref{eq:MR}) and $m_\nu=0.05$~eV \cite{nufit}, which increases by a factor of 1.27 in the evolution to $\MR$. This gives $y_\nu=0.0095$. The three small couplings contribute 2.6\% of the sum. The other loops at $\MR$ add 0.13\% to $y_t$ (Appendix~\ref{app:thresholds}), and the result is
+\begin{equation}
+ y_t(\MR)=0.5128 . \label{eq:yt}
+\end{equation}
+The evolution to low energies and the relation between the coupling and the pole mass \cite{alam} give
+\begin{equation}
+ M_t=172.5\pm0.4\pm0.2~{\rm GeV} . \label{eq:mt}
+\end{equation}
+The first error is that of $\alpha_s$ and the second is the theoretical error of Sec.~\ref{sec:errors}. The measured value is $172.60\pm0.27$~GeV \cite{pdg}.
+
+\section{The Higgs boson}
+\label{sec:higgs}
+
+Above $\MR$ the quartic coupling satisfies, at one loop,
+\begin{align}
+ \frac{d\lambda_H}{d\ln\mu}=\frac1{16\pi^2}\Bigl[&24\lambda_H^2+\lambda_H\bigl(24\yq^2-9g_L^2-9g_R^2\bigr) \nonumber\\
+ &{-12}\yq^4+\tfrac98(g_L^2+g_R^2)^2\Bigr] . \label{eq:lambda}
+\end{align}
+At $M$, where $\yq$ is nearly $g/\sqrt2$, the right-hand side is close to $3g^4/32\pi^2$. It is positive, so that $\lambda_H$ is negative below $M$. The Yukawa coupling increases toward low energies, and the right-hand side changes sign near $6\times10^{12}$~GeV, where $\lambda_H$ has its minimum of $-0.0036$.
+
+\textit{A second way to the quartic coupling.} By chapter \ch{condensate} two condensed spins do not interact at $\mu_0$. If each state of forces and matter then leaves $m^4[\ln(m^2/\mu_0^2)-\frac32]/64\pi^2$, the quartic coupling at $\MR$, before the couplings of the quarks change, is
+\[
+ \lambda_H=\frac1{64\pi^2}\Bigl[\tfrac14g_R^4(2+D^2)-24\,\yq^4\Bigr]=-0.0017
+\]
+with $D=1+g_Y^2/g_L^2$. The number $\frac32$ follows from the count of the last spins. With another one the first replaced spin would have an energy of the order of $(10^9~{\rm GeV})^2$ as a mass term of $h$, and the count of the last spins (chapter \ch{condensate}) allows none. The mass of the top quark and the sum rule (\ref{eq:sumrule}) do not occur in it.
+
+We can test whether evolution from $M$ leads to the same value. The evolution depends on the strength with which $\yq$ begins. If this strength is larger by $g^2/16\pi^2$, the coupling $\lambda_H$ at $\MR$ is larger by 0.0002, while the value from the condensate stays the same within 5\% of this change. With the values (\ref{eq:matchY}) it leads to $-0.0019$, with the measured gauge couplings as well as with the scales and the coupling from the Planck mass (Sec.~\ref{sec:planck}), where the condensate requires $-0.0017$. The error of the difference is 0.0004. Without the thresholds of the Yukawa couplings the evolution would lead to $-0.0024$. Conversely, the two ways agree for the number $3.9\pm1.8$ of the quark with the measured gauge couplings and $3.6\pm1.7$ from the Planck mass, where the count of the loops gives 2.8.
+
+The threshold correction due to the change of the quark couplings at $\MR$ is $-0.0004$ [Eq.~(\ref{eq:quartic})], so that below $\MR$
+\begin{equation}
+ \lambda_H(\MR)=-0.0023 . \label{eq:lambdaR}
+\end{equation}
+The value is small because the contributions of the gauge bosons and the quarks nearly cancel between $M$ and $\MR$. Below $\MR$ the coupling of the bottom quark is small, SU(2)$_R$ no longer contributes, and the coupling of the top quark is larger. Toward low energies the quartic coupling crosses zero at $1.8\times10^{10}$~GeV and increases to 0.125 at the mass of the top quark. This gives
+\begin{equation}
+ m_H=124.4\pm0.2\pm0.4~{\rm GeV} , \label{eq:mh}
+\end{equation}
+compared with the measured $125.13\pm0.11$~GeV \cite{pdg}, 1.7 errors more. Figure~\ref{fig:plane} shows the two masses together.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_plane}
+\caption{Masses of the top quark and the Higgs boson. The dot is the result for the measured gauge couplings. The light ellipse combines the theoretical errors and the error of $\alpha_s$ at one standard deviation of each mass, and the short bar shows the effect of $\alpha_s$ alone. The open circle is the result from the Planck mass (Sec.~\ref{sec:planck}). The cross marks the measured masses with their errors. The line shows the results if $y_t(\MR)$ is changed by the percentage indicated. The square is the result if the leptons have the coupling $\yo$ to $h$ above $\MR$ (Table~\ref{tab:variants}).}
+\label{fig:plane}
+\end{figure}
+
+\section{The expectation value of the Higgs field}
+\label{sec:vev}
+
+Chapter \ch{condensate} obtains $v_L=238.7$~GeV for the field that is normalized at $1/R_3$. With the measured gauge coupling it agrees with the mass of the $W$ if $v_L$ increases by 3.2\% toward low energies. The change follows from the anomalous dimension of the field. In the Landau gauge and at one loop
+\begin{align}
+ \frac{d\ln v}{d\ln\mu}&=\frac{\tfrac94(g_L^2+g_R^2)-6\yq^2}{16\pi^2},&\mu&>\MR , \nonumber\\
+ \frac{d\ln v}{d\ln\mu}&=\frac1{16\pi^2}\bigl[\tfrac94g_L^2+\tfrac34g_Y^2\nonumber\\
+ &\qquad-3y_t^2-3y_b^2-y_\tau^2\bigr],&\mu&<\MR , \label{eq:gamma}
+\end{align}
+and we include the two-loop terms below $\MR$ \cite{buttazzo}. Toward low energies $v$ decreases by 2.3\% from $M$ to $\MR$, where the gauge bosons dominate, and increases by 6.1\% from $\MR$ to the mass of the top quark, where the top quark does.
+
+\textit{Why this gauge.} The number of the last spins and the energy of each are the same for every choice of the axes at each place, and $v_L$ follows from these two (chapter \ch{condensate}). What belongs to them in the field theory is therefore an invariant, $h^\dagger h$, and not $h$ by itself. In a gauge $\xi$ a light gauge boson acts on $h$ with $3-\xi$ states of spin, and exchanged between the two ends of $h^\dagger h$ it adds $\xi$. For a field in the background these are $3+\xi$ and $-\xi$. The sum is three in every gauge. These are the three states of spin of a gauge boson with a mass, and each acts with the factor $\frac34$ of a doublet, which gives $\frac94g_L^2$. In the Landau gauge the exchange between the two ends vanishes, so that $v^2$ by itself belongs to the number of the last spins at every scale. The self-coupling makes pairs of quanta of $h$. They are absorbed again and do not change the number of the last spins (chapter \ch{condensate}), so that they do not count. The mass of the $W$ that follows from the rate of the exchanges tests the number of the states.
+
+The running alone increases $v$ by 3.7\%. The missing states at $M_3$ change the value as well, by an amount that depends on the scale to which $v_L$ belongs, and a factor of two in this scale changes $v$ by 1\%. The 239~GeV of chapter \ch{condensate} is thus the value at the scale at which the forces begin, and the difference from the measured one is the renormalization of the field. The value at low energies does not depend on it, because it follows from the mass of the $W$, which contains no loops (chapter \ch{condensate}). With $M_W=80.361$~GeV and the calculated couplings (Sec.~\ref{sec:linked}) it is
+\begin{equation}
+ v=246.14~{\rm GeV} , \label{eq:vev}
+\end{equation}
+where the Fermi constant gives 246.22~GeV.
+
+\section{Uncertainties}
+\label{sec:errors}
+
+\begin{table}
+\caption{Changes of the masses and of $m_H-1.80\,M_t$, in GeV, for the uncertainties of the inputs (first two rows) and of the theory.}
+\label{tab:errors}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & $\delta M_t$ & $\delta m_H$ & $\delta(m_H{-}1.8M_t)$ \\
+\colrule
+$\alpha_s(M_Z)=0.1180(9)$ & $\pm0.42$ & $\pm0.18$ & $\mp0.58$ \\
+Other measured inputs & $\pm0.02$ & $\pm0.03$ & $\pm0.00$ \\
+\colrule
+Masses and ends at $M_3$ & $\pm0.09$ & $\pm0.19$ & $\pm0.02$ \\
+Beside a turned partner & $\pm0.08$ & $\pm0.17$ & $\pm0.03$ \\
+$\lambda_H$ at $M$ & $\pm0.00$ & $\pm0.03$ & $\pm0.03$ \\
+$\alpha_i^{-1}$ at $M$ & $\pm0.10$ & $\pm0.19$ & $\pm0.01$ \\
+$y_t$ at $\MR$ & $\pm0.04$ & $\pm0.07$ & $\pm0.00$ \\
+$\lambda_H$ at $\MR$ & $\pm0.00$ & $\pm0.09$ & $\pm0.09$ \\
+Higher orders & $\pm0.01$ & $\pm0.01$ & $\pm0.01$ \\
+Matching at low energies & $\pm0.08$ & $\pm0.14$ & $\pm0.21$ \\
+\colrule
+Theory, total & $\pm0.2$ & $\pm0.4$ & $\pm0.2$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:errors} lists the uncertainties. To first order in the strong coupling
+\begin{align}
+ M_t&=172.5+0.42\,\frac{\alpha_s(M_Z)-0.1180}{0.0009}~{\rm GeV} , \nonumber\\
+ m_H&=124.4+0.18\,\frac{\alpha_s(M_Z)-0.1180}{0.0009}~{\rm GeV} . \label{eq:linear}
+\end{align}
+
+\textit{Threshold corrections at $M$.} The errors of the masses, of the beginnings of the pairs, and of the second order are those of Sec.~\ref{sec:unification}. The number of the quark in Eq.~(\ref{eq:matchY}) has the error 0.55 of Sec.~\ref{sec:thresholds}, for the end of the energy of a turned state beside a missing vector. The same question enters the second order of the gauge couplings. Without it the theoretical errors would be 0.14 and 0.29~GeV. For the second order of the Yukawa couplings we allow for 0.1 in the same number, from a coefficient of 60, and for the quartic coupling at $M$ for 0.0001, from $100\,g^6/(16\pi^2)^2$. In the comparison with the value from the condensate we allow for 0.0003 there. That value would change by $+0.0002$ if the number of the condensed spins did not follow the light field, and by $-0.0001$ if it also gave way to the quarks.
+
+\textit{Threshold corrections at $\MR$.} All one-loop corrections of $y_t$ are included (Appendix~\ref{app:thresholds}). What is left is the second order, 0.04\%. For the loops of the $W$ and the $Z$ there we allow for 0.0003, their size.
+
+\textit{Other errors.} Three loops in place of two change the masses by 0.16 and 0.12~GeV below $\MR$. The next order is smaller by the ratio of one order to the one before, about 0.03, and this is the error in the table. The error of the matching at low energies is that of $y_t$ and $\lambda_H$ at the scale $M_t$ in Ref.~\cite{buttazzo}, 0.0005 and 0.0003.
+
+\textit{The combination of the two masses.} The theoretical errors of the two masses are strongly correlated. A change of $y_t(\MR)$ moves $m_H$ by 1.8~GeV for each GeV in $M_t$, along the line in Fig.~\ref{fig:plane}. The combination
+\begin{equation}
+ m_H-1.80\,M_t=-186.1\pm0.6\pm0.2~{\rm GeV} \label{eq:combination}
+\end{equation}
+therefore does not depend on the sum rule, and most of the theoretical errors cancel in it. It follows from the conditions at $M_3$ and the running. The measured value is $-185.6\pm0.5$~GeV.
+
+The sum rule determines the position along the line and can be tested separately. With the measured masses the evolution to $\MR$ gives a coefficient of the top quark instead of $\frac43$ of
+\begin{equation}
+ 1.335\pm0.004\pm0.006 , \label{eq:coefficient}
+\end{equation}
+where the errors are those of $M_t$ and $\alpha_s$. The theoretical error is 0.2\%, or 0.003.
+
+\section{The couplings and masses from the Planck mass}
+\label{sec:planck}
+
+\begin{table}
+\caption{Separate calculation with Planck scales, measured small terms and the reference thresholds. The gauge couplings are those in the \MSb\ scheme at the mass of the $Z$ boson. The errors of the calculated numbers are theoretical.}
+\label{tab:planck}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+ & Calculated & Measured \cite{pdg} \\
+\colrule
+$1/\alpha(M_Z)$ & 127.91(6) & 127.94(1) \\
+$\sin^2\theta_W(M_Z)$ & 0.2311(1) & 0.2312 \\
+$\alpha_s(M_Z)$ & 0.1189(6) & 0.1180(9) \\
+$M_t$ (GeV) & 173.0(4) & 172.60(27) \\
+$m_H$ (GeV) & 124.8(4) & 125.13(11) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The calculation can also be done without the measured gauge couplings. The coupling $n_2=128\pi^2/27$ of chapter \ch{forces}, the scale $M_3=\MP/\varsigma^7$ of chapter \ch{scales}, and the mass $\MR=\sqrt{e/3}\,\MP/\varsigma^{22}$ of chapter \ch{condensate} contain the Planck mass and no other measured number. Equation~(\ref{eq:Delta}) gives the gauge couplings at $M_3$. The Yukawa couplings begin with the values (\ref{eq:matchY}). The two-loop equations lead to $\MR$, where the sum rule (\ref{eq:sumrule}) and the matching conditions determine the couplings of the Standard Model, and the three-loop equations to the weak scale.
+
+Table~\ref{tab:planck} contains the results. The couplings of the electromagnetic, the weak and the strong interaction and the masses of the top quark and the Higgs boson agree with the measured numbers within 1.4 errors. The largest deviations are those of $\sin^2\theta_W$, $m_H$ and $M_t$, $-1.4$, $-1.0$ and $+0.9$ errors. The left-handed force depends neither on the six vectors nor on $\MR$. By itself it requires 46.81(2) for the inverse coupling at $M_3$, where the count of chapter \ch{forces} gives 46.79. The small couplings of the bottom quark, the tau and the neutrino enter the sum rule with their measured masses, and chapters \ch{leptons} and \ch{quarks} calculate them. The masses of the top quark and the Higgs boson are given in units of the measured expectation value.
+
+The errors are due to the masses of the heavy states, the beginnings of the pairs, and the second order at $M_3$, with the uncertainties of Sec.~\ref{sec:unification}, and to the others of Table~\ref{tab:errors}. The mass of the turned states, its end beside a missing vector, and the second order in $\alpha_3^{-1}$ have the largest effects here. The sum of the three squared deviations of the gauge couplings is 2.8.
+
+\section{The contribution of each condition}
+\label{sec:variants}
+
+\begin{table}
+\caption{Results if one of the conditions is changed. In each case the scales and the unified coupling are determined again from the measured gauge couplings. The first row is for the measured gauge couplings. The corrections (\ref{eq:matchY}) are the same in all rows. In the third row the quarks of two families share the sum $g_U^2/2$ of the squared couplings.}
+\label{tab:variants}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+ & $M_t$ (GeV) & $m_H$ (GeV) \\
+\colrule
+Reference, measured gauge inputs & 172.5 & 124.4 \\
+Leptons with $\yo$ above $\MR$ & 170.3 & 122.2 \\
+Two families with $g_U/2$ at $M$ & 172.5 & 119.3 \\
+$\lambda_H=\frac14g_U^2$ at $M$ & 172.5 & 140.3 \\
+$y_t=\yq$ at $\MR$ & 164.4 & 109.8 \\
+No factor $\frac43$ at $\MR$ & 143.9 & 73.7 \\
+Factor $\frac43$ from $M$ on & 185.6 & 156.5 \\
+$\yq=\yo=g_U$ at $M$ & 197.8 & 177.2 \\
+$y_\nu=0$ & 173.1 & 125.5 \\
+Small couplings not in the sum & 175.0 & 129.0 \\
+Three families in the sum & 171.9 & 123.3 \\
+\colrule
+Measured \cite{pdg} & 172.60(27) & 125.13(11) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:variants} shows how the masses depend on each of the conditions of Sec.~\ref{sec:conditions}. The two conditions in Eq.~(\ref{eq:boundary}) have different origins. The quartic coupling vanishes because the energy of a region of blocks does not depend on the number of replaced spins, and the strength $g/\sqrt2$ is that of the $W$. The parent theory of chapter \ch{forces} alone does not give both. If $h/\sqrt2$ is a submatrix of one complex scalar matrix, the coupling is $g/\sqrt2$ for each of two families, and the $D$ term of U(1)$_X$ gives $\lambda_H=\frac14g^2$. If $h$ belongs to one Hermitian scalar matrix, the potential vanishes as a sum of squared commutators, and the coupling is $g/2$ for each of two families.
+
+\textit{Leptons.} If the leptons had the coupling $\yo$ to $h$ above $\MR$, they would contribute to its self-energy and to the quartic coupling, and the masses would be lower by 2.2~GeV each.
+
+\textit{One family.} In the $\mathcal N=4$ theory a scalar field couples two families with equal strength. With $g_U/2$ for each of them, the sum of the squares and the mass of the top quark are the same as with $g_U/\sqrt2$ for one. The quark term in Eq.~(\ref{eq:lambda}) is half as large, and $m_H$ is lower by 5~GeV. The vacuum energy alone would prefer this case, because $-2\sqrt{k^2+m^2}$ is a convex function of $m^2$ and $\sum m^2$ is fixed by the gauge coupling. Chapter \ch{leptons} shows that for the transitions by singlets $\sum m$ is fixed instead. The same energy is concave in $m$ and prefers unequal masses.
+
+\textit{The quartic coupling.} With the $D$ term of U(1)$_X$ alone, $\lambda_H=\frac14g_U^2$, the Higgs boson would have a mass of 140~GeV. The fields $\Xi_i$ have this potential, and the light field, which replaces the unpaired spins of blocks, does not.
+
+\textit{The small couplings.} The couplings of the bottom quark, the tau, and the neutrino are contained in the sum (\ref{eq:sumrule}), because a fermion receives one spin at a vertex and its own one is lost among the condensed spins (Sec.~\ref{sec:onespin}). If they were not, the masses would be 175.0 and 129.0~GeV. The transitions by singlets also act on the two lighter families. If the sum contained all three families, $M_t$ would be lower by 0.6 and $m_H$ by 1.1~GeV.
+
+\textit{The factor $\frac43$.} It is effective only below $\MR$. If it applied to the quarks from $M$ on, the masses would be 186 and 157~GeV. Without it they would be 144 and 74~GeV. The coupling of the top quark at $\MR$ is 9\% larger than that of the quarks above $\MR$. The absence of gluons in the running of $\yo$, which lowers it, and the factor $\frac43$ nearly compensate each other.
+
+\subsection{The masses from the two quartic conditions}
+\label{sec:invert}
+
+The two values of the quartic coupling determine the masses without assigning a value to the common correction of the two Yukawa couplings at $M_3$. Take the scales of Sec.~\ref{sec:planck} and the measured gauge couplings. Denote by $T$ and $Q$ the couplings $y_t$ just below $\MR$ and $y_q$ just above it. Write $\lambda_+$ and $\lambda_-$ for the quartic couplings on the upper and lower sides, respectively, and put $K=1/(16\pi^2)$ and $A=K g_R^4(2+D^2)/16$ with $D$ of Sec.~\ref{sec:higgs}. The condensate calculation and Eq.~(\ref{eq:quartic}) give
+\[
+ \lambda_+=A-6KQ^4,\qquad
+ \lambda_-=\lambda_+-6K(T^2-Q^2)T^2 .
+\]
+Completing the square gives an immediate bound,
+\begin{equation}
+ \lambda_--A+\tfrac92 KT^4
+   =-6K(Q^2-T^2/2)^2\leq0 .
+ \label{eq:lowerbound}
+\end{equation}
+It uses no evolution above $\MR$. For $\alpha_s(M_Z)=0.1180$, $\MR=7.0463\times10^{10}$ GeV and $M_t=172.60$ GeV the limiting Higgs mass is 124.76 GeV. It increases by 1.80 GeV per GeV of the top mass near that point. With $\alpha_s=0.1171$ and 0.1189 the limits are 125.34 and 124.17 GeV.
+
+To determine the common part of the upper Yukawa corrections we hold their difference fixed. For each trial pair of masses we evolve the Standard Model to $\MR$. Given $Q$, the jump determines $\lambda_+$ and the sum fixes $y_1$ at the same scale. Including the finite top correction in the conventions of this chapter gives
+\[
+ y_1=\frac{3r_uT/1.0013+3r_dy_b+y_\tau+r_\nu y_{\nu3}}
+              {4(1-4K g_3^2/3)} .
+\]
+Here $r_f$ is the ratio of the element along the tau to the largest eigenvalue, and $y_{\nu3}$ is the largest Dirac neutrino coupling. Run up to $M_3$ with the equations of the Appendix. The three unknowns $M_t,m_H,Q$ must give the condensate value of $\lambda_+$, vanishing $\lambda_H(M_3)$, and
+\[
+ y_1(M_3)-y_q(M_3)
+  =\frac{g}{\sqrt2}\frac{g^2}{16\pi^2}
+       \left(\frac52-6\ln\frac{m_X}{M_3}\right),
+\]
+where $g^2=4\pi/n_2$ and $m_X$ is the loop mass of the six vectors.
+
+For $r_u=r_d=r_\nu=1$ the solution is $Q=0.471258$ and $(M_t,m_H)=(172.601,124.665)$ GeV. Using the projections of the matrices of chapters \ch{leptons} and \ch{quarks} gives
+\[
+ \begin{split}
+ (r_u,r_d,r_\nu)&=(0.999997,0.998092,0.631531),\\
+ Q&=0.471260,\\
+ (M_t,m_H)&=(172.82,125.05)\ {\rm GeV}.
+ \end{split}
+\]
+The important change is the neutrino contribution to the sum. The precision shown distinguishes the two calculations. It does not include errors in the matching conditions.
+
+This calculation can be read backward. The coefficient of $g^2/16\pi^2$ in $y_q(M_3)/(g/\sqrt2)$ is now 3.52, compared with 2.82 in the reference calculation. The required shifts $n_2-4\pi/g_i^2(M_3)$ for $i=B,L,3$ are $0.768,0.590,0.568$, compared with $0.738,0.616,0.631$. The shifts in the first and last columns change by different amounts. A common shift of the first and last gauge corrections cannot by itself turn one calculation into the other.
+
+\subsection{Fixing the common correction before running to the weak scale}
+\label{sec:joint}
+
+The two determinations of the quartic coupling can be used in a different order. Fix the high scales and the gauge matching as in Sec.~\ref{sec:planck}. Leave the common correction to the Yukawa couplings free. It can be determined before entering the Standard Model, because the condensate has already supplied the required equation.
+
+Write $M=M_3$, $R=\MR$, $x=m_X/M$, $\epsilon=g^2/(16\pi^2)$ and $g_0=g/\sqrt2$. For the replacement of a block in the vacuum, let
+\begin{align}
+ y_q(M)&=g_0(1+\epsilon c_q),\nonumber\\
+ y_1(M)&=g_0(1+\epsilon c_1),\qquad
+ c_1-c_q=\tfrac52-6\ln x . \label{eq:commonstart}
+\end{align}
+The difference follows by subtracting the two rows of the vertex calculation (\ref{eq:yukawathreshold}). The two light Casimirs differ by $-1$ and the indices of the six vectors by $+1$. The line integrals drop out whenever the missing pairs contribute equally to the two sources. Their dependence on energy need never be specified for this subtraction.
+
+Start at $M$ with $\lambda_H(M)=0$. Run to $R$ with a trial $c_q=c$. Call the results $Q(c)=y_q(R)$ and $\lambda_+(c)$. The coupling $y_1$ runs but does not occur inside closed loops in this evolution. Set
+\begin{equation}
+ \begin{split}
+ \mathcal D(c)&=\lambda_+(c)+6KQ(c)^4\\
+ &\quad-\frac{K g_R^4(R)}{16}\bigl[2+D(R)^2\bigr]=0 ,
+ \end{split}
+ \label{eq:joint}
+\end{equation}
+with $K=1/(16\pi^2)$ and $D$ as in Sec.~\ref{sec:higgs}. All couplings in this equation belong to the upper interval. No measured gauge coupling or measured mass of the top quark or Higgs boson enters it. The agreement of the two boundary values of the quartic determines $c$ and cannot also be counted as a test of $c$.
+
+With the reference gauge thresholds, $x=0.966$ and $c_1-c_q=2.70755$. The solution is
+\begin{align*}
+ c_q&=3.57639,&c_1&=6.28394,\\
+ Q&=0.471485,&\lambda_+&=-0.001707 .
+\end{align*}
+The positive derivative $\mathcal D'=2.07\times10^{-4}$ isolates this root locally. The reference line integral gives $c_q=2.82149$ and $\mathcal D=-0.000156$, within the error $0.0004$ in Sec.~\ref{sec:higgs}. The uncertainty in the quartic limits the sensitivity to the spectral shape. Changing the condensate value of the quartic by $0.0003$ moves the inferred $c_q$ by about $1.45$ and the two masses by about $0.20$ and $0.44$~GeV.
+
+\textit{From the top down.} The upper solution gives $y_1(R)$ as well. Solve the family sum of the preceding subsection for $T$ and use the jump to obtain $\lambda_-$. Table~\ref{tab:joint} gives the result in the low energy conventions of Sec.~\ref{sec:planck}, with the same small couplings, measured electroweak unit and conversion at 200~GeV. We keep the running fixed while changing the finite matching at $M$. In the first row the gauge matching uses one loop with $m_X/M=0.986$. Its conversion to the Lagrangian mass changes the threshold at the next order. The other rows include this conversion and the reference second order of Table~\ref{tab:second}. The first and last rows solve Eq.~(\ref{eq:joint}).
+
+\begin{table*}
+\caption{Top and Higgs masses in GeV. The projections are those of the charged lepton direction in the family matrices. The two middle rows hold the reference line integral fixed to isolate the effect of the projections.}
+\label{tab:joint}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Boundary at $M$ & $c_q$ & $M_t$ & $m_H$ & $\alpha_s(M_Z)$ & $\sin^2\theta_W(M_Z)$\\
+\colrule
+One loop, projections & 3.49154 & 173.50 & 125.46 & 0.11926 & 0.23112\\
+Reference, largest eigenvalues & 2.82149 & 173.02 & 124.77 & 0.11891 & 0.23107\\
+Reference, projections & 2.82149 & 173.24 & 125.16 & 0.11891 & 0.23107\\
+Two quartic conditions, projections & 3.57639 & 173.34 & 125.39 & 0.11891 & 0.23107\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Calculating the small couplings together with the masses}
+\label{sec:linked}
+
+The last row of Table~\ref{tab:joint} still uses the bottom and tau couplings at 200~GeV obtained from their measured masses. Chapters \ch{leptons} and \ch{quarks} calculate these masses, but need the gauge couplings and the top coupling of this chapter. We can solve the equations together.
+
+We keep the gauge thresholds of that row. Thus the solution of Eq.~(\ref{eq:joint}) is unchanged, $c_q=3.57639$, $Q=0.471485$ and $\mathcal D'=0.000207$. The relative factor in chapter \ch{quarks} is $1-\epsilon(c_1-c_q)=0.995395$ at this order. The common correction cancels in this factor.
+
+Let $t$ be the unit vector of the tau, $P_-=tt^\dagger$, and write $u_t=t^\dagger Y_u t$, $d_t=t^\dagger Y_d t$ and $\nu_t=t^\dagger Y_\nu t$. The positive Dirac matrix of chapter \ch{leptons} gives
+\[
+ \frac{\nu_t}{y_{\nu3}}=
+ \frac{10+\sqrt3+(\sqrt2-1)(10-\sqrt3)}{24}
+ =0.631531 .
+\]
+We use the Dirac mass unit of that chapter at $\MR$, neglecting further running between $M_N$ and $\MR$. Construct both quark matrices with the charged lepton couplings at $\MR$ and the complete coherent return of chapter \ch{quarks}. Determine the coefficient of $P_-$ in the upper quark matrix by
+\[
+ \frac{3u_t}{1.0013}+3d_t+y_\tau+\nu_t
+ =4\yo\left(1-\frac43Kg_3^2\right).
+\]
+In the closed loop the mass is set by the largest singular value $T$ of $Y_u$. The subtraction in Eq.~(\ref{eq:lowerbound}) is made once.
+
+Run the matrices and the gauge and quartic couplings down together. Use the $W$ mass of chapter \ch{condensate} to set the weak scale. Repeat the conversion to masses and the calculation of the charged lepton couplings until the values used at $\MR$ reproduce those at low energy. At the solution $u_t/T=0.99999725$ and $d_t/y_b=0.99811724$. The masses are
+\[
+ (M_t,m_H)=(173.28,125.34)~{\rm GeV}.
+\]
+The change from $(173.34,125.39)$~GeV includes the new small couplings, their evolution and the conversion to low energy units. The solution $(172.82,125.05)$~GeV of Sec.~\ref{sec:invert} uses a different gauge boundary fixed by the measured forces.
+
+With the same iteration, replacing the projections by separate largest eigenvalues gives $(173.07,124.95)$~GeV. Keeping the projections and changing only $c_q$ to its reference value 2.82149 gives $(173.18,125.11)$~GeV. Shifting the condensate value of the quartic by $\pm0.0003$ and solving again changes the masses by about $\pm0.20$ and $\pm0.44$~GeV.
+
+\subsection{A comparison in which the mixed gauge correction cancels}
+\label{sec:splitcomparison}
+
+The correction that is common to the two Yukawa couplings contains the current of a turned state beside a missing vector. None of the light forces measures this current at one loop. Let $P$ keep the entries of an eight by eight matrix for which the two indices have the same site type. A light gauge generator acts by commutation within the three blocks of sizes 4, 2 and 2. Hence $[P,{\rm ad}\,t]=0$ for every such generator. It connects a turned sector to itself, or the complementary sector to itself. For a generator $t=E_{ij}/\sqrt2$ joining two different blocks $a,b$, the squared norm of this commutator, summed over the matrix units, is $d_a+d_b$. Indeed, multiplication on the left changes the type test when the other index is in either block. Multiplication on the right gives the same count, each with squared coefficient $1/2$. The three multiplets give $3(4+2)=18$ or $3(2+2)=12$. These are coefficients for the missing direction. They never enter a light gauge polarization through such a transition at one loop. A vector internal to the second loop can join different blocks.
+
+Write $I_i=4\pi/g_i^2(M)=n_2-\Delta_i$. The mixed row in Table~\ref{tab:second} shifts $I_B$ and $I_3$ by the same amount in either calculation of that row. In fact a response invariant under rotations of the four full sites contributes to the quadratic action with the trace of the square of the generator, the same for the normalized $\BL$ and color generators. The six vectors distinguish them. Their indices are 4 and 1, and the light Casimirs are 0 and 3. Subtraction gives
+\begin{equation}
+ \begin{split}
+ I_3-I_B&=\Delta_B-\Delta_3\\
+ &=\frac{1-21\ln x}{4\pi}-0.0299\\
+ &=\frac{1+\tfrac72(c_1-c_q-\tfrac52)}{4\pi}-0.0299 .
+ \end{split}
+ \label{eq:splitcomparison}
+\end{equation}
+The $1/(4\pi)$ comes from the scheme conversion and the logarithm from the three units of excess vector index. The last subtraction is the difference of the remaining second-order terms, $0.0181-(-0.0118)$. Omit it at one loop. The common beginning of the pairs, the turned mass and the common part of the mixed gauge row have all canceled.
+
+For $x=0.966$ the right side is $0.107484$. Running up from the central measured forces with the projected family sum gives $0.200575$. The split changes to $0.267800$ and $0.134323$ for $\alpha_s(M_Z)=0.1171$ and $0.1189$. Instead keep the electroweak inputs and solve the split and the two quartic equations with the upper vertex difference. The result is
+\[
+ \alpha_s(M_Z)=0.119268,\quad
+ (M_t,m_H)=(173.51,125.47)~{\rm GeV}.
+\]
+The difference from $0.1180(9)$ is 1.4 experimental errors. At the central strong coupling, solving instead for $x$ in both the gauge and Yukawa differences gives $0.914$.
+
+\textit{A separate test of the mixed row.} Add $b(0.0343,-0.0021,-0.0021,0.0343)$ to the four inverse couplings at $M$ in the order $B,L,R,3$. This is the direction used for the error in Table~\ref{tab:second}, with $b=0$ the reference and $b=2$ the full trial before rounding. Solve Eq.~(\ref{eq:joint}) again at each $b$. With only $\alpha_s(M_Z)=0.1180$ fixing $b$, one finds
+\begin{align*}
+ b&=1.831,&c_q&=3.73044,\\
+ M_t&=172.85~{\rm GeV},&m_H&=125.10~{\rm GeV},\\
+ 1/\alpha(M_Z)&=127.946,&\sin^2\theta_W(M_Z)&=0.230974 .
+\end{align*}
+The measured angle is $0.23122$ in these conventions. Varying this row alone therefore cannot reproduce all three central gauge couplings.
+
+\textit{Gauge thresholds from the measured couplings.} At fixed scales and in the same subtraction scheme, write the kinetic terms with the coupling absorbed into the connection as $-\sum_i I_i F^a_{i\mu\nu}F_i^{a\mu\nu}/(16\pi)$. Below the splitting, a finite change of the $I_i$ with $I_L=I_R$ respects the light symmetries. To see which change can affect the difference, let $P_\ell$ select the lepton among the four full sites. Normalize a generator by $2\,\mathrm{tr}\,t^2=1$. Then
+\begin{align*}
+ t_B&=\frac{\mathrm{diag}(1,1,1,-3)}{\sqrt{24}},\\
+ 2\,\mathrm{tr}(P_\ell t_B^2)&=\tfrac34,\qquad
+ 2\,\mathrm{tr}(P_\ell t_3^2)=0
+\end{align*}
+for every color generator $t_3$. Thus a term proportional to $\mathrm{tr}(P_\ell F_{\mu\nu} F^{\mu\nu})$ is allowed by the light group and changes the split. It contains no transition source.
+
+One can also take all three gauge couplings as inputs and determine the finite parts required at $M$. Write $\delta I$ for the required inverse couplings less the reference ones. In the order $B,L,R,3$, choose the three independent directions
+\begin{align*}
+ \delta I&=b\,d+w(0,1,1,0)+h(\tfrac34,0,0,0),\\
+ d&=(0.0343,-0.0021,-0.0021,0.0343).
+\end{align*}
+The color component fixes $b$, the weak component then fixes $w$, and the split fixes $h$. Running up with both quartic conditions and the projected family sum gives
+\begin{align*}
+ \delta I&=(-0.03029,0.02634,0.02634,0.06280),\\
+ (b,w,h)&=(1.83093,0.03018,-0.12412).
+\end{align*}
+In particular the required change in $I_3-I_B$ is $-3h/4=0.09309$.
+
+Keep just these three gauge shifts at $M$ and repeat the calculation downwards. Equation~(\ref{eq:joint}) gives $c_q=3.52149$. Matching the bottom and tau couplings at the resulting masses, the numerical solution returns $(172.82,125.05)$~GeV and recovers all three gauge inputs. With unrounded shifts the largest relative discrepancy among the seven couplings at 200~GeV is below $10^{-7}$. This reproduces the determination from the measured forces in the preceding sections.
+
+\section{Worked examples}
+\label{sec:examples}
+
+\subsection{A quark and a lepton beside a block of the vacuum}
+
+Let a fermion have the internal state $\ket m$ of a full site, and let a block of the vacuum have the state $\ket\Omega$. The operator $P$ interchanges the two, $P\ket m\ket\Omega=\ket\Omega\ket m$.
+
+For a lepton $\ket m=\ket\Omega$. The interchange changes nothing, $P=1$, and Eq.~(\ref{eq:unitary}) gives ${\cal U}=1$ for every duration of the exchange. The states before and after it are the same, and the coupling is zero.
+
+For a quark $\ket m=\ket c$ is one of the three colors, and
+\begin{equation}
+ {\cal U}\,\ket c\ket\Omega=(1-a)\,\ket c\ket\Omega+a\,\ket\Omega\ket c . \label{eq:twoblocks}
+\end{equation}
+At half the time of a complete exchange $\Delta t=\frac\pi2$ and $a=\frac12(1-i)$. The two states then have the probabilities $|1-a|^2=|a|^2=\frac12$, and the real part of $a$ is $\frac12$ as well. The mean value of $1-P$ in the initial state is $1-\braket c\Omega\braket\Omega c=1$, so the coupling is $y$. At $1/R_3$, with $g^2=4\pi/46.79$, this is $g/\sqrt2=0.366$ for each color of both quarks of the heaviest family.
+
+Below $\MR$ the exchange takes place on the site itself and exchanges two of its pairs. The state $\ket c$ then has the mean value $-\frac13$ of $P$ in place of zero, and the coupling increases from $y_1$ to $\frac43y_1$. For the lepton nothing changes.
+
+\subsection{The calculation at one loop}
+\label{sec:oneloop}
+
+The one-loop result without threshold corrections shows the size of the various contributions. The first row of Table~\ref{tab:gauge} gives $g_U/\sqrt2=0.365$ at $M=9.3\times10^{16}$~GeV. Equations~(\ref{eq:yukawa}) lead to $\yo=0.394$ and $\yq=0.485$ at $\MR=2.5\times10^{10}$~GeV, and Eq.~(\ref{eq:sumrule}) with the small couplings to $y_t=0.513$, nearly the value (\ref{eq:yt}). The quartic coupling (\ref{eq:lambda}) is zero at $\MR$ within $2\times10^{-4}$. The masses are 166.8 and 118.5~GeV. The higher loops increase them by 5.5 and 5.6~GeV, and the threshold corrections by 0.3~GeV each.
+
+\subsection{The masses of the third family}
+
+The sum rule can be expressed by running masses. Since $\yo$ is nearly $g_L/\sqrt2$ at $\MR$,
+\begin{equation}
+ 3m_t+3m_b+m_\tau+m_{\nu{\rm D}}=3.97\,m_W \label{eq:fourw}
+\end{equation}
+at this scale, where $m_{\nu{\rm D}}$ is the Dirac mass of the neutrino. The masses of the third family, with three colors for each quark, add up to nearly four $W$ masses. With the measured masses the left-hand side is $3.98\pm0.02$ in units of $m_W$.
+
+\subsection{Lifetime of the vacuum}
+
+Between $1.8\times10^{10}$~GeV and $M$ the quartic coupling is negative, and the vacuum of the weak scale is not the state of lowest energy of this potential. It decays by bubbles with the action $8\pi^2/3|\lambda_H|$, which is $7.2\times10^3$ at the minimum of $\lambda_H$. A lifetime equal to the age of the Universe corresponds to an action of about 500 \cite{buttazzo}, so that the decay has no observable probability. This is the decay by bubbles at present. During inflation the field cannot fluctuate far enough, because it has too few unpaired spins to replace (chapter \ch{inflation}). The energy $\frac14\lambda_Hh_0^4$ is also that of $B$ spins that are in all blocks of the vacuum with the same amplitude (chapter \ch{condensate}). With the finite parts of the loops it has its maximum at $h_0=0.7$ to $1.5\times10^{11}$~GeV, close to $\MR$, vanishes at $1.9\times10^{11}$~GeV, and falls from there until $h_0$ is close to $M$. In a plasma with the temperature $2.3\times10^{10}$~GeV, at which the condensate forms, the maximum is at $1.9\times10^{11}$~GeV.
+
+\textit{The energy near $M$.} At one loop $\lambda_H$ is zero at $M$, and the energy has its lowest value at $h_0=0.9M$, $(1.9\times10^{15}~{\rm GeV})^4$ below that of our vacuum. If the field could rest there, this would be a lower vacuum. Whether it can does not matter for the vacuum of today, because a region with this energy collapses (chapter \ch{darkenergy}). The depth is $2\times10^{-5}M^4$. It is smaller than the change of this energy with the error of $\lambda_H$, and much smaller than the mass term $10^{-3}h_0^2M^2$ of the loops. This term is not free: the expectation value is a count of spins, the state is stationary, and all mass terms together are $-\lambda_Hv^2$ (chapter \ch{condensate}).
+
+\section{Comparison with other work}
+\label{sec:compare}
+
+\textit{The intermediate scale.} For the measured masses the quartic coupling of the Standard Model vanishes between $10^9$ and $10^{12}$~GeV \cite{degrassi,buttazzo}, and the gauge couplings meet at one point if the electroweak group is extended to SU(2)$_L\,\times\,$SU(2)$_R\,\times\,$U(1)$_{\BL}$ near $10^{10}$~GeV \cite{deshpande,hall18}. Here this scale is the mass of the right-handed $W$ from the condensate of chapter \ch{condensate}. If the Standard Model were valid up to $M$, the conditions (\ref{eq:boundary}) would give masses of 163 and 109~GeV. The gauge bosons of SU(2)$_R$ and the factor $\frac43$ account for the difference.
+
+\textit{Vanishing quartic coupling.} Froggatt and Nielsen calculated both masses from the assumption that the quartic coupling and its beta function vanish at the Planck scale, and obtained $173\pm5$ and $135\pm9$~GeV \cite{froggatt}. In models with Higgs parity \cite{hall18,hall19,carrasco} the quartic coupling vanishes at the scale $v_R$ of SU(2)$_R$ breaking because of a symmetry that exchanges the Higgs doublet with a doublet of SU(2)$_R$. The four parameters $g_U$, $M$, $v_R$ and $y_t$ of these models determine the three gauge couplings and the two masses, which gives one relation among the five measured quantities. Here the quartic coupling vanishes at $1/R_3$, because the energy of the blocks does not depend on the number of replaced spins and the loops cancel there in first order, and it is small at $\MR$ because of the cancellation in Eq.~(\ref{eq:lambda}). None of the four parameters is free, so that all five quantities are determined.
+
+\textit{Yukawa and gauge couplings.} In gauge-Higgs unification the Higgs field is a component of a gauge field in higher dimensions. The quartic coupling then vanishes at the compactification scale \cite{haba,gogoladze}, and in the simplest models a fermion has the mass of the $W$ there \cite{gogoladze}, which is the condition $y=g/\sqrt2$. With the measured $M_t$ as an input Gogoladze, Okada and Shafi obtained $m_H=125\pm4$~GeV for a compactification scale near the unification scale \cite{gogoladze}. In a supersymmetric Pati-Salam model the gauge and Yukawa couplings are equal if the gauge fields, the Higgs fields, and the third family belong to one multiplet of SU(8) in six dimensions \cite{gmnt}. Here the two couplings are related because a quark and a $W$ get their masses from the same process. What is different is the coupling to the condensate below $\MR$, with the factor $1+(\BL)$ for quarks and leptons.
+
+\textit{Tests.} The largest error from a measured quantity is that of the strong coupling. The most precise determination, $\alpha_s(M_Z)=0.11873(56)$ from lattice QCD \cite{alpha}, gives $M_t=172.8$ and $m_H=124.5$~GeV. The measured value of $M_t$ comes from the direct reconstruction of the decay products, and its relation to the pole mass is under study. A calibration for one event generator found a difference of about 0.6~GeV \cite{butenschoen}. A scan of the threshold for top-quark pairs at an electron-positron collider would determine the mass with an error below 0.1~GeV \cite{seidel}.
+
+\section{Summary}
+\label{sec:summary}
+
+The replacement of a spin factorizes the family amplitude into an incoming and an outgoing vector. Their product has rank one. Within this family the direct and exchange terms cancel for a lepton, whose internal state coincides with the vacuum. For a quark the mean exchange is $-1/3$. The condensate selects the upper member of the right-handed doublet, which therefore receives $4/3$ of the direct strength, less the shares of the other members of the family. The strength itself evolves as the response to one insertion.
+
+The upper interval has two boundary values of the quartic coupling. With a common correction to the two sources, they determine the Yukawa couplings before the low energy evolution. The difference of the color and $\BL$ inverse couplings tests a part of the threshold that is independent of the common mixed term.
+
+Table~\ref{tab:planck} gives the three gauge couplings and the masses of the top quark and the Higgs boson from the Planck mass, with the reference thresholds and the largest eigenvalues in the family sum. In that calculation the condensate value of the quartic is a test. The difference is $0.000156$ for an estimated uncertainty of $0.0004$. With measured gauge inputs, the combination $m_H-1.80\,M_t$ of Eq.~(\ref{eq:combination}) tests the evolution independently of the sum rule. It differs from measurement by $0.5(8)$~GeV. The measured masses give the factor $\frac43$ to 0.6\%.
+
+\begin{table*}
+\caption{Masses and couplings from the two matching scales. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.255\textwidth}>{\raggedright\arraybackslash}p{.685\textwidth}}
+Result & Rests on \\
+\colrule
+Couplings above $\MR$, Proposition~\ref{prop:above} & conserved numbers of spins; exchange of whole pairs (\ch{forces}) \\
+Color factor, Proposition~\ref{prop:color} & exchanges on a full site (\ch{forces}) \\
+Couplings at $\MR$, Theorem~\ref{th:yukawa} & a completed exchange with a condensed spin (\ch{condensate}) \\
+Conditions at $M_3$, Eq.~(\ref{eq:boundary}) & energy of the blocks (\ch{condensate}) \\
+Thresholds, Eqs.~(\ref{eq:sixteen}) to (\ref{eq:unlike}) & spectrum of an entry and masses of the heavy states (\ch{forces}) \\
+Masses of the top quark and the Higgs boson, Eqs.~(\ref{eq:mt}), (\ref{eq:mh}) & these conditions and the renormalization group \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The Higgs mass term illustrates why the choice of variables matters. In a field calculation with cutoff $M_3$ the one-loop terms quadratic in the cutoff sum to $(\frac92g^2-12\yq^2)M_3^2/16\pi^2=-0.0026\,M_3^2$, much larger in magnitude than $\MR^2$. The energy of the blocks contains no such term at $M_3$. At lower energies the loops preserve both the number and the energy of the last spins (chapter \ch{condensate}).
+
+Chapter \ch{quarks} uses the evolution of the Yukawa couplings between the weak scale, $\MR$ and $1/R_3$, and chapter \ch{inflation} the gauge couplings above $\MR$. With the top quark the heaviest family is settled. The other two families receive their masses in a different way, which is seen best in the leptons, where no gluons disturb it. This is the subject of chapter \ch{leptons}.
+
+\appendix
+
+\section{Renormalization-group equations}
+\label{app:rge}
+
+Below $\MR$ we use the equations of Ref.~\cite{buttazzo}. They contain three loops for $g_1$, $g_2$, $g_3$, $y_t$ and $\lambda_H$, the four-loop QCD term for $g_3$, and two loops for the contributions of $y_b$ and $y_\tau$. Above $\MR$ the two-loop equations follow from the general formulas for gauge theories with scalars and fermions \cite{machacek,luo}. We evaluated these formulas numerically with explicit matrices for the generators and the Yukawa couplings and determined the rational coefficients from the results. The same procedure reproduces all published two-loop coefficients of the Standard Model. With $g_L=g_R\equiv g$, which holds at all scales above $\MR$, the two-loop contributions are
+\begin{align}
+ \frac{(16\pi^2)^2}{g_B^3}\,\beta_{g_B}&=\tfrac72g_B^2+9g^2+4g_3^2-\yq^2 , \nonumber\\
+ \frac{(16\pi^2)^2}{g^3}\,\beta_{g}&=\tfrac32g_B^2+\tfrac{22}3g^2+12g_3^2-3\yq^2 , \nonumber\\
+ \frac{(16\pi^2)^2}{g_3^3}\,\beta_{g_3}&=\tfrac12g_B^2+9g^2-26g_3^2-4\yq^2 , \label{eq:twoloopgauge}
+\end{align}
+where $\beta_x=dx/d\ln\mu$,
+\begin{align}
+ \frac{(16\pi^2)^2}{\yq}\,\beta_{\yq}={}&{-15}\yq^4-12\lambda_H\yq^2+6\lambda_H^2\nonumber\\
+ &{+}\yq^2\bigl(40g_3^2+\tfrac{81}2g^2+\tfrac54g_B^2\bigr) \nonumber\\
+ &{-108}g_3^4+18g_3^2g^2-\tfrac13g_3^2g_B^2-\tfrac{265}{16}g^4 \nonumber\\
+ &{+\tfrac9{16}}g^2g_B^2+\tfrac{53}{64}g_B^4 , \label{eq:twoloopyq}\\
+ \frac{(16\pi^2)^2}{\yo}\,\beta_{\yo}={}&{-12}\yq^4+6\lambda_H^2+\yq^2\bigl(40g_3^2+\tfrac{45}2g^2+\tfrac54g_B^2\bigr) \nonumber\\
+ &{-\tfrac{265}{16}}g^4+\tfrac{81}{16}g^2g_B^2+\tfrac{453}{64}g_B^4 , \label{eq:twoloopy1}
+\end{align}
+and
+\begin{align}
+ (16\pi^2)^2\beta_{\lambda_H}={}&{-312}\lambda_H^3+\lambda_H^2\bigl(216g^2-288\yq^2\bigr) \nonumber\\
+ &{+\lambda_H}\bigl(-48\yq^4+160g_3^2\yq^2+90g^2\yq^2\nonumber\\
+ &\qquad{+}5g_B^2\yq^2+11g^4\bigr) \nonumber\\
+ &{+48}\yq^6-64g_3^2\yq^4-2g_B^2\yq^4\nonumber\\
+ &{+}36g^4\yq^2+2g^6 . \label{eq:twolooplambda}
+\end{align}
+Equation~(\ref{eq:twoloopy1}) is linear in $\yo$ before division by that coefficient. To see the origin of its quark terms, put $s_a=(1,i\sigma_1,i\sigma_2,i\sigma_3)$ for the four real components of $h$. The quark block at a vertex is $\yq s_a/\sqrt2$. For fixed $a$ the spinor trace with its adjoint, including the transposed block and the three colors, gives $6\yq^2$. In the fourth-order traces of Ref.~\cite{luo} the sum over the second scalar index gives $12\yq^4$ and $-6\yq^4$, respectively. In the latter sum the three unequal components have the opposite sign to the equal one, since $\sum_b s_b s_a^\dagger s_b=-2s_a$. The combination $-\tfrac32(12\yq^4)-(-6\yq^4)$ gives the first term of Eq.~(\ref{eq:twoloopy1}). The gauge-weighted quark trace gives
+\[
+ 30\yq^2\left(\tfrac43g_3^2+\tfrac34g^2+\tfrac1{24}g_B^2\right).
+\]
+Thus a gluon affects the color-singlet insertion at two loops through the quark contribution to the scalar propagator.
+
+\section{Threshold corrections}
+\label{app:thresholds}
+
+\textit{Gauge couplings.} In the \MSb\ scheme a heavy vector boson of mass $m$ contributes $-S\,[1-21\ln(m/\mu)]/12\pi$ to $\alpha^{-1}$ of an unbroken group below its mass, where $S=\tr T^2$ is the trace of a squared generator $T$ of this group over the real components of the boson \cite{weinberg,hall81}. The right-handed $W$ has $S=\frac65$ for U(1)$_Y$ with the normalization $\sqrt{3/5}\,Y$. At $\mu=m$ this gives Eq.~(\ref{eq:matchR}). For the states between the sites the sum runs over the four modes of each entry. A state with the helicity $\eta$ and the charge $q$ contributes $(-1)^{2\eta}\,2(\frac1{12}-\eta^2)q^2\,\ell/2\pi$ to $\Delta_i$. The logarithm $\ell$ is $\ln(m/M_3)$ for a state with the mass $m$, and $\ln(\Omega R_3)-\kappa$ for states whose pairs begin at $\Omega$, with $\kappa=\frac43$ for scalars and $\frac56$ for fermions. With dimensional reduction a complete set gives nothing, which means $\kappa=\frac{32}{33}$ for the vectors. A massive vector with its third state has the weight $-\frac72$ in place of $-\frac{11}3$. The light vectors contribute $-C_i/12\pi$ by the change to the \MSb\ scheme. The sum over the missing states is Eq.~(\ref{eq:Delta}).
+
+\textit{The second loop at $M_3$.} In second order three quanta are present together, between three states $i$, $j$ and $k$ of the sites. If each two of these are connected by all 16 states, the contributions add up to zero. For the square of each charge the fermions with a vector give $\frac{64}3$, the scalars with a vector 14, the vectors alone $-\frac{34}3$, and the Yukawa couplings $-24$ \cite{machacek}. What is left comes from the missing states. Table~\ref{tab:second} contains it.
+
+\begin{table}
+\caption{Second loop of the gauge couplings at $M_3$, in $\alpha_i^{-1}$. The quarks and leptons are alone below the total energy $1/R_3$ and cancelled above it, and the fourth fermion is missing below it and present above. The third line contains the vectors and the fourth fermion between $M_3$ and the mass $\frac43M_3$ of the turned states, and the fourth line the coupling at this mass. The sixth line is the difference between the energy of a turned state at rest and its mass in the Lagrangian, and the seventh a turned state beside two massless ones.}
+\label{tab:second}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & $\BL$ & $L$, $R$ & Color \\
+\colrule
+Quarks, leptons, below $1/R_3$ & $0.001$ & $-0.021$ & $-0.032$ \\
+Fourth fermion, above $1/R_3$ & $0.028$ & $0.007$ & $0.028$ \\
+And vectors, up to $\frac43M_3$ & $-0.008$ & $-0.002$ & $-0.008$ \\
+Coupling at $\frac43M_3$ & $-0.007$ & $-0.002$ & $-0.007$ \\
+Change of the scheme & $-0.002$ & $0.001$ & $0.001$ \\
+Mass of the turned states & $0.047$ & $0.012$ & $0.047$ \\
+Turned beside two massless & 0 & 0 & 0 \\
+Six vectors beside light ones & $0.005$ & 0.000 & $0.005$ \\
+\colrule
+Sum & $0.065$ & $-0.005$ & $0.035$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The constants of the light quarks and leptons are known for a background field \cite{jegerlehner} and for the force between two charges at rest \cite{schroder}. With the second definition the numbers differ by 8\%. An end in the total energy of the state, with all vectors in it, is the only one that does not depend on the emission of vectors parallel to a quark. Between the mass of the turned states and $M_3$ the vectors and the fourth fermion form a theory with $\mathcal N=1$ supersymmetry, and at this mass its coupling is that of the $\mathcal N=4$ theory. This holds for the coupling with the exact running, $\beta\propto3C/(1-2C\alpha/4\pi)$. With dimensional reduction $\alpha^{-1}$ is lower by $3C^2\alpha/(4\pi)^2$. A set of pairs that exists only below $1/R_3$ enters with the opposite sign of one that begins there, as in the first order, Eq.~(\ref{eq:Delta}).
+
+\textit{The mixed response.} The reference prescription in Sec.~\ref{sec:thresholds} gives zero in the row for a turned state beside two massless states. If one keeps the full contribution from the turned propagator with the parent vertices, the loops would give 0.069, $-0.004$ and 0.069, with the propagator $g_{\mu\nu}/k^2$ of the missing vector. This contains the coupling of three scalars that belongs to a mass in the superpotential, with $-0.010$, $-0.014$ and $-0.010$. One half of the sum is the error, as a test of the sensitivity to these moments.
+
+The mass (\ref{eq:turned}) is the energy of a turned state at rest. In the Lagrangian the squared mass is smaller by the part
+\begin{equation}
+ \frac{4\pi}{\sqrt3}\,C^0\,\frac\alpha{4\pi} . \label{eq:shell}
+\end{equation}
+A turned fermion obtains this number on its shell from the light vectors, the fourth fermion, and the turned states, with dimensional reduction. A turned scalar obtains the same number, but only with the coupling of three scalars, and so do the wave functions of the whole multiplet. The mass is smaller by 1.2\% for the partners of the weak vectors and by 2.5\% for those of SU(4).
+
+\textit{Yukawa couplings at $M_3$.} We work out the reference matching of Sec.~\ref{sec:thresholds}. In the parent theory with all 1024 states the coupling to an elementary scalar belongs to the superpotential. With the propagator $g_{\mu\nu}/k^2$ of the vectors all corrections of first order are therefore normalizations of three fields, the two chiralities of the quark and the light field, and for each of them the 1024 states add up to zero \cite{grisaru}. In another gauge the propagator has a part with $k_\mu k_\nu$, which drops out of the coupling because the charges of the three fields add up to zero. Table~\ref{tab:weights} contains the sums over the pairs.
+
+\textit{A common lower energy.} For complete multiplets the cancellation can be checked at each energy. The operators that change the 16 states of an entry into each other commute with the total momentum of a pair, and therefore with its energy $\Omega$ in the frame in which the pair is at rest. The pairs with one value of $\Omega$ form complete multiplets. Every loop is an integral over $\Omega$, and the cancellation takes place at each $\Omega$ separately. A beginning at a common energy removes complete multiplets and leaves the symmetry as it is, so that the superpotential still has no loops of its own. It would not be so if the 16 states began at different energies.
+
+\begin{table}
+\caption{Weights of all pairs of states in the correction of a Yukawa coupling at $M_3$, in units of $g^2/16\pi^2$ for each $\ln\mu^2$. A pair acts on one of the two chiralities of the quark or on the light field. The allowed pairs contain the light vectors, the six vectors, and the quarks and leptons.}
+\label{tab:weights}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Pairs & Quark & Light field & Sum \\
+\colrule
+Allowed & $\frac{39}8$ & $\frac32$ & $\frac{51}8$ \\
+Missing & $-\frac{39}8$ & $-\frac32$ & $-\frac{51}8$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Beside $-\ln\mu^2$ a pair of massless states above the total energy $\Omega$ has the constant $P(\Omega)=2-2\ln\Omega R_3$, the same for every kind of pair. The six vectors give $(\frac72-6\ln m_XR_3)\,C_X$, and the change of the light vectors to the \MSb\ scheme gives $C_f$ on the quark and $-\frac34$ on the light field \cite{martinvaughn}. Here $C_f=\frac{11}8$ and $C_X=\frac12$ for a quark, and $C_f=\frac38$ and $C_X=\frac32$ for a color singlet. This is the only difference between the two. It is $\frac52$ for $m_X=M_3$ and 2.7 for $0.966\,M_3$. The correction is
+\begin{equation}
+ C_f-\tfrac34+\bigl(\tfrac72-6\ln m_XR_3\bigr)C_X-\tfrac{39}8P(\Omega_q)-\tfrac32P(\Omega_h) , \label{eq:yukawathreshold}
+\end{equation}
+where the missing pairs begin at $\Omega_q$ on the quark and at $\Omega_h$ on the light field.
+
+\textit{Where the pairs begin.} Section~\ref{sec:thresholds} obtains the least energies on the closed section from the number of sets of pairs that a frame contains. The count has three steps. (i) The free pairs of a frame that share one rotation are one particle. For a given difference $N_A-N_B$ it has one sequence of states, each of which occurs once (chapter \ch{spacetime}). (ii) A set with the numbers of the line has the states of the line and no others. A state that is missing among these belongs to a second set. (iii) Two sets have no spin in common, so that the energies add, and the least set is a closed one with $1/R_3$. A loop thus begins $1/R_3$ above its line. The numbers of all spins are conserved together with the internal states (chapter \ch{families}). Of the 856 excluded states 512 have an odd wrong number, which nothing can make right, and in the others two or four misplaced spins are always as many $A$ as $B$ spins, which cannot close with each other. All of them therefore have to be within one frame. The divisions of the spins that have the pair within one frame are a share of all divisions. Added up they are nevertheless the whole state, up to $6\times10^{-12}$, because no division is recorded.
+
+The pair needs a second set like all others.
+
+For the pairs of the $\Xi_i$, which change no number, the loops of the forces show the beginning by themselves. The measured gauge couplings require that these pairs begin at $0.9(3)/R_3$ there.
+
+\textit{The $\Xi_i$ beside a quark.} Outside of a frame a $\Xi_i$ has the mass $2/R_3$. Within a frame the exchange of the free spins is equal for each two of them. It is then a function of the total spins and commutes with every exchange of two spins of the frame. A pair that a quark makes there can open singlets, but it leaves the total spins of the frame those of the quark, and it costs nothing beside the energy of its waves. The same holds in the loops of the forces, where the total spins are zero. With the mass $2/R_3$ in these loops $\sin^2\theta_W$ would be 0.2299, and the sum of the squared deviations of the couplings would be 30 times as large in first order. The orthogonal internal state of a site has the energy $2/R_3$ although its total spin is that of $\ket v$ (chapter \ch{forces}). There the vacuum has selected $\ket v$, so that the three spins do not interact alike. At $M_3$ no state is selected.
+
+\textit{The count.} With the beginnings $\Omega_q=5/2R_3$ and $\Omega_h=4/R_3$ the line of the quark contributes 2.4 to Eq.~(\ref{eq:yukawathreshold}) and the light field 0.4, together 2.8. For a color singlet the first number is 5.1. A second way to this number is the quartic coupling (Sec.~\ref{sec:higgs}). It requires $3.9\pm1.8$.
+
+\textit{Varying the support and the weight together.} Of the missing pairs those with a turned state between sites of the same type have the weights $-6$ on the quark and $-2$ on the light field. With the massive phase space factor of a particle of mass $V=\frac43M_3$ retained up to the total energy $\Lambda$ and unit weight above, they have the constant $P(\Omega)-V^2(\Omega^{-2}-\Lambda^{-2})$. For two fermions on the light field this holds only together with the coupling of three scalars. In this trial also remove the second-set requirement for the turned term and place its beginning at the energy of a pair in its center of mass, $\frac12k+(\frac14k^2+V^2)^{1/2}$. This is $2.28/R_3$ for $k=3/2R_3$ on the quark and $3.51/R_3$ for $k=3/R_3$ on the light field. The number for the quark is then 3.5 without an end and 2.4 for $\Lambda=3.6/R_3$.
+
+\textit{Quartic coupling at $M_3$.} Let $h$ increase the squared masses of the states of an entry by $x$. With dimensional reduction the term with $x^2$ in the zero-point energy is $x^2\ln(m^2/M_3^2)/64\pi^2$ for a state with the mass $m$, and $x^2[\ln(x/M_3^2)-\frac32]/64\pi^2$ for a massless one, with the opposite sign for fermions. A massless state whose pairs end at $1/R_3$ gives $x^2[\ln(x/M_3^2)+\frac12]/64\pi^2$. For each of the three vector bosons with the mass $gh_0/\sqrt2$ the sum contains two vector states, six turned scalars, six states of the turned fermions, the two states of the fourth fermion above $1/R_3$, and the third state of the vector, which belongs to $h$ and ends at $1/R_3$. The turned states cancel for every mass $m$, and the others add up to $3x^2[\ln(x/M_3^2)+\frac12]/64\pi^2$. In the \MSb\ scheme the light vector alone has $-\frac56$ in place of $\frac12$, so that $4x^2/64\pi^2$ is left, which is $3g^4/16\pi^2$ in $\lambda_H$ for the three vectors. The quark loops, which end at $1/R_3$ as well, contribute $-12\yq^4=-3g^4$ in units of $1/16\pi^2$. The sum is zero.
+
+\textit{Transition at $\MR$.} By Eq.~(\ref{eq:unitary}) the exchange of a quark's spin with a condensed one acts as ${\cal U}=1-a\,(1-P)$ with $P^2=1$, and unitarity requires
+\begin{equation}
+ |a|^2=\re a . \label{eq:unitarity}
+\end{equation}
+The probability $|a|^2=F(k^2)$ is therefore also the real part of the amplitude. The squared couplings of the upper and the lower quark are
+\begin{equation}
+ Y_t(k)=\yq^2+(y_t^2-\yq^2)F(k^2),\quad Y_b(k)=\yq^2[1-F(k^2)] , \label{eq:Yk}
+\end{equation}
+where $y_b^2$ is neglected. A quark that keeps its own spin leaves it in the vacuum when it changes its chirality. For a lower quark this is a quantum of the right-handed $W$, and the weight $[1-F(k^2)]/k^2=1/(k^2+\MR^2)$ is the propagator of a state with this mass. The coupling $\yq$ therefore does not contribute to the mass of a quark at rest, also not through gluon loops with large momenta (chapter \ch{quarks}).
+
+\textit{A coupling that decreases with the momentum.} The operator $P$ interchanges the quark and a condensed spin with everything that distinguishes them, hence also with their momenta. The vacuum is invariant under translations and Lorentz transformations, so that the condensate has the four-momentum zero. The state that carries the exchange then has the whole four-momentum $k$ of the quark. Its mass is $\MR$, and at $k=0$ the exchange is completed, so that its amplitude is $\MR^2/(k^2+\MR^2)=F(k^2)$ for every $k$. With the amplitude $1-F$ the spin is that of a block. A lepton has $P=1$ in both cases and does not couple at any momentum. For a quark the mean value of $P$ is $-\frac13$ in the first case and zero in the second, and without the running its coupling is $y\,(1+\frac13F)$. All states together have the strength $2y^2(1+\frac13F)$, because $(1-P)^2=2(1-P)$. The difference $y^2(1-\frac19F^2)$ belongs to states in which a site of the vacuum has changed its internal state. They have the energy $2/R_3$ and are absent below $M_3$. The two ways to the quartic coupling at $\MR$ (Sec.~\ref{sec:higgs}) confirm this. They agree if the strength in the loops of the light field above $\MR$ is $1.006(7)\,\yq^2$.
+
+\textit{The condition on the spectral function.} If the exchange acted only on the line between two vertices, the light state could not couple more strongly than the quark does at high momentum, because the strengths of all states on the line add up to this value. The factor $\frac43$ shows that the exchange includes the vertex. It is then a part of the propagator that changes the chirality. Positive norms do not fix the sign of its spectral function $\rho_s$. They require $|\rho_s(\mu^2)|\le\mu\,\rho_v(\mu^2)$, where $\rho_v$ belongs to the part that keeps the chirality. For example, in a renormalizable theory a loop with two heavy bosons lets a coupling decrease from $\frac43$ to 1, with this condition fulfilled at all energies. The mass that a quark gets from the condensate of the strong interaction decreases with the momentum as well.
+
+\textit{Why a loop contains the squares.} Between two vertices the quark has either its own spin or a condensed one. The first case has the weight $k^2/(k^2+\MR^2)=1-F$, because a quark that keeps its spin propagates with the mass $\MR$. If both cases had the same coupling, the exchange would change nothing, so that all weights add up to 1. A product of the two couplings does not occur. The quark's own spin has a color, and that of a lower quark has $T_{3R}=-\frac12$ as well, while the condensed spins are leptons with $T_{3R}=\frac12$. The vacuum is thus left in orthogonal states, which $h$ does not connect (chapter \ch{quarks}). The weight of the condensed spin is therefore $F$, which gives Eq.~(\ref{eq:Yk}). With $F^2$ in its place up to one quarter of the quarks would be lost, and with the squares of the two amplitudes one half. Equation~(\ref{eq:unitarity}) says the same.
+
+\textit{Gluon loop at $\MR$.} In the Landau gauge the quark field is not renormalized by gluons at one loop. For Euclidean momentum $p$ far above the quark mass, the mass function of a quark with the \MSb\ mass $m(\mu)$ is
+\begin{equation}
+ m(\mu)\Bigl\{1+\frac{g_3^2}{12\pi^2}\Bigl[3\ln\frac{\mu^2}{p^2}+4\Bigr]\Bigr\} . \label{eq:massfunction}
+\end{equation}
+A quark with $p^2\ll\MR^2$ has exchanged its spin with the condensate. The gluon does not act on this spin, so that the mass insertion at the loop momentum $k$ has the amplitude $a(k)$ of Eq.~(\ref{eq:unitarity}), with $a=1$ at $k=0$. To first order its imaginary part changes only the phase of the mass function. With $\re a=F(k^2)$ the integral over $k$ is finite, and the bracket becomes
+\begin{equation}
+ 3\int_0^\infty\!dk^2\,\frac{F(k^2)}{\max(k^2,p^2)}=3\ln\frac{\MR^2}{p^2}+3 . \label{eq:cutoff}
+\end{equation}
+If the momentum dependence is that of a function of $-D^2$ with the covariant derivative $D_\mu$, the insertion also emits gluons. At zero external momenta these amplitudes are proportional to the gluon momentum and vanish in the Landau gauge, so that Eq.~(\ref{eq:cutoff}) does not depend on the gauge. The constant is 3, and it is 4 in the \MSb\ scheme. The matching at $\mu=\MR$ therefore gives
+\begin{equation}
+ 3y_t+3y_b+y_\tau+y_\nu=4\yo\Bigl(1-\frac{g_3^2}{12\pi^2}\Bigr) \label{eq:gluon}
+\end{equation}
+for the \MSb\ couplings.
+
+\begin{table}
+\caption{One-loop corrections of $y_t$ at $\mu=\MR$ in percent.}
+\label{tab:loops}
+\begin{ruledtabular}
+\begin{tabular}{lc}
+ & Change of $y_t$ \\
+\colrule
+Gluon, Eq.~(\ref{eq:gluon}) & $-0.33$ \\
+\colrule
+Gauge field of the hypercharge & $-0.01$ \\
+$Z_R$ on the quark & $-0.01$ \\
+$W_R$ on the right-handed quark & $+0.08$ \\
+$W_R$ and $Z_R$ on the light field & $+0.15$ \\
+Strength $\yo$, measured on the neutrino & $-0.11$ \\
+Quark loops of the light field & $-0.09$ \\
+Light field on the quark & $-0.02$ \\
+Light field between the chiralities & $+0.14$ \\
+\colrule
+All but the gluon & $+0.13$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{The other loops at $\MR$} (Table~\ref{tab:loops}). In the Landau gauge, with the light field at rest, no gauge boson connects this field with a quark, and a massless one has no loop on a leg. We use $M_{Z_R}=\MR$ (chapter \ch{condensate}), $\mu=\MR$, and units of the squared charge over $16\pi^2$. Between the two chiralities a gauge boson with the mass $\MR$ then has the constant 3 for an exchange that fades with $F(k^2)$ and 1 for a coupling at a point. On the legs it has $\frac32$, half of it for each chirality, and on the light field $\frac52$, half of which belongs to the coupling. The strength $\yo$ comes down from $M_3$ as a coupling at a point, with the charges of the neutrino. The neutrino has the state of the condensed spins, and its exchange with one of them has this strength by definition. Its own loop with the $Z_R$ therefore enters with $1-3$. The light field has loops of quarks and acts on the quarks. In these loops a right-handed quark has the squared couplings (\ref{eq:Yk}), so that the part of a quark with its own spin has the mass $\MR$. The constants are $\frac12$ in the light field, $\frac32$ on a leg and 1 between the chiralities. The logarithms that go with all these constants are exactly the difference of the running above and below $\MR$, for the top quark, the bottom quark, and the tau. The loops on the light field also change its normalization and lower the expectation value by 0.07\%.
+
+\textit{One exchange in the time of a loop.} An exchange with the condensate needs time. In a loop this is the time between its two ends, and in it there is one exchange, with the probability $F(k^2)$. Outside of it there is none, because an exchange does not change a spin that is already in the state of the condensate. This has three consequences. A quark at rest does not count its exchange again at the vertices of the light field. With one exchange between the two vertices the loop has $|\yq+ax|^2=\yq^2+F(k^2)(y_t^2-\yq^2)$ with $x=y_t-\yq$, as in Eq.~(\ref{eq:Yk}), because $\re a=|a|^2=F$. The strength $\yo$ is that of a neutrino as long as the exchange is not completed and that of the quark afterwards, which is the definition used here. A lower quark beside a $W_R$ does not have the mass $\MR$, because the condensate then holds the turned spin and takes up the $W_R$. What is left is the second order, 0.04\%, if the equations above and below $\MR$ meet at $\MR e^{\pm1/2}$ instead of $\MR$.
+
+\textit{Quark loops in the potential at $\MR$.} With the squared couplings (\ref{eq:Yk}) the quark loops contribute
+\begin{equation}
+ \frac3{16\pi^2}\int\frac{dk^2}{k^2}\,\bigl[Y_t^2(k)+Y_b^2(k)\bigr] \label{eq:loop}
+\end{equation}
+to $\lambda_H$ at low energies. For a constant coupling the \MSb\ result at the scale $\mu$ corresponds to an upper limit $k^2=e\,\mu^2$ of this integral, because the constant that is added to the logarithm in the one-loop effective potential is $-\frac32$ in the \MSb\ scheme and $-\frac12$ with a momentum cutoff. The difference between Eq.~(\ref{eq:loop}) and the same integral with a step of the couplings at $k^2=e\,\MR^2$ is
+\begin{equation}
+ \delta\lambda_H=-\frac3{8\pi^2}\,\bigl(y_t^2-\yq^2\bigr)\,y_t^2=-0.0004 . \label{eq:quartic}
+\end{equation}
+The contribution of the bottom quark vanishes. For $g_L=g_R$ the right-handed $W$ bosons give no threshold correction to $\lambda_H$ at $\mu=\MR$, because their direct contribution and the one from the mixing with the left-handed $W$ bosons cancel. The correction from the $Z_R$ is $-4\times10^{-5}$ for $M_{Z_R}=\MR$ and is not included.
+
+\subsection{One pole mass and two measurements of a transition}
+\label{app:source}
+
+The same turned mass can occur in the spectrum of the mixed current and in the two line integrals of a Yukawa coupling. We give an explicit solution for these measurements.
+
+First distinguish the external sources. A missing generator changes the site charge. Between two states retained by the projection to zero site charge its matrix element vanishes. It can still describe a transition through the discarded states. If it were an unbroken charge on the retained particles with a regular vertex, the zero momentum Ward identity would require that charge to commute with the inverse propagator. A rotation between states of unequal mass fails this requirement. In the following the missing direction is a transition source. All the light gauge generators remain ordinary charges.
+
+Use $M_3$ as energy unit, put $v=4/3$ and write $s$ for invariant mass squared. The momentum on the cut of a turned particle and a massless one is $(s-v^2)/(2\sqrt s)$. Thus the two-body phase space has the factor $1-y$ with $y=v^2/s$. For the transverse current of the split multiplet the factor is squared. In the fermion determinant the square of the Dirac operator gives both the field strength and the commutator with the mass matrix. The orbital term cancels against the scalar partner. The spin trace of the two remaining terms gives the transverse bubble multiplied by $u+(m_1-m_2)^2$ at Euclidean momentum squared $u$. Dividing its discontinuity at $u=-s$ by $-s$ gives the other factor $1-y$ for masses $v,0$. The scalar bubble on a Yukawa line has only the phase space factor. These are different moments even with the same vertex.
+
+\textit{A regular transition.} For a four-momentum $q$ write $z=q^2$ in the convention that a timelike square is positive. For a point matrix element $j_\mu$ take
+\begin{align*}
+ j'_\mu&=F(z)\left(j_\mu-q_\mu\frac{q\cdot j}{z}\right),\\
+ w(z)&=\frac{\sqrt{1-z/v^2}-1}{\sqrt{1-z/v^2}+1},\\
+ F(z)&=w\left[1+p(1-w)+r(1-w)^2\right].
+\end{align*}
+Use the root positive at zero. Then $F=O(z)$ at zero, making the vertex regular and transverse with zero transition charge. It tends to one at large spacelike momentum. The denominator has no zero on the physical sheet. On the cut $|w|=1$, and
+\begin{align*}
+ |F|^2&=1+A y+B y^2,\\
+ A&=4[p(1+p)-2r],\qquad B=16r(1+p+r).
+\end{align*}
+
+\textit{The vector measurement.} Couple the source through field strengths. For comparison with the reference calculation impose zero mass term and the same slope of the inverse kernel at zero. Define
+\begin{align*}
+ \rho_T(s)&=\theta(s-v^2)(1-y)^2|F|^2,\\
+ \mathcal K(u)&=u\left[1+3W\epsilon\int_0^\infty
+        \frac{\rho_T(s)-\theta(s-1)}{s+u}\,ds\right] ,
+\end{align*}
+where $W=6$ or 4 from Sec.~\ref{sec:splitcomparison}. The subtraction is the reference continuum. Only $\rho_T$ is a matter spectral density. The mass term vanishes by construction. The slope is one if
+\begin{equation}
+ \frac A3+\frac B{12}=\ln(v^2)+\frac32 .
+ \label{eq:vectorcondition}
+\end{equation}
+Indeed, the lower limit costs $\ln(v^2)$ and the two powers of $1-y$ cost $\int_0^1(2-y)\,dy=3/2$. The remaining integrals are $\int_0^1(1-y)^2\,dy$ and $\int_0^1y(1-y)^2\,dy$.
+
+\textit{The line measurement.} Keep the reference beginnings $a_q=5/2$ and $a_h=4$. For each of the lines $\ell=q,h$ use the same $F$ above its own beginning. Relative to the flat moment $P(a_\ell)$ in Eq.~(\ref{eq:yukawathreshold}) the change is
+\begin{align*}
+ L(t)&=\int_0^t\frac{(1-y)(1+Ay+By^2)-1}{y}\,dy\\
+     &=-t+A(t-t^2/2)+B(t^2/2-t^3/3),
+ \qquad t=v^2/a_\ell^2 .
+\end{align*}
+The weights of the turned terms are $-6,-2$. Consequently
+\begin{equation}
+ c_q=c_{\rm flat}-6L(v^2/a_q^2)-2L(v^2/a_h^2),
+ \label{eq:linecondition}
+\end{equation}
+with $c_{\rm flat}=2.82149$. Without vertex factors the increase at these fixed edges would be $434/225$.
+
+Equations (\ref{eq:vectorcondition}) and (\ref{eq:linecondition}) are two linear equations for $A,B$. Using the $c_q$ of Eq.~(\ref{eq:joint}) gives
+\begin{align*}
+ A&=-4.76564,& B&=43.96692,\\
+ p&=0.574425,& r&=1.047900 .
+\end{align*}
+Both spectral weights are positive above their edges, since $B>0$ and $1-A^2/(4B)>0$. For $u\geq0$ the negative terms of the subtracted integral have magnitude at most $\ln(v^2)+3/2+|A|/3$. Thus $\mathcal K(u)/u>0.887$ even for $W=6$. Requiring $c_q=c_{\rm flat}$ instead gives $A=-3.86834$, $B=40.37771$ and the same vector slope.
+
+\section{Numerical procedure and checks}
+\label{app:numerics}
+
+For the measured gauge couplings the five unknowns $\alpha_U$, $M$, $\MR$, $M_t$ and $m_H$ are determined by five equations at $\MR$, the matching conditions of the three gauge couplings, the sum rule (\ref{eq:gluon}), and the matching condition of $\lambda_H$. For trial values of the unknowns the couplings of the Standard Model are calculated at 200~GeV and evolved to $\MR$, and those above $\MR$ are evolved from $M$ to $\MR$. For Table~\ref{tab:planck} $\alpha_U$, $M$ and $\MR$ are given, and the unknowns are the five couplings of the Standard Model at 200~GeV. The masses $m_b(m_b)=4.183(7)$~GeV and $M_\tau=1776.93(9)$~MeV \cite{pdg} are used. With the couplings at the scale $M_t$ of Ref.~\cite{buttazzo} as the starting point, the evolution to the Planck scale reproduces the five couplings published there to within 0.0001. The formulas of Ref.~\cite{alam} are fits for masses near the measured ones, and the entries of Table~\ref{tab:variants} that are far from these are extrapolations.
+
+The energies in Sec.~\ref{sec:missing} enter both the sums over missing states and the calculation from the Planck mass. Direct numerical integration gives the loop constants in Appendix~\ref{app:thresholds}. Explicit matrices give the unitarity relation (\ref{eq:unitarity}). For the group average (\ref{eq:P}) a sample of $2\times10^4$ random SU(3) matrices gives deviations below $0.01$ from the analytic result.
+
+\begin{thebibliography}{99}
+\bibitem{schroder} Y. Schr\"oder, The static potential in QCD to two loops, Phys. Lett. B \textbf{447}, 321 (1999), \arx{hep-ph/9812205}.
+\bibitem{jegerlehner} F. Jegerlehner and O. V. Tarasov, Exact mass dependent two-loop $\overline\alpha_s(Q^2)$ in the background MOM renormalization scheme, Nucl. Phys. B \textbf{549}, 481 (1999), \arx{hep-ph/9809485}.
+\bibitem{weinberg} S. Weinberg, Effective gauge theories, Phys. Lett. B \textbf{91}, 51 (1980).
+\bibitem{hall81} L. J. Hall, Grand unification of effective gauge theories, Nucl. Phys. B \textbf{178}, 75 (1981).
+\bibitem{alam} Z. Alam and S. P. Martin, Standard model at 200~GeV, Phys. Rev. D \textbf{107}, 013010 (2023), \arx{2211.08576}.
+\bibitem{pdg} F. Takahashi \textit{et al.} (Particle Data Group), Review of particle physics, Int. J. Mod. Phys. A \textbf{41}, 2630011 (2026).
+\bibitem{buttazzo} D. Buttazzo, G. Degrassi, P. P. Giardino, G. F. Giudice, F. Sala, A. Salvio, and A. Strumia, Investigating the near-criticality of the Higgs boson, J. High Energy Phys. \textbf{12} (2013) 089, \arx{1307.3536}.
+\bibitem{minkowski} P. Minkowski, $\mu\to e\gamma$ at a rate of one out of $10^9$ muon decays?, Phys. Lett. B \textbf{67}, 421 (1977).
+\bibitem{nufit} I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFit 7.0: global analysis of three-flavor neutrino oscillations: robustness or fragility of the mass ordering determination, \arx{2612.27390}.
+\bibitem{martin} S. P. Martin and D. G. Robertson, Standard model parameters in the tadpole-free pure \MSb\ scheme, Phys. Rev. D \textbf{100}, 073004 (2019), \arx{1907.02500}.
+\bibitem{degrassi} G. Degrassi, S. Di Vita, J. Elias-Mir\'o, J. R. Espinosa, G. F. Giudice, G. Isidori, and A. Strumia, Higgs mass and vacuum stability in the Standard Model at NNLO, J. High Energy Phys. \textbf{08} (2012) 098, \arx{1205.6497}.
+\bibitem{deshpande} N. G. Deshpande, E. Keith, and P. B. Pal, Implications of LEP results for SO(10) grand unification with two intermediate stages, Phys. Rev. D \textbf{47}, 2892 (1993), \arx{hep-ph/9211232}.
+\bibitem{hall18} L. J. Hall and K. Harigaya, Implications of Higgs discovery for the strong CP problem and unification, J. High Energy Phys. \textbf{10} (2018) 130, \arx{1803.08119}.
+\bibitem{froggatt} C. D. Froggatt and H. B. Nielsen, Standard model criticality prediction: Top mass $173\pm5$~GeV and Higgs mass $135\pm9$~GeV, Phys. Lett. B \textbf{368}, 96 (1996), \arx{hep-ph/9511371}.
+\bibitem{hall19} L. J. Hall and K. Harigaya, Higgs parity grand unification, J. High Energy Phys. \textbf{11} (2019) 033, \arx{1905.12722}.
+\bibitem{carrasco} J. Carrasco-Martinez, L. J. Hall, K. Harigaya, and K. Langhoff, A flavor of SO(10) unification with a spinor Higgs, J. High Energy Phys. \textbf{11} (2025) 073, \arx{2506.20708}.
+\bibitem{haba} N. Haba, S. Matsumoto, N. Okada, and T. Yamashita, Effective theoretical approach of gauge-Higgs unification model and its phenomenological applications, J. High Energy Phys. \textbf{02} (2006) 073, \arx{hep-ph/0511046}.
+\bibitem{gogoladze} I. Gogoladze, N. Okada, and Q. Shafi, Higgs boson mass from gauge-Higgs unification, Phys. Lett. B \textbf{655}, 257 (2007), \arx{0705.3035}.
+\bibitem{gmnt} I. Gogoladze, Y. Mimura, S. Nandi, and K. Tobe, Test of gauge Yukawa unification, Phys. Lett. B \textbf{575}, 66 (2003), \arx{hep-ph/0307397}.
+\bibitem{alpha} M. Dalla Brida, R. H\"ollwieser, F. Knechtli, T. Korzec, A. Ramos, S. Sint, and R. Sommer, The strength of the interaction between quarks and gluons, Nature \textbf{652}, 328 (2026), \arx{2501.06633}.
+\bibitem{butenschoen} M. Butenschoen, B. Dehnadi, A. H. Hoang, V. Mateu, M. Preisser, and I. W. Stewart, Top quark mass calibration for Monte Carlo event generators, Phys. Rev. Lett. \textbf{117}, 232001 (2016), \arx{1608.01318}.
+\bibitem{seidel} K. Seidel, F. Simon, M. Tesar, and S. Poss, Top quark mass measurements at and above threshold at CLIC, Eur. Phys. J. C \textbf{73}, 2530 (2013), \arx{1303.3758}.
+\bibitem{machacek} M. E. Machacek and M. T. Vaughn, Two-loop renormalization group equations in a general quantum field theory: (I). Wave function renormalization, Nucl. Phys. B \textbf{222}, 83 (1983); (II). Yukawa couplings, \textbf{236}, 221 (1984); (III). Scalar quartic couplings, \textbf{249}, 70 (1985).
+\bibitem{luo} M. Luo, H. Wang, and Y. Xiao, Two-loop renormalization group equations in general gauge field theories, Phys. Rev. D \textbf{67}, 065019 (2003), \arx{hep-ph/0211440}.
+\bibitem{grisaru} M. T. Grisaru, W. Siegel, and M. Ro\v{c}ek, Improved methods for supergraphs, Nucl. Phys. B \textbf{159}, 429 (1979).
+\bibitem{martinvaughn} S. P. Martin and M. T. Vaughn, Regularization dependence of running couplings in softly broken supersymmetry, Phys. Lett. B \textbf{318}, 331 (1993), \arx{hep-ph/9308222}.
+\end{thebibliography}
+\end{document}

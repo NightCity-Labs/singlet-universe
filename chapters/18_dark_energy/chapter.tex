@@ -1,0 +1,2150 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{array,tikz}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\Ks}{{\cal K}}
+\newcommand{\MP}{M_{\rm Pl}}
+\newcommand{\HL}{H_\Lambda}
+\newcommand{\kms}{{\rm km/s/Mpc}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{proposition}{Proposition}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{Dark energy}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+This chapter calculates the constant vacuum energy density that drives the accelerated expansion of space in the singlet theory. An energy that is the same in every state of matter does not curve space, so that the zero-point energies of the fields do not contribute. What remains is the curvature of empty space, which is limited by the slowest exchange of spins that is completed while space expands. This exchange gives the second neutrino its mass $m_2$. The mass fixes the expansion rate of empty space through \mbox{$\HL=m_2^2/(\sqrt{8\pi}\,\MP)$}. For $m_2=8.60(2)$~meV the rate is $56.7(3)\ \kms$, and $56.9(3)\ \kms$ is measured. The linked calculation gives $56.52\ \kms$ for $m_2=8.5904$~meV. This is the rate of an exchange that loses nothing and leaves the vacuum as it was. The same two exchanges that give the masses of the second and of the massless neutrino can make such a return. Each region has one real amplitude of the closed pair, if one phase is restored over the whole region, and a clock of its own, which measures the energy of that amplitude. The two orthogonal outcomes of the neutrino exchange fix the radius of each region at $\sqrt2/m_2$, about $32\,\mu{\rm m}$. The energy $T/2$ per region gives a density equal to $2/9$ of the largest value at which the exchange can reach completion.
+\end{abstract}
+\maketitle
+
+\section{Dark energy and the mass of a neutrino}
+\label{sec:question}
+
+The expansion of space has been accelerating for several billion years. In general relativity this requires an energy density that hardly changes while space expands. It is called the dark energy, and it is about two thirds of the energy of the Universe today.
+
+Two questions about it have to be distinguished. The first is older than the discovery of the acceleration. According to quantum field theory empty space has an energy, the sum of the zero-point energies of all fields. It should curve space very strongly, and it does not \cite{weinberg}. This is known as the cosmological constant problem. Here the evolution of a system follows from its state (chapter \ch{time}) and gravity from the exchange of heat across a horizon (chapter \ch{gravity}). An energy that is the same in every state of matter contributes to neither, and nothing has to be canceled (Sec.~\ref{sec:derived}).
+
+The second question is why there is a small acceleration nevertheless. The free pairs that drove inflation have found partners and no longer expand space. What remains is the constant in Einstein's equation, which belongs to the largest horizon. This chapter relates it to the smallest mass of a particle, that of the second neutrino. An exchange of spins can give a particle its mass only if it is completed while space expands. The lightest particle with a mass has the slowest exchange, and it limits the rate at which empty space can expand.
+
+The sizes of the two quantities show how they are related. A neutrino of mass $8.60$ meV at rest accumulates one radian of phase in $7.65\times10^{-14}$ s. Light takes about seventeen billion years to cross the radius of the vacuum horizon. The ratio of these times is $7.1\times10^{30}$. The same number appears as the dimension of a matrix for a region of radius $32$ micrometers.
+
+The second neutrino can exchange with either end of a condensed singlet. The final states are orthogonal, so the two contributions to the mean square energy add. At the radius $r$ where the energy spread equals $m_2$ this gives $m_2r=\sqrt2$ (Sec.~\ref{sec:clue}). The boundary matrix of chapter \ch{gravity} has one entry per area $G$. Its dimension $n(r)$, the number of states along one index, is therefore the square root of $4\pi r^2/G$. If the closed pair sets the clock of the region as in Sec.~\ref{sec:clue}, the two lengths obey
+\begin{equation}
+ \ell_\Lambda=\frac{n(r)}{m_2},
+ \qquad n(r)=2\sqrt\pi\,\MP r .
+ \label{eq:lengths}
+\end{equation}
+In units $\hbar=c=1$ the time for one radian is $1/m_2$. Doubling $m_2$ would halve both this time and the dimension $n(r)$, reducing the horizon time by a factor of four.
+
+A second, much longer time enters the formation of the mass itself. The exchange of chapter \ch{condensate} has a characteristic time $\Gamma_2^{-1}$ of about eight billion years. For the exchange to reach completion the horizon time must be at least this long. The calculation below determines how much longer it is, $\Gamma_2/\HL=3/\sqrt2$.
+
+\subsection{The same calculation at the earlier levels}
+\label{sec:used}
+
+We set $k_B=1$ and use the Planck mass $\MP=G^{-1/2}$. The rate $\HL=1/\ell_\Lambda$ is the constant expansion rate of empty space in flat coordinates. Matter and radiation also contribute to the rate $H_0$ today. In closed coordinates the radius of empty space is stationary at its minimum, even when $\HL>0$.
+
+At the end of a level let the energy of a patch of radius $R$ be $aT$, with $T=1/(2\pi R)$. Chapter \ch{scales} assigns it the volume $4\pi R^3/3$. With the density of this energy the equation of chapter \ch{gravity} gives
+\begin{equation}
+ \rho=\frac{3a}{8\pi^2R^4},\qquad
+ H=\sqrt{\frac a\pi}\,\frac{1}{\MP R^2}.
+ \label{eq:step}
+\end{equation}
+When $a=9/16$ the next scale is $1/(\varsigma\MP R^2)$, where $\varsigma=4\sqrt\pi/3$. For the last step the region of Sec.~\ref{sec:clue} gives $a=1/2$ and $R=\sqrt2/m_2$. Before calculating either number we need to see which energy can enter this equation.
+
+Section~\ref{sec:derived} finds which energies curve space, and Sec.~\ref{sec:largest} the largest rate at which the exchange can be completed. Sections~\ref{sec:clue} to \ref{sec:loop} calculate the rate from the energy of a region, from the frequency of the exchange and from the transport of a direction around a small area. Sections~\ref{sec:packet} and \ref{sec:vacread} discuss the exchange of whole regions and how the curvature can be read from the vacuum. Section~\ref{sec:measured} compares the rate with observation.
+
+\section{The energy that remains}
+\label{sec:derived}
+\label{sec:source}
+
+\subsection{A shift of all energies}
+
+In a fixed volume a common energy shift multiplies the state vector by a phase. A shift in energy density raises a further question. If the number of pairs fluctuates, so does the volume and hence the phase. The distinction between a recorded volume and a coherent superposition of volumes matters here.
+
+\begin{proposition}
+\label{prop:constant}
+Let the probabilities of the numbers of pairs be those of chapter \ch{spacetime}. An additive energy per unit volume common to every matter state leaves the modular Hamiltonian of a region unchanged, also when the number of pairs is recorded but unknown.
+\end{proposition}
+
+\begin{proof}
+For $k$ pairs at number density $\nu$ the shift is $Ck/\nu$ times the identity. It drops out of the normalized state $\rho_k$. With a record of the number the state and its generator on their support are
+\[
+ \rho=\bigoplus_k p_k\rho_k,\qquad
+ \Ks\big|_k=-\ln p_k-\ln\rho_k .
+\]
+The rule for assigning a pair to either side of the boundary fixes the relative weights $p_k$ independently of $C$. Both terms are unchanged. The argument can be made with a finite range of counts before comparing weights as the range grows.
+\end{proof}
+
+The same cancellation occurs in the gravitational equation. The heat flux through a null surface in chapter \ch{gravity} depends on $T_{\mu\nu}k^\mu k^\nu$. A shift $-C g_{\mu\nu}$ contributes $-C k^\mu k_\mu=0$ on every null ray. The field equation leaves a constant of integration, independent of the choice of zero of the matter Hamiltonian.
+
+This separates the two questions about the cosmological constant. The state-independent part of each field energy can be large without curving space, because it cancels both from the normalized state at fixed volume and from the null heat flux. To find the curvature that remains we need the energy associated with a horizon.
+
+In a coherent superposition of volumes a term proportional to the volume can change a relative phase. Energy differences between vacua, stresses at boundaries and the energy of the horizon also remain observable. During inflation the energy varies with the fraction of free pairs, and a common shift leaves this variation intact.
+
+\subsection{The energy of the largest horizon}
+
+In chapter \ch{expansion} the free pairs give the rate $\mu(1-\lambda)$. Once the pairs have found partners, $\lambda=1$. A small displacement from this state oscillates and its mean energy falls with the density of matter. The late vacuum used here has completed the exchanges of chapter \ch{condensate}. Appendix~\ref{sec:alternatives} examines the possible remaining spins.
+
+A horizon of radius $\ell$ has $n^2=4\pi\ell^2/G$ entries of energy $T/4$, with $T=1/(2\pi\ell)$. Their sum is $\ell/(2G)$. Dividing by $4\pi\ell^3/3$ gives
+\begin{equation}
+ \rho_\Lambda=\frac{3}{8\pi G\ell^2},\qquad
+ \Lambda=\frac{3}{\ell^2}=\frac{12\pi}{Gn^2}.
+ \label{eq:horizon}
+\end{equation}
+For example, write $x$ for the dimensionless homogeneous coordinate of chapter \ch{expansion}, normalized so that its kinetic term in $H^2$ is $\dot x^2$. In flat sections with no other matter,
+\begin{equation}
+ H^2=\dot x^2+\mu^2(1-\lambda)^2+\ell^{-2}.
+ \label{eq:added}
+\end{equation}
+The last term survives at rest. In a connected vacuum with conserved matter it is constant. Its stress has $p_\Lambda=-\rho_\Lambda$. The total energy inside a comoving volume grows as that volume grows.
+
+Each divided couple counts three entries. With the density $\nu=\mu/G$ of pairs, the fraction whose partners are beyond the horizon is
+\begin{equation}
+ f_\ell=\frac{n^2/3}{4\pi\nu\ell^3/3}
+       =\frac{1}{\mu\ell}.
+ \label{eq:divided}
+\end{equation}
+For the radius inferred in Sec.~\ref{sec:measured} the horizon divides $4.2\times10^{122}$ couples and contains about $1.0\times10^{178}$ pairs. The fraction is $4\times10^{-56}$. The identity $\mu f_\ell=1/\ell$ holds at every radius. A sphere in flat space also divides couples. What distinguishes a horizon is that signals from the other ends can remain out of reach for all future time. To determine $\ell$ we need a clock.
+
+\begin{proposition}
+\label{prop:limit}
+A value of $\Lambda$ shared by all observers at all times and left free by every law would distinguish whole universes.
+\end{proposition}
+
+\begin{proof}
+Every observer can determine $n=\sqrt{12\pi/(G\Lambda)}$ from the expansion of empty space. Two universes with different values of $n$ would differ in a number every observer measures and which no observer can change by moving to another place or time.
+\end{proof}
+
+The axiom of chapter \ch{spin} therefore requires a physical determination of $n$. An observer can change the temperature of the microwave background by waiting. The value of $n$ inferred for the vacuum must be independent of that choice of epoch.
+
+\section{The slowest completed exchange}
+\label{sec:largest}
+
+Chapter \ch{condensate} relates a mass to the rate of the exchange that gives it. We write this rate as $\Gamma(m)$ to keep it distinct from the radius $R_k$ of level $k$.
+\begin{equation}
+ \Gamma(m)=\frac{m^2}{\varsigma\MP},
+ \qquad \Gamma_2=\Gamma(m_2).
+ \label{eq:gamma}
+\end{equation}
+The mass in this relation belongs to the exchange. If a later field splits a common mass, the original exchange still has one rate. Here we use the light mass in the vacuum of chapter \ch{leptons}.
+
+\begin{proposition}
+\label{prop:largest}
+For an exchange obeying Eq.~(\ref{eq:gamma}) whose phase has to reach $\pi$ in the expanding vacuum,
+\begin{equation}
+ m^2\geq\varsigma\MP\,\HL .
+ \label{eq:largest}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Start the exchange at time zero with splitting $\pi\Gamma(m)$. The separation of its ends grows as $\exp(\HL t)$. With the inverse-distance splitting of chapter \ch{condensate} the available phase is
+\[
+ \int_0^\infty\pi\Gamma(m)e^{-\HL t}\,dt
+       =\pi\,\frac{\Gamma(m)}{\HL}.
+\]
+Below $\pi$ there is a positive probability of retaining the initial state even at infinite time. Equality is the limit in which completion takes infinite time.
+\end{proof}
+
+The first neutrino has zero mass. The lightest exchange to which the bound applies belongs to the second. It gives
+\begin{equation}
+ \HL\leq\Gamma_2,\qquad
+ \rho_\Lambda\leq\rho_{\rm max}=\frac{27m_2^4}{128\pi^2}.
+ \label{eq:limit}
+\end{equation}
+The atmospheric splitting and the mass ratio of chapter \ch{leptons} give $\Gamma_2=120.2(7)\ \kms$ and $\rho_{\rm max}^{1/4}=3.29$ meV (Sec.~\ref{sec:measured}). At this limiting rate the exchange accumulates precisely $\pi$ of phase over infinite time. At any smaller positive rate it reaches $\pi$ in finite time. To locate the vacuum within this interval we calculate the energy of the exchanging region. The density measures $(\HL/\Gamma_2)^2$ in units of $\rho_{\rm max}$, whereas a comparison of frequencies measures $\HL/\Gamma_2$ directly.
+
+\subsection{Independence of the reference size}
+
+One can see the quadratic dependence in Eq.~(\ref{eq:gamma}) without choosing a reference radius. In the comparison of two regions with $k$ divided couples put $4\pi L_0^2=G$, $a^2=3k L_0^2$, $b=2kL_0$. These are the radius assigned by the area and the length used for the turn of the second region. Take a mass $m$ and a reference energy $g=1/a>m$. At momentum $p=(g^2-m^2)^{1/2}$ the two chiralities have the matrix
+\[
+ \mathcal H=\begin{pmatrix}p&m\\m&-p\end{pmatrix},
+ \qquad \mathcal H^2=g^2 I .
+\]
+The amplitude to change chirality under $\mathcal H/g$ is $m/g$. Let the changed part turn through $\delta/b$ about the generator $J$ and bring the paths together again. Their overlap is
+\[
+ I+\frac{m^2}{g^2}\left(e^{-i\delta J/b}-I\right).
+\]
+Its derivative at zero is $-iJm^2a^2/b$. Now $a^2/b=3L_0/2=1/(\varsigma\MP)$ for every $k$. The slope is exactly $\Gamma(m)$. Turning both parts would give $1/b$ and lose the mass dependence. This calculation locates the mass measurement in the part that changes chirality.
+
+\section{The rate from the energy of a region}
+\label{sec:clue}
+
+The bound of the last section leaves an interval of rates. To find the rate itself we calculate the size of the region in which the exchange takes place and the energy that belongs to it.
+
+\subsection{The radius from two exchanges}
+
+Place a light neutrino beside the two ends of a condensed singlet. Call the incoming position $0$ and the other positions $1,2$. On each, three spins can carry a spin half in two orthogonal ways. Denote the two labels by $a,b$. The condensed pair has label $a$ at both ends. In a massive direction of chapter \ch{leptons} the incident label is orthogonal to it. Write this label as $b$. With magnetic indices understood the initial state is
+\[
+ |v\rangle=|b,\uparrow\rangle_0\,
+ \frac{|a,\uparrow\rangle_1|a,\downarrow\rangle_2
+       -|a,\downarrow\rangle_1|a,\uparrow\rangle_2}{\sqrt2}.
+\]
+The exchange in units of $1/r$ is $X=P_{01}+P_{02}$, where each $P$ interchanges the whole states of two positions. The three vectors $v,P_{01}v,P_{02}v$ have the label $b$ at three different positions. They are orthonormal. Hence $\langle X\rangle=0$ and $\langle X^2\rangle=2$. With the same label at all three places, $(\mathbf s_1+\mathbf s_2)|v\rangle=0$ gives $X|v\rangle=|v\rangle$ and the variance vanishes. This is the massless direction.
+
+The radius of the exchange is where its energy spread equals the mass. For the second neutrino this gives
+\begin{equation}
+ m_2^2=\frac{2}{r^2},\qquad
+ r=\frac{\sqrt2}{m_2}=32.4\,\mu{\rm m}.
+ \label{eq:pairregion}
+\end{equation}
+The corresponding matrix dimension is $n(r)=7.1\times10^{30}$. The factor of two in $m_2^2r^2$ has a direct signature in the final state. The label $b$ at position 1 identifies one exchange and the same label at position 2 identifies the other. The cross term between the two amplitudes vanishes.
+
+\subsection{The same radius from the lifetime of a correlation}
+
+Take a trial region with radius $R$ and the time of its own horizon. Two nearby comoving places lose their initial proximity as $e^{-t/R}$. A spatially uniform massive amplitude $x$ obeys
+\[
+ \ddot x+3\dot x/R+m^2 x=0 .
+\]
+In this calculation the pair is a scalar singlet with no curvature term. Its slower fall has exponent
+\begin{equation}
+ D=\frac32-\mathop{\rm Re}\sqrt{\frac94-m^2R^2},
+ \qquad |x|_{\rm envelope}\propto e^{-Dt/R}.
+ \label{eq:falls}
+\end{equation}
+For $mR<\sqrt2$ the amplitude persists longer than the relation between the places. Above $\sqrt2$ it decays first. The crossover $D=1$ gives precisely Eq.~(\ref{eq:pairregion}). This is a second way to pick the comparison length.
+
+\subsection{Energy of one collective amplitude}
+
+An exchange inside a closed singlet commutes with the total spin of the region. All spins are paired, so the boundary carries no rest energy of an open spin. The collective degree of freedom is a single real amplitude $x$ for the whole region. At zero mass the singlet costs no energy on a section at rest, for any radius. We therefore retain the mass term with the same measure for $x$ at each radius. The Euclidean four-volume is $V_4=8\pi^2R^4/3$, giving
+\[
+ Z(R)=\int dx\,e^{-m^2V_4x^2/2}
+      =\frac{\sqrt{2\pi}}{m\sqrt{V_4}} .
+\]
+The energy rule of chapter \ch{gravity} gives
+\begin{equation}
+ \frac ET=-\frac14\frac{d\ln Z}{d\ln R}
+         =\frac12 .
+ \label{eq:onevalue}
+\end{equation}
+One can do the calculation without a derivative. The variance is $1/(m^2 V_4)$. Its mean cost per unit four-volume is $1/(2V_4)$. Multiplication by $4\pi R^3/3$ gives $1/(4\pi R)=T/2$.
+
+The energy $T/2$ belongs to one collective amplitude. Integrating out the other fermion modes defines its measure. Assigning the determinant of the full free field to the same amplitude would count those modes twice.
+
+\textit{Where the measure comes from.} The measure of $x$ follows from a finite count (Appendix~\ref{app:turntests}). Each divided couple of the boundary makes one trial, and a success turns a reference by one unit in one of two directions. The weight with which all turns cancel, for the whole region together, is that of Eq.~(\ref{eq:onevalue}) in a large region, and the energy is $T/2$.
+
+\subsection{The expansion rate}
+
+Assign one closed comparison to each region of radius $r$. Its energy is measured in the time of that region. The two exits fix $r$. The sum over paths restoring a common phase gives the measure of the collective amplitude and its energy $T/2$ in the large area limit. Consider a fixed physical volume $4\pi r^3/3$ at two successive epochs. At each epoch the local clock of this region assigns the collective amplitude the energy $T/2$. The density is consequently the same at the two epochs. Following a homogeneous massive field in a comoving volume gives a different result. For $m_2\gg\HL$ that field oscillates and its mean energy density falls as the inverse cube of the scale factor. It behaves as matter. The comparison of clocks at a common event below connects the local energy to the expansion rate.
+
+Equations (\ref{eq:step}), (\ref{eq:pairregion}) and (\ref{eq:onevalue}) now give
+\begin{equation}
+ \begin{split}
+ \rho_\Lambda&=\frac{3}{16\pi^2r^4}
+              =\frac{3m_2^4}{64\pi^2},\\
+ \HL&=\frac{1}{\sqrt{2\pi}\,\MP r^2}
+       =\frac{m_2^2}{\sqrt{8\pi}\,\MP}.
+ \end{split}
+ \label{eq:clue}
+\end{equation}
+In terms of the clock of the earlier levels,
+\begin{equation}
+ n(r)\HL=m_2,\qquad
+ \frac{\HL}{\Gamma_2}=\frac{\sqrt2}{3},\qquad
+ \frac{\rho_\Lambda}{\rho_{\rm max}}=\frac29 .
+ \label{eq:clock}
+\end{equation}
+The two factors in $2/9$ have different origins. At fixed radius a change of energy from $9T/16$ to $T/2$ multiplies the density by $8/9$. The density varies as $r^{-4}$ because $T$ itself varies as $r^{-1}$. Enlarging the radius from $1/m_2$ to $\sqrt2/m_2$ therefore divides the density by four. The product is $(8/9)(1/4)=2/9$.
+
+The massless direction has zero spread. Substituting the third neutrino in Eq.~(\ref{eq:clue}) would give 1154 times the density, since $m_3/m_2=3+2\sqrt2$. Its expansion rate would exceed the completion bound of the second neutrino by a factor of about sixteen. The bound is still more restrictive for every heavier candidate. Among the nonzero masses, only $m_2$ satisfies both the rate relation and the completion bound.
+
+\section{A closed pair in place of an open spin}
+\label{sec:site}
+
+In chapter \ch{scales} a chain leaving a region supplies its open end with a clock. A pair whose ends remain inside has total spin zero, and it has to be shown that it gives the same coefficient. One can perform both comparisons on a single state and follow the amplitudes for all times.
+
+\subsection{Two readings of one state}
+
+Join two frames by $M$ couples. In one species let $s_\pi$ be the product of the $M$ singlets for a matching $\pi$ across the boundary. The state with a record of the number and no names for the partners has density $\rho_{\rm m}=\sum_\pi |s_\pi\rangle\langle s_\pi|/M!$. Use its purification of chapter \ch{time}, the vector formed from the matrix elements of $\sqrt{\rho_{\rm m}}$ in the two species. Keep a packet $P$ of $L$ positions and a site $S$ of twelve positions in the first frame. Write $T=P\cup S$, $i\in S$ and $a$ for a position across the contact. Take $M\ge L+14$ and $p=1/M$.
+
+Keep the $A$ spins of $T$ in both experiments. Their state alone is maximally mixed. In the first experiment also keep $A_a$. In the second keep $B_i,B_a$. Removing the common normalization from each density gives
+\begin{equation}
+ \begin{split}
+ \rho_{\rm open}&\ \propto I-4p\,\mathbf s_a\cdot\mathbf J_T,\\
+ \rho_{\rm site}&\ \propto I-\frac p3\, Y_i\otimes h_B,\\
+ Y_i&=4\mathbf s_i\cdot\mathbf J_T,\qquad
+ h_B=4\mathbf s_i^B\cdot\mathbf s_a^B .
+ \end{split}
+ \label{eq:twotraces}
+\end{equation}
+Here $\mathbf J_T$ includes spin $i$. For the first trace, each possible partner in $T$ contributes its singlet correlation with probability $p$. For the second trace, rotations allow only $I$ and $h_B$ on the two spins. A scalar operator $O$ on the first frame commutes with the matching density, which is invariant under every permutation within that frame. Moving $h_B$ to the first species in the purification therefore gives
+\[
+ \langle O\otimes h_B\rangle=-p\langle OY_i\rangle_T .
+\]
+The normalized trace of $h_B^2$ is three, giving the second line of Eq.~(\ref{eq:twotraces}).
+
+Prepare the site in any one of its singlets. The two $B$ spins have a singlet reading with probability $1/4$, since the initial mean of $Y_i$ vanishes. On this reading $h_B=-3$, so the interaction in the generator is $-\ln(I+pY_i)$. The logarithm is taken on the parent state before the site is prepared. Taking it after projection onto the initial singlet would suppress the very transition being timed.
+
+\subsection{The spin that takes the place of the open end}
+
+Let $\mathbf R$ be the sum of the other eleven site spins. It has spin half. If the packet has spin $j$, the total spin of $T$ is also $j$ initially. The three angular momentum squares commute with $Y_i$. Throughout the motion
+\[
+ Y_i+4\mathbf R\cdot\mathbf J_P
+ =2(\mathbf J_T^2-\mathbf J_P^2)=0 .
+\]
+Thus $-\ln(I+pY_i)$ is exactly the generator of the open comparison with the other eleven spins in the role of the extra half. In the open experiment a reference spin coupled to the extra half supplies the initial singlet. The correspondence holds for every copy of the site singlet.
+
+Put $d=2j+1$. In the basis of the initial singlet and the triplet reached from it, $Y_i$ has eigenvalues $1\pm d$ and zero initial diagonal element. Choose the phase of the triplet so that
+\[
+ Y_i=\begin{pmatrix}
+ 0&\sqrt{d^2-1}\\ \sqrt{d^2-1}&2
+ \end{pmatrix}.
+\]
+Half the difference of the logarithms is $\operatorname{artanh}[d/(M+1)]$. At modular time $s$ the probability of leaving the singlet is
+\begin{equation}
+ P_{0\to1}(s\mid d)=
+ (1-d^{-2})\sin^2\!\left(s\,\operatorname{artanh}
+                  \frac{d}{M+1}\right).
+ \label{eq:singletprob}
+\end{equation}
+At $d=1$ the triplet column is absent. If the two $B$ spins are kept but their result is unread, we must add the other frequency, $\operatorname{artanh}[d/(3M-1)]$, with weight $3/4$. The singlet term then has weight $1/4$.
+
+For a mixed packet $\langle d^2-1\rangle=4\langle\mathbf J_P^2\rangle=3L$. Write $\zeta$ for the conversion from $s$ to proper frequency and $h=\zeta/(M+1)$. The initial squared departure speed in proper time is
+\begin{equation}
+ E_{\rm out}^2=3Lh^2\,[1+O(L/M^2)] .
+ \label{eq:out}
+\end{equation}
+Indeed, expanding the squared inverse hyperbolic tangent gives the first term immediately. The next contains $\langle d^4-d^2\rangle=15L^2-3L$. At fixed $L$ the expansion is uniform as $M$ grows.
+
+The factor $3L$ in the area has now occurred in a transition probability. The subtraction of one in the spin trace comes from the immobility of a singlet at $j=0$. With $L$ divided couples it is precisely the factor in $n^2$. Both preparations have this coefficient. The clock of the closed site can therefore obey the same relation between energy and rate as the earlier levels.
+
+There is also a way to tell what we have measured. On returning to the singlet the site returns to its original copy. A detector at the displaced lepton position would find no amplitude there. The result is unchanged if one exchanges the two massive families. To resolve a mass we must compare the constituents of the lepton.
+
+\section{The frequency of the exchange}
+\label{sec:rcfrequency}
+
+A wave can pass a spin rarely or turn it slowly. The first effect reduces the amplitude. The second changes the clock. Dividing each of two transition signals in the same region by its value at time zero removes the respective amplitudes. We can then ask whether the factor $\sqrt2/3$ appears in the spacing of the frequencies.
+
+\subsection{The two spins that are compared}
+
+In the lepton of chapter \ch{leptons}, four spins of total spin one join a fifth to give a spin half. In the order $(3,2,1,b)$ let the four components of a vector give the amplitudes for the reversed spin in the state of magnetic number one. In the plane of the two massive neutrinos take
+\[
+ c=(1,0,-1,0)/\sqrt2,\qquad z=(1,-1,1,-1)/2.
+\]
+With $\theta=\pi/12$ the two vectors are
+\[
+ v_2=c\sin\theta+z\cos\theta,\qquad
+ v_3=c\cos\theta-z\sin\theta .
+\]
+Spin $a$ by itself carries a part of the direction of the whole spin half. In the spin one its mean component along the axis is $1/2-|v_{ja}|^2$. Coupling the spin one to the fifth spin multiplies its projection by $(3/4+2-3/4)/(2\cdot3/4)=4/3$. Thus the fraction in family $j$ is
+\begin{equation}
+ w_{aj}=\frac43\left(\frac12-|v_{ja}|^2\right).
+ \label{eq:rcfraction}
+\end{equation}
+For the comparison of spins 1 and 3 this gives
+\begin{equation}
+ \begin{split}
+ w_{12}-w_{32}&=-(w_{13}-w_{33})=q,\\
+ q&=\frac{4\sqrt2}3\sin\theta\cos\theta
+    =\frac{\sqrt2}3 .
+ \end{split}
+ \label{eq:rcq}
+\end{equation}
+
+The partner carries a copy of the family. In the matched state the two terms $v_j\otimes v_j$ have equal amplitude $1/\sqrt2$. Use the copy to order the two spins, keeping the one with the larger projection in one reading and the smaller in the other. This amounts to interchanging 1 and 3 in family 3. Tracing the unused spins now gives the two mean projections
+\[
+ w_\pm=\frac16\pm\frac q2 .
+\]
+Keeping 1 every time in the first reading and 3 every time in the second would give zero difference. The record in the partner matters.
+
+\subsection{One region with three readings}
+
+Take the singlet of $N$ pairs carried to the next level in chapter \ch{scales}. Keep $k$ spins of species $A$ and $k$ of $B$ on disjoint sets of labels. Take $k$ even and $\ell=N-2k\geq 2k$. Write $m_t(\ell)$ for the number of copies of spin $t$ in $\ell$ spins and $d_N=m_0(N)$. For total spins $j,l$ of the two sets the probability per state is $B_{jl}/d_N$, where
+\begin{equation}
+ B_{jl}=\frac{\sum_{t=|j-l|}^{j+l}m_t(\ell)}
+                    {(2j+1)(2l+1)} .
+ \label{eq:rcjoint}
+\end{equation}
+To count it, move the second spin projector to the first species by transposition in the matched singlet. The sets are disjoint. Each copy of $j$ and $l$ gives each allowed $t$ once, and any copy of $t$ outside completes the singlet. Rotations and permutations within the two sets give equal probabilities within the sector.
+
+Mark one block in each set. Keep a record with three possible readings, the whole spin half in both blocks, the spin with the larger projection in both, or the one with the smaller in both. The three copies of spin one in another block of four spins provide such a record. Retain one copy of this record in the matched state and trace its partner. Each reading then has probability $1/3$. We allow operations which change the record coherently. This puts the reference and the transition to be timed in one algebra. In the intact reading the gap of $K=-\ln\rho$ from $(0,0)$ to $(1,0)$ is
+\begin{equation}
+ \Delta_*=\ln\frac{B_{00}}{B_{10}}
+   =\ln\frac{M+2}{M-2},\qquad M=\ell+2 .
+ \label{eq:rcref}
+\end{equation}
+
+Let the remaining spins of each set have spin $r$. Write $X=\mathbf s\cdot\mathbf R$ for the scalar product of the marked spin with the remainder. The projector on the upper sum $r+1/2$ is $(r+1+2X)/(2r+1)$. Tracing the companions of the retained spin leaves the identity unchanged and multiplies each spin component by $w$, by rotational symmetry and Eq.~(\ref{eq:rcfraction}). At the same eigenvalue $x$ of $X$ on both sides put
+\[
+ p=\frac{r+1+2wx}{2r+1},\qquad
+ B_{\alpha\beta}^{(r)}=B_{r+\alpha/2,r+\beta/2}.
+\]
+The two blocks have distinct partners. Here $\alpha,\beta=\pm1$ label the two joins. Applying their two reductions to Eq.~(\ref{eq:rcjoint}) gives the eigenvalue $f_w/(3d_N)$ with
+\[
+ f_w=p^2 B_{++}^{(r)}+2p(1-p)B_{+-}^{(r)}
+                      +(1-p)^2B_{--}^{(r)} .
+\]
+We have traced the companions before taking the logarithm. The operation $T$ that changes $-$ to $+$ on this sector has
+\begin{equation}
+ [K,T]=\Delta K\,T,\qquad
+ \Delta K=\ln\frac{f_{w_-}}{f_{w_+}} .
+ \label{eq:rcline}
+\end{equation}
+Consequently $\langle T^\dagger T(u)\rangle/
+\langle T^\dagger T\rangle=\exp(iu\Delta K)$ in the time $u$ of this state. The difference survives division by the strength of the signal.
+
+\subsection{The two directions}
+
+For $C_j=j(j+1)$ the multiplicities give
+\[
+ \frac{m_t(\ell)}{(2t+1)m_0(\ell)}
+  =\prod_{h=1}^t\frac{M-2h}{M+2h}
+  =1-\frac{2C_t}{M}+O(M^{-2}).
+\]
+In Eq.~(\ref{eq:rcjoint}) the mean of $C_t$ with weights proportional to $2t+1$ is $C_j+C_l$, since the trace of each spin component vanishes. The mean Casimir of either set after reduction is $C_r+3/4+2wx$. Thus $\Delta K=8qx/M+O(M^{-2})$ and $\Delta_*=4/M+O(M^{-3})$ at fixed $k$.
+
+Let $J=r+\sigma/2$, $\sigma=\pm1$ and $d=2J+1$. Spin addition gives $4x=\sigma d-2$. We obtain
+\begin{equation}
+ \lim_{M\to\infty}\frac{2\Delta K}{\Delta_*}
+        =q(\sigma d-2).
+ \label{eq:rcratio}
+\end{equation}
+For $d=5$ on the upper branch the ratio is $1.2000$, $1.3606$ and $1.4008$ at $M=32,128,512$. Its limit is $\sqrt2$. Odd $k$ gives the other parity of $d$. One may keep the same reference by leaving one spin of each set outside in that reading and filling its place with an inert half of a singlet. This changes $M$ by two and leaves the limit unchanged.
+
+\textit{The unit of time.} Use the closed section at rest of chapter \ch{condensate}. Assign the intact line the gap $2\Gamma_2$, with $\Gamma_2=m_2^2/(\varsigma\MP)$. This identifies the reference exchange with that of the second neutrino. The two frequencies are then $\omega(\sigma d-2)$ with $\omega=q\Gamma_2$. Their common offset drops out of their difference. Centering the two branches and reading each with the sign of the join gives $\omega d$. At $d=1$ only the lower branch exists, with the same centering fixed by the other levels. The exterior limit is taken at each finite band of harmonics before extending the band. The factor two compares the two opposite readings of the intact exchange on the closed section. In the phase integral of Proposition~\ref{prop:largest} the initial splitting is $\pi\Gamma_2$ on the expanding flat section. Each normalization refers to its own section.
+
+\section{The radius of space from a local clock}
+\label{sec:rcpatch}
+
+On the unit three-sphere the scalar harmonic of degree $n=2J$ has frequency $n+1=d$ in conformal time $\eta$. The exchange fixes the spacing of these harmonics in units of $\Gamma_2$. Its conversion to proper time involves a local comparison at the center of the patch.
+
+\subsection{The time of the vacuum}
+
+For the free conformal scalar of chapter \ch{spacetime}, keep the hemisphere at angular distance $\chi<\pi/2$ from the observer. Introduce coordinates $y,\xi$ by
+\[
+ y\pm\xi=\operatorname{artanh}\sin(\eta\pm\chi).
+\]
+At rest $\tan\chi=\sinh\xi$. For the field multiplied by $\sqrt{\cos(\eta+\chi)\cos(\eta-\chi)}$ the two-point function becomes
+\[
+ \frac{1}{8\pi^2[\cosh D-\cosh(y-y'-i0)]},
+\]
+where $D$ is distance in unit hyperbolic space with radial coordinate $\xi$. Translating the second field by $2\pi i$ in $y$, through the strip between poles, reverses the order of the fields at the other boundary. The state is Gaussian, so the relation holds for products. By chapter \ch{time} the flow of the restricted state therefore has $y=2\pi s$ in modular time $s$.
+
+A useful check comes from a uniform row of spins. Keep half of the ground state of the $XX$ chain at half filling. Its fermion correlation matrix has entries $C_{mn}=\sin[\pi(m-n)/2]/[\pi(m-n)]$ for $m,n\ge0$, with $C_{nn}=1/2$. Let $B$ have just the two adjacent diagonals $B_{n,n+1}=B_{n+1,n}=n+1$. Direct substitution gives $[B,C]=0$ and
+\[
+ (e^{ivB})_{n0}=\frac{(i\tanh v)^n}{\cosh v},\qquad
+ (Ce^{ivB})_{00}=\frac{1/2+iv/\pi}{\cosh v}.
+\]
+The end vector generates the row under $B$. Fourier inversion of these two functions gives $C=(1+e^{-\pi B})^{-1}$. Thus the one-particle logarithm $\ln[(1-C)/C]$ is $-\pi B$. In two copies of the motion from the end, the total index $N$ has weights $(N+1)(1-p)^2p^N$, $p=\tanh^2(\pi s)$. Their mean gives $\langle N+1\rangle=\cosh(2\pi s)$. A uniform exchange can therefore give the radial motion of chapter \ch{spacetime} in the time of its state.
+
+\subsection{Local rates and transition weights}
+
+Two modular generators can give the same reading at one event and different weights for opposite transitions. For the transition of Eq.~(\ref{eq:rcline}) the two orders give
+\[
+ \frac{\langle TT^\dagger\rangle}{\langle T^\dagger T\rangle}
+      =e^{-\Delta K}\longrightarrow1 .
+\]
+A transition of fixed positive modular gap $\kappa$ in the hemisphere gives $e^{-\kappa}$. Multiplying a frequency by a conversion factor cannot change these weights.
+
+There is a local comparison that needs only the initial velocity. Write $\phi$ and $\pi_\phi$ for the canonical scalar and its momentum on the unit sphere at rest. For a real function $g$ of unit norm, let $\phi(g)$ denote its integral against the field. A harmonic of frequency $d$ has vacuum variance $1/(2d)$. To read the exchange as this wave, give every harmonic the same normalization in the two readings. In one mode the position creates a vector $u/\sqrt{2d}$ of direction $u$ and the momentum creates $id u/\sqrt{2d}$. Let $U$ multiply a join by its sign $\sigma$. The centered generator acts on the two paths as $\omega d U$. Advancing the insertion with direction $Uu$ gives the derivative $i\omega d u/\sqrt{2d}$ since $U^2=1$. Thus the oriented reading gives $\dot\phi(g)=\omega\pi_\phi(g)$ and hence
+\[
+ i[\dot\phi(g),\phi(g)]=\omega I .
+\]
+Using the same insertion at both ends would give a vanishing commutator on a mode with equal weights for the two directions.
+
+In the geometry of the hemisphere, $\partial_y\eta=\cos\chi$ at rest and the spatial coordinate and field weight have zero first derivative. If $b=dy/dt$ in proper time $t$, the same commutator is
+\[
+ b\int_{S^3}\cos\chi\,g^2\,d\Omega_3\, I .
+\]
+For $g$ supported in $\chi<\delta$ the integral lies between $\cos\delta$ and one. We identify the oriented exchange at the pole with a measurement of the field's normal velocity in the vacuum. Taking $\delta$ to zero then gives $b=\omega$. Only the derivatives at the event enter this comparison.
+
+The stationary observer can compose successive proper intervals. Thus $y=\omega t$ throughout the orbit. At the pole $\sin\eta=\tanh y$, and $dt=a\,d\eta$ gives
+\begin{equation}
+ a(t)=\frac{\cosh(\omega t)}{\omega},\qquad
+ \HL=\omega=\frac{m_2^2}{\sqrt{8\pi}\,\MP}.
+ \label{eq:rca}
+\end{equation}
+On the section at rest $\dot a/a$ is zero. The clock fixes the curvature scale of the entire solution, including the radius $1/\HL$ on that section.
+
+\section{The same clock seen by two observers}
+\label{sec:vacboost}
+
+A change of observer tests the rate. Suppose that a pair leaves a region.
+In one description the pair loses its exchanges with the spins it leaves
+behind. In the other, two points of space are compared, one before the
+transfer and one after it. We can calculate which rate lets the two
+observers agree on the singular part of this comparison.
+
+\subsection{The change of energy when a pair leaves}
+
+Write $\Gamma_2=m_2^2/(\varsigma\MP)$ and $q=\sqrt{2}/3$ as in
+Eq.~(\ref{eq:rcq}). In the second neutrino the ends $X=(3,b)$ and
+$Y=(2,1)$ of the lepton
+block and the spin that travels with them have projections on the spin
+of the block
+\[
+ w_X=\tfrac23-\tfrac q2,\qquad
+ w_Y=\tfrac23+\tfrac q2,\qquad w_f=-\tfrac13 .
+\]
+Compare a contact of end $Y$ with $Y$ and $f$ of the other block
+to the corresponding contact of end $X$. Their difference in units
+of the ordinary exchange is
+\[
+ w_Y(w_Y+w_f)-w_X(w_X+w_f)=q .
+\]
+We use the gap $2\Gamma_2$ of the intact exchange on the section at rest.
+This gives a strength $2\omega$ per link, with $\omega=q\Gamma_2$.
+Here the projection is made within the lepton doublet.
+
+Consider the following realization. All links inside the region have
+this excess strength in both species. When pair $i$ leaves, its internal
+links are interrupted. The energy difference is
+\begin{equation}
+ G_i=2\omega\sum_{\sigma=A,B}
+       \mathbf s_{\sigma i}\cdot\mathbf R_\sigma ,
+ \label{eq:vacchange}
+\end{equation}
+where $\mathbf R_\sigma$ is the sum of the remaining spins of species
+$\sigma$. Indeed the sum of all internal dot products in either species
+is half the difference between the total spin squared and the sum of
+the individual squares. The total spin squared commutes with the
+remainder spin squared. Thus the difference generates the relative
+evolution. If the links stay the same on departure, it vanishes.
+
+The same calculation explains the factor $n$ in the clock law.
+For a frame with $K$ divided couples, let the marked spin on one side
+be independently and equally likely to point either way. On that side
+$4\langle\mathbf R^2\rangle=3K=n^2$. Match the two species so that the
+two scalar exchanges act alike on their common state. The first two
+moments of $G_i$ then equal those of $4\omega\mathbf s\cdot\mathbf R$.
+Since $\langle s_a s_b\rangle=\delta_{ab}/4$,
+\begin{equation}
+ \langle G_i\rangle=0,\qquad
+ \langle G_i^2\rangle=4\omega^2\langle\mathbf R^2\rangle
+                    =n^2\omega^2 .
+ \label{eq:vacspread}
+\end{equation}
+The spread of the exchange energy is $n|\omega|$. 
+
+\subsection{A wave on the closed section}
+
+Let $J$ be the total spin on either side, including the marked spin,
+and $N=2J$. The remainder has spin $J-\tfrac12$ or $J+\tfrac12$.
+Subtracting the angular momentum squares gives, respectively,
+\[
+ 4\mathbf s\cdot\mathbf R+2=\pm(N+1).
+\]
+In the state of a point in chapter \ch{spacetime}, the two species
+have the same sequence of intermediate spins when the marked spin is
+added last. They therefore have the same sign. Up to the choice of
+a common phase the generator is $D_i=G_i+2\omega I$, with
+$D_i^2=\omega^2(N+1)^2$ on these states. 
+
+The scalar harmonics of degree $N$ on the unit three-sphere have
+Laplacian eigenvalue $-N(N+2)$. With $\tau$ the conformal time
+divided by $\HL$, the transfer consequently obeys
+\begin{equation}
+ [\partial_\tau^2+\omega^2(1-\Delta_{S^3})]\Psi=0 .
+ \label{eq:vacwave}
+\end{equation}
+At the section of least radius, $d\tau$ is the proper time.
+
+There is an important distinction between the two signs.
+When the remainder gains a spin half, the pair removal of
+chapter \ch{spacetime} has squared weight $1/2$ at every $N$.
+The branch with the smaller remainder has the same weight for
+$N>0$ and is absent at $N=0$. One can separate them by recording
+whether the remainder count increases or decreases.
+For the first branch, apart from the common weight, the point
+overlap at angular distance $\chi$ is, with $x=\omega\tau$,
+\begin{align}
+ F(x,\chi)&=\lim_{\epsilon\downarrow0}\sum_{d=1}^\infty
+ e^{(ix-\epsilon)d}\frac{\sin(d\chi)}{\sin\chi}
+ \nonumber\\
+ &=\frac{1}{2(\cos x-\cos\chi)}\quad\text{off the pole}.
+ \label{eq:vaccone}
+\end{align}
+The sum follows by taking the difference of two geometric series.
+The overlap for both branches is the even part of $F$ less
+$e^{-ix}/2$. Reversing the order of the points then changes the
+overlap by $i\sin x$, even at spacelike separation. The full removal
+therefore fails the commutator test for a local Hermitian field.
+
+\textit{The observer test.}
+Suppose the first branch contributes with nonzero weight to a scalar
+correlation of the undisturbed vacuum, with no preferred observer.
+At short proper time $t$ and physical separation $r$ on the section
+of radius $1/\HL$ we have $\tau\simeq t$ and $\chi\simeq\HL r$.
+The leading term of Eq.~(\ref{eq:vaccone}) is proportional to
+$(\HL^2r^2-\omega^2t^2)^{-1}$. In local inertial coordinates a boost
+in the $z$ direction gives
+\begin{align}
+ &(t\partial_z+z\partial_t)
+ \frac{1}{\HL^2r^2-\omega^2t^2}
+ \nonumber\\
+ &\hspace{8mm}=
+ \frac{2(\omega^2-\HL^2)tz}
+ {(\HL^2r^2-\omega^2t^2)^2}.
+ \label{eq:vacboost}
+\end{align}
+For the two observers to agree, this must vanish away from the pole.
+Thus $\HL=\omega$ for positive rates. The strength of the singularity
+drops out. 
+This explains why a transfer with this scalar character has just the
+rate of the clock law. 
+
+\section{The curvature from transport around an area}
+\label{sec:loop}
+
+Parallel transport around a small square on the section at rest measures the curvature by the angle through which a direction turns. The angle depends on the part of the mass exchange that restores the initial family state. Both massive families contribute to the return, so this construction can determine the curvature without first selecting the slower exchange.
+
+\subsection{Two orders of the area}
+
+In one species couple six spins into three pairs $X=(2,b)$, $Y=(3,1)$, $F=(f,u)$ and then to total spin zero. A pair has spin zero or one. A single triplet cannot give total spin zero. With two triplets their singlet is unique, and with three triplets the first two must couple to one. The five possibilities are
+\[
+\begin{array}{c|ccccc}
+ &\nu_1&c&z&\xi_0&\xi\\ \hline
+(j_X,j_Y,j_F)&(0,1,1)&(1,0,1)&(1,1,1)&(0,0,0)&(1,1,0).
+\end{array}
+\]
+The labels $c,z$ are the directions of Sec.~\ref{sec:rcfrequency}. For the ordered area made with two displacements, put the triplet of $F$ in the first species. In the singlet basis the coefficient matrix of this comparison is the corresponding block of
+\[
+ \tfrac12 P_{f2}
+ [I-(P_{2u}+P_{bu}+P_{2b})/3]P_{fb}.
+\]
+The middle bracket removes the symmetric state of the three positions $2,b,u$. Applying the swaps to the five singlets and normalizing the block gives, with a choice of phases,
+\[
+ w=\frac{|c\,\xi_0\rangle}{\sqrt2}
+   +\frac{|\nu_1\,\xi\rangle}{\sqrt6}
+   -\frac{|z\,\xi\rangle}{\sqrt3}.
+\]
+Interchanging 2 and $b$ gives $Sw$ with $S=P_{2b}^AP_{2b}^B$, and an area changes its sign when its two displacements are exchanged (chapter \ch{gravity}). The two orders therefore give $w$ and $-Sw$. On the three terms of $w$ the signs of $S$ are $-,-,+$. Thus their overlap is $1/3$. The projector $K=|z\rangle\langle z|$ on the first species has
+\begin{equation}
+ p=\langle K\rangle_w=1/3,\qquad
+ \|(K-pI)w\|^2=p(1-p)=2/9 .
+ \label{eq:areaweight}
+\end{equation}
+The massless state is present in the area.
+
+\subsection{Restoration of the family state}
+
+Let $P_j$ project onto $\nu_j$, $Q=P_2+P_3$ and $Z=P_3-P_2$. On a reference copy of this plane compare the mass label with the area label, in that order. Start on the common direction $c$ of the two family planes and return through $\nu_3$, the vacuum end of the exchange in chapter \ch{leptons}. The massive supports of the two signs of $S$ are $v_-=c$ and $v_+=z$. The amplitude in sector $(j,x)$ is the product
+\[
+ \langle c|\nu_3\rangle\langle\nu_3|v_x\rangle
+ \langle v_x|\nu_j\rangle\langle\nu_j|c\rangle .
+\]
+With $s=\sin(\pi/12)$ and $d=\cos(\pi/12)$ its rows for $j=2,3$ and columns for $x=-,+$ are
+\[
+ \begin{pmatrix}d^2s^2&-d^2s^2\\d^4&d^2s^2\end{pmatrix}.
+\]
+There is just one negative sign. Each arbitrary phase occurs with its conjugate. Completing the comparison by the polar map gives $P_3\otimes I-P_2\otimes S$.
+
+Write the two normalized sign components of $w$ as $e,o$ in the order $-,+$. Reading $(e\pm o)/\sqrt2$ and retaining the answer in orthogonal states restores the area. The two maps on the family plane are
+\begin{equation}
+ U_\pm=\frac{\sqrt2\,Q\pm Z}{\sqrt6},\qquad
+ U_+U_-=Q/6,\qquad
+ \sum_\pm U_\pm^\dagger U_\pm=Q .
+ \label{eq:maps}
+\end{equation}
+Start with the mass matrix $\mathcal M=\sqrt3\,m_\nu U_+$. Its two eigenvalues are $m_2,m_3$. A string with $n_+$ plus signs and $n_-$ minus signs multiplies the ratio of the two family amplitudes, including the initial mass, by $(m_3/m_2)^{1+n_+-n_-}$. To restore an arbitrary superposition this factor must be one. Restoring each mass eigenstate up to a different factor would change a superposition.
+
+The first return therefore starts at height one, rises on $+$, falls on $-$ and stops on first reaching zero. A return with $j$ rises has $j+1$ falls. Its operator is $\sqrt3\,m_\nu Q/6^{j+1}$. Removing the last fall leaves a path of $2j$ steps that stays above its starting boundary. Figure~\ref{fig:returns} shows the first length at which two paths occur. There are $C_j=\binom{2j}{j}/(j+1)$ such paths. Splitting at the first return gives the generating function $F(t)=\sum_j C_jt^j=1+tF(t)^2$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=0.76cm,y=0.63cm,font=\footnotesize]
+\definecolor{clockblue}{RGB}{20,64,110}
+\definecolor{clockrust}{RGB}{164,71,21}
+\foreach \h in {0,1,2,3}{
+ \draw[black!14] (0,\h)--(5.3,\h);
+ \node[anchor=east] at (0,\h){\h};
+}
+\foreach \k in {0,1,2,3,4,5}{
+ \node[anchor=north] at (\k,-.1){\k};
+}
+\node[anchor=west] at (-.37,3.8){Open comparisons};
+\node at (2.6,-1.02){Readings};
+\draw[clockblue,line width=1.25pt] (0,1)--(2,3)--(5,0);
+\draw[clockrust,dashed,line width=1.25pt] (0,1)--(1,2)--(2,1)--(3,2)--(5,0);
+\foreach \x/\y in {0/1,1/2,2/3,3/2,4/1,5/0}{\fill[clockblue] (\x,\y) circle(1.7pt);}
+\fill[clockrust] (2,1) circle(1.7pt);
+\node[anchor=west,clockblue] at (5.55,2.4){$+\,+\,-\,-\,-$};
+\node[anchor=west,clockrust] at (5.55,1.35){$+\,-\,+\,-\,-$};
+\end{tikzpicture}
+\caption{The two first returns in five readings. Both restore an arbitrary family state with amplitude $\sqrt3\,m_\nu/6^3$. Their records are orthogonal. Counting the two probabilities gives the coefficient $C_2=2$.}
+\label{fig:returns}
+\end{figure}
+
+Different first returns have orthogonal records. No first return can be the beginning of another. If the record continues, the later evolution must be kept coherently when the restored family is read. The sum of the squared amplitudes on the restored plane is then
+\begin{equation}
+ \begin{split}
+ W&=3m_\nu^2\sum_{j=0}^\infty\frac{C_j}{36^{j+1}}
+   =\frac{m_\nu^2}{12}F(1/36)\\
+  &=m_\nu^2(3/2-\sqrt2)=m_2^2 .
+ \end{split}
+ \label{eq:returns}
+\end{equation}
+This explains the occurrence of the smaller mass in a comparison that started with both. The return preserves the entire squared mass amplitude of the second family. The unused part is $(m_3^2-m_2^2)P_3$. The return probability on the third family, normalized to the incident squared mass, is $m_2^2/m_3^2=0.02944$. The operation has preserved the superposition on every completed path without requiring that every path close.
+
+\textit{How much of the mass can return?} The smaller mass has an extremal property independent of the order of the readings. Include every retained record in an auxiliary space. Let $A$ be the map from the massive plane after the mass insertion to the accepted output. Unitarity gives $A^\dagger A\le Q$. If the output restores every incident family ray, then
+\[
+ A\mathcal M\psi=\psi\otimes a .
+\]
+Indeed the two basis vectors might at first leave different records. Applying the same condition to their sum makes the two record vectors equal, including their phase. Thus the restored squared amplitude $W=\|a\|^2$ satisfies
+\begin{equation}
+ \mathcal M^\dagger(Q-A^\dagger A)\mathcal M
+       =\mathcal M^\dagger\mathcal M-WQ\ \ge 0,
+ \qquad W\le m_2^2 .
+ \label{eq:massoptimal}
+\end{equation}
+The shortfall $m_2^2-W$ is exactly the squared amplitude lost on the light family. Equation~(\ref{eq:returns}) attains the largest possible return. Every other operation that attains it has the same accepted map $A\psi=(\mathcal M^{-1}\psi)\otimes a$ on this plane, up to the choice of normalized record. This proves optimality even if intermediate paths interfere. Including a massless direction among the states to be restored after the mass insertion would give zero common amplitude.
+
+\subsection{From the returning part to a rotation}
+
+Let the outer turn act on the restored contact where both pairs $X,Y$ carry spin. Here $X,Y$ refer to the pairing of the ordered area, which differs from the partition used for the lepton projection in Sec.~\ref{sec:vacboost}. On the massive plane this selects $K$. With the two reference radii of Sec.~\ref{sec:largest} the infinitesimal angular coefficient is now $W/(bg^2)=\Gamma_2$. The radius has dropped out again. The comparison specifies a single common turn on the restored component. A rotation of all output states would leave the area direction unchanged relative to the frame.
+
+Embed a spatial vector $v$ by $Bv=w\otimes v$, write $\Pi=BB^\dagger$ and let $L_i v=\mathbf e_i\times v$, $J_i=iL_i$. In proper distance along axis $i$ the component of the derivative outside the frame is
+\[
+ N_i=(I-\Pi)\partial_i B
+     =-i\Gamma_2(K-pI)w\otimes J_i .
+\]
+In the curvature of $B^\dagger dB$ the mixed second derivatives cancel, and the part of each first derivative within the frame cancels the product of the connections. The result is
+\begin{equation}
+ F_{ij}=N_i^\dagger N_j-N_j^\dagger N_i
+       =-\Gamma_2^2p(1-p)\epsilon_{ijk}L_k .
+ \label{eq:loop}
+\end{equation}
+Reversing the loop reverses the sign of the turn and preserves its magnitude. The mean turn would give $p$. Curvature measures its variance.
+
+To see the geometry explicitly, put $h=\Gamma_2\sqrt{p(1-p)}$. A torsion-free realization in radial distance $s$ and unit direction $\mathbf n$ has orthonormal length forms
+\[
+ e=\mathbf n\,ds+\frac{\sin(hs)}h\,d\mathbf n,
+ \qquad A=(\cos hs-1)\,\mathbf n\times d\mathbf n .
+\]
+They satisfy $de+A\times e=0$ and give the round metric of radius $1/h$. On identifying this transport with that of the vacuum frames on a section of zero extrinsic curvature, the constraint of chapter \ch{gravity} gives $6h^2=2\Lambda$. Hence
+\[
+ \HL=h=\Gamma_2\sqrt{p(1-p)}
+      =\frac{\sqrt2}{3}\Gamma_2 .
+\]
+
+\subsection{The fourth corner}
+
+Use one singlet on each edge of a small square and read the two incident spins at each corner. Let $O_i$ be the rotation of the singlet on edge $i$, and $O_{\rm loop}$ the ordered product. At a corner the singlet projector is $(I-Y_i)/4$, with $Y_i=\boldsymbol\sigma_{\rm in}\cdot\boldsymbol\sigma_{\rm out}$. In any nonempty proper subset of corners at least one edge has just one Pauli matrix. Its mean vanishes. The full product contracts four singlet correlations $-O_i$, leaving $\operatorname{tr}O_{\rm loop}$. The probability of four singlet outcomes is therefore
+\[
+ p_4=\frac{1+\operatorname{tr}O_{\rm loop}}{256}.
+\]
+The first three answers each have probability $1/4$. Given three singlets the probability at the last corner is $64p_4=\cos^2(\theta/2)$, where $\theta$ is the angle of the loop. The departure from certainty measures curvature. For proper area $\mathcal A$ the prediction is
+\begin{equation}
+ \lim_{\mathcal A\to0}\frac{4(1-64p_4)}{\mathcal A^2}
+       =\HL^4=\frac{m_2^8}{64\pi^2\MP^4}.
+ \label{eq:four}
+\end{equation}
+The continuum limit is taken first, at fixed sides of the square, and the limit of a small square afterwards. Rotating the axes at successive points can remove every rotation on an open path. The closed path retains the net rotation. We can now evaluate $p_4$ on a preparation of four contacts.
+
+\subsection{The four contacts from the spin amplitudes}
+\label{sec:spincontacts}
+
+We can prepare the four links and calculate their rotations before
+assigning a metric. The construction uses
+a homogeneous turn on the two area components, the same comparison
+of distance in each frame, and a coherent return at each contact.
+We require zero torsion as in chapter \ch{gravity}.
+
+Put $q=\sqrt{p(1-p)}$, $n=(K-pI)w/q$. The states $w,n$ are
+orthonormal. Write $T_i=-i\sigma_i/2$ for the spinor generators.
+They turn a vector by the generators $L_i$ of Eq.~(\ref{eq:loop}).
+The derivative out of the frame on a spinor $v$ is therefore
+$\Gamma_2 q n\otimes T_i v$ along axis $i$.
+For finite displacements take the same Hermitian generator on
+the two area states in all three directions. Choosing the in-frame diagonal entry to vanish, its matrix in the order $w,n$ must be
+\[
+ C=\begin{pmatrix}0&q\\q&c\end{pmatrix}.
+\]
+Indeed, the derivative fixes the off-diagonal entries. We can
+determine the remaining difference of diagonal entries by
+comparing neighboring frames.
+
+For a displacement $x$ let the spinor enter the two components by
+$\exp(\Gamma_2 C\otimes x^i T_i)(w\otimes v)$. The eigenvalues
+differ by $\delta=\sqrt{4q^2+c^2}$. The upper one has weight
+$t=(1-c/\delta)/2$ on $w$. Choose the axes at each point to undo
+the lower turn. In the two eigenspaces the embedding now reads
+\[
+ B_g v=\begin{pmatrix}\sqrt{1-t}\,v\\ \sqrt t\,g v\end{pmatrix},
+ \qquad g=\exp(\Gamma_2\delta x^i T_i).
+\]
+The elastic matrix from $a$ to $b$ is the scalar product
+\begin{equation}
+ M_{ba}=B_{g_b}^\dagger B_{g_a}=(1-t)I+t g_b^\dagger g_a.
+ \label{eq:elasticlink}
+\end{equation}
+Both alternatives end in the same comparison. A record of which
+one turned would remove their interference.
+
+\textit{Which turns give no torsion?}
+Write $\omega=g^\dagger dg=T_i\omega^i$.
+At the origin $\omega^i=\Gamma_2\delta\,dx^i$. Use the same
+calibration and axes at every contact, so the displacement forms
+are $e^i=\omega^i/(\Gamma_2\delta)$. The norm gives a check.
+To second order the loss $I-M_{ba}^\dagger M_{ba}$ is
+$t(1-t)|\omega|^2 I/4$, or $\Gamma_2^2 q^2 |e|^2 I/4$.
+The connection is $B_g^\dagger dB_g=t\omega$.
+Differentiating $g^\dagger g=I$ gives
+$d\omega^i=-\epsilon_{ijk}\omega^j\wedge\omega^k/2$. Thus
+\[
+ de^i+t\epsilon_{ijk}\omega^j\wedge e^k
+ =\frac{t-1/2}{\Gamma_2\delta}\,
+   \epsilon_{ijk}\omega^j\wedge\omega^k .
+\]
+Zero torsion fixes $t=1/2$, hence $c=0$ and
+$\Gamma_2\delta=2h$. Exponentiating $K$ itself would instead
+give $t=p=1/3$. It has the right first derivative out of the
+frame, but fails this test of a finite continuation.
+
+There is a direct spin comparison for the selected generator.
+Let $R=2|w\rangle\langle w|-I$. On the two states,
+$C=(K-RKR)/2$. The difference compares the turn with that
+after reversing the component orthogonal to the restored area.
+It can be made with successive small turns. A forward half step
+with $K$ and a backward half step with $RKR$ give the generator
+$C$ to first order, with the error tending to zero on subdivision.
+
+\textit{The singlets.}
+At $t=1/2$, $M_{ba}$ is half the sum of the identity and
+$g_b^\dagger g_a$. Its two singular values are equal. Acting with
+it on the second member of a singlet and normalizing on return
+gives the singlet turned by
+$U_{ba}=(g_b^\dagger g_a)^{1/2}$, taking the root near the
+identity. Reversible completion gives the same $U_{ba}$. The
+other species can use the same turn.
+
+For example, set $X=\exp(2h\ell T_1)$, $Y=\exp(2h\ell T_2)$
+and take the four frame labels $I,X,XY,Y$ in that order. Each
+side has length $\ell$ by the contact calibration. Near the
+origin the enclosed area is $\ell^2+o(\ell^2)$. With
+$A=X^{1/2}$ and $B=Y^{1/2}$, the four spinor factors in order
+of travel are $A^\dagger,B^\dagger,Y^\dagger A Y,B$.
+Their product acting on the incoming spin is
+$B^\dagger A B A^\dagger$. Contracting the eight spins at the
+four corners gives
+\begin{align}
+ 64p_4
+ &=\left|\tfrac12\operatorname{tr}(B^\dagger A B A^\dagger)\right|^2
+       \nonumber\\
+ &=\left[1-2\sin^4(h\ell/2)\right]^2 .
+ \label{eq:contactsquare}
+\end{align}
+The last equality follows from $\sigma_1\sigma_2=-\sigma_2\sigma_1$.
+Thus $4(1-64p_4)/\ell^4\to h^4$ as in Eq.~(\ref{eq:four}).
+When the contacts are selected by projection, the probability
+$\cos^8(h\ell/2)$ of four successful link preparations is separate
+from $p_4$.
+
+A different use of the same two turns gives a control. Keep
+one common record around the square, with all four contacts
+using the lower component or all four using the upper one. In
+the first case every link is the identity. In the second the
+factors $g_b^\dagger g_a$ cancel around the loop. Both give
+$64p_4=1$. The fourth corner distinguishes these two ways of carrying the area. 
+
+The area does not have to be restored at each contact. The turn is the same if one spin of a singlet comes through every straight segment with the two spins still in a pure state. One trial of the ordered area at each contact is sufficient for this, with all pairs from a single singlet supply and the last successful area in use until the next one (Appendix~\ref{app:sidepurity}).
+
+\section{A single frequency for a distribution of sizes}
+\label{sec:packet}
+
+For a fixed size $n$ the exchange has rate $m_2/n$. The state of a place in chapter \ch{spacetime} contains a distribution of sizes. Sampling them separately would give a band of frequencies. Whether this band is resolved depends on the state left behind by the exchange. We compare two processes with the same incident state, mass and area.
+
+\subsection{The same incident state in two experiments}
+
+On the radial states let $D|d\rangle=d|d\rangle$, $d=1,2,\ldots$. Denote the incident state by $u$, its mean dimension by $\bar d$ and its root mean square dimension by $b$.
+\[
+ \langle u|u\rangle=1,\quad
+ \bar d=\langle u|D|u\rangle,\quad b=\|Du\|.
+\]
+For the packet just obtained from the two copies of the motion from the end of a row,
+\begin{equation}
+ \begin{split}
+ |u_d|^2&=(1-x)^2d\,x^{d-1},\quad 0<x<1,\\
+ \bar d&=\frac{1+x}{1-x},\qquad
+ b^2=\frac{1+4x+x^2}{(1-x)^2}.
+ \end{split}
+ \label{eq:packet}
+\end{equation}
+The ratio $b/\bar d$ tends to $\sqrt{3/2}$. The relative width remains finite however large the place becomes. The area comparison of Eq.~(\ref{eq:out}) uses $b^2-1=n(r)^2$.
+
+Let $J_1,J_3$ take two incident states into the same intermediate space, and put $S=J_3^\dagger J_1$. For isometries the matrix of their scalar products has identity diagonal and off-diagonal entries $S,S^\dagger$. A virtual transition of amplitude $t$ through a large energy gap $\Delta$ subtracts this matrix times $t^2/\Delta$ from the light energies. Subtract the common shift by comparison with the energy of a blocked path. Each path is a point whose phase advances with the energy $HD$ at the rate $H$. The remaining zero of the energy satisfies
+\begin{equation}
+ H\begin{pmatrix}D&0\\0&D\end{pmatrix}\psi
+ =\epsilon\begin{pmatrix}0&S^\dagger\\S&0\end{pmatrix}\psi,
+ \qquad \epsilon=\frac{t^2}{\Delta}.
+ \label{eq:radial}
+\end{equation}
+This is the limit of large gap at fixed band. With the light mass $t^2/\Delta=m_2$ of chapter \ch{leptons} this comparison has $\epsilon=m_2$.
+
+Taking the square root of the positive matrix on the left gives the ordinary spectral problem. The operator between the columns and the normalized source are
+\[
+ T=D^{-1/2}SD^{-1/2},\qquad
+ v=\frac{D^{1/2}u}{\sqrt{\bar d}} .
+\]
+The positive frequencies $H/\epsilon$ are the singular values of $T$, with the weights of $v$ on its right singular vectors. Write $H_*=\epsilon/b$. This equals $m_2/n(r)$ up to a relative correction of order $1/n(r)^2$.
+
+\subsection{Exchange at fixed size}
+
+If the two hops have the same intermediate column then $S=I$, even when each hop changes the orbital state. This is what happens on returning through the local mass vertex with the two labels of Sec.~\ref{sec:clue}. The positive rate at size $d$ is $\epsilon/d$ with probability $d|u_d|^2/\bar d$. A large packet does not narrow the line.
+
+In fact let $y=(1-x)d$. As $x$ approaches one, the weights of $u$ tend to $y e^{-y}\,dy$ and the weights of $v$ to $y^2 e^{-y}\,dy/2$. Consequently for $z=H/H_*$,
+\begin{equation}
+ \Pr(H/H_*\le z)=e^{-w}(1+w+w^2/2),
+ \qquad w=\frac{\sqrt6}{z}.
+ \label{eq:cdf}
+\end{equation}
+At $H_*=56.7\ \kms$ the median is $51.9$ and the central $68\%$ runs from $30.0$ to $101.2$ in the same units. These are weights in one response experiment (Fig.~\ref{fig:rates}). They do not describe an ensemble of universes.
+
+\subsection{Exchange of whole places}
+
+Take a second copy in state $u$. Let $W$ interchange the two copies, $L\psi=\psi\otimes u$ and $A=D\otimes I+I\otimes D$. Compare the sum of the two readings with the change in the antisymmetric output $(I-W)/\sqrt2$. Since $A$ commutes with $W$ and $W^2=I$, the difference reduces to
+\begin{equation}
+ \begin{split}
+ C&=L^\dagger[A-\tfrac12(I-W)A(I-W)]L\\
+  &= L^\dagger A W L=D\Pi+\Pi D,\quad
+     \Pi=|u\rangle\langle u| .
+ \end{split}
+ \label{eq:twoends}
+\end{equation}
+The factor $1/2$ comes from squaring the amplitude of the output. Each end occurs once in $A$.
+
+Use the completed comparison $S=\operatorname{sign} C$ of chapter \ch{leptons}. The two vectors $u\pm Du/b$ have eigenvalues $\bar d\pm b$. Unless $D$ already has one value on $u$, the signs are opposite. Therefore
+\begin{equation}
+ Su=Du/b,\qquad Tv=v/b.
+ \label{eq:line}
+\end{equation}
+The choice of sign on the unused subspace drops out. With one value on $u$ the positive eigenvector gives the same answer directly. Every packet of finite second moment gives its entire positive weight at $H_*$. No condition on the width of the packet has entered.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.96cm,y=3.45cm,font=\footnotesize]
+\definecolor{cobalt}{RGB}{20,64,110}
+\definecolor{copper}{RGB}{164,71,21}
+\foreach \y/\val in {0/0,0.25/25,0.5/50,0.75/75,1/100}{
+ \draw[black!14] (0,\y)--(3.55,\y);
+ \node[anchor=east] at (0,\y){\val};
+}
+\foreach \x in {0,0.5,1,1.5,2,2.5,3,3.5}{
+ \draw[black!45] (\x,0)--(\x,-.018);
+ \node[anchor=north] at (\x,-.019){\x};
+}
+\draw[black!55] (0,1.04)--(0,0)--(3.55,0);
+\draw[cobalt,line width=1.05pt] (0,0)--(.1,0) plot[domain=.1:3.55,samples=105,smooth] (\x,{exp(-sqrt(6)/\x)*(1+sqrt(6)/\x+3/(\x*\x))});
+\draw[copper,line width=1.05pt] (0,0)--(1,0) (1,1)--(3.55,1);
+\draw[copper,densely dashed] (1,0)--(1,1);
+\fill[copper] (1,1) circle(1.7pt);
+\draw[copper,fill=white] (1,0) circle(1.7pt);
+\node[anchor=west,copper] at (1.02,.92){Whole};
+\node[anchor=west,cobalt] at (1.74,.56){Local hops};
+\node[anchor=west] at (-.2,1.12){Cumulative weight (\%)};
+\node at (1.8,-.211){Rate $H/H_*$};
+\end{tikzpicture}
+\caption{Two readings of the same broad packet. The smooth curve is Eq.~(\ref{eq:cdf}). The dashed jump at $H_*$ gives the entire weight of the exchange of the whole place in Eq.~(\ref{eq:line}).}
+\label{fig:rates}
+\end{figure}
+
+The two experiments differ in their treatment of the intermediate state. For a complete exchange the two paths must preserve the relative phases of different sizes. The local hops of the mass calculation leave the size unchanged on return. A pair of different labels supplies the two orthogonal exits that fixed $r$. Treating these same labels as identical to obtain interference in the return would undo the radius calculation. The distinction between the internal exchange and the comparison of whole regions is essential.
+
+For the coherent return $J_1u=J_3Du/b$, the distance between the two intermediate vectors on identical inputs is
+\[
+ \|J_1u-J_3u\|=\sqrt{2(1-\bar d/b)} .
+\]
+For the packet of Eq.~(\ref{eq:packet}) the distance tends to $0.606$. Identical hops give zero. This separation is a test of the return amplitudes independent of the cosmological rate.
+
+\subsection{How the closed site reads the whole region}
+\label{sec:siteelastic}
+
+We can obtain the same comparison on the spins of
+Sec.~\ref{sec:site}. This also shows how the two exits can stay
+distinct while the different sizes interfere.
+
+Use nine of the eleven spins of $\mathbf R$ for the three positions
+of Sec.~\ref{sec:clue}, three spins at each position. Put the last
+two in a singlet. Write $T_0$ for the preparation there with either
+magnetic state of the incoming doublet, and $V=XT_0/\sqrt2$.
+The two terms have the massive label at different positions, so
+$V^\dagger V=I$. Both permutations commute with the total spin.
+Consequently $\mathbf R V=V\mathbf s$, where $\mathbf s$ acts on
+the incoming doublet. Joining it to $i$ in a singlet gives one of
+the twelve-spin preparations in Eq.~(\ref{eq:twotraces}).
+The same identity holds for each exit separately. The clock
+therefore acts alike on the two orthogonal terms, and reversing
+the preparation restores the original doublet.
+
+On the singlet reading of the two $B$ spins put
+\[
+ K=-\ln(I+Y_i/M),\qquad
+ \Sigma=\frac{I-Y_i}{D}
+       =\frac{I+4\mathbf R\cdot\mathbf J_P}{D}.
+\]
+Here $D$
+acts on the packet and $\Sigma$ is the sign of the angular join of
+chapter \ch{spacetime}. The two-by-two matrix above
+Eq.~(\ref{eq:singletprob}) gives $\Sigma^2=I$ and $[\Sigma,K]=0$.
+These are identities at each packet count $L$. A fixed $L$ allows only one parity of $d$. For both parities
+use the direct sum of the relative clock comparisons, keeping the
+count and its compensating reference coherently until the paths
+rejoin. Take the same $M$ throughout the band. Subtract the
+common modular constant within each count before comparing
+the phases. A separate trace at each $L$ would leave a record.
+Compare the two directions with a common reference. Its reading
+$k_0$ may be the midpoint of the two levels at any fixed $d_0>1$,
+\[
+ k_0=-\tfrac12\ln[(1+1/M)^2-d_0^2/M^2].
+\]
+In the units of Eq.~(\ref{eq:out}) the oriented reading is
+\begin{equation}
+ G_M=(M+1)\Sigma(K-k_0 I)\longrightarrow
+ \Sigma(I-Y_i)=D .
+ \label{eq:sitevelocity}
+\end{equation}
+Indeed, $MK\to-Y_i$ and $Mk_0\to-1$. The error is
+$O((d_{\max}^2+d_0^2)/M)$ on a fixed band. This single reference
+also works at $d=1$. The order of limits is the one used in
+Eq.~(\ref{eq:rcratio}).
+
+There is a check on the centering. If $Mk_0\to-c$, the result is
+$D+(c-1)\Sigma$. Its amplitude from the initial singlet to the
+triplet at $d>1$ is $-(c-1)\sqrt{1-d^{-2}}$. Returning the site
+in its singlet for every size fixes $c=1$. A common shift of the
+two clocks cancels before the sign is read.
+
+\textit{Which incident packet returns the singlet?}
+There is a way to identify the required amplitude before doing
+the comparison of the two ends. On the site singlet the diagonal
+matrix element of $\Sigma$ is $D^{-1}$. Let $w$ be the normalized
+radial state at this join. If its singlet component returns with
+no radial excitation, $(I-\Pi)D^{-1}w=0$. Hence $w=Du/b$ up to
+a phase. In the convention of Eq.~(\ref{eq:singletprob}) the full
+outgoing state is
+\begin{equation}
+ \Sigma\bigl(|0\rangle\otimes w\bigr)=
+ \frac{|0\rangle\otimes u
+   -|1\rangle\otimes\sqrt{D^2-I}\,u}{b}.
+ \label{eq:sitejoin}
+\end{equation}
+The singlet has probability $1/b^2$. The triplet carries the
+remaining norm and must be kept in the completed exchange. Using
+$u$ unchanged at this join would leave a squared norm
+$\langle D^{-2}\rangle-\langle D^{-1}\rangle^2$ in excited
+singlets, positive for every packet of more than one size.
+
+If the two paths restore the same intermediate state in both
+directions, $J_1u=J_3w$ and $J_3u=J_1w$, their isometries give
+$Su=w$ and $S^\dagger u=w$. Thus
+$Tv=v/b$ and $T^\dagger v=v/b$ in this phase convention.
+The line follows for any complete return with this singlet
+property in both directions. The calculation below exhibits a particular comparison
+that realizes it.
+
+\textit{The elastic amplitude.}
+The transfer of chapter \ch{spacetime} changes $d$ by only one
+at a time. We can calculate which sizes it connects at the energy
+of the original packet. Write $z=\sqrt{x}$, choosing the origin
+of phase as in that chapter. Its relative generator has diagonal
+$\alpha d$ and neighboring elements $-\beta\sqrt{d(d+1)}/2$,
+with $E_0=\sqrt{\alpha^2-\beta^2}$,
+$\alpha/E_0=(1+z^2)/(1-z^2)$ and $\beta/E_0=2z/(1-z^2)$.
+
+Represent $|d\rangle$ by $\sqrt d\,w^{d-1}$ on the unit disk.
+These functions are orthonormal for area divided by $\pi$, and
+$D=1+w\partial_w$. Put
+\[
+ h(w)=\frac{w-z}{1-zw},\qquad
+ (U f)(w)=h'(w)f(h(w)).
+\]
+This change of variables is unitary since the area changes by
+$|h'|^2$. Direct differentiation gives
+\[
+ U D U^\dagger
+  =\frac{\alpha D-\tfrac12\beta[(1+w^2)\partial_w+2w]}{E_0}
+  =H_{\rm rel}/E_0 .
+\]
+The derivative and $w^2\partial_w+2w$ lower and raise $d$
+with precisely the neighboring matrix elements. The lowest state
+$U|1\rangle=h'(w)$ has the coefficients $u_d$ of
+Eq.~(\ref{eq:packet}). Thus the component of the amplitude at
+zero energy transfer relative to this state is
+\begin{equation}
+ \int_0^{2\pi}\frac{d\theta}{2\pi}\,
+ e^{-i\theta (H_{\rm rel}/E_0-I)}
+ =U|1\rangle\langle1|U^\dagger=\Pi .
+ \label{eq:radialperiod}
+\end{equation}
+Every excited state has an integer number of turns relative to
+the first and drops out. The surviving matrix element
+$u_d u_{d'}^*$ connects even widely separated sizes. This is
+a frequency component of the stationary amplitude. 
+
+On both sides of this state propagate
+forward by the same oriented interval $s$. If $|0\rangle$ is the
+site singlet, the amplitude between radial states is the operator
+\[
+ A_M(s)=\langle 0|e^{-isG_M}
+     (|0\rangle\langle 0|\otimes\Pi)e^{-isG_M}|0\rangle .
+\]
+The derivative times $i$ at zero is
+$\langle 0|G_M|0\rangle\Pi+\Pi\langle 0|G_M|0\rangle$.
+Hence
+\begin{equation}
+ \lim_{M\to\infty}i A'_M(0)=D\Pi+\Pi D=C .
+ \label{eq:siteelastic}
+\end{equation}
+A forward amplitude has the same sign on both intervals.
+Evolving a density matrix would reverse the second sign. The
+calculation first holds on each finite band. For a packet of
+finite second moment the truncated $u$ and $Du$ converge in norm,
+which suffices for the two terms in Eq.~(\ref{eq:siteelastic}).
+
+Thus the elastic part of an oriented clock comparison gives
+exactly the operator of the two-copy experiment. For the packet of Eq.~(\ref{eq:packet}) the intermediate projector follows from the transfer law. For other packets the same derivative holds when their projector is supplied. The completion
+rule of chapter \ch{leptons} gives Eq.~(\ref{eq:line}). We take the vacuum clock to read this completed elastic amplitude. Its two local exits determine the radius. The
+intermediate vacuum state determines which sizes can interfere.
+
+\subsection{Which return can move a point?}
+\label{sec:pointreturn}
+
+We can now ask the converse question. Without choosing the intermediate paths, which completed exchanges can advance the time of a point of chapter \ch{spacetime}? We ask for a pure phase advance at fixed position and resolution on the conformal sphere. The phase at dimension $d$ then changes by $-d\,\delta\eta$ in the convention of forward evolution. We keep the common phase relative to the blocked path of Eq.~(\ref{eq:radial}). This matters because the relative phases alone would permit an additive constant in the generator.
+
+Prepare the same point on the two paths with the same phase. Let $H$ be the trial value of $d\eta/dt$ at rest. In Eq.~(\ref{eq:radial}) the two components of $\psi$ are then both $u/\sqrt2$. Agreement of all size amplitudes requires
+\begin{equation}
+ m_2 S u=H D u,\qquad m_2 S^\dagger u=H D u .
+ \label{eq:pointbalance}
+\end{equation}
+This matches the entire change of the state, including the part orthogonal to the incident packet. It also says that the vacuum is the same before and after a transition (chapter \ch{leptons}), since $\psi$ is then a stationary state of Eq.~(\ref{eq:radial}). An exchange at fixed size does not have this property. With the weights of Eq.~(\ref{eq:cdf}) the squared overlap of a broad packet with itself falls to 0.62 after the time $1/H_*$.
+
+\begin{proposition}
+\label{prop:permanent}
+Let $S$ be any contraction that satisfies Eq.~(\ref{eq:pointbalance}) with a rate $H>0$. Then $H\le m_2/b=H_*$, with equality if and only if the exchange loses no amplitude of $u$.
+\end{proposition}
+
+\begin{proof}
+The vector $Du$ has the norm $b$, and $\|Su\|=\|S^\dagger u\|\le1$.
+\end{proof}
+
+For a completed comparison, $\|Su\|=1$, this gives $Su=S^\dagger u=Du/b$ for every distribution of sizes. The comparison in Eq.~(\ref{eq:line}) realizes both conditions. What it does on unused states need not be unique.
+
+\textit{A comparison with a clock made of spins.} The conditions can be imposed at every reading with a single stationary operator. Truncate and normalize $u$ on $1\le d\le L$. Keep the compensating count of chapter \ch{spacetime} and write
+\[
+ V|d\rangle=|d\rangle|L-d\rangle,\qquad
+ \widetilde S=VSV^\dagger .
+\]
+Here the count in the second register is the number of unpaired spins of one species, with the angular states understood. The sum of the two counts of unpaired spins is $L-1$. Each matrix element that raises $d$ lowers the reference by the same amount. On the fixed total, replace $S$ and $D$ in the comparison by their images under $V$. Reading the reference with the phase bra $\langle\eta|c\rangle=e^{ic\eta}$, with measure $d\eta/(2\pi)$, gives
+\begin{align}
+ e^{-iL\eta}\langle\eta|Vu &=e^{-iD\eta}u=u(\eta),\nonumber\\
+ e^{-iL\eta}\langle\eta|\widetilde S Vu
+    &=e^{-iD\eta}Su .
+ \label{eq:pointjoint}
+\end{align}
+The factor removed is the same on the reference path. Here $\eta$ is the phase of the clock. The conversion $d\eta/dt=H$ to proper time is local to the section at rest. Therefore Eq.~(\ref{eq:pointbalance}) is equivalent to the conditional equation $iH\partial_\eta u(\eta)=m_2 e^{-iD\eta}Su$ and its second-path counterpart at every reading. This is a stationary constraint on the joint state, with the phase read conditionally. It also works for a packet of finite second moment, by truncating the packet and its derivative together and forming the completed comparison on each band.
+
+\textit{Where the axes are kept.} The radial comparison refers to one specified center. This qualification can be tested. A single isometry on the packet alone taking every incident $u(g)$ into $Du(g)/b$ would have to preserve all their scalar products. The coefficient of the angular character at $d$ would change by $d^2/b^2$, which is impossible for more than one occupied size.
+
+Keep the frame with the point instead. At the reference center take the radial states to be the normalized angular characters and extend a completed $S$ unitarily on the unused space. In this example the orientation is retained coherently as a reference degree of freedom. If $U_g$ carries this center to $g$, act on a joint wave function by
+\[
+ (\mathcal S f)(g)=U_g S U_g^\dagger f(g).
+\]
+Here $g$ labels the orientation of the retained frame, measured with the invariant measure. This preserves the norm integrated over $g$ and commutes with the simultaneous motion $f(g)\mapsto U_a f(a^{-1}g)$. Since $D$ commutes with the rotations, the comparison holds in each frame. To compare points one brings the frame readings back to a common reference.
+
+\textit{The scalar read by this clock.} At each $d$ restore the angular point state with its original magnetic indices. Its normalized overlap at angular separation $\chi$ is $\sin(d\chi)/(d\sin\chi)$. For the packet of Eq.~(\ref{eq:packet}) the overlap after a phase advance $\eta$ is consequently
+\begin{equation}
+ \begin{split}
+ \frac{\langle u(0,g')|u(\eta,g)\rangle}{(1-x)^2}
+ &=\sum_{d=1}^\infty x^{d-1}e^{-id\eta}
+        \frac{\sin(d\chi)}{\sin\chi}\\
+ &=\frac{e^{-i\eta}}{1-2xe^{-i\eta}\cos\chi+x^2e^{-2i\eta}} .
+ \end{split}
+ \label{eq:pointpole}
+\end{equation}
+At increasing resolution $x\to1$ this gives the pole of Eq.~(\ref{eq:vaccone}) with the order of the points reversed. Each frequency has the same orientation, including $d=1$. Thus a return that advances the undisturbed point gives the scalar correlation directly. At the pole of the sphere the observer test fixes $\HL=H$. With the divided-spin area the finite packet gives $b^2=n(r)^2+1$ and the macroscopic result is Eq.~(\ref{eq:rca}).
+
+For a lossless return, put $c=\mathop{\rm Re}\langle Du|Su\rangle/b$. The squared mismatch of the first path, in units of $m_2^2$, is
+\begin{equation}
+ \|Su-(H/m_2)Du\|^2
+   =(Hb/m_2-c)^2+1-c^2 .
+ \label{eq:pointresidual}
+\end{equation}
+For local hops $S=I$ even the best rate leaves $1-\bar d^2/b^2$, approaching $1/3$ for a broad point. The elastic comparison leaves zero.
+
+\textit{How much frequency selection is necessary?} The comparison at zero energy transfer of Eq.~(\ref{eq:radialperiod}) keeps only the lowest state. We can determine exactly how far this condition can be relaxed. Allow a stationary, real spectral response $F$ in place of $\Pi$ in the middle of Eq.~(\ref{eq:siteelastic}). In order of increasing relative excitation $j=0,1,\ldots$ write its amplitudes as $f_j$, with $f_0=1$. The same derivative and completion now give
+\[
+ C_F=DF+FD,\qquad S=\operatorname{sign} C_F .
+\]
+Use any Hermitian unitary completion on the null space. For the broad packet of Eq.~(\ref{eq:packet}), the condition $Su=Du/b$ is equivalent to
+\begin{equation}
+ f_1=f_2=0 .
+ \label{eq:twogaps}
+\end{equation}
+No higher spectral amplitude enters. The statement holds on every band of at least three relative energy levels, truncating $D$ in that basis after the disk transformation. This cutoff differs from the earlier cutoff on size. On the full space take a self-adjoint $C_F$ with the finite linear combinations of relative energy states in its domain.
+
+To prove this, use the basis $|j\rangle_{\rm rel}=U|j+1\rangle$ of Eq.~(\ref{eq:radialperiod}). Then $u=|0\rangle_{\rm rel}$. The inverse disk transformation replaces $z$ by $-z$, so $D$ in this basis is tridiagonal. Its first diagonal elements are $a,2a$ with $a=\bar d$, and its first two links are $c=\sqrt{2x}/(1-x)$ and $\sqrt3\,c$. Thus $b^2=a^2+c^2$. If $Su=Du/b$, then $S^2=I$ fixes the first two columns of $S$. They leave the first two states invariant as a space. On that space the two matrices read
+\[
+ S_{[2]}=\frac1b\begin{pmatrix}a&c\\c&-a\end{pmatrix},\qquad
+ (C_F)_{[2]}=\begin{pmatrix}2a&c(1+f_1)\\c(1+f_1)&4af_1\end{pmatrix}.
+\]
+The $01$ entry of $[S,C_F]$ is $6ac f_1/b$. It must vanish. The $02$ entry is $\sqrt3\,c^2(f_1+f_2)/b$ and must vanish as well. Conversely these two zeros separate the first two states from the rest of $C_F$. Their block has eigenvalues $a\pm b$ of opposite sign and its sign is exactly $S_{[2]}$. This proves Eq.~(\ref{eq:twogaps}).
+
+\textit{Three intervals suffice.} Split a reference into paths of weights $p_k$, let the relative motion advance through angles $\theta_k$ and bring the paths back to the original reference state. The amplitude on line $j$ is $f_j=\sum_k p_k e^{-ij\theta_k}$. For a real response giving the required return, the three rows $\sqrt{p_k}\,e^{-ij\theta_k}$ for $j=0,1,2$ must be orthonormal by Eq.~(\ref{eq:twogaps}). At least three paths are required in this class. For exactly three the columns must also be orthonormal. Their norms fix $p_k=1/3$ and their scalar products fix the separations to $2\pi/3$. Taking angles $0,2\pi/3,4\pi/3$ gives a real response, one on every third line and zero on the others. The time intervals are set by $E_0$ of the relative motion.
+
+If the comparison is made on a transported spinor at two distinct positions, the same condition on the first two lines holds at all positions (Appendix~\ref{app:clocktests}).
+
+\subsection{The three phases from the two exchanges}
+\label{sec:orderclock}
+
+Where could the three equal intervals come from? The two exchanges that fixed the radius already give three phases. At position 0 let the massive label meet the end at 1 on one path and the end at 2 on the other. Write $P=P_{01}$, $Q=P_{02}$ on the three positions of Sec.~\ref{sec:clue}. The sum of the two amplitudes is $X$. To compare them, follow one exchange by the inverse of the other. The operator is
+\[
+ R=P^\dagger Q,\qquad R^3=I .
+\]
+This is a cycle of the three positions. Let $T_0$ prepare the site as in Sec.~\ref{sec:siteelastic}. The massive label lies at a different position in each of $T_0,RT_0,R^2T_0$. Thus for either incident spin, including all matrix elements between them,
+\begin{equation}
+ T_0^\dagger R^j T_0={\bf1}_{3\mid j}\,I .
+ \label{eq:masscycle}
+\end{equation}
+The three eigenvalues of $R$ consequently have equal weights. Reversing the order of the ends interchanges two phases and changes no weight.
+
+The site already has a reading that connects neighboring relative levels. It is the limit $D$ of the oriented spin clock in Eq.~(\ref{eq:sitevelocity}). Resolve it in the relative motion. With $J=H_{\rm rel}/E_0-I$ write
+\begin{align}
+ e^{i\theta J}D e^{-i\theta J}
+    &=D_0+e^{i\theta}D_++e^{-i\theta}D_+^\dagger,\nonumber\\
+ (D_+)_{j+1,j}&=\frac{z}{1-z^2}\sqrt{(j+1)(j+2)} .
+ \label{eq:siteharmonic}
+\end{align}
+There are just these three terms by the disk transformation. Even in the original size basis $D_+$ connects only neighboring sizes and the size itself. In fact with $K_-= \partial_w$ and $K_+=w^2\partial_w+2w$,
+\[
+ D_+=\frac{z}{1-z^2}\,U K_+U^\dagger,\qquad
+ U K_+U^\dagger=\frac{K_+-2zD+z^2K_-}{1-z^2}.
+\]
+Thus we can specify the comparison by what it does to one harmonic of a spin reading.
+
+Use the two different exits on the two sides of the raising amplitude and the reverse comparison on lowering. Keep the site until the return. For the stationary operation $\mathcal U$ this prescription reads
+\begin{equation}
+ \mathcal U(D_+\otimes I)\mathcal U^\dagger
+  =(I\otimes P)^\dagger(D_+\otimes I)(I\otimes Q)
+  =D_+\otimes R .
+ \label{eq:siteorder}
+\end{equation}
+The zero harmonic is unchanged. Choose the reference on the lowest relative level so $\mathcal U_0=I$. Every link is nonzero for $0<z<1$. Hence $\mathcal U_{j+1}\mathcal U_j^\dagger=R$ and the whole stationary operation is fixed, $\mathcal U_j=R^j$. The excitation $j$ counts comparisons. It is distinct from the size $d$ and from the number of unpaired spins of the timing reference. The operation commutes with the relative energy and the total spin.
+
+Return to the incident site in amplitude before completing the comparison. Equation~(\ref{eq:masscycle}) gives $f_1=f_2=0$, $f_3=1$ and the pattern repeats. In the eigenbasis of the cycle the same operation advances the relative motion by zero, one third or two thirds of a period. Since the cycle acts on the multiplicity of the spin doublet, the answer holds also with a spinor transported by the frame, leaving the area label untouched.
+
+There are two ways to check the ordering. Comparing $P^j$ with $Q^j$ only at the end gives $f_2=1$ since both exchanges have then undone themselves. Also, the outgoing state $V=XT_0/\sqrt2$ gives $V^\dagger R V=I/2$. Indeed $P_{12}T_0=-T_0$ and $V=-(R+R^2)T_0/\sqrt2$. The radius uses the sum of the two paths on the incident site. The clock uses their comparison on that same site. The two preparations can be distinguished on the very first excited level.
+
+\textit{What keeps the order?} Allow the choice of end to be made by other spins. A reversible encounter using only the two whole exchanges has the form $A=P\otimes A_1+Q\otimes A_2$. Interchange the names of the ends to get $B=Q\otimes A_1+P\otimes A_2$. Work on a finite register. Unitarity gives
+\[
+ A_1^\dagger A_2=A_1 A_2^\dagger=0,\qquad
+ A_1^\dagger A_1+A_2^\dagger A_2=I ,
+\]
+since $I,R,R^\dagger$ are linearly independent on the three site states. Hence $W=A_1+A_2$ is unitary and $E_+=W^\dagger A_1$, $E_-=W^\dagger A_2$ are complementary projectors. For example $W^\dagger A_1=A_1^\dagger A_1$ and $A_1A_1^\dagger A_1=A_1$. Therefore
+\[
+ A+B=X\otimes W,\qquad
+ A^\dagger B=R\otimes E_++R^\dagger\otimes E_- .
+\]
+The register can carry the order without carrying a record of which path was taken. The sum still gives precisely the two exits of the mass exchange.
+
+Let $Z=E_+-E_-$ and let $\rho$ be the state of the register, with positive eigenvalues on the space used. In the interval $s$ between comparisons use the motion of chapter \ch{time}, $Z(s)=e^{iKs}Ze^{-iKs}$ with $K=-\ln\rho$. Compare with the same motion on the reference path. Take the real response by including the reverse amplitude with equal weight. On the first level the two cycles both have zero return. On the second only opposite orders have a return. Even when the order readings do not commute, this gives
+\begin{align}
+ f_2(s)&=\operatorname{Re}\operatorname{tr}\rho
+ [E_-(s)E_++E_+(s)E_-]\nonumber\\
+ &=\tfrac14\operatorname{tr}\rho\,[Z(s)-Z]^2 .
+ \label{eq:ordererror}
+\end{align}
+Thus the point is preserved for every separation precisely when $[Z,\rho]=0$. This is the condition in chapter \ch{time} for the order to have a record in the complement.
+
+In particular take the interchange of two spins of one species for $Z$ in the matched singlet $\Phi$. Its transpose on the same labels of the other species acts identically on $\Phi$. Both orders can occur. Their relative frequency drops out of Eq.~(\ref{eq:masscycle}). This preparation uses a separate pair of labels for the order and leaves its mirror intact. In a conditioned state one can test that property again.
+
+\textit{How accurately must the order be recorded?} Write a purification in Schmidt axes as $\sum_a\sqrt{p_a}|a,a\rangle$. Let $p_{\rm diff}$ be the probability of opposite answers on measuring $Z$ and its transpose on the two sides. There is an exact sum rule,
+\begin{equation}
+ \int_{-\infty}^{\infty}\frac{f_2(s)}{\cosh(\pi s)}\,ds
+ =\frac{1-\operatorname{tr}(\sqrt\rho\,Z\sqrt\rho\,Z)}2
+ =p_{\rm diff}.
+ \label{eq:ordermirror}
+\end{equation}
+Indeed the Fourier integral of $1/\cosh(\pi s)$ at frequency $\ln(p_a/p_b)$ is $2\sqrt{p_a p_b}/(p_a+p_b)$, by substituting $y=e^{2\pi s}$ in the beta integral. Pairing $ab$ and $ba$ in Eq.~(\ref{eq:ordererror}) gives the first equality. The second follows by multiplying the two readings on the purification. The integral is a way of comparing experiments at different delays. It introduces no distribution of waiting times into the exchange.
+
+Higher lines can be left completely free in a bound on the error. For $f_1=0$ the first block of $C_F$ still has eigenvalues $\lambda_\pm=a\pm b$. Only its second basis vector couples out, with matrix element $g=\sqrt3\,c f_2$. On a normalized eigenvector $v_\pm$ of the block the norm of $(C_F-\lambda_\pm)v_\pm$ is $|g\langle1|v_\pm\rangle|$, using relative levels. Every eigenvalue of the opposite sign is at least $|\lambda_\pm|$ away. The spectral theorem bounds the change of the sign on $v_\pm$ by twice this norm divided by $|\lambda_\pm|$, including any completion at zero. Since $|\langle0|v_\pm\rangle\langle v_\pm|1\rangle|=c/(2b)$, adding the two bounds gives
+\begin{equation}
+ \|Su-Du/b\|\le 2\sqrt3\,|f_2| .
+ \label{eq:orderbound}
+\end{equation}
+Thus the mean error in the point, with the weight of Eq.~(\ref{eq:ordermirror}) is at most $2\sqrt3\,p_{\rm diff}$. The measurable distinction is now at the first harmonic of the spin reading. When this amplitude compares opposite ends in the recorded order, the entire spectrum and its weights follow.
+
+The two readings of the masses select the same three phases (Appendix~\ref{app:clocktests}), if the first relative step makes the same comparison, the transformed spin reading has a finite range in size, and the massless state returns unchanged.
+
+\subsection{What a record of the size would change}
+\label{sec:sizerecord}
+
+Suppose a record distinguishes disjoint sets of sizes $a$.
+Let $p_a$ be the packet weight in the set and $u_a$ its normalized
+restriction. Write $b_a=\|D u_a\|$ and
+$\bar d_a=\langle u_a|D|u_a\rangle$. For an elastic return within
+each recorded set, replace $\Pi$ by
+$\sum_a |u_a\rangle\langle u_a|$. Since $D$ respects these sets,
+Eq.~(\ref{eq:line}) applies separately in each. The rates and
+weights in the incident signal $v$ are
+\begin{equation}
+ H_a=\frac{m_2}{b_a},\qquad
+ w_a=\frac{p_a\bar d_a}{\bar d}.
+ \label{eq:recordlines}
+\end{equation}
+One set gives the coherent result. A separate set for each $d$
+gives the local spectrum. Already a record of whether the size
+lies above a threshold gives two lines when both sides are
+occupied.
+
+The observer test of Sec.~\ref{sec:vacboost} gives a converse
+when these rates are the harmonic spacings in the scalar
+correlation. Suppose each occupied set contributes the pole of
+Eq.~(\ref{eq:vaccone}) with positive weight $c_a$, normalized to
+$\sum_a c_a=1$, in the same geometry. For
+$z=t^2/r^2$ small, with $r$ the spatial separation, and $x_a=H_a^2/\HL^2$, invariance of the
+leading singularity requires
+\[
+ \sum_a\frac{c_a}{1-x_a z}=\frac{1}{1-z}.
+\]
+The normalization follows at $t=0$. Since $H_a\le m_2$, the first
+two derivatives at zero give $\sum_a c_a x_a=\sum_a c_a x_a^2=1$.
+Thus every occupied set has $H_a=\HL$. Now $b^2=\sum_a p_a b_a^2$ forces
+$\HL=m_2/b$, even if some records survive. Here $b^2=n(r)^2+1$. The replacement of $b$ by $n(r)$ in the macroscopic rate has relative error of order $n(r)^{-2}$. The surviving records can
+distinguish sets with equal mean square size. A record above
+and below a threshold would distinguish two different light
+cones. 
+
+\section{Reading the curvature from the vacuum}
+\label{sec:vacread}
+
+The law singles out the second neutrino. The third, almost six times
+as heavy, must see the same space. One can ask each family for the
+curvature on a single flat section. A separate count of the couples
+in a ball at rest gives a check.
+
+\subsection{The occupation of a pair}
+
+Use the flat slicing of empty de Sitter space with constant rate
+$H=\HL$. Keep one massive family of mass $m$ in the range of momenta
+where it propagates freely. Its two modes of opposite momentum can
+be empty or both occupied. In the even subspace, with the occupied
+state first, the Hamiltonian is
+\[
+ h=p\sigma_3+m\sigma_1,\qquad \dot p=-Hp .
+\]
+Here $p$ is physical momentum. The two diagonal energies differ by
+$2p$, and the Majorana mass creates a pair or removes it. In this
+basis of the massless modes put $(X,Y,Z)=-\langle\boldsymbol{\sigma}\rangle$.
+The probability of finding the pair is $f=(1-Z)/2$. The commutators give
+\begin{equation}
+ \dot X=-2pY,\quad \dot Y=2pX-2mZ,\quad \dot Z=2mY .
+ \label{eq:vacmotion}
+\end{equation}
+The ground state at fixed $p$ has $Z_0=p/\sqrt{p^2+m^2}$ and $Y_0=0$.
+It cannot follow the redshift exactly. Its $Z_0$ changes with $p$,
+whereas $\dot Z$ would vanish.
+
+The state of the vacuum used here is invariant under a translation of time
+accompanied by the corresponding dilation of space. Thus $Z$ is a
+function of $p$ alone, and along a mode a time derivative is $-HD$,
+with $D=p\partial_p$. Differentiate
+$\ddot Z+4m^2Z=4mpX$ once and use Eq.~(\ref{eq:vacmotion}). This gives
+\begin{equation}
+ H^2(D^3-D^2)Z=4[m^2Z-(m^2+p^2)DZ].
+ \label{eq:vacinverse}
+\end{equation}
+One open band of momenta suffices. If two rates squared gave the
+same profile there, both sides would vanish separately. The right
+side requires $Z=Cp/\sqrt{p^2+m^2}$. The left operator applied to
+this function vanishes throughout the band only for $C=0$ when
+$m>0$. Any nonzero profile therefore determines $H^2$ uniquely.
+
+For a regular free vacuum with a differentiable expansion in inverse
+powers of $p$ and no excited tail, insert $Z=1+a_1/p^2+a_2/p^4+\cdots$
+in Eq.~(\ref{eq:vacinverse}). The first two coefficients are
+\[
+ a_1=-\frac{m^2}{2},\qquad a_2=\frac{3m^2(m^2+H^2)}8 .
+\]
+For $f_0=(1-Z_0)/2$ the clock law thus predicts
+\begin{equation}
+ [p^{-4}](f_{0,i}-f_i)=\frac{3Gm_i^2m_2^4}{128\pi},
+ \qquad i=2,3 .
+ \label{eq:vactail}
+\end{equation}
+The brackets take the coefficient of the indicated power. Dividing
+by $m_i^2$ gives the same answer for both families. 
+
+\subsection{The partners inside a ball}
+
+A second reading uses no particle. At an event send out spacelike
+geodesics orthogonal to a freely falling observer. In empty de Sitter
+space they lie on a three-sphere of curvature $u=\HL^2$. At geodesic
+distance $s$ the area and volume obey
+\[
+ A(s)=\frac{4\pi}{u}\sin^2(\sqrt u\,s),\qquad
+ V(s)=\int_0^s A(y)\,dy .
+\]
+Compare two balls at equal volume $4\pi r^3/3$. Expansion and
+elimination of $s$ give $A=4\pi r^2[1-ur^2/5+O(u^2r^4)]$.
+The choice of section matters. The area deficit on a flat
+comoving section would be zero.
+
+Each divided couple counts for $3G$ of area. At equal numbers of
+pairs, two fewer divided couples mean one more couple with both
+partners inside. The excess over the Euclidean count is therefore
+\begin{equation}
+ [r^4]\Delta N_{\rm in}
+ =\frac{2\pi u}{15G}=\frac{m_2^4}{60}.
+ \label{eq:vacball}
+\end{equation}
+The last equality uses the clock law. 
+
+\subsection{A single rate for all modes}
+
+Suppose there are recorded alternatives with different $u$.
+Consider two disjoint pairs of modes with the same $p$ and different
+directions. In a homogeneous free Gaussian vacuum the two pairs are
+independent at fixed $u$. Let $\widehat Z_1,\widehat Z_2$ be the differences between
+the projectors on the empty and filled states of these pairs, each of mean $Z_u(p)$ in that alternative.
+Averaging first at fixed $u$ gives
+\begin{equation}
+ {\rm Cov}(\widehat Z_1,\widehat Z_2)
+       ={\rm Var}_{u}\bigl(Z_u(p)\bigr).
+ \label{eq:vacsharp}
+\end{equation}
+If the pairs are independent even before the rate is read, the
+variance vanishes. Over an open band the profiles then agree, and
+for a nonzero profile
+Eq.~(\ref{eq:vacinverse}) leaves only one $u$. 
+
+The value of this one rate still matters. For any prescribed $H>0$
+rotate the two states to diagonalize $h$, through an angle
+$\theta=\arctan(m/p)$. After removal of the diagonal phase the
+remaining generator has norm $|\dot\theta|/2$. Its integral from
+infinite momentum to $p$ is just $\tfrac12\arctan(m/p)$.
+The evolution from the empty high momentum state therefore
+converges for every such $H$ in the free theory. Regularity allows
+a vacuum at each rate. The clock law selects which of them is ours.
+
+\subsection{Eliminating the rate from the two readings}
+
+The partner count and the high-momentum tail of the occupation measure the same curvature. Write $B=[r^4]\Delta N_{\rm in}$ and $F_i=[p^{-4}](f_{0,i}-f_i)$. Before using Eq.~(\ref{eq:clue}) the two calculations gave $B=2\pi H^2/(15G)$ and $F_i=3m_i^2 H^2/16$. Eliminating the common curvature gives
+\begin{equation}
+ \frac{F_2}{m_2^2}=\frac{F_3}{m_3^2}
+                   =\frac{45G}{32\pi}\,B .
+ \label{eq:cross}
+\end{equation}
+The left side uses the occupations of two different particle species on a flat section. The right side counts partners in a ball on the section at rest. The equality tests whether the three measurements describe the same geometry. The stronger prediction of the exchange calculation is that the count itself is $B=m_2^4/60$. A disagreement between the two particle readings would already be significant before any comparison with the mass scale.
+
+\section{Comparison with the expansion of space}
+\label{sec:measured}
+
+\subsection{Three ways of supplying the mass}
+
+Use $\MP=1.220890\times10^{19}$ GeV and $1\ \kms=2.1331\times10^{-44}$ GeV. In laboratory units Eq.~(\ref{eq:clue}) reads
+\begin{equation}
+ \HL=56.6481\left(\frac{m_2}{8.600\,{\rm meV}}\right)^2
+ \ \kms .
+ \label{eq:conversion}
+\end{equation}
+At fixed $\MP$, $\delta\HL/\HL=2\,\delta m_2/m_2$ to first order.
+
+Chapter \ch{leptons} gives $m_2=(1-1/\sqrt2)m_\nu$ and $m_3=(1+1/\sqrt2)m_\nu$. Its mass unit before evolution is $(\Gamma/16\pi)^2/\mu_0$, where $\Gamma$ denotes the last rate of the condensate in chapter \ch{condensate}. The factor for evolution to low energy is 1.2644. This gives $m_2=8.5968$ meV, or $8.6034$ meV including the small light boson correction. The corresponding rates are $56.61$ and $56.69\ \kms$. The chapter quotes $8.60(2)$ meV. The uncertainty of the mass alone gives about $0.26\ \kms$.
+
+In the simultaneous calculation of chapter \ch{comparison} the couplings and charged masses are recalculated together. The same relation with $m_2=8.5904$ meV then gives $\HL=56.52\ \kms$.
+
+Oscillation experiments allow two substitutions. Since $m_1=0$ in chapter \ch{leptons}, the atmospheric splitting fixes $m_3$. Using $\Delta m_{31}^2=2.514(15)\times10^{-3}\,{\rm eV}^2$ and $m_2/m_3=3-2\sqrt2$ gives $m_2=8.6026$ meV. This comparison retains the calculated mass ratio. The solar splitting $\Delta m_{21}^2=(7.451^{+0.071}_{-0.069})\times10^{-5}\,{\rm eV}^2$ \cite{nufit} supplies $m_2^2$ directly. We use the mean of the two errors in propagating the uncertainty. In this last comparison the laboratory and astronomical observables satisfy
+\[
+ \Delta m_{21}^2=\sqrt{8\pi}\,\MP\HL .
+\]
+The absolute mass scale from the condensate and the ratio of the two massive eigenvalues have both dropped out.
+
+\begin{table*}[tbp]
+\caption{The mass supplied to Eq.~(\ref{eq:clue}) and the resulting rate. The first line includes the light boson correction. The next line uses the same clock with the simultaneous mass calculation. The quoted errors on the calculated rates come from the masses or splittings alone. The last line is an inference in flat $\Lambda$CDM.}
+\label{tab:massinputs}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Input & $m_2$ (meV) & $\HL$ ($\mathrm{km\,s^{-1}\,Mpc^{-1}}$)\\
+\colrule
+Chapter \ch{leptons} & $8.60(2)$ & $56.7(3)$\\
+Chapters run together & $8.5904$ & $56.52$\\
+Ratio and $\Delta m_{31}^2$ & $8.60(3)$ & $56.7(3)$\\
+$\Delta m_{21}^2$ & $8.63(4)$ & $57.1(5)$\\
+Distances and CMB & --- & $56.9(3)$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{The astronomical comparison}
+
+In flat $\Lambda$CDM the baryon acoustic distances of DESI and the microwave background give $H_0=68.17(28)\ \kms$ and $\Omega_{\rm m}=0.3027(36)$ \cite{desi}. Neglecting radiation today,
+\begin{equation}
+ \HL=H_0\sqrt{1-\Omega_{\rm m}}=56.9(3)\ \kms .
+ \label{eq:measured}
+\end{equation}
+The uncertainty of about $0.3$ uses the approximation of fixed physical matter density $\Omega_{\rm m}H_0^2$. The inference depends on the cosmological fit. The microwave background alone gives $55.7\ \kms$ \cite{planck}. The shift between the two data combinations exceeds the difference between the exchange calculation and the combined fit.
+
+The energy density corresponding to Eq.~(\ref{eq:measured}) is $(2.26\ {\rm meV})^4$, or $3.4$ GeV per cubic metre. In units of the upper bound inferred with the atmospheric splitting it is $0.224(4)$, compared with $2/9=0.2222\ldots$. Expressed as a count, Eq.~(\ref{eq:lengths}) says
+\[
+ n_\Lambda=\sqrt2\,n_\nu^2,\qquad
+ n_\nu=\frac{2\sqrt\pi\,\MP}{m_2}.
+\]
+It gives $3.58(2)\times10^{61}$ states, against $3.57(2)\times10^{61}$ from the distances. The fraction and the count are two ways of expressing the same comparison.
+
+\section{Neutrino masses and the expansion history}
+\label{sec:tests}
+
+\textit{The solar splitting.} Once $m_1=0$ the two measurements can be compared without the scale of the condensate or the mass ratio,
+\begin{equation}
+ \Delta m_{21}^2=\sqrt{8\pi}\,\MP\HL .
+ \label{eq:solar}
+\end{equation}
+The rate of Eq.~(\ref{eq:measured}) requires $m_2=8.62(2)$~meV, or $\Delta m_{21}^2\simeq7.43\times10^{-5}\ {\rm eV}^2$. The fractional uncertainties in the splitting and in the rate enter equally. This is the use of an improved solar splitting from JUNO \cite{junoprec}.
+
+\textit{A lighter massive particle.} The bound of Proposition~\ref{prop:largest} uses only completion. With Eq.~(\ref{eq:measured}) the threshold is
+\begin{equation}
+ \sqrt{\varsigma\MP\HL}=5.92(2)\ {\rm meV}.
+ \label{eq:least}
+\end{equation}
+A particle of mass 1 meV obeying the same mass rule would allow at most $1.6\ \kms$. For neutrinos in normal order the sum is $58.7$ meV if $m_1=0$, or at least $66.9$ meV if $m_1$ is massive and obeys the bound. The quoted limit of $64$ meV at $95\%$ from galaxy and microwave data assumes constant dark energy \cite{elbers}.
+
+\textit{A clock observed twice.} For comoving emitter and receiver the separation is $\int_{t_e}^{t_o}dt/a(t)$. Successive pulses give $dt_e/dt_o=1/(1+z)$. Differentiating $1+z=a_o/a_e$ gives the drift
+\[
+ \frac{dz}{dt_o}=(1+z)H_0-H(z).
+\]
+In empty space with constant rate this is $\HL z$. With conserved matter and radiation today the test in flat space is whether
+\[
+ H(z)^2-H_0^2[\Omega_{\rm m}(1+z)^3+
+                         \Omega_{\rm r}(1+z)^4]
+\]
+is constant and equal to Eq.~(\ref{eq:clue}) for $\HL^2$. Fits allowing time dependence are sensitive to the supernova sample, its calibration and the priors on the extra parameters \cite{desi,dovekie,ong}. The number in Eq.~(\ref{eq:measured}) by itself cannot test constancy.
+
+\subsection{Relation to other explanations}
+\label{sec:comparison}
+
+The idea that the number of states of the horizon determines the cosmological constant goes back to Banks \cite{banks}. Here the number follows from the mass and the area of its region. A mass bound of related form arises in the decay of charged black holes \cite{festina}. The bound in Eq.~(\ref{eq:largest}) uses completion of a mass exchange and requires no electric charge.
+
+The proximity of $\rho_\Lambda^{1/4}$ to neutrino masses has motivated calculations with running vacuum energy \cite{shapiro}, vacuum contributions of massive fields \cite{leclair,devega} and neutrino masses that vary with the density \cite{fardon}. In the present calculation the particle mass is fixed. The factor $3/(64\pi^2)$ follows from the time and volume of a region. A numerical equality with a free-field energy at one choice of subtraction scale would not explain the area count or the frequency comparison. The volume contribution to entropy considered in Ref.~\cite{verlinde16} belongs here to the free pairs and ends with inflation.
+
+\section{The common rate from energy, frequency and transport}
+\label{sec:summary}
+
+The slowest massive exchange defines the reference rate $\Gamma_2$ and hence an upper bound on the curvature of empty space. Three calculations give the same fraction of this bound (Table~\ref{tab:steps}). In a region of radius $\sqrt2/m_2$ one collective amplitude has energy $T/2$. Counting the paths that restore one continuous turn gives its fixed measure. The fluctuation of the count on part of the boundary, Eq.~(\ref{eq:turnvariance}), tests how much of the region closes together. In the reduced state of the constituents, the difference between two clock readings survives the logarithm of the state and gives a spacing $\sqrt2/3$ times the reference frequency. In spatial transport the sum over first returns selects $m_2^2$ from both massive families. The part of the area that turns has weight $1/3$, giving variance $2/9$. Thus
+\[
+ \boxed{\quad \HL=\frac{\sqrt2}{3}\Gamma_2
+       =\frac{m_2}{n(r)}
+       =\frac{m_2^2}{\sqrt{8\pi}\,\MP}.\quad}
+\]
+The three calculations share the algebra of the families and the slowest exchange. The first assigns the energy of the closed pair to the clock of its own region. The second uses the completed exchange, timed by $m_2$, to advance the phase of a point relative to the blocked path. The stationary comparison with a compensating spin count gives the oriented scalar pole and its normal derivative at the center. The change of observer fixes the rate independently of the strength of the signal. The third identifies the transport of the restored contact with the transport of the vacuum frame on a section at rest. The algebra of the families is the same in all three. The two modular Hamiltonians remain distinguishable through the relative weights of forward and backward transitions.
+
+The line shape distinguishes a local hop from a coherent exchange of places. A local hop preserves the size label, so that a broad incident packet retains a spread of rates on return. An exchange that leaves the vacuum as it was gives one frequency for the same packet, and its value follows from the conservation of probability (Proposition~\ref{prop:permanent}). The separation of the intermediate states in Sec.~\ref{sec:packet} tests the dynamics required for this coherence. The neighboring sizes give the whole packet at its original energy, Eq.~(\ref{eq:radialperiod}). Even three equally spaced intervals suffice. Comparing the two mass exchanges at each step gives these intervals directly. With finite range of the transformed spin reading, the massive intensity and the massless return already select them on the first step, Eq.~(\ref{eq:massselects}). The second excited amplitude measures a change of their order, Eq.~(\ref{eq:ordererror}). The point tests precisely the first two excited lines of a real stationary response, Eq.~(\ref{eq:twogaps}). The closed site reads this amplitude on the two sides of the comparison. Applying the same test to a transported spinor at two distinct positions suffices for the homogeneous contact, Eq.~(\ref{eq:movingclock}). A record of whether the size exceeds a threshold splits the line.
+
+The spin calculation on four contacts gives Eq.~(\ref{eq:contactsquare}) for the homogeneous torsion-free continuation. A choice held constant around the square gives zero rotation. Coherent transmission of a singlet along each straight segment suffices for the curved result even with shared records, Eq.~(\ref{eq:sidecorrelation}). One trial of the ordered area at each contact and continued use of the last successful area give this transmission in a single singlet supply, Eq.~(\ref{eq:arearuns}). With the same distance at every contact, agreement of the two curvatures requires the fraction traveled without an active area to vanish, Eq.~(\ref{eq:idlearea}). The restoration of the family state attains the largest weight allowed by unitarity, Eq.~(\ref{eq:massoptimal}).
+
+\begin{table*}
+\caption{The expansion rate of empty space and what each step rests on. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.39\textwidth}>{\raggedright\arraybackslash}p{.55\textwidth}}
+Result & Rests on \\
+\colrule
+Largest rate of a completed exchange, $\HL\le\Gamma_2$ & the phase available while the ends move apart; mass and rate (\ch{condensate}) \\
+Radius of a region, $m_2^2r^2=2$ & the exchange that gives the second neutrino its mass (\ch{leptons}) \\
+Energy of a region, $E/T=1/2$, Eq.~(\ref{eq:onevalue}) & one amplitude for each region, in the time of that region (\ch{gravity}) \\
+One rate for all sizes, Proposition~\ref{prop:permanent} & an exchange without loss that leaves the vacuum as it was (\ch{leptons}) \\
+Rate from the constituents of a lepton, $\HL=q\Gamma_2$ & frequency differences in the reduced state (\ch{leptons}) \\
+Rate from the turn of four contacts, $\HL^2=\Gamma_2^2\,p(1-p)$ & restored contacts without torsion; Einstein's equation (\ch{gravity}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\appendix
+\section{Other contributions to the expansion}
+\label{sec:alternatives}
+
+These arguments concern the choice of vacuum in Sec.~\ref{sec:source}. They also specify what would change if a part of the expansion came from matter, from remaining open spins, or from a transition still in progress. Table~\ref{tab:excluded} collects the cases.
+
+\subsection{The end of the earlier levels}
+
+Free pairs and unpaired spins drive the expansion of empty space. After inflation all pairs are coupled, $\lambda=1$, and their part $\mu(1-\lambda)$ of the rate is zero. The unpaired spins, one for $3\times10^{12}$ pairs, have an energy only as long as they are free, and they give it up when they are exchanged. Two spins that have met are in a singlet. This is one state, a separate factor of the whole, and it has no energy (chapter \ch{expansion}). The couples define the area of a surface. What is left is the constant $\Lambda=12\pi/Gn^2$ of chapter \ch{gravity} (Sec.~\ref{sec:source}).
+
+That the unpaired spins release their energy follows from the number of meetings of chapter \ch{condensate}, and for those that the meetings leave from Proposition~\ref{prop:rest}. If those of level 4 had kept their energy, a second inflation would have followed at $3\times10^7$ GeV. If those of level 5 had it today, the scale of the expansion would be $1/R_6=3.6\times10^{-5}$ GeV, 37 orders of magnitude above the measured rate. The number of meetings is so large that no correction to the coupling changes the conclusion. Three measurements support it. The number of $e$-folds of inflation leaves no room for a second one (chapter \ch{inflation}), and the mass of the $W$ and, through the heavy neutrinos, those of the light neutrinos follow from the condition that the exchanges are just completed.
+
+\textit{The force on the coupled fraction.} The action of matter depends on $\lambda$ through the metric $\tilde g_{\mu\nu}=\lambda^2g_{\mu\nu}$ alone (chapter \ch{expansion}, Propositions 3 and 4). Matter therefore acts on $\ln\lambda$ with the trace of its energy-momentum tensor and with nothing else. For a vacuum this tensor is $-\rho\,\tilde g_{\mu\nu}$, and the force is four times the energy density $\rho$ that curves space. By the proposition the constant energies of the vacuum at $\lambda=1$ do not curve space, those of the last spins and of the condensate included, so that $\rho=0$. The force is then zero as well. The constant of Einstein's equation exerts none, because it belongs to the metric $g_{\mu\nu}$ and not to $\lambda^2g_{\mu\nu}$. A vacuum at rest in which a part of the pairs is free does not exist, because nothing keeps $\lambda$ away from 1. The numbers of matter are those of the vacuum with $\lambda=1$, and the lengths of matter follow the coupled pairs whenever $\lambda$ differs from it, constant or not.
+
+\textit{Lemma on separate spaces.} Let no chain of couples lead from the pairs of one space to other pairs. Then a number that is the same for all parts of this space and that no law fixes cannot be observed in it.
+
+\textit{Proof.} Space is connected by couples (chapter \ch{gravity}). If there is none between two sets of pairs, all partners of the first are in the first, and its $A$ spins have the total spin zero, as have its $B$ spins. A common rotation of the pairs does not change such a state, and the state of both sets is a product. Whatever is found in the second set, the first is in the same state, so that no relation connects the two. By chapter \ch{spin} a property is one value among other possible ones, and for a part it is the other parts that make this distinction. For a number that is the same in all parts of the space no part inside makes it, and there is no relation to a part outside. $\square$
+
+If there is a couple, the two sets are one connected space and have one constant. It is therefore of no importance whether our space is all there is. A system of six pairs already exhibits both cases, the product of two independent states and the correlation introduced by a couple.
+
+\subsection{Changes of the vacuum}
+\label{sec:changes}
+
+When the fields change from one vacuum to another, for example in the breaking of a gauge symmetry, the vacuum energy falls from $\rho_1$ to $\rho_2$ and the difference goes over to particles. By chapter \ch{gravity} the curvature $3/\ell^2$ of empty space changes by $8\pi G(\rho_2-\rho_1)$. The curvature of empty space is thus larger before such a change than after it.
+
+\begin{proposition}
+\label{prop:flat}
+Empty space has no negative energy density. In a vacuum that goes over into a lower one, which is an empty space as well, it has at least the energy density that is set free.
+\end{proposition}
+
+\begin{proof}
+The energy of empty space is that of the entries of a horizon, $\frac14T$ for each of the $n^2$ entries, and $\Lambda=12\pi/Gn^2$ (chapter \ch{gravity}). Every entry has a positive energy, and no number of entries gives a negative $\Lambda$. After a change from $\rho_1$ to $\rho_2$ that leaves an empty space the constant is smaller by $8\pi G(\rho_1-\rho_2)$ and still not negative. Before the change it is therefore at least $8\pi G(\rho_1-\rho_2)$.
+\end{proof}
+
+An empty region in the vacuum before a change would expand at least at the rate $H=[8\pi G(\rho_1-\rho_2)/3]^{1/2}$. This energy is not that of free pairs. Because matter moves in the metric $\lambda^2g$ (chapter \ch{expansion}), it only moves the point of rest of the coupled fraction to $1-\lambda=2H^2/\mu^2$. For the Higgs field $\rho_1-\rho_2=\frac18m_H^2v^2=(104\ {\rm GeV})^4$ and $H=2.6\times10^{-15}$~GeV, so that $1-\lambda=1.5\times10^{-56}$. Nothing of this was ever visible. The Universe was not empty when the field obtained its value, and at a temperature of 100~GeV the plasma has 30 times this energy density.
+
+\textit{Large values of the Higgs field.} In the field theory the energy falls below that of the present vacuum at values of the field above $10^{10}$~GeV, up to the scale $M_3$ and beyond. The scale $M_3$ is a limit for energies and not for the value of a field that is the same everywhere. A field $h=M_3$ gives the vectors the mass $0.37\,M_3$ and the quarks $0.26\,M_3$. Our vacuum is not the state of lowest energy of this potential. The only other state of the same energy is the one with condensed $B$ spins (chapter \ch{condensate}).
+
+\textit{A region with a lower energy does not become an empty space.} Let a region of a flat vacuum with the energy density zero go over to values of $h$ whose energy density is $-\Delta\rho$ or lower. The local argument is independent of the shape. For an observer with the velocity $u$ Einstein's equation gives
+\begin{equation}
+ R_{\mu\nu}u^\mu u^\nu\ge8\pi G\bigl[(u\cdot\partial h)^2-V(h)\bigr]\ge\frac3{\ell^2} , \label{eq:focus}
+\end{equation}
+with $\ell=(3/8\pi G\Delta\rho)^{1/2}$, if everything else in the region has $\rho+3p\ge0$, as matter and radiation have. Consider a globally hyperbolic domain in which this bound holds along the maximizing paths between the events under consideration. A timelike geodesic longer than $\pi\ell$ has a conjugate point and cannot maximize proper time. Thus the remaining time of an observer whose causal diamonds stay inside the domain is at most $\pi\ell$ \cite{beem}. The domain condition matters because a path that leaves the region can sample a different curvature.
+
+For the homogeneous interior of a round bubble one can give a bound even when the field continues to move. The spatial sections are open \cite{cdl}. Suppose the total density, including the exterior vacuum term, is negative at a time $t_*$ during expansion. Write $\ell_*^2=3/(8\pi G|\rho_*|)$. Conservation and $\rho+p\ge0$ give $\rho\le\rho_*$ until the maximum radius. Consequently
+\begin{align*}
+ H^2&=a^{-2}+8\pi G\rho/3,\qquad
+ \dot H=-a^{-2}-4\pi G(\rho+p),\\
+ \dot H&\le-H^2-\ell_*^{-2},\qquad a_{\max}\le\ell_* .
+\end{align*}
+The derivative of $\arctan(H\ell_*)$ is at most $-1/\ell_*$. The expansion thus lasts at most another $\pi\ell_*/2$. During contraction the density can increase, but integrating $dH^2/da=2\dot H/a\le-2/a^3$ from $a_{\max}$ down to $a$ gives
+\[
+ |\dot a|\ge\sqrt{1-a^2/a_{\max}^2}.
+\]
+The remaining contraction takes at most $\pi a_{\max}/2$. The full classical open solution therefore ends within $\pi\ell_*$ of $t_*$, independently of the shape of the potential at higher field values. For a constant negative density the solution $a=\ell_*\sin(t/\ell_*)$ has a coordinate boundary at the second zero. A growing kinetic energy can turn this into a curvature singularity \cite{abbottcoleman}.
+
+\textit{Energy offsets and vacuum transitions.} A common energy offset cancels from the modular Hamiltonian within each vacuum (Proposition~\ref{prop:constant}). This cancellation leaves the integration constant of Einstein's equation undetermined. The exchange clock fixes it. Energy differences between vacua enter where one phase converts to another, as in the transition from the symmetric phase to ours.
+
+\textit{A recorded part does not have to be the lowest state.} The Hamiltonian is $-\ln\rho$ of a part of $\Phi$, and no unitary operation lowers its mean value in the state $\rho$ (chapter \ch{time}). This does not hold for the cases in which the part has a recorded property. They evolve with the same Hamiltonian, and their energy can be lowered. That the Higgs field has our value in our space is such a property. Our vacuum can therefore decay, and nothing in chapter \ch{time} forbids it.
+
+\textit{The energy interval for a second vacuum.} A vacuum lower than ours by more than the dark energy density would collapse. A second empty vacuum would have to lie within $(2.26\ {\rm meV})^4$ of ours. Consider the candidates in the spectrum of the preceding chapters. The mirror image has the same energy. A vacuum without the mass of the second neutrino would differ by the right number [Eq.~(\ref{eq:clue})], but on the wrong side. With the interactions of our vacuum the state with the mass is the lowest one, and the other lies above it by $m_2^2\mu_0^2/8\pi^2=(203\ {\rm MeV})^4$. What is left is another value of a field or of the number of condensed spins. The field $h$ is the only light scalar field (chapter \ch{condensate}). It has a second state of rest just below ours only for $\lambda_H(M_3)=+0.0021$, at $5\times10^{13}$~GeV, and the coupling would have to agree with this value to $10^{-101}$. The theory gives 0.0000(1) (chapter \ch{couplings}), which is twenty-one times its error away. The second state then lies near $M_3$ and is lower than ours by $10^{108}$ times the dark energy. If the number of condensed spins is changed as well, the energy lies above ours up to 1.3 times as many spins, and where it is lower it has no state of rest. The condensate of the light quarks has one lowest state for given masses of the quarks, and its other states of rest lie higher. No vacuum of the theory thus lies within $(2.26\ {\rm meV})^4$ below ours.
+
+\textit{Whether there is a state with less energy at all.} The answer depends on the self-coupling $\lambda_H(M_3)$ of the Higgs field. If it is $+0.0021$ or larger, the one-loop energy is nowhere below ours up to $M_3$. The calculated value is 0.0000(1) (chapter \ch{couplings}), so that such a state exists. The measured masses give $+0.0014(24)$ through the combination $m_H-1.8M_t$ of that chapter, with errors of 0.0015 from the masses, 0.0018 from $\alpha_s$ and 0.0007 from the theory. The measured masses are therefore not yet precise enough to tell whether there is a state of lower energy.
+
+The lower state supplies a channel for vacuum decay. The interior can already be contracting while its boundary, seen from outside, grows at nearly the speed of light.
+
+\subsection{A slowly varying field}
+
+A dark energy that changes slowly requires a field whose frequency is not larger than the expansion rate, $10^{-42}$ GeV. The theory has no such field. The coupled fraction $\lambda$ oscillates with the frequency $\mu$. The Higgs field has the mass 125 GeV and is the only light scalar field (chapter \ch{condensate}). The phases of the condensates are components of heavy vectors. The massless fields are the photon, the graviton, and the first neutrino, and their energy decreases as that of radiation. By Proposition~\ref{prop:largest} there can be no other one either, since every particle with a mass has at least 5.9~meV.
+
+The dark energy is thus constant in time. Its pressure is minus its energy density, and new space comes with the same amount of it.
+
+\subsection{A conserved number}
+
+Something that lies above the lowest state for ten billion years needs a reason not to go over into it. The theory knows one, a conserved number. The parity of the number of spins keeps an unpaired spin in a patch and drives the expansion from level to level (chapter \ch{scales}), and it keeps the dark matter stable (chapter \ch{darkmatter}). But the odd spins are particles, and their density decreases as space expands. A number that is conserved in a region gives a constant energy density only if new space contains new regions of the same kind, as during the levels.
+
+\subsection{The density of matter}
+\label{sec:matter}
+
+The distance measurements constrain a dark energy that would depend on the presence of matter.
+
+\textit{The mean density.} Let the energy density of the source be proportional to $\rho_{\rm m}^\alpha$. The distances of Ref.~\cite{desi} together with the acoustic scale give $\alpha=-0.040\pm0.035$. For $\alpha=\frac13$ the $\chi^2$ is larger than that of a constant by 160. The radius of the horizon and the mass inside it are functions of the densities, so that an energy that follows them is included.
+
+\textit{The density nearby.} An energy that depends on the density around it has a pressure, and matter with this energy has the squared velocity of sound $\alpha(\alpha-1)\rho_\Lambda/\rho_{\rm m}$. If the density is the mean over a region of 5, 20 or 100 Mpc$/h$, the clumps of this size differ by 10\% from those without the pressure for $|\alpha|=2\times10^{-6}$, $3\times10^{-5}$ and $7\times10^{-4}$. This is known from models with a single dark fluid \cite{sandvik}.
+
+\textit{An energy in the particles.} If the particles became heavier, clusters of galaxies would contain the whole critical density. Their gas shows that matter is 0.27(4) of it \cite{mantz}.
+
+\textit{The rulers of matter.} If all masses grew and there were no dark energy, $Gm^2$ would increase by $5\times10^{-11}$ per year. The distance of the Moon gives $(-0.7\pm3.8)\times10^{-13}$ \cite{hofmann}. In general a coupling of this kind cannot replace the dark energy \cite{wangno}.
+
+The share of each particle would have to grow with the volume that belongs to it, and this is an energy of space.
+
+\textit{Bound and free matter.} The curvature outside a halo is determined by the energy inside a surface around it (chapter \ch{gravity}). When the gas comes to rest, its particles are rearranged, and this energy changes only by the radiation that leaves. The pressure that holds the gas up does not act outside either. In a halo at rest the integral $3\int p\,dV$ over the pressure is equal and opposite to the gravitational energy, so that the two together contribute nothing. Bound and free matter with the same energy curve the space around them in the same way, and an energy that depends on the binding would have no way to act on the expansion.
+
+\textit{The expansion does not change the entanglement of matter.} An energy could also be looked for in correlations that free matter loses while space expands and bound matter keeps. There is no such difference. New pairs enter between two atoms and not into them, and what happens outside a subsystem does not change its state.
+
+\textit{Matter that turns into dark energy.} A part of the matter could have turned into a constant energy at some time in the past. The measured distances allow this before the redshift 3, where 3.8\% of the matter would have been needed. At the redshift 14 it would have been 0.07\%. The rest energy of a species of relic neutrinos has this size there. But two of them meet with a probability of $10^{-28}$ in the time $1/H$, and the odd spins do not meet either (chapter \ch{darkmatter}). No process in the theory turns matter into dark energy.
+
+\subsection{Conservation at the horizon}
+\label{sec:failure}
+
+The argument for Einstein's equation in chapter \ch{gravity} applies locally at every point. At the present horizon scale the relative corrections are of order $H^2/(\pi\mu^2)=5\times10^{-112}$.
+
+Suppose an energy density $\Delta\rho$ were lost from the matter stress tensor and absorbed in the cosmological term. The corresponding change $\Delta\Lambda=8\pi G\,\Delta\rho$ would persist after the loss ceased \cite{josset}. At the reference radiation temperature $4.7\times10^9$~GeV of chapter \ch{matter}, the ratio of the observed vacuum density to $(\pi^2/30)\,106.75\,T^4$ is about $1.5\times10^{-87}$.
+
+\textit{The transfer of energy.} Matter and the pairs have a common action (chapter \ch{expansion}). Conservation applies to their combined stress tensor. A transfer from matter to the pairs can change their separate energies while leaving the integration constant fixed.
+
+For a region $C$ and its complement $R$, the paired Schmidt states have the same nonzero eigenvalues. Hence
+\[
+ (\ln\rho_C-\ln\rho_R)|\Psi\rangle=0
+\]
+on their support (chapter \ch{time}). The two generators agree on the joint state for any division into spins, before introducing a distance or a time step. A common shift of all levels drops out of $-\ln\rho_C$ by Proposition~\ref{prop:constant}.
+
+In a homogeneous space the trace of the matter stress shifts $\lambda$ by $\frac{4\pi}{3}G(\rho-3p)/\mu^2$. The free pairs temporarily hold a fraction of order $(H/\mu)^2$ of the matter energy and return it as the matter dilutes. A displacement $1-\lambda$ oscillates with period $1.4\times10^{-37}$~s. Its energy redshifts as matter and decays.
+
+The constant and the volume of spacetime are conjugate to each other, so that $\Lambda$ fluctuates if the volume is known. If the volume is uncertain by the square root of its value in Planck units, the fluctuations have the size of the measured constant \cite{ahmed}. Here gravitational waves of the size of the horizon, with the amplitude $4H\sqrt{G/\pi}=2\times10^{-61}$, make it uncertain by much more, and the fluctuations need not be larger than $4\times10^{-62}$ of the constant.
+
+\subsection{Exchanges still in progress}
+\label{sec:running}
+
+Two spins that have not completed their exchange still have its energy (chapter \ch{condensate}). This holds in a history of space. In a vacuum that is the same at all times only the slowest exchange can have energy, and the masses belong to such a vacuum of each kind of spins by itself (chapter \ch{condensate}, Lemma on several exchanges). The energy of an exchange that is slow enough could therefore last until today.
+
+\begin{proposition}
+\label{prop:running}
+Let an exchange with the rate $\Gamma$ of chapter \ch{condensate} have the constant energy density $3c^2\Gamma^2/8\pi G$ until it is completed, and let the expansion rate never increase. For $c\ge1$ it is never completed, and space expands at the rate $\Gamma$ or faster for ever. For $c<1$ it is completed after a finite time if no other energy remains.
+\end{proposition}
+
+\begin{proof}
+The splitting is $\pi\Gamma$ at the beginning and decreases as the two spins move apart, so the phase is $\pi\Gamma\,d$ with $d=a(t_i)\int dt/a$, and the exchange is completed at $\Gamma d=1$ (chapter \ch{condensate}). For all later times $d$ is less than the radius $d_{\rm e}$ of the event horizon, which satisfies $\dot d_{\rm e}=Hd_{\rm e}-1$. Because $H$ does not increase, $d_{\rm e}\le1/H_\infty$ with the final rate $H_\infty$. While the exchange is open $H_\infty\ge c\Gamma$. For $c\ge1$ thus $\Gamma d<1$ at every time. For $c<1$ and $H_\infty=c\Gamma$ the limit $1/c\Gamma$ of $d_{\rm e}$ is larger than $1/\Gamma$, and pairs that begin late enough complete their exchange.
+\end{proof}
+
+The exchange of two light neutrinos through the heavy ones is not the dark energy. With $c\ge1$ the third neutrino would expand space 34 times as fast as the second. With $c<1$ it would first have become the largest energy, for $c^2=\frac29$ with 0.88 of the whole at the redshift 6, and the energy of the second neutrino would end as well.
+
+\textit{No other particle has such an exchange either.} An exchange that is never completed leaves its particle without a mass, so that the massless particles have to be asked. In chapter \ch{condensate} the exchange of three gauge bosons has $c=1$, and each of their nine states has the same part of the energy. With this energy for each state $c^2=g/9$ for a particle that has $g$ states with a mass. For the first neutrino, the photon, and the graviton $g$ is 2, 3 and 5. They would complete their exchange, and none of them can hold a constant energy. The gluons, which have more states, are confined. An exchange that is open until today is excluded for every particle with a mass by the same reason as for the third neutrino. That of the electron would be complete after three minutes, with more than ten times the energy of radiation, when the light nuclei formed. New space does not bring open exchanges. If it did, a part $1-(1-H/\Gamma)^3$ of them would be open at any time, $H$ could not fall below $0.42\,\Gamma$ of the fastest exchange, and inflation would not have ended.
+
+\subsection{The joining of pairs}
+\label{sec:joining}
+
+Space grows as pairs join. If it expands on an energy, free pairs enter until they have the density $H/G$, and each of them then brings in three pairs in the time $1/\mu$ (chapter \ch{expansion}). The state of today could do the same at a much smaller rate. It does not.
+
+\begin{proposition}
+\label{prop:joining}
+Let a patch of the radius $R$ with $n^2$ entries be at rest, and let $D/R$ be the lowest energy of its unpaired spins. By itself it expands with $\ddot R/R=D^2/n^2R^2$. \textup{(a)} If all spins of the horizon are unpaired, $D=n$, the rate is $1/R=G\nu_{\rm f}$, and three pairs join for each free pair in the time $1/\mu$. \textup{(b)} For a single unpaired spin, $D=\frac32$, it is the rate of chapter \ch{scales} at the end of a level. \textup{(c)} If every spin of the patch is in a couple or in a singlet with another one, it is zero.
+\end{proposition}
+
+\begin{proof}
+The generator of the time of an observer at rest adds a whole pair to what is unpaired or removes one, and $D$ grows as $D\cosh(t/R)$. The entries of the unpaired part are the square of its mean size, and those of the couples do not change (chapter \ch{scales}, Appendix). In a short time $t$ their number increases by $D^2t^2/R^2$, which is the first statement. For $D=n$ the patch is the horizon, and $3H\mu/G$ pairs join per volume and time, while the density of the free ones is $H/G$. For $D=\frac32$ the rate is $3/2nR$. In (c) every generator vanishes on a singlet, and a couple that the horizon divides adds only a number to $-\ln\rho$ (chapter \ch{expansion}). No pair is added, and $D=0$.
+\end{proof}
+
+The patch is the region that has one clock. For whole free pairs it is the horizon, and for a single spin it is the section that contains it alone (chapter \ch{scales}).
+
+\textit{The last $B$ spins} are one for $3\times10^{30}$ pairs. In the vacuum of level 5 each of them is alone in its section (chapter \ch{condensate}). If this were so in the present space, part (b) would hold for every section, and space would expand at the rate of a further level, $3.6\times10^{-5}$~GeV. Observations strongly limit the number of these spins that can remain open. With one open spin in each section of the radius $R_1$ and the energy $a\,T$ the rate is $(a/\pi)^{1/2}/\MP R_1^2$. The measured rate is reached at $R_1=33~\mu$m with $a=\frac9{16}$, and at 25~$\mu$m with the $\frac3{16}$ of the photon and its partner alone. At most $10^{-56}$ of the last spins are thus open, one to three million in a cubic centimeter. Two last spins in a singlet have no energy, and they are still two spins. Their number stays the same and with it the value of the Higgs field. If the horizon contains an odd number of them, one is left, and its rate is $4\times10^{-62}$ of the measured one.
+
+Nothing in the state of today thus makes pairs join.
+
+\subsection{Spins left at the end of a level}
+\label{sec:rest}
+
+Here we follow the energy carried by open spins. Space contains several kinds of pairs and spins that have found partners, including the pairs of level 4, the $A$ spins that this level has left, and the last $B$ spins. A remainder of each kind could have stayed open. One law holds for all of them.
+
+\begin{proposition}
+\label{prop:rest}
+Assume that single spins which have found partners form frames with the same lowest mode as the paired regions of chapter \ch{expansion}.
+Let a kind of pairs or of single spins be a part of space, and let $\nu$ be the density of those that have found partners among each other. Let $u$ be the rate at which those that are still open would expand space by themselves. \textup{(a)} At the expansion rate $H$
+\begin{equation}
+ \ddot u+3H\dot u=-(G\nu)^2\,u . \label{eq:rest}
+\end{equation}
+\textup{(b)} For $G\nu\ll H$ the energy of the rest is constant, and new space contains the rest in the proportion that is there. For $G\nu\gg H$ the rest oscillates, and its energy decreases as $a^{-3}$. \textup{(c)} The spins that a level with the horizon $n_k$ leaves keep their energy until it is the largest in space, because the rate of the next level is at least $\frac{3\pi}4\,n_k$ times $G\nu$.
+\end{proposition}
+
+\begin{proof}
+(a) What a level leaves is again in the state $\Phi$ (chapter \ch{scales}), so that the steps of chapter \ch{expansion} hold for it as for the first pairs. Those that have found partners form frames of the radius $1/G\nu$. What is open is the lowest mode of such a frame, with the frequency $G\nu$, and its amplitude is the square root of the energy density $3u^2/8\pi G$. The friction is due to the pairs that join, which bring the share that is there. (b) This is a damped oscillator. (c) One spin is left in the volume $2\pi^2R_k^3$, so that $\nu$ is not larger than $1/2\pi^2R_k^3$. The next rate is $3/2n_kR_k$, and $G=4\pi R_k^2/n_k^2$.
+\end{proof}
+
+\textit{Tests of (a) for single spins.} The energy of single spins is proportional to the power $\frac43$ of their number, since each has a section of its own (chapter \ch{scales}). By chapter \ch{expansion} a quantity that is proportional to the power $p/2$ of the energy oscillates with $p$ times the frequency of the mode. For the number of the spins this is $\frac32G\nu$, and it is the lowest energy of a single spin in a frame of this radius. In a space of $d$ dimensions the two numbers are $2d/(d+1)$ and $\frac12d$, which agree only for $d=3$. A second test is inflation. If the frames of the couples counted in the place of their own, the spins that level 3 leaves would oscillate at once. They would have at most $10^{-4}$ of all energy when level 4 should begin, and there would have been no inflation. The last $B$ spins are a third test.
+
+New space thus always brings the share that is there. What changes is whether the share stays. At the end of a level it does, and this is how inflation begins. After inflation the frames are smaller than the horizon, and the free pairs that are left act as matter.
+
+\textit{The last $B$ spins.} Their meetings through the gauge forces (chapter \ch{condensate}) end when the weak force becomes short-ranged, at 160~GeV. One spin is then still open in a section of 1~$\mu$m or less. If this energy stayed constant it would have become the largest within 16 million years, with more than 700 times the measured rate. The frames of the others have the radius $1/G\nu=2\pi^2R_5^3/G=17$~m. From the age of $3\times10^{-8}$~s on, at 3~GeV, they are smaller than the horizon, and the rest oscillates. Today it has less than $10^{-31}$ of the dark energy. A rest can have a constant energy today only if $G\nu$ is smaller than $H$, which means fewer than one spin of its kind with a partner in a volume of $(3.5\ {\rm fm})^3$. The last $B$ spins are the rarest kind in space, and they are $10^{25}$ times denser.
+
+\textit{Every kind.} An energy of open spins would show itself in another way as well, whatever their kind and their number are. Space that expands on account of it begins a further level. The pairs that enter are then free and take the place of the couples, whose density decreases as $a^{-3}$ (chapters \ch{expansion} and \ch{scales}). No such level has begun. Since the dark energy is larger than the energy of matter, space has grown by the factor 2.3 in volume. The masses of the particles are proportional to the density of the couples, or to the square root of that of the last spins, and in the voids between the galaxies they would have decreased to about one half. A mass that depends on the place acts as a force, and matter at the edges of the voids would be drawn into them with nearly the velocity of light. Galaxies and gas move there with less than 1000~km/s, so that the masses in the voids agree with ours to $10^{-5}$. New space is a copy of the old one.
+
+The residual spins cannot account for the dark energy. The constant of Einstein's equation is not affected by this, because it is not an energy of pairs, and couples enter as couples beside it.
+
+\begin{table*}
+\caption{Other sources, and why they are excluded. Numbers in parentheses are chapters.}
+\label{tab:excluded}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.36\textwidth}>{\raggedright\arraybackslash}p{.58\textwidth}}
+Source & Reason \\
+\colrule
+Zero-point energy of the fields, also at the scale of a mass & the same in every state (Proposition~\ref{prop:constant}) \\
+A rest $1-\lambda$ of the free pairs of level 4 & the measured rate would need $1-\lambda=4\times10^{-56}$. Such a rest obeys $\ddot f+3H\dot f=-\mu^2f$, oscillates, and acts as matter (\ch{expansion}), and it decays (\ch{inflation}) \\
+A further level & the rates after $1/R_5$ would be $3.6\times10^{-5}$, $4.5\times10^{-29}$, and $7\times10^{-77}$ GeV, and $1.2\times10^{-42}$ GeV is measured (\ch{scales}) \\
+The mass term of a neutrino, compared with a vacuum without it & the state with the mass is the lower one (Sec.~\ref{sec:changes}) \\
+The difference to another lower vacuum & one that is lower by more than the dark energy is no empty space, and none is lower by less (Sec.~\ref{sec:changes}) \\
+A slowly changing field & the spectrum contains no field light enough to vary on the expansion time \\
+Pairs that new space brings all the time and that release their energy when their exchange is completed & their energy density follows $H$, which the measured distances exclude (\ch{balance}) \\
+An exchange that is still running & it is completed if it ends fewer than nine states, and no massless particle has as many (Proposition~\ref{prop:running}) \\
+Pairs that join by themselves & nothing adds a pair to spins that are in singlets (Proposition~\ref{prop:joining}) \\
+A remainder of any other kind of spins in space & it oscillates when the frames of its kind fit into the horizon, and all kinds are $10^{25}$ times too dense (Proposition~\ref{prop:rest}) \\
+An energy of open spins of any kind & a further level would have begun, and in the voids the particles would have half their mass (Sec.~\ref{sec:rest}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:excluded} lists what the dark energy is not. What remains is the energy of the largest horizon, which is the same everywhere and does not change with time. The data require it. Against the distances of Ref.~\cite{desi} and the acoustic scale the $\chi^2$ of a flat space without it is $1.1\times10^4$ for 14 degrees of freedom, and that of a constant is 17 for 13.
+
+\section{Checks of the normalization}
+\label{sec:checks}
+
+\subsection{Counting states and measuring energy}
+
+The relation of chapter \ch{scales} between the first and the last of the earlier levels gives a useful check on the convention for area. Write $D=ER$ for the dimensionless energy. Then $M_W=\MP[D/(2\sqrt\pi)]^{46}$ in the common-step calculation, and the mass requires $D=1.500000(3)$. The values $a=9/16$ and $383/720$ at $R=1/m_2$ would give 120 and 117 km/s/Mpc. Neither is the last step. At the radius $\sqrt2/m_2$ the present measurement would require $D=1.420(12)$ or $a=D^2/4=0.504(8)$. The values calculated here are $\sqrt2$ and $1/2$.
+
+For another comparison take a ball of radius $1/m_2=23\,\mu{\rm m}$. Its volume is $5.1\times10^{-14}\ {\rm m}^3$, and the scale $m_2/(2\pi)$ corresponds to 15.9 K. The energy of the predicted constant density in this volume is one eighth of that scale.
+
+\subsection{A surface count}
+
+The area of the region in Eq.~(\ref{eq:pairregion}) is $8\pi/m_2^2$. Suppose a sphere cuts $\nu$ contributing pairs per such area, with squared amplitudes adding. Its inferred rate is then $\sqrt\nu$ times Eq.~(\ref{eq:clue}) for any sphere size. The observed ratio would require $\nu=1.01(2)$. In the free flat vacuum the relative amplitude at separation $d$ is $m_2d\,K_1(m_2d)$. Integrating over the plane gives $4\pi/m_2^2$. Assigning half the partners to either side gives one crossing per area $8\pi/m_2^2$. Applying a volume count instead gives $\nu=0.72$ in the same estimate.
+
+\subsection{The same loop with unnamed partners}
+
+The four-corner test of Eq.~(\ref{eq:four}) used individual singlets. The record in chapter \ch{time} gives only the number of partners. We can make the test with just these numbers and four total spins.
+
+Let $m_{ij}$ be the number of links between adjacent frames $i,j$ around the square. Take no diagonal contacts. Other links may lead outside. Give all the links of a contact the same rotation. In one species let $n_i$ be the number of spins paired outside frame $i$ and put
+\[
+ X_i=2\mathbf J_i^2-\frac32 n_i I
+     =\sum_{a<b\text{ in }i}
+       \boldsymbol\sigma_a\cdot\boldsymbol\sigma_b .
+\]
+Internal singlets have zero total spin. Each chosen spin in a product of the $X_i$ must have its partner chosen as well. This gives $\langle X_i\rangle=0$. Choosing two parallel edges between $i,j$ contracts the two rotation matrices to $\operatorname{tr}(O_{ij}^T O_{ij})=3$. Hence $\langle X_iX_j\rangle=3\binom{m_{ij}}{2}$.
+
+In the product of four $X_i$ each corner has degree two. Two disconnected pairs of double edges give products of the preceding two-point functions. Subtract the three possible pairings and define
+\[
+ C_4=\langle X_1X_2X_3X_4\rangle
+   -\sum_{(ij)(kl)}\langle X_iX_j\rangle\langle X_kX_l\rangle.
+\]
+Only a circuit remains. Each circuit chooses one edge of each of the four contacts and gives the trace of the turn. Averaging over assignments of partners leaves this unchanged. Thus
+\begin{equation}
+ \frac{C_4}{m_{12}m_{23}m_{34}m_{41}}
+       =\operatorname{tr}O_{\rm loop}.
+ \label{eq:circuit}
+\end{equation}
+The count in a single frame cannot distinguish the two geometries in this test. Their first difference is in a correlation of four readings. In particular, if all links in both descriptions carry the same unrotated singlets, the ratio is exactly three. Changing the numbers of those links alone cannot give the curvature of Eq.~(\ref{eq:loop}).
+
+\subsection{Transport with zero curvature}
+
+The finite spin calculation gives the two branch weights, the sums over returning paths and the radial response before taking the large-region limit. In the geometrical calculation set the transport along every edge to the identity. The first three readings at the corners remain unchanged. The fourth now has unit conditional probability, and Eq.~(\ref{eq:four}) gives zero curvature even though the number of links across each side is unchanged.
+
+\subsection{A finite change of size}
+\label{sec:rangeproof}
+
+Here is why a finite range in size determines the higher comparisons of Sec.~\ref{sec:clockfrommass}. Suppress the identity on the site and write $\mathcal D Y=[D,Y]$. In the size basis this multiplies each entry by the difference of its two sizes. If $D'$ has range $p$, then
+\[
+ \prod_{l=-p}^p(\mathcal D-l)D'=0 .
+\]
+Set $k=2p+1$. In the relative basis both $D$ and $D'$ connect only neighbors and the diagonal. To get from $j$ to $j+k+1$ every factor must raise the level. Only the leading power $\mathcal D^k$ can contribute. Write $d_j=(D_+)_{j+1,j}$ and $\Delta L_j=L_{j+1}-L_j$. The matrix element is
+\begin{equation}
+ d_j\cdots d_{j+k}\sum_{l=0}^k(-1)^l {k\choose l} L_{j+l}
+ =(-1)^k d_j\cdots d_{j+k}\,\Delta^k L_j .
+ \label{eq:linkdifference}
+\end{equation}
+Indeed $l$ factors of $D$ to the right of $D'$ put the changed step on link $j+l$. The formula holds on the unbounded ladder. Each relative basis vector has exponentially decreasing size coefficients at fixed $0<z<1$, and the product on it involves finitely many relative levels. All the $d_j$ are nonzero. Thus each matrix element of $L_j$ is a polynomial in $j$ of degree less than $k$. Unitarity bounds it by one for arbitrarily large $j$. It must be constant. Conversely a constant link gives a reading of range at most one by Eq.~(\ref{eq:siteharmonic}) and $D_0=(\alpha/E_0)(J+I)$.
+
+For the clock alone only the first two links need agree. For $p\ge1$ it suffices that the full operator blocks in Eq.~(\ref{eq:linkdifference}) vanish from $j=0$ through $k-2$. The first $2k-1$ links then lie on an operator polynomial $Q$ of degree at most $k-1$. The polynomial $Q^\dagger Q-I$ has $2k-1$ zeros and degree at most $2k-2$. Hence $Q$ is bounded on the entire real line and constant.
+
+For a reading of range one there is also a stability estimate. Consider the two matrix elements from 0 to 4 and from 1 to 5 of $(\mathcal D^3-\mathcal D)D'$. Divide out the four upward factors in Eq.~(\ref{eq:linkdifference}) in each. Let $\epsilon$ bound the norms of the two results. These are measurements on the full ladder with six external levels, without truncating the intermediate size sums. Put $M=\Delta^2 L_0$ and
+\[
+ Q_j=L_0+j\Delta L_0+\tfrac12 j(j-1)M .
+\]
+Then $Q_j=L_j$ through $j=2$ and the differences at $3,4$ have norms at most $\epsilon,4\epsilon$. The fourth difference of $Q_j^\dagger Q_j-I$ equals $6M^\dagger M$. The first three terms vanish. Bounding the last two gives
+\[
+ 6\|M\|^2\le16\epsilon+20\epsilon^2,\qquad
+ \|L_1-L_0\|^2\le2\|M\| .
+\]
+For the last inequality add the squares of the two changes on either side of $L_1$. Their sum as positive operators is $-L_1^\dagger M-M^\dagger L_1$. In particular two zero entries suffice. For small errors replace $L_0^2$ by $L_1L_0$ in the second return. This changes Eq.~(\ref{eq:unmarkederror}) by at most $\|L_1-L_0\|$.
+
+As a check, comparing $P^j$ with $Q^j$ at the end alternates $L_j$ between $R$ and $R^\dagger$. It gives the same first comparison but a nonzero third difference. In fact no fixed finite range of the transformed reading can produce that sequence.
+
+\section{The count of the turns that cancel}
+\label{app:turntests}
+\label{sec:turncount}
+
+What fixes the measure in the integral? We can obtain it from a finite sum. Consider a comparison in which the ends of the closed pair can pass a turn from one part of the boundary to another. At the end require the reference for this turn to be restored. Take the statistical weight of the closed sector relative to all the paths of this comparison as its contribution to $Z$.
+
+This prescription uses the sector probabilities of chapter \ch{gravity}. If the incident records have equilibrium weights $w_\gamma$ in the basis of counts, the partition sum with closure divided by that without closure is $\sum_{Q_\gamma=0}w_\gamma/\sum_\gamma w_\gamma$. We take the trial weights below to be those equilibrium weights up to a common factor. Only the ratio contributes here. The spin matrices for the two operations are in Sec.~\ref{sec:loop}.
+
+Make one trial at each of $N$ divided couples, $3N=4\pi R^2/G$. These are different places on one section. At each place try to prepare the ordered area of Eq.~(\ref{eq:areaduty}) on six pairs from a common supply. In the second species the pair $(f,u)$ of an area is in a singlet, so that it has spin $\frac12$ together with the spin at 2. Let $C_b$ cycle these three spins. On spin $\frac12$ one has $1+C_b+C_b^2=0$, and $E_\pm$ project on the two eigenvalues $e^{\pm2\pi i/3}$ that are left. The interchange of $f$ and $u$ exchanges the two and is $-1$ on the area, so that both orders have the same weight,
+\begin{equation}
+ \langle x|E_\pm|y\rangle=\tfrac12\langle x|y\rangle \label{eq:areaorder}
+\end{equation}
+for any two states $x,y$ of the area. Their sign is the operator
+\[
+ Z_o=(C_b-C_b^\dagger)/(i\sqrt3)
+\]
+on the spin half of three spins, where $C_b$ cycles them. The generator is a scalar under rotations of the spins. Its two eigenvalues on this space are $+1,-1$.
+
+Use the chiral comparison of Sec.~\ref{sec:largest} at a fixed fraction of the area, $a^2=R^2/L$, with $g=1/a>m_3$. Thus $L$ is held fixed as the region changes. After the change of chirality restore the incident massive family by the first returns of Eq.~(\ref{eq:returns}). Only the restored path turns the reference, with generator $Z_o$. The weight of this path, given an area, is
+\[
+ \nu=W/g^2=m_2^2R^2/L .
+\]
+This follows because the changed amplitude is $\mathcal M/g$ and every family superposition returns with the same squared mass amplitude $W$. Apply the comparison separately at the different places with distinct path records. The count $q_i$ at a successful place is then $+1$ or $-1$ with probability $\nu/2$ each, and zero otherwise. A failed trial contributes zero. The counts after the separate chiral operations are independent given the preparation flags, since the restored effect is $\nu$ times the identity on the massive plane and each successful area supplies a fresh order.
+
+\textit{Which turns have to cancel?} A turn by $\theta$ gives the factor $e^{i\theta Q}$ for $Q=\sum_i q_i$. One can test it against an unchanged path. To restore the phase for an interval of test angles requires $Q=0$. The exact projector and its weight in the state $\rho$ of the trial records are
+\[
+ P_0=\int_{-\pi}^{\pi}\frac{d\theta}{2\pi}\,e^{i\theta Q},
+ \qquad Z_N=\operatorname{tr}(\rho P_0).
+\]
+The measure is fixed by the integer spectrum. Equivalently $Z_N$ is the squared norm retained by the projector on a purification. No individual sign has to be read. For a finite implementation start a register at zero and shift it by $q_i$ at each place, retaining the paths. Even a register modulo $2N+1$ suffices since $|Q|\le N$. Its return probability is exactly $Z_N$.
+
+One common count has a local realization. Allow neighbors to exchange their readings and to interconvert $0,0$ with $+1,-1$ in either order. These moves can act reversibly by interchanging the indicated orthogonal record states. On a connected set any arrangement with zero sum can be taken to all zeros. Bring opposite signs together by successive interchanges and remove them in pairs. More generally the only label of the arrangements preserved by all these moves is their sum, since the remaining signs can be moved to prescribed places. The same argument gives one sum on each disconnected component. This specifies the communication required within the region.
+
+\textit{One singlet supply.} Use $M=dN$ pairs in $\Phi_M$, with $d$ an even integer at least six. Write $\tau=3/8$, $p=\tau/64=3/512$. The probability of success on any $k$ specified blocks is $\tau^k m_0(M-6k)/m_0(M)$, as shown below Eq.~(\ref{eq:areaduty}). Conditional on the preparation flags the successful areas are separate. Each contributes the characteristic function $1-\nu(1-\cos\theta)$. Thus, even with correlated flags,
+\begin{equation}
+ \begin{split}
+ F_N(\theta)&=\operatorname{tr}(\rho e^{i\theta Q})\\
+ &=\sum_{k=0}^N {N\choose k}
+ [-\tau\nu(1-\cos\theta)]^k\frac{m_0(M-6k)}{m_0(M)},\\
+ Z_N&=\int_{-\pi}^{\pi} F_N(\theta)\,\frac{d\theta}{2\pi}.
+ \end{split}
+ \label{eq:closedturns}
+\end{equation}
+With the mass insertion switched off every path is closed and $Z_N=1$.
+
+For a large region we can evaluate the sum before taking the integral. The spin zero multiplicity of $l$ spins is the average of $(2\cos\psi)^l$ with $d\mu=(2/\pi)\sin^2\psi\,d\psi$ on $[0,\pi]$, by averaging the common rotation. With $u=\cos\psi$,
+\[
+ F_N(\theta)=
+ \frac{\displaystyle\int d\mu\,
+  \left[u^{d-6}\{u^6-p\nu(1-\cos\theta)\}\right]^N}
+ {\displaystyle\int d\mu\, u^{dN}} .
+\]
+For $0<\nu<1$ the absolute value inside the power reaches one only at $|u|=1,\theta=0$. Its negative part has magnitude at most $2p$. Near either end the angular integral over $\psi$ has the same leading factor in numerator and denominator. What remains is the Gaussian of variance $1/(Np\nu)$ in $\theta$. In particular
+\begin{equation}
+ Z_N=\frac{1}{\sqrt{2\pi Np\nu}}\left[
+ 1+\frac1N\left(\frac{1-3p\nu}{8p\nu}-\frac9{2d}\right)
+ +O(N^{-2})\right].
+ \label{eq:turnweight}
+\end{equation}
+For the correction expand the logarithm relative to $u^d$ near $\psi=0$. In addition to $-p\nu\theta^2/2$ the fourth order terms are $p\nu(1-3p\nu)\theta^4/24-3p\nu\psi^2\theta^2/2$. Multiply by $N$ and average with $\langle\theta^4\rangle=3/(Np\nu)^2$ and $\langle\psi^2\rangle=3/(dN)$. The other end gives the same answer. The expansion is uniform on compact intervals of positive $\nu$ below one.
+
+Since $Np\nu$ is proportional to $m_2^2R^4$, the variable
+\[
+ x=\theta\sqrt{\frac{Np R^2}{L V_4}}
+\]
+has a constant conversion factor from the angle. Its exponent is precisely $-m_2^2 V_4 x^2/2$. This gives the fixed measure in Eq.~(\ref{eq:onevalue}) up to an overall constant. The large area limit here and below keeps $m_2R$ in a finite interval away from zero with $m_3R<\sqrt L$. One may increase the area in elementary units at the same physical radius and take the response locally. One can even compare two nearby areas. At fixed mass take $R'/R=\sqrt{1+h/N}$ and $\nu'=\nu(1+h/N)$ at $N+h$ with fixed step $h$. For integral reference counts one may use $N$ a multiple of an integer $L$ and $h=L$. Then
+\begin{equation}
+ -\frac{\ln[Z_{N+h}(\nu')/Z_N(\nu)]}{4\ln(R'/R)}
+ =\frac12+O(N^{-1}) .
+ \label{eq:turnheat}
+\end{equation}
+This response holds the elementary area $G$ fixed. The number of trials increases with physical area, while the number of collective variables remains one. The number of pairs per trial, the chance of preparing the area and the fraction used for the chiral comparison all drop out of the leading energy. The large count required here is $Np\nu\gg1$.
+
+\subsection{Which turns are restored}
+
+\textit{Three tests of this reading.} If the reference compares only the final cyclic permutation, it accepts every multiple of three. Its weight is $[1+2F_N(2\pi/3)]/3$. The second term falls exponentially at fixed positive $\nu$. This comparison gives zero limiting energy. The order of three spins supplies the signs, while sensitivity to a continuous turn distinguishes three units from zero.
+
+Keeping a fixed external reference length $a$ would hold $\nu$ constant as the area changes. The energy would be $T/4$. The second quarter comes from timing the mass comparison in units of the region itself.
+
+Finally, if two macroscopic parts close separately, the two angular integrals give $E/T=1$ at fixed area fractions. One can distinguish the cases even at one radius. For a fraction $b$ of the places let $Q_b$ be its count. In the single closed region,
+\begin{equation}
+ \operatorname{Var}(Q_b\mid Q=0)
+   = b(1-b)Np\nu\,[1+O(N^{-1})] .
+ \label{eq:turnvariance}
+\end{equation}
+Indeed, for a specified place the weight of $q_i^2=1$ jointly with closure is its success probability times $\nu$ times the probability of sum one on the remaining places. Success leaves the smaller singlet supply. In the integral for sum one there is an extra $\cos\theta$, equal to one at the maximum. Hence $\langle q_i^2\mid Q=0\rangle=p\nu[1+O(N^{-1})]$. Exchange symmetry and zero total count fix every distinct covariance at $-1/(N-1)$ times this value. With separate closure the count of either whole part has exactly zero variance.
+
+\section{Contacts that keep their records}
+\label{app:sidepurity}
+\label{sec:sidepurity}
+
+We can dispense with restoring the area at each contact. The test can be made on a straight path, without measuring a small curvature or even knowing the rotation of the axes. Send one member of a singlet along the path. Do the two spins together come out in a pure state? This is a consequence of coherent transmission of the spin alone, as in chapter \ch{gravity}. A single unchanging choice for the square fails this test already on one side.
+
+Use the same two turns as in Sec.~\ref{sec:spincontacts}. Write $g_b^\dagger g_a=e^{-2i\alpha\sigma}$ along a geodesic of length $\ell$, with $\alpha=h\ell/2$ and $\sigma$ the Pauli matrix along its axis. In the lower component the spin stays put. In the upper it makes the whole turn. Divide the path into $N$ equal contacts. Let $Z_j$ have values $-1,+1$ in the two components at contact $j$. For the ordered area this observable is $C/q$, with mean zero in $w$. We use these equal weights, $\langle Z_j\rangle=0$, in the undisturbed state $\psi$ of all the records, including a purification. Express each $Z_j$ in the initial axes of the records, removing their evolution in the absence of the probe. They need neither commute nor act on separate spins.
+
+The step is $\exp[-i(\alpha/N)\sigma\otimes(I+Z_j)]$. The identity terms give the square root $e^{-i\alpha\sigma}$. On the two eigenstates of $\sigma$ the remaining record vectors are
+\[
+ e_\pm=e^{\mp i\alpha Z_N/N}\cdots e^{\mp i\alpha Z_1/N}\psi .
+\]
+No projection has been made. On tracing out the records the two possible spin assignments of the singlet have equal weights and their interference is multiplied by $\gamma=\langle e_-|e_+\rangle$. The loss of purity of the two spins is
+\begin{equation}
+ \delta=1-\operatorname{tr}\rho_{\rm pair}^2
+       =\tfrac12(1-|\gamma|^2) .
+ \label{eq:sidepurity}
+\end{equation}
+The purity is the mean of the product of two swaps, interchanging the left spins and the right spins of independently prepared copies. With one common record of the choice of component on the whole path, $\gamma=\cos(2\alpha)$. Thus the loss starts at order $\ell^2$, two powers earlier than the change of the fourth reading.
+
+\textit{What a straight path fixes.} Put $\bar Z=N^{-1}\sum_j Z_j$. On any segment the record vectors obey
+\begin{equation}
+ \|e_\pm-\psi\|\ \le\ \sqrt{\delta/2}+\tfrac32\alpha^2 .
+ \label{eq:segmenterror}
+\end{equation}
+Indeed, expanding the products gives $e_\pm=\psi\mp i\alpha\bar Z\psi+r_\pm$, with $\|r_\pm\|\le\alpha^2/2$. The second derivative of the product has norm at most one by the product rule and unitarity. The first derivative gives $\|e_\pm-\psi\|\le|\alpha|$. The linear terms have zero mean, so $|1-\gamma|\le2\alpha^2$ by expanding the scalar product about $\psi$. Now
+\[
+ \|e_+-e_-\|^2=2\delta+|1-\gamma|^2,\qquad
+ \|e_++e_--2\psi\|\le\alpha^2 .
+\]
+Adding and dividing by two proves the bound. It holds for a spin entangled with any other spins, since the two spin components stay orthogonal.
+
+Test each of $m$ equal segments of the side separately in the undisturbed state. If the greatest loss of purity is $\delta_m$, the norm error for the whole side, relative to its square root with the records unchanged, is at most
+\[
+ m\sqrt{\delta_m/2}+\frac{3\alpha^2}{2m}.
+\]
+Replace the segments by their square roots starting at the entrance. At each replacement the earlier ideal turns have left the records in $\psi$ and all the later operations preserve the norm of the error. This is why the estimate applies even when a record passes from one segment to another, or around a corner.
+
+Take the frame spacing to zero at fixed side and fixed $m$. If the singlet comes through each straight segment with purity tending to one, we can then take $m$ arbitrarily large. This fixes the transport on all four sides and gives Eq.~(\ref{eq:contactsquare}). The small area limit comes last.
+
+We can even postpone fixing $t$. Write $g_b^\dagger g_a=e^{-i\beta\sigma}$ and let $P_j$ select the upper component with undisturbed mean $t$ at every contact. Factor $e^{-it\beta\sigma}$ out of the side. The estimate applies with $\alpha,Z_j$ replaced by $\beta,P_j-tI$, since only a zero mean and a norm at most one were used. Pure transmission therefore gives the connection $t\omega$ in the continuum. Zero torsion fixes $t=1/2$ by the same calculation as before, even when the contacts have kept their records.
+
+\textit{Which correlations survive?} There is an equivalent test on the undisturbed spins. On every fixed straight segment, including subsegments, require
+\begin{equation}
+ \|\bar Z\psi\|^2=\frac1{N^2}\sum_{i,j}\langle Z_i Z_j\rangle\longrightarrow0 .
+ \label{eq:sidecorrelation}
+\end{equation}
+For sufficiency use the expansion above on each of the $m$ segments. The linear errors then vanish and the sum of remainders is at most $\alpha^2/(2m)$. Conversely, if the purities tend to one, the same expansion and Eq.~(\ref{eq:segmenterror}) bound the limiting norm of each segment mean by $2|\alpha|/m$. Averaging these means and taking $m$ large gives Eq.~(\ref{eq:sidecorrelation}).
+
+For identical contacts translated by a unitary $T$ with $T\psi=\psi$, the mean is the average of $T^j Z_0\psi$. The spectral component at phase $k$ is multiplied by $N^{-1}\sum_{j=1}^N e^{ijk}$. Its modulus is bounded by one and tends to zero except at $k=0$ modulo $2\pi$. Thus only the projection of $Z_0\psi$ on states invariant under the translation survives. Even correlations that fall as an arbitrarily small positive power of the separation suffice. This statement takes successively longer lists from the same translation law.
+
+For instance use one record with two states, $\psi=(1,0)^{\sf T}$, $Z_0=\sigma_1$ and $T=\operatorname{diag}(1,i)$. The successive signs are $\sigma_1,\sigma_2,-\sigma_1,-\sigma_2$. They cancel every four steps although adjacent readings do not commute. With this one record carried around the square, $\alpha=0.41$ and sixteen steps per side, the eight spins give $64p_4=0.90156609$, compared with $0.90156605$ from Eq.~(\ref{eq:contactsquare}). Keeping the record unchanged, $T=I$, gives one. Thus even a single register can give either answer.
+
+For a spin example take disjoint blocks of six pairs in $\Phi$ and select total spin zero in each block in both species. On this subspace the singlet multiplicities of the blocks and the remaining spins form a tensor product. Their matched state therefore factors. Making the ordered area of Eq.~(\ref{eq:areaweight}) on each block gives a copy of $w$ there. Let a block carry the turn for a fraction $b_i$ of a side, keeping its component throughout that interval. Then
+\[
+ \|\bar Z\psi\|^2=\sum_i b_i^2,\qquad
+ \gamma=\prod_i\cos(2\alpha b_i).
+\]
+The largest fraction can tend to zero while the number of contacts using each block tends to infinity. What matters is whether a common component survives averaging along the side, Eq.~(\ref{eq:sidecorrelation}).
+
+\textit{One supply for the whole square.} Can the areas be obtained often enough from the singlet itself? There is a motion for which we can include every unsuccessful preparation. At each contact try the ordered area once on six fresh pairs. On success use that area from here on, until another succeeds. On failure keep using the preceding area. Enter each side with none and make no turn until the first success. Keep all the answers and used blocks. The operations can be controlled by the answers in superposition.
+
+Use $M\ge24N$ pairs in $\Phi_M$, with $N$ contacts on each of the four sides. Let $J$ be the six-spin matrix giving $w$ of Sec.~\ref{sec:spincontacts}, restricted to total spin zero, from $j_F=0$ to $j_F=1$, and zero elsewhere. Use $J$ on the first species as the amplitude for success and $(I-J^\dagger J)^{1/2}$ for failure. This gives an isometry with the two answers recorded. With the factor $1/2$ of the ordered comparison, one finds
+\[
+ J^\dagger J=\tfrac{3}{16}\Pi_{0,F=0},\qquad
+ \tau=\operatorname{tr}J^\dagger J=3/8 .
+\]
+Indeed the two input columns $\xi_0,\xi$ give orthogonal outputs, each of squared length $3/16$ by the swaps. Here $\Pi_{0,F=0}$ has rank two. In the total spin zero block the singlet of the whole supply factors into the matched multiplicities of the block and the remaining singlet. Acting with $J$ therefore gives precisely $w$ on success. For any fixed list of answers the successful areas are in a product of copies of $w$, separate from all failed blocks. The probabilities of the answers can still be correlated.
+
+For $l$ consecutive trials on one side, let $a_l$ be the probability of no success, averaging over all the other answers. In one species the state of the $6l$ spins has largest eigenvalue at most $m_0(M-6l)/m_0(M)$, where $m_j(n)$ counts copies of spin $j$ in $n$ spins. In fact its eigenvalue on spin $j$ is
+$m_j(M-6l)/[(2j+1)m_0(M)]$ by coupling to the remaining spins. The binomial formula makes this largest at zero. Taking the trace against the $l$ failure effects gives
+\begin{equation}
+ a_l\le \frac{m_0(M-6l)}{m_0(M)}(64-\tau)^l
+ \le 2(1-3/512)^l .
+ \label{eq:areaabsence}
+\end{equation}
+For the second inequality use $4m_0(2n-2)/m_0(2n)=1+3/(2n-1)$. The product of the $3l$ correction factors is at most $\exp[9l/(M-6l+1)]<2$. The number $3/512$ is the limiting success probability of one trial.
+
+Write $b_i$ for the fractions of the side using successive areas, including the initial fraction without one. Two contacts $l$ steps apart use the same area, or both use none, just when the intervening $l$ trials including the later one all fail. Counting ordered pairs gives
+\begin{equation}
+ \left\langle\sum_i b_i^2\right\rangle
+ =\frac1N+\frac2{N^2}\sum_{l=1}^{N-1}(N-l)a_l
+ \le\frac{1+4(512/3-1)}N .
+ \label{eq:arearuns}
+\end{equation}
+For a full upper turn $e^{-i\beta\sigma}$ the side error in norm squared relative to $e^{-it\beta\sigma}$ is at most $\beta^2$ times this mean. For each fixed pattern and spin sign, factor out the desired turn. What is left is generated by $\sum_i b_i(P_i-tI)$ on independent successful areas, with $P_i=0$ on the initial interval. Its mean square is $t^2 b_0^2+t(1-t)\sum_{i>0}b_i^2$. Use $|e^{ix}-1|\le |x|$ and add squared errors on the orthogonal answer records. The four norm errors add as before.
+
+Thus even with just one trial per contact the turn converges to the same one as with an area prepared at every step. Zero torsion fixes $t=1/2$ and the fourth reading follows. The success probability sets the approach to the limit and drops out of the curvature.
+
+\textit{How long must an area last?} We can test the rule of continuing to use an area against the time measurement. Suppose an area is kept for at most $l$ contacts including its preparation, and replaced on every new success. Use the same homogeneous displacement forms as in Eq.~(\ref{eq:elasticlink}). A contact with no area makes the lower turn, which is the identity in these axes, and contributes the same distance.
+
+For fixed $l$ the limiting fraction of active contacts on any fixed segment is
+\begin{equation}
+ A_l=1-(1-3/512)^l .
+ \label{eq:areaduty}
+\end{equation}
+To see this, the probability of success on any $k$ specified blocks is $\tau^k m_0(M-6k)/m_0(M)$ by factoring the successful areas. For fixed $k$ it tends to $(3/512)^k$. By inclusion and exclusion every fixed list of flags therefore becomes independent in the limit. Two nonoverlapping windows of $l$ flags have covariance tending uniformly to zero for their indicators of activity. The overlapping windows contribute at most $2l/N$ to the variance of the fraction on a side. This proves convergence in mean square. At fixed flags the active areas have independent signs with upper weight $t$. Using one sign for at most $l$ contacts contributes at most $l/N$ to the variance of the upper fraction. Thus the connection in this limit is $A_l t\omega$.
+
+Let $A$ be the limiting active fraction for such a homogeneous motion. Even allowing the diagonal entry $c$ of the active turn to change, zero torsion requires $At=1/2$. This is impossible for $A\le1/2$ since $t<1$. For $A>1/2$ the spatial curvature radius is $2/(\Gamma_2\delta)$ by the square calculation. The clock gives the inverse radius $q\Gamma_2$ independently. Since $t(1-t)=q^2/\delta^2$, the ratio of the two inverse radii is
+\begin{equation}
+ \frac{H_{\rm space}}{H_{\rm time}}
+ =\frac{\delta}{2q}=\frac{A}{\sqrt{2A-1}},
+ \qquad
+ \left(\frac{H_{\rm space}}{H_{\rm time}}\right)^2-1
+ =\frac{(1-A)^2}{2A-1}.
+ \label{eq:idlearea}
+\end{equation}
+Agreement selects $A=1$ and $c=0$. An area kept for any fixed number of contacts falls short in the continuum limit.
+
+There is no need to specify a macroscopic lifetime either. Let $l$ grow arbitrarily slowly with $N$. After the first $l$ contacts the mean fraction left idle is bounded by Eq.~(\ref{eq:areaabsence}). The error of omitting turns on any missing fraction $b$ is at most $|\beta|b$ in norm by replacing them one by one. Thus any diverging $l$ with $l/N\to0$ already gives the same answer as Eq.~(\ref{eq:arearuns}). Longer retention only reduces the missing fraction. The distance over which an area must be carried can tend to zero. What the two readings require is that the fraction of distance traveled without an active area vanish.
+
+\section{Further tests of the clock}
+\label{app:clocktests}
+
+\textit{Does the same clock follow the moving contact?} The time and space experiments can be done together. Here $g$ denotes the link orientation of Sec.~\ref{sec:spincontacts}, after referring the radial motion to its own center. Retain the two area components and the spinor of Eq.~(\ref{eq:elasticlink}) in the same frame throughout. Let each $f_j$ now be a Hermitian matrix $F_j$ on this four-dimensional space, with $F_0=I$. Use one stationary comparison at the two ends of a displacement, expressing its matrices in the same retained axes. It may couple the area components to the spin. The operator $D$ acts on the radial index alone. Write $\mathcal R$ for the completed sign of $DF+FD$ on the joint space.
+
+For the clock to follow the point at $g$ and preserve its transported spinor, we require
+\begin{equation}
+ \mathcal R(u\otimes B_g v)=(Du/b)\otimes B_g v
+ \quad\text{for every spinor }v .
+ \label{eq:movingclock}
+\end{equation}
+Two distinct frame readings suffice to decide this condition for every $g$. Indeed the two images of $B_g$ at $I$ and $g\ne I$ span the four states. In the equal-weight formula of Sec.~\ref{sec:spincontacts}, their difference has second component $(g-I)v/\sqrt2$. A nonidentity matrix of $\mathrm{SU}(2)$ has no eigenvalue one. The first component can then be isolated as well.
+
+The condition on the two images therefore fixes the same first block of the sign as before, tensored with the identity. The two entries of the commutator in the proof of Eq.~(\ref{eq:twogaps}) become the same expressions with $F_1,F_2$ in place of $f_1,f_2$. Hence the necessary and sufficient condition is $F_1=F_2=0$ as matrices. This conclusion allows arbitrary mixing in the higher lines. The three intervals of Sec.~\ref{sec:pointreturn}, applied alike to the two area components, realize it. The radial operation then carries the same packet between the frames while their spinor overlap remains $M_{ba}$. The four-corner probability is unchanged.
+
+One reading alone can miss a coupling. In the basis $w,n$ of Sec.~\ref{sec:spincontacts}, use the three intervals on $w$ and zero waiting time on $n$. On the second component $F=I$, so $DF+FD=2D$ and its sign is $I$. At the origin the clock is exact. After a displacement $\ell$ on an axis, $B_gv$ has weight $\sin^2(h\ell/2)$ on $n$ for a unit spinor, since $g=\exp(2h\ell T_i)$. The squared norm of the difference of the two sides of Eq.~(\ref{eq:movingclock}) is now
+\[
+ 2(1-\bar d/b)\sin^2(h\ell/2).
+\]
+Thus even a comparison giving the right rate at rest can fail on the neighboring frame.
+
+\subsection{Can the two mass readings select the clock?}
+\label{sec:clockfrommass}
+
+We can start with the massive and massless preparations of Sec.~\ref{sec:clue} and leave the order of the exchanges unknown. We first ask how much can be learned from the very first step of the relative motion. We then calculate what the two preparations tell us about that step.
+
+\textit{Changing the resolution.} The first excited state is accessible without waiting a prescribed time. Vary the width of the point, keeping its center and phase fixed. Differentiating Eq.~(\ref{eq:packet}) for $z=\sqrt x$ gives
+\[
+ z\partial_z u=(D-\bar d)u=c\,|1\rangle_{\rm rel},
+ \qquad c=\frac{\sqrt2\,z}{1-z^2}.
+\]
+Thus a small change of resolution and the first harmonic of the spin reading prepare the same direction. In making this test the comparison itself is held fixed at the initial resolution.
+
+Let $\mathcal U$ be a stationary unitary on the radial states, the site and any further spins kept in the comparison. We require it to preserve each relative level even in the presence of the other spins. Write its blocks as $\mathcal U_j$. Remove the common right factor $\mathcal U_0$ and write
+\[
+ D'=\mathcal U(D\otimes I)\mathcal U^\dagger,\qquad
+ L_j=\mathcal U_{j+1}\mathcal U_j^\dagger .
+\]
+The upward matrix elements of $D'$ are those of Eq.~(\ref{eq:siteharmonic}) multiplied by $L_j$.
+
+Suppose the reading $D'$ can change the original size by at most a fixed number of units. Then
+\begin{equation}
+ L_j=L_0,\qquad \mathcal U_j=L_0^j .
+ \label{eq:samestep}
+\end{equation}
+This holds for any fixed range. The comparison $\mathcal U$ itself can connect arbitrarily distant sizes. The range is that of the reading, before the site is returned. A single transfer of chapter \ch{spacetime} changes the size by one. A fixed finite sum of products of such transfers and functions of size has finite range as well. Section~\ref{sec:rangeproof} proves the assertion and gives a test on just six relative levels for a reading of range one.
+
+\textit{Two measurements on three positions.} On the first step let the two paths be reversible encounters $A,B$ so that $L_0=A^\dagger B$. The squared magnitude of their sum is
+\[
+ G=(A+B)^\dagger(A+B)=2I+L_0+L_0^\dagger .
+\]
+We use the same local exchange for this step as in the measurement of the mass. Only two properties of the sum are needed. Write $m$ for the preparation with the massive label on the incident position, and $o$ for the one in which all three labels agree. For $X=P+Q$ we found
+\begin{equation}
+ \langle G\rangle_m=2,\qquad G|o\rangle=|o\rangle .
+ \label{eq:twomassreadings}
+\end{equation}
+The second test includes the return. For the Hermitian sum $X$ it follows already from $X|o\rangle=|o\rangle$.
+
+Allow arbitrary coherent sums of whole permutations of the three positions on either path. Their coefficients can act on further spins in the same initial state in the two experiments. They do not read the labels $a,b$ separately. For any such operator $Y$,
+\begin{equation}
+ \langle Y\rangle_m=\tfrac13\langle Y\rangle_{\rm alt}
+                 +\tfrac23\langle Y\rangle_o .
+ \label{eq:threepositions}
+\end{equation}
+The alternating state here changes sign under each interchange. To see the identity it suffices to do the six permutations. On $m$ only the identity and the interchange of the two ends have nonzero means, $1$ and $-1$. On $o$ the same two means are $1,-1$, the incident interchanges have mean $1/2$ each and the cycles have mean $-1/2$ each. These give Eq.~(\ref{eq:threepositions}). The alternating state is obtained by antisymmetrizing $m$ and normalizing. The identity still holds with a common reference entangled with the further spins.
+
+The two measurements give $\langle G\rangle_{\rm alt}=4$. This is the largest possible value for two unitaries. Hence $G=4$ on this state and the two paths agree there. On $o$ the value is one. On an eigenstate of $L_0$ with phase $\phi$ the value of $G$ is $2+2\cos\phi$. Thus the alternating part has phase zero, and on the unmarked state only the phases $\pm2\pi/3$ are possible. For the real response,
+\begin{equation}
+ f_j=\operatorname{Re}\langle L_0^j\rangle_m
+     =\tfrac13+\tfrac23\cos(2\pi j/3)
+     ={\bf1}_{3\mid j}.
+ \label{eq:massselects}
+\end{equation}
+If both encounters are their own inverses and $(A+B)|o\rangle=|o\rangle$, the two opposite phases have equal weights even before taking the real part. Indeed $(A+B)L_0=L_0^\dagger(A+B)$. Taking the expectation of this identity and its version for every power gives real moments on $o$.
+
+\textit{What a failed return would do.} Keep only the intensities $\langle G\rangle_m=2$ and $\langle G\rangle_o=1$. The alternating part is still saturated. Using $\cos(2\phi)=(G-2)^2/2-1$ on each eigenstate gives
+\begin{equation}
+ f_1=0,\qquad f_2=\tfrac13\,\|(G-I)|o\rangle\|^2 .
+ \label{eq:unmarkederror}
+\end{equation}
+Consequently, in this class the return $G|o\rangle=|o\rangle$ of the massless preparation after the sum and its adjoint is both necessary and sufficient for the clock of the massive one. The error in moving the point is at most $2/\sqrt3$ times this massless variance by Eq.~(\ref{eq:orderbound}). For instance, let the two arms agree on the alternating part. On its complement let them agree with probability $1/4$ and differ by a sign otherwise, with the choice held on further spins. Both intensities are correct, yet the second line has unit amplitude.
+
+The intensities themselves can be checked to finite accuracy. Put $a=\langle G\rangle_m-2$, $b=\langle G\rangle_o-1$, $d=2b-3a$ and $V=\|(G-I)|o\rangle\|^2$. Then $d=\langle 4I-G\rangle_{\rm alt}\ge0$. Since $0\le(4I-G)^2\le4(4I-G)$, the same expansion gives
+\[
+ f_1=a/2,\qquad -2d/3\le f_2-V/3+2b/3\le0 .
+\]
+
+The first step must carry the mass comparison on both preparations. Finite range of the spin reading then settles all the later steps. In the description with an order register, Eqs.~(\ref{eq:ordererror}) and (\ref{eq:massselects}) require the order to have a mirror if these conditions hold at all delays. No order has to be chosen in advance.
+
+\begin{thebibliography}{99}
+\bibitem{weinberg} S. Weinberg, The cosmological constant problem, Rev. Mod. Phys. \textbf{61}, 1 (1989).
+\bibitem{nufit} I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFit 7.0: global analysis of three-flavor neutrino oscillations: robustness or fragility of the mass ordering determination, \arx{2612.27390}.
+\bibitem{desi} M. Abdul Karim \textit{et al.} (DESI Collaboration), DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints, Phys. Rev. D \textbf{112}, 083515 (2025), \arx{2503.14738}.
+\bibitem{planck} N. Aghanim \textit{et al.} (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. \textbf{641}, A6 (2020); \textbf{652}, C4(E) (2021), \arx{1807.06209}.
+\bibitem{dovekie} B. Popovic \textit{et al.} (DES Collaboration), The Dark Energy Survey supernova program: A reanalysis of cosmology results and evidence for evolving dark energy with an updated type Ia supernova calibration, \arx{2511.07517}.
+\bibitem{ong} D. D. Y. Ong, D. Yallup, and W. Handley, A Bayesian perspective on evidence for evolving dark energy, \arx{2511.10631}.
+\bibitem{fardon} R. Fardon, A. E. Nelson, and N. Weiner, Dark energy from mass varying neutrinos, J. Cosmol. Astropart. Phys. \textbf{10} (2004) 005, \arx{astro-ph/0309800}.
+\bibitem{josset} T. Josset, A. Perez, and D. Sudarsky, Dark energy as the weight of violating energy conservation, Phys. Rev. Lett. \textbf{118}, 021102 (2017), \arx{1604.04183}.
+\bibitem{ahmed} M. Ahmed, S. Dodelson, P. B. Greene, and R. Sorkin, Everpresent $\Lambda$, Phys. Rev. D \textbf{69}, 103523 (2004), \arx{astro-ph/0209274}.
+\bibitem{sandvik} H. B. Sandvik, M. Tegmark, M. Zaldarriaga, and I. Waga, The end of unified dark matter?, Phys. Rev. D \textbf{69}, 123524 (2004), \arx{astro-ph/0212114}.
+\bibitem{mantz} A. B. Mantz \textit{et al.}, Cosmology and astrophysics from relaxed galaxy clusters II: Cosmological constraints, Mon. Not. R. Astron. Soc. \textbf{440}, 2077 (2014), \arx{1402.6212}.
+\bibitem{hofmann} F. Hofmann, J. M\"uller, and L. Biskupek, Lunar laser ranging test of the Nordtvedt parameter and a possible variation in the gravitational constant, Astron. Astrophys. \textbf{522}, L5 (2010).
+\bibitem{wangno} J. Wang, L. Hui, and J. Khoury, No-go theorems for generalized chameleon field theories, Phys. Rev. Lett. \textbf{109}, 241301 (2012), \arx{1208.4612}.
+\bibitem{junoprec} A. Abusleme \textit{et al.} (JUNO Collaboration), Sub-percent precision measurement of neutrino oscillation parameters with JUNO, Chin. Phys. C \textbf{46}, 123001 (2022), \arx{2204.13249}.
+\bibitem{elbers} W. Elbers \textit{et al.} (DESI Collaboration), Constraints on neutrino physics from DESI DR2 BAO and DR1 full shape, Phys. Rev. D \textbf{112}, 083513 (2025), \arx{2503.14744}.
+\bibitem{festina} M. Montero, T. Van Riet, and G. Venken, Festina Lente: EFT constraints from charged black hole evaporation in de Sitter, J. High Energy Phys. \textbf{01} (2020) 039, \arx{1910.01648}; M. Montero, C. Vafa, T. Van Riet, and G. Venken, The FL bound and its phenomenological implications, J. High Energy Phys. \textbf{10} (2021) 009, \arx{2106.07650}.
+\bibitem{banks} T. Banks, Cosmological breaking of supersymmetry?, Int. J. Mod. Phys. A \textbf{16}, 910 (2001), \arx{hep-th/0007146}.
+\bibitem{shapiro} I. L. Shapiro and J. Sol\`a, On the scaling behavior of the cosmological constant and the possible existence of new forces and new light degrees of freedom, Phys. Lett. B \textbf{475}, 236 (2000), \arx{hep-ph/9910462}; The scaling evolution of the cosmological constant, J. High Energy Phys. \textbf{02} (2002) 006, \arx{hep-th/0012227}.
+\bibitem{leclair} A. LeClair, Vacuum energy density from the form factor bootstrap, J. High Energy Phys. \textbf{12} (2024) 110, \arx{2407.10692}.
+\bibitem{devega} H. J. de Vega and N. G. Sanchez, Dark energy is the cosmological quantum vacuum energy of light particles. The axion and the lightest neutrino, \arx{astro-ph/0701212}.
+\bibitem{verlinde16} E. Verlinde, Emergent gravity and the dark universe, SciPost Phys. \textbf{2}, 016 (2017), \arx{1611.02269}.
+\bibitem{cdl} S. Coleman and F. De Luccia, Gravitational effects on and of vacuum decay, Phys. Rev. D \textbf{21}, 3305 (1980).
+\bibitem{beem} J. K. Beem, P. E. Ehrlich, and K. L. Easley, \textit{Global Lorentzian Geometry}, 2nd ed. (Marcel Dekker, New York, 1996), Chap. 11.
+\bibitem{abbottcoleman} L. F. Abbott and S. Coleman, The collapse of an anti-de Sitter bubble, Nucl. Phys. B \textbf{259}, 170 (1985).
+\end{thebibliography}
+\end{document}

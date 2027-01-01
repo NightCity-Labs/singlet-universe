@@ -1,0 +1,891 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\s}{\mathbf s}
+\newcommand{\Jv}{\mathbf J}
+\newcommand{\MP}{M_{\rm Pl}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\cN}{{\cal N}}
+\newcommand{\cM}{{\cal M}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{blocktheorem}{Block theorem}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\newcommand{\Ar}{\mathcal A}
+\begin{document}
+
+\title{Gauge forces}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+The gauge forces of particle physics act on internal states, such as color and weak isospin, that a rotation in space does not change. This chapter finds such states in a few spins. Three spins of one species can form a doublet in two independent ways. Rotations act identically on the two doublets, leaving the choice of basis in their multiplicity space free at each site, the place of a spin without a partner beside two pairs of space. A site with an unpaired spin of each species has $2\times2$ internal states. Sites with one unpaired spin have two each. Local changes of basis give $\text{SU(4)}\times\text{SU(2)}_L\times\text{SU(2)}_R$, which contains the gauge group of the Standard Model. The quanta exchanged between sites form a projection of $\cN=4$ super-Yang-Mills theory with gauge group U(8) onto states that conserve both spin counts. Its fermions fall into three families of quarks and leptons with right-handed neutrinos. The family index labels the three spin-1 multiplets of the four spins at the two ends of the exchange. The common coupling is $\alpha=27/(128\pi^2)=1/46.79$ at $2.97\times10^{16}$ GeV.
+\end{abstract}
+
+\maketitle
+
+\section{Color, weak isospin and the states of a few spins}
+\label{sec:used}
+
+The preceding chapters described space, gravity and a sequence of scales in terms of pairs of spins. The matter that we observe has further properties. Quarks have a color, left-handed particles have a weak isospin, and forces act on both. Color and isospin do not change when all spins are rotated in space. In terms of spins they must therefore belong to states on which a rotation acts in exactly the same way.
+
+In a gauge theory each point admits its own choice of basis for these internal states. The gauge field compares the bases at nearby points. Once the group and its representations are given, this principle fixes the form of the interactions. In the Standard Model the group SU(3)$\,\times\,$SU(2)$\,\times\,$U(1), the representations and the three coupling strengths are inputs.
+
+Each stage of expansion leaves some spins without a partner (chapter \ch{scales}). Beside such a spin lies a couple of space, two pairs whose $A$ spins form a singlet and whose $B$ spins form another. Consider the three spins of the species of the unpaired spin. Any two can form the singlet. When no record distinguishes the three choices, their amplitudes add, and only two states are linearly independent. These are precisely the internal states that a gauge symmetry needs.
+
+A couple with an unpaired spin of each species has $2\times2$ internal states, which are the four states of a quark or a lepton, three colors and one lepton. With an unpaired spin of one species alone it has two, which are the two states of weak isospin. The group that follows is $\text{SU(4)}\times\text{SU(2)}_L\times\text{SU(2)}_R$, which Pati and Salam proposed in order to unify quarks and leptons \cite{pati}. It contains the group of the Standard Model.
+
+The number of families involves both ends of a transition. A spin moving from one couple to another encounters four spins of its own species, two at either end. Their three independent spin-1 multiplets supply the three family states. Chapter \ch{families} gives the corresponding field theory.
+
+Section~\ref{sec:sites} describes the sites and their internal states, and Sec.~\ref{sec:quanta} the quanta that are exchanged between them, with the three families. Sections~\ref{sec:gauge} and \ref{sec:three} contain the gauge symmetry and its consistency, Sec.~\ref{sec:theory} the field theory, and Sec.~\ref{sec:doubling} the handedness of the fermions. Section~\ref{sec:coupling} calculates the strength of the forces. Section~\ref{sec:scalars} gives the masses of the heavy scalars, Secs.~\ref{sec:lepton} and \ref{sec:orthogonal} the difference between leptons and quarks, and Sec.~\ref{sec:after} shows that the sites and the coupling persist after level 3.
+
+\subsection*{The argument in brief}
+
+\textit{The group.} At the end of level 2 a patch has the energy of 5.6 excited spins (Sec.~\ref{sec:one}). A couple and an unpaired spin have five. This is the first level at which an unpaired spin can have internal states, and it can have them with one couple only. The three equivalent spins of a species then have total spin $\frac12$ in two ways. A site with an unpaired spin of both species has $2\times2=4$ internal states, and one with an unpaired spin of a single species has 2. The basis of these states can be chosen freely at every place, which gives $\text{SU(4)}\times\text{SU(2)}_L\times\text{SU(2)}_R$ (Sec.~\ref{sec:gauge}).
+
+\textit{The fields.} A site is related to others through its total spins alone, and no interaction changes its internal state. At a given place this state can therefore change only if one site leaves and another one comes. What passes between two places carries the internal states of both, and for each pair of them it is a massless particle with a field of its own (Sec.~\ref{sec:matrix}).
+
+\textit{The families.} A quark or a lepton is a spin on its way from one site to another. Each of the two sites has a couple, whose two spins of the same species form a singlet. When the moving spin is exchanged with one of them, this singlet becomes a triplet. The four spins of the two couples then have total spin 1. If they stay in singlets the moving spin has no relation to the two sites, and nothing is transferred (Proposition~\ref{prop:fourth}). The number of ways in which four spins $\frac12$ can have total spin 1 is
+\[
+ \binom41-\binom40=3 .
+\]
+These are the three families (Theorem~\ref{th:families}).
+
+\textit{The strength.} An unpaired spin is added to a patch with $K$ free spins of its species and exchanged with each of them with the strength $\alpha$. This energy is $\pm\alpha(2J+1)/2R$ for the total spin $J$ of the patch. As an unpaired spin it raises or lowers the energy of the patch by $1/2R$ (chapter \ch{spacetime}). We match the mean energy shifts. The mean of $2J+1$ is $n=R/L$ (chapter \ch{scales}), and hence
+\[
+ \alpha=\frac1n .
+\]
+The dimension is that of level 2, at which the internal states arise. When the sites meet at level 3 space still consists of the frames of level 2, and the force passes through them. The free spins of level 3 have the strength $1/n_3$, but their exchange does not depend on distance and moves nothing (Sec.~\ref{sec:frames}). By chapter \ch{scales} it follows from $n_0=2\sqrt\pi$ in two steps $n\to\frac23n^2$,
+\[
+ 3.545\;\to\;8.378\;\to\;46.79=\frac{128\pi^2}{27} .
+\]
+All forces begin with $\alpha=1/46.79$ (Sec.~\ref{sec:coupling}).
+
+\subsection*{Comparison with unified theories}
+
+The dimension of a site fixes the gauge group. The strength of the interaction depends on a much larger number, the number of spin states in the patch where the sites first form. Section~\ref{sec:coupling} gives $\alpha=1/46.79$ at $2.97\times10^{16}$ GeV. Continuing the measured couplings to this scale gives $1/\alpha=46.8(1)$ (chapter \ch{couplings}).
+
+The representations are those of Pati and Salam \cite{pati}. In simple-group unification, as in SU(5) \cite{georgiglashow} and SO(10) \cite{fritzsch}, a single coupling replaces the three low energy couplings. Here the equality of the strengths has a physical origin. The same spin exchange acts on every internal state of a site. Its strength is fixed before the vacuum selects one of the four states as the lepton direction.
+
+\subsection*{Results from the preceding chapters}
+
+The following results are used, with $\hbar=c=k_B=1$.
+
+\textit{Chapter \ch{singlet}.} The singlet $\Phi$ of $N$ pairs of spins $\frac12$, $A$ and $B$, is invariant under permutations of the pairs. The space of $N$ spins $\frac12$ is $\bigoplus_J\cM_J(N)\otimes V_J$. The rotations act on the space $V_J$ of a spin $J$, and the permutations of the spins act irreducibly on the multiplicity space $\cM_J(N)$. The dimension of $\cM_J(N)$ is $\binom N{\frac N2-J}-\binom N{\frac N2-J-1}$. If the $A$ spins of two pairs are found in a singlet, so are their $B$ spins (Proposition~2 there). The two pairs are a couple.
+
+\textit{Chapters \ch{time} and \ch{expansion}.} The spins of one species interact by exchange, with the couplings determined by their correlations. Equivalent spins have equal couplings. In a patch of radius $R$ it costs the energy $2/R$ to break the singlet of two spins $k$ and $l$ of one species. By the Lemma of chapter \ch{expansion} (Sec.~IV\,D) the singlet has no energy, and two unpaired spins of one species in a closed region have $2/R$, which contains the zero-point energy $1/R$. The interaction of the two spins is therefore $2\,\s_k\cdot\s_l/R=(P_{kl}-\frac12)/R$ (chapter \ch{expansion}, Sec.~IV\,D), where $P_{kl}$ is their permutation.
+
+\textit{Chapter \ch{spacetime}.} The states of a massless particle on a three-sphere of radius $R$ are those of unpaired spins of the two species. With $N_A$ and $N_B$ of them the helicity is $\frac12(N_A-N_B)$ and the energy is $\omega/R$ with $\omega=\frac12(N_A+N_B)+1$. For a given helicity these states are one irreducible representation of the conformal group. The states of a particle at two different points are not orthogonal. An unpaired spin has the energy $1/2R$.
+
+\textit{Chapter \ch{gravity}.} The most general interaction of a subsystem that has $n$ spin states $\ket m$ with its exterior is $\sum_{mm'}\ket m\bra{m'}\otimes\varphi_{mm'}$. By the \textit{field theorem} of chapter \ch{gravity} each turn of a single spin is a field of its own, and the entries $\varphi_{mm'}$ are as many, up to one. The fields are massless and have the 16 states of an $\cN=4$ vector multiplet. If the subsystem acts as a whole, as the entries do in that chapter, the choice of a basis at each point is a U($n$) gauge symmetry, and the theory is $\cN=4$ super-Yang-Mills theory with gauge group U($n$). The interactions preserve the operators $Q^\dagger_{\alpha I}$ that add a spinor and fill a mode, and the 16 states are generated by four fermionic modes $\Theta_I^\dagger$, each of which raises the helicity by $\frac12$, beginning at $-1$ (Proposition 1 of chapter \ch{gravity}). Three of them, $I=1,2,3$, belong to the triplet and one, $I=4$, to the singlet of the two spins between which the quantum is exchanged.
+
+\textit{Chapters \ch{gravity} and \ch{expansion}.} Space consists of frames of pairs, and the partners of the pairs of a frame are in the neighboring frames. The state does not specify which pair of a frame has which partner. The expansion of space brings in new pairs, and when they have found partners the new space consists of couples as well.
+
+\textit{Chapter \ch{scales}.} The expansion of space proceeds in levels $k=0,1,\dots$ with patches of radius $R_k=1/M_k$, whose horizons have $n_k$ spin states. At the end of level 2 this number is $n_2=128\pi^2/27=46.79$, a mean value that need not be an integer, with $M_2=9.25\times10^{17}$ GeV. The next scale is $M_3=2.97\times10^{16}$ GeV. When the pairs of a level have found partners, each patch has the energy $\frac9{16}T_k$ with $T_k=1/2\pi R_k$. Half of the patches contain an unpaired spin. A loop of singlets, of which a couple is the shortest, is a factor of the state. It is not correlated with anything and has no interaction. The massless fields of a patch are those of the $\cN=1^*$ theory, in which three matrices $\phi_i$ with $[\phi_i,\phi_j]=im_2\,\varepsilon_{ijk}\phi_k$ act on the spin states as generators of rotations and the triplet modes have a mass $m_2$. A quantum changes the difference $N_A-N_B$ of the spins on which it acts by $-1$ for each filled triplet mode and by 3 for the filled singlet mode. These numbers are different from the numbers of the unpaired spins of the quantum, which give its helicity.
+
+\section{Sites and their internal states}
+\label{sec:sites}
+
+Space consists of couples, and a spin without a partner is always beside one. This section describes such a place, shows why only one couple belongs to it and counts its internal states.
+
+\subsection{A couple and an unpaired spin}
+\label{sec:number}
+
+A couple by itself is a factor of the state, and nothing acts on it. What happens in space happens to spins that are beside a couple. A couple together with the unpaired spins beside it that are exchanged with its spins is called a site. A spin is unpaired at a site if it is in no singlet with another spin of the site. Its partner may be at another place, or it may have none. The word pair is used only for an $A$ spin and the $B$ spin that belongs to it in $\Phi$.
+
+A couple has two spins of each species. With an unpaired spin of each species the site has three $A$ and three $B$ spins, and it is called full. It is short of a $B$ spin if only an $A$ spin is unpaired, and short of an $A$ spin if only a $B$ spin is. There are thus three types of sites,
+\begin{equation}
+ (N_A,N_B)=(3,3),\qquad(3,2),\qquad(2,3) . \label{eq:mixture}
+\end{equation}
+A site is not a fixed object. In a space of couples every pair has a partner, and any pair together with a couple beside it is a full site. Two of its three pairs are partners, and the third has its partner elsewhere. If the two spins of a pair are at different places, each of them forms a site of the second or third type with a couple beside it.
+
+\textit{Exchange energy.} The $N$ spins of one species at a site interact by exchange. If they are equivalent their exchange interaction is
+\begin{equation}
+ \sum_{k<l}\s_k\cdot\s_l=\tfrac12\bigl[J(J+1)-\tfrac34N\bigr] \label{eq:exchange}
+\end{equation}
+times one positive coupling. It is lowest for the smallest total spin, $J=0$ for even and $J=\frac12$ for odd $N$, and then has the values
+\begin{equation}
+ 0,\;0,\;-\tfrac34,\;-\tfrac34,\;-\tfrac32,\;-\tfrac32\qquad(N=0,\dots,5) . \label{eq:energies}
+\end{equation}
+Each singlet contributes $-\frac34$, and a spin that is left over contributes nothing. The three types of sites have the same exchange energy. The third spin of a species can therefore pass from one site to another without a change of energy. The quanta that carry this spin are the quarks and leptons (Sec.~\ref{sec:quanta}).
+
+\subsection{One couple for each site}
+\label{sec:one}
+
+An unpaired spin has many couples around it. That it has internal states with one of them, and not with two or more, has two reasons, which are independent of each other.
+
+The first is the energy at the time at which the internal states arise. To take part in the internal states of a site each of its spins has to be excited by itself. In a patch of radius $R_{k+1}$ this requires the energy $1/2R_{k+1}$ for each spin that is not yet correlated with others (chapter \ch{spacetime}). The energy of a patch at the end of level $k$ is that of
+\begin{equation}
+ r_k=\frac9{16}T_k\cdot2R_{k+1}=\frac{3n_k}{8\pi} \label{eq:room}
+\end{equation}
+such spins. The numbers for $k=0,1,2,3$ are 0.42, 1, 5.585 and 174. A couple has four spins, and with an unpaired spin there are five. The patches of levels 0 and 1 do not have this energy, and their unpaired spins have no internal states. A quantum acts on one spin of one species and opens one of the two singlets of a couple. This costs $2/R_3$, as much as four spins. A patch of level 2 has the energy for one couple, with an unpaired spin or without, and not for two, which would need at least eight. At the end of level 3 it would be sufficient for 43 couples.
+
+A couple with an unpaired spin of each species has six spins. It arises when a patch with a couple and an unpaired $B$ spin transfers this spin to one with a couple and an unpaired $A$ spin. The two patches together have ten such spins before and after, and energy for eleven. A couple cannot be transferred, because only single spins are exchanged between patches.
+
+The second reason is the gauge symmetry. Section~\ref{sec:three} shows that it is consistent for one couple and for no larger number. Internal states with a gauge symmetry can therefore arise only at the end of level 2, where the energy is sufficient for exactly the number that is allowed.
+
+A site that has been excited with a couple keeps both of its pairs. The partners are the same for the two species, because the $B$ spins of two pairs are in a singlet if their $A$ spins are (chapter \ch{singlet}).
+
+\subsection{Internal states}
+\label{sec:internal}
+
+The number of ways in which $N$ spins form their lowest total spin is
+\begin{equation}
+ w_N=1,\;1,\;2,\;2,\;5,\;5,\;14\qquad(N=1,\dots,7) , \label{eq:w}
+\end{equation}
+the dimension of $\cM_J(N)$ for the smallest $J$. Three spins have total spin $\frac12$ in two ways. In the state $\ket1$ the first two form a singlet and the third is left over. In the state $\ket2$ the first two form a triplet, which is coupled with the third to total spin $\frac12$. Any other coupling scheme gives a linear combination of these two states. A site has the internal space $\cM_{J_A}(N_A)\otimes\cM_{J_B}(N_B)$, with the dimensions in Table~\ref{tab:sites}.
+
+\begin{table}
+\caption{The three types of sites, with the dimension of the internal space, the unpaired spins, and the charge $q=N_A-N_B$. A site of type $L$ lacks a $B$ spin and is named after the left-handed quantum that supplies it (Sec.~\ref{sec:quanta}).}
+\label{tab:sites}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+Type & $N_A$ & $N_B$ & Internal states & Unpaired & $q$ \\
+\colrule
+full & 3 & 3 & $2\cdot2=4$ & $A$ and $B$ & 0 \\
+$L$ & 3 & 2 & $2\cdot1=2$ & $A$ & $+1$ \\
+$R$ & 2 & 3 & $1\cdot2=2$ & $B$ & $-1$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The exchange energy (\ref{eq:exchange}) depends on the numbers of the spins and on their total spins alone. It is the same for all states of an internal space, and it commutes with every operator on it. The three types together have $4+2+2=8$ internal states of the same exchange energy, with the charges
+\begin{equation}
+ q=\mathrm{diag}(0,0,0,0,1,1,-1,-1) . \label{eq:q}
+\end{equation}
+In summary:
+
+\begin{proposition}
+\label{prop:sites}
+A site is a couple with an unpaired spin of each species or of one species. A full site has three $A$ and three $B$ spins and four internal states. A site that is short of a $B$ spin \textup{(}type $L$\textup{)} and one that is short of an $A$ spin \textup{(}type $R$\textup{)} have two each.
+\end{proposition}
+
+\textit{Partners and equivalent spins.} If a record specifies which two of three spins are partners, the site is in the internal state $\ket1$ of these two, and the other state has a higher energy (Sec.~\ref{sec:orthogonal}). The two states are equivalent only if there is no such record. This is so for the free pairs of $\Phi$, with which level 3 begins, and in a frame, since the state does not specify which of its pairs has which partner. Each two of the three spins are then found in a singlet with the probability $\frac12$. The three projectors on these singlets are not orthogonal to each other, and their sum is $\frac32$.
+
+\textit{Which internal state.} Let three $A$ spins and three $B$ spins of the singlet $\Phi$ both have total spin $\frac12$. If they belong to six different pairs, $\Phi$ is invariant under the permutations of the three pairs with the $A$ spins and, separately, of those with the $B$ spins. These act irreducibly on the two factors of the internal space, so by Schur's lemma its density matrix is
+\begin{equation}
+ \rho=\tfrac14\,{\bf 1} . \label{eq:quarter}
+\end{equation}
+All four states are equally probable, and no basis is distinguished. If the spins are those of the same three pairs, the internal state is the pure state
+\begin{equation}
+ \ket\Omega=\frac{\ket1\ket1+\ket2\ket2}{\sqrt2} , \label{eq:omega}
+\end{equation}
+where the first factor belongs to the $A$ spins and the second to the $B$ spins. This is $\ket{\Omega_{1/2}}$ of chapter \ch{scales} for three pairs. As long as single spins pass between the sites with all states of their quanta, the $A$ and the $B$ spins of a site belong to different pairs, and Eq.~(\ref{eq:quarter}) applies. Section~\ref{sec:lepton} treats the other case.
+
+\textit{Between the two cases.} With one whole pair at the site and $N$ pairs in $\Phi$ three of the states are equally probable, and the fourth has the probability $\frac14-3/(3N-4)$. For large $N$ this is Eq.~(\ref{eq:quarter}) again. With two whole pairs it is not. The exchange of the two $A$ spins of these pairs then always has the same value as that of their two $B$ spins, because $\Phi$ is invariant under the exchange of the pairs. Two of the four states do not occur, and the other two have the probabilities $\frac34$ and $\frac14$ for large $N$. Equation~(\ref{eq:quarter}) thus requires that the passage of single spins has replaced at least one of the two pairs with which the site was excited (Sec.~\ref{sec:one}).
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_sites}
+\caption{(a) The three types of sites, with $A$ spins (blue) in the upper and $B$ spins (red) in the lower row. Two spins of a species form a singlet (gray lines), and the third is unpaired (large dots) or missing (circles). Arrows show the spin that passes between sites. (b) Entries of the $8\times8$ matrix of quanta that conserve the numbers of spins, for the internal states of the site before (columns) and after (rows) the absorption of a quantum. V: gauge fields. $\Psi_i$ and $\Psi^c_i$: left-handed fermions of the families $i=1,2,3$. $\Xi_i$: scalars. The entries with a bar or a dagger are the antiparticles.}
+\label{fig:sites}
+\end{figure}
+
+\section{Quanta between the sites}
+\label{sec:quanta}
+
+Sites interact by exchanging quanta. This section finds their fields, the charges that they carry and the three families of fermions among them.
+
+\subsection{The matrix}
+\label{sec:matrix}
+
+A quantum that is exchanged with a site changes its internal state from $\ket b$ to $\ket a$. As in chapter \ch{gravity}, the most general interaction with the exterior that leaves the energy of the site unchanged is
+\begin{equation}
+ H_{\rm int}=\sum_{a,b=1}^8\ket a\bra b\otimes\varphi_{ab} . \label{eq:Hint}
+\end{equation}
+The $\varphi_{ab}$ form a Hermitian $8\times8$ matrix. That each of its entries is a field follows from a property of blocks.
+
+\textit{The internal state of a block does not change.} The states of a block are $\bigoplus_J{\cal V}_J\otimes{\cal M}_J$. The total spin acts on ${\cal V}_J$, and the internal state is in the other factor. By chapter \ch{scales} the generator of the evolution contains the total spins of the blocks alone. For the three spins of a species at a site this remains true if a record distinguishes them, for example which two of them are the couple.
+
+\textit{Lemma on records.} Let three spins of one species of $\Phi$ have total spin $\frac12$, and let there be any record of what the three are among themselves. The generator of the evolution of these three and of any other spins of the species is the sum of an operator on the internal states of the three and of the generator that a single spin $\frac12$, their total spin $\Jv$, has with the others. The second term is the same for every record.
+
+\textit{Proof.} What the three spins are among themselves distinguishes no direction. Finding it is thus an operator $K$ on the internal states alone (chapter \ch{singlet}). In $\Phi$ the density matrix of the three spins and of $r$ others is $\frac12{\bf 1}\otimes\rho_J$, where $\rho_J$ is that of $r+1$ single spins (chapter \ch{scales}). With the record it is $\sigma\otimes\rho_J$ with $\sigma\propto KK^\dagger$. By chapter \ch{time} the generator is $-\ln(\sigma\otimes\rho_J)=-\ln\sigma-\ln\rho_J$. When the unpaired spins find partners $\rho_J$ changes and the product remains (chapter \ch{scales}). $\square$
+
+The product remains because the three spins are at one place. The place of a block is a relation of its total spins to others, and a single spin of it has none of its own. Whatever acts on one of the three thus acts on the others in the same way. If one of them were nearer to a neighbor, the exchange with this neighbor would mix the internal states with the total spin.
+
+The spins outside do not have to meet the three spins alike. If it is known that the spins 1 and 2 form a singlet, only the spin 3 is correlated with others. It then has the correlation that the three have together without the record, and it is the total spin. If only one internal state is left, a site that is found in the other one has a state $\sigma'\otimes\rho_J$ with the same $\rho_J$ and is met in the same way. The generator commutes with $\Jv^2$, so that states with total spin $\frac32$ do not occur on the way. The first term distinguishes the internal states by an energy if the vacuum has selected one of them (Sec.~\ref{sec:orthogonal}), but it moves nothing from place to place.
+
+\begin{blocktheorem}
+\textup{(a)}~The internal state that is found at a place changes only if the block at this place leaves and another one comes. \textup{(b)}~What passes between two places in such an exchange is one particle, with at most the total spins of the two blocks in excess. It carries the internal states $a$ and $b$ of the two blocks as labels. For each of the 64 pairs of labels it has the 16 massless states of a quantum between two single spins, and each pair of labels belongs to a field of its own. \textup{(c)}~In the vacuum a block has the same internal state after every closed way.
+\end{blocktheorem}
+
+\textit{Proof.} (a) All relations of a block to others are those of its total spins, and so is its place. The interaction changes the total spins and no internal state. If another internal state is found at a place, another block is there. (b) The total spins of blocks are in the state $\Phi$ and interact as single spins do (chapter \ch{scales}). What chapters \ch{spacetime} and \ch{gravity} show for the exchange of two spins therefore holds for that of two blocks. What passes is a single subsystem and thus one massless particle, with at most these two spins in excess, and it has the 16 states of Proposition~1 of chapter \ch{gravity}. The block that leaves a place takes its internal state along, and the one that comes brings its own. By (a) the two states do not change on the way. Particles with different labels are in orthogonal states, because the internal states of the blocks are. The states of one quantum are thus 64 copies of the states of one particle, as they are $3K$ copies in the field theorem, and the last part of its proof applies. (c)~This is (a) for a block that returns. $\square$
+
+The light of an atom does not carry a label of the transition, although an atom has these two factors as well. The state of an atom changes while the atom stays where it is. That of a block does not change, so that the label can only go with the block. A gluon thus consists of the spins of two blocks, one in the state $a$ and one in the state $b$, beside whole pairs, whose number is not observed. A quark that absorbs it exchanges one of its two blocks for another one.
+
+\textit{All transitions in first order.} A spin that passes connects two types of sites, and exchanges connect the states of one type. By Lemma~\ref{lem:exchange} the exchange of the single spins of two sites, each pair with the same weight, contains the complete exchange of the two blocks exactly once. It causes all 16 transitions between the states of a full site in first order and with one strength, and in the same way the four of the types $L$ and $R$. An exchange with one given spin of the site does less. On the states of the lowest total spin $\Jv$ of three spins $k,k',k''$ the exchange of the spin $k$ with a spin $l$ outside is
+\begin{equation}
+ P_{kl}=\tfrac12+2\,W_k\,\Jv\cdot\s_l,\qquad W_k=\tfrac13(1-2P_{k'k''}) . \label{eq:Wk}
+\end{equation}
+It acts on the unpaired spin and through $W_k$ on the internal states, and the three $W_k$ generate all operators on them. Three spins with total spin $\frac12$ have four states, two of the total spin and two internal ones, with 15 operators besides the unit operator. The turns of single spins are the nine operators $W_kJ_i$. Their commutators add one, the triple product $\s_1\cdot(\s_2\times\s_3)$, and with it the ten are closed. It is the only one of the ten that acts on the internal states alone. The sum of the three $W_k$ is one. If all three spins are exchanged with equal weight, only the total spin takes part.
+
+For a quark or a lepton the block theorem has a consequence for the families. The five spins of Sec.~\ref{sec:families} cannot carry the index $a$ and the family completely. The full site with the spins of its couple in a triplet and the spins of the other couple in a singlet is the family state $\ket X$ of Theorem~\ref{th:families}. Under the permutations of the three pairs of the full site the five states transform as the products of the two internal states with three places that are permuted, except for one of the six products, which is odd under every exchange. Three spins $\frac12$ have no such state. The exchanges thus act on the internal state and on the family at once, but the five states are not invariant under SU(2) of the internal states. Either something else supplies the sixth state, or the quark contains more spins.
+
+The gauge symmetry decides between the two. The orbitals of chapter \ch{expansion} could supply the sixth state. If the $B$ spins of each site have two orbitals, the three spins of the full site have two states with total spin $\frac12$, and the couple of the other site has three states with total spin zero, which gives all six. The orbitals of the two sites are compared through the gauge field between them, so an exchange that leaves the field as it is acts at both sites. The exchange of two whole pairs of a site is, however, itself an element of the gauge group. It leaves the lepton invariant, and on the three colors it has the determinant 1 and the eigenvalues 1, $-1$, $-1$. An exchange at both sites is then a common rotation of the two species, under which the three colors have the spin 1 and the lepton the spin 0. The three states of the couple have the spin 1 as well. The product contains the spins 0, 1 and 2 once each. This is one family of quarks and not three, and the symmetry allows three independent mass terms in place of the nine of a matrix for three families. This holds for the common rotations alone. Under the whole of SU(3) the couple would be a $3$ or a $\bar3$, and neither $3\times3=\bar3+6$ nor $3\times\bar3=1+8$ contains a color triplet. The families therefore have no color charge, and a rotation of the colors does not act on them. This includes every exchange of pairs at the full site alone. The index $a$ and the family belong to different spins.
+
+The quark then contains more than five $B$ spins. The full site as a block has the place of $f$ in the theorem, and the four spins belong to two further couples. The theorem holds as before, because a block enters with its total spin alone. An exchange of two pairs of the site acts on the index $a$ and an exchange among the four spins on the family. The masses of the quarks require an exchange that acts on the family and has the mean value of the first one over the colors. Chapter \ch{quarks} finds it between the two transitions of a mass term, if the color opposite to that of the quark is carried there by the unpaired spins of the vacuum. These are then correlated with three spins of the family alone. The exchange acts on both there.
+
+The 64 entries with 16 states each give 1024 states for each momentum.
+
+The four modes are labels of the two spins between which the quantum is exchanged (chapter \ch{gravity}). The exchange interaction acts within a species, so these are two spins of the same species, for a fermion as well. A quantum of helicity $-\frac12$ carries one $B$ spin and is exchanged with $B$ spins, and one of helicity $+\frac12$ is exchanged with $A$ spins (chapter \ch{spacetime}). The singlet mode leaves the relative orientation of the two spins as it is, and the triplet modes change it. Section~\ref{sec:families} gives the operators. Which spins a site gains or loses is a separate property, to which we turn now.
+
+\subsection{Conservation of the numbers of spins}
+
+The exchange interaction permutes spins of one species. It conserves the numbers of $A$ and of $B$ spins separately. The numbers of a site are definite at energies below $M_3$ (Sec.~\ref{sec:theory}). A quantum can then be absorbed only if it supplies the difference between the charges of the two states. In Table~\ref{tab:sites} the charge determines both numbers. By chapter \ch{scales} a quantum with the filled modes $f_I=0,1$ changes $N_A-N_B$ by $-(f_1+f_2+f_3)+3f_4$. This change must be equal to $q_a-q_b$, so
+\begin{equation}
+ q_a-q_b+\sum_{I=1}^4r_If_I=0,\qquad r=(1,1,1,-3) . \label{eq:conserve}
+\end{equation}
+
+\begin{proposition}
+\label{prop:states}
+Of the 1024 states, 168 satisfy Eq.~(\ref{eq:conserve}). They are those of Table~\ref{tab:fields}.
+\end{proposition}
+
+\begin{proof}
+The sum over the modes in Eq.~(\ref{eq:conserve}) is $j$ if $j$ triplet modes are filled and the singlet mode is empty, and $j-3$ if it is filled. The value 0 occurs for the state with no filled mode and for that with all four. The values $\pm1$ and $\pm2$ occur three times each, with $j=1$ or 2 and one choice of the filled or of the empty triplet mode. The values $\pm3$ do not occur as differences of the charges (\ref{eq:q}). For $q_a=q_b$ there are $16+4+4=24$ entries, for $|q_a-q_b|=1$ there are $4\cdot8=32$, and for $|q_a-q_b|=2$ there are 8. The number of states is $2\cdot24+3\cdot32+3\cdot8=168$.
+\end{proof}
+
+\begin{table}
+\caption{The quanta between the sites. Helicities and representations of $\text{SU(4)}\times\text{SU(2)}_L\times\text{SU(2)}_R$ are those of the left-handed fields and of the complex scalars, with the family index $i=1,2,3$. The third column is the sum in Eq.~(\ref{eq:conserve}), which is minus the change of $N_A-N_B$. The last column shows the change of the site that absorbs the quantum.}
+\label{tab:fields}
+\begin{ruledtabular}
+\begin{tabular}{lccccl}
+Field & Hel. & $\sum\!rf$ & Entries & Fam. & Site \\
+\colrule
+Vectors & $\pm1$ & 0 & $4\times4$, $2\times2$, $2\times2$ & -- & none \\
+$\Psi_i$ & $-\frac12$ & 1 & $(4,2,1)$ & 3 & $L\to{}$full \\
+$\Psi^c_i$ & $-\frac12$ & 1 & $(\bar4,1,2)$ & 3 & full${}\to R$ \\
+$\Xi_i$ & 0 & $-2$ & $(1,2,2)$ & 3 & $R\to L$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+A left-handed quantum that is absorbed with one filled triplet mode adds a $B$ spin to a site of type $L$, which becomes full. This is the field $\Psi_i$. A quantum with the same filled modes can take an $A$ spin from a full site, which becomes one of type $R$. This is $\Psi^c_i$. Its antiparticle is right-handed and adds the $A$ spin. A particle that carries a $B$ spin is thus left-handed and one that carries an $A$ spin is right-handed, in agreement with chapter \ch{spacetime}. Each field occurs three times, once for each triplet mode. These are the three families of quarks and leptons, and Sec.~\ref{sec:families} shows by which states they differ. The singlet mode changes $N_A-N_B$ by 3, and no two sites differ by 3. This number follows from the symmetry of the interactions (chapter \ch{scales}) and is not that of the spins that the quantum carries, which by its helicity is one. Proposition~\ref{prop:fourth} shows that no fourth family remains also if the difference is made up by closed pairs.
+
+\textit{Example.} A site of type $L$ has the $A$ spins in one of two internal states and two $B$ spins in a singlet. A third $B$ spin arrives with a quantum of $\Psi_i$. The site then has the four states of a full site, and the quantum has $4\cdot2$ entries, one for each state before and after. For each of the three triplet states and with both signs of the frequency these are 24 left-handed fields and their antiparticles.
+
+\subsection{The three families}
+\label{sec:families}
+
+The three states of a triplet are directions. A common rotation of all spins takes them into each other, and every exchange interaction is invariant under it. By Schur's lemma three families that differ by a direction alone would have the same mass. The states by which the families differ are found from the exchange itself.
+
+The four modes label the operators with which an exchange acts on the two spins at its ends. With $\sigma_4=1$ and the Pauli matrices $\sigma_1,\sigma_2,\sigma_3$,
+\begin{equation}
+ P_{kl}=\tfrac12\sum_{I=1}^4\sigma_I^{(k)}\sigma_I^{(l)}=\tfrac12+2\,\s_k\cdot\s_l . \label{eq:modes}
+\end{equation}
+The singlet mode belongs to the unit operator and the three triplet modes to the components of the spin. The two ends are spins of the same species. For a spin of a whole pair the label has a second meaning. The operator $\sigma_I$ on this spin leaves the singlet with its partner of the other species unchanged for $I=4$ and takes it into one of the three triplet states for $I=1,2,3$. The mode can thus also be read from the joint state of a whole pair. This does not make the $A$ spin of the pair an end of the quantum, and the exchange energy is that of the $B$ spins alone.
+
+Consider a quantum that carries a $B$ spin $f$ from a site $X$ to a site $Y$. The site $X$ was full and is of type $L$ when the quantum has left it. The site $Y$ is of type $L$ until it absorbs the quantum. While the quantum is between them both sites are therefore of type $L$, and each has the two $B$ spins of its couple, which form a singlet. The internal state of the full site is meanwhile the index $a$ of the field in Eq.~(\ref{eq:Hint}). The five spins do not carry it as well, because they have only five states with total spin $\frac12$, and three families with two internal states of the $B$ spins need six.
+
+At each end the quantum is exchanged with one spin of the site (chapter \ch{gravity}). At a third site no spin is distinguished. There $f$ interacts equally with both spins of a singlet, and the spin part of Eq.~(\ref{eq:modes}) contains their sum $\s_1+\s_2$, which is zero. Only the two sites at the ends of the quantum take part.
+
+\begin{theorem}
+\label{th:families}
+Let $f$ be exchanged with one $B$ spin of $X$ or of $Y$, two sites of type $L$. If the singlet mode is filled, the $B$ spins of both sites remain in singlets. If a triplet mode is filled, the four $B$ spins of the two sites have total spin 1, and together with $f$ total spin $\frac12$. The states that arise in this way at $X$ and at $Y$, and by further exchanges between the two sites, are three for each direction of the total spin. They form the multiplicity space $\cM_1(4)$, on which the permutations of the four spins act irreducibly, and have the same exchange energy as before.
+\end{theorem}
+
+\begin{proof}
+The unit operator does not change the four spins. The spin operator $\s_x$ is a vector and takes the singlet of the site $X$ into its triplet. The spins of $Y$ remain in the singlet, so the four have total spin 1. The exchange is invariant under rotations, so the total spin of all five remains that of $f$, and a spin 1 and a spin $\frac12$ form total spin $\frac12$ in one way. For each direction of the total spin there is one such state $\ket X$, with the triplet at $X$, and in the same way one state $\ket Y$. They are orthogonal. The exchange of a spin $x$ of $X$ with a spin $y$ of $Y$ gives
+\begin{equation}
+ P_{xy}\ket X=\tfrac12\ket X\pm\tfrac12\ket Y\pm\tfrac1{\sqrt2}\ket{XY} , \label{eq:sites3}
+\end{equation}
+where both sites have a triplet in $\ket{XY}$, and the signs depend on the choice of $x$ and $y$. All three states have total spin 1 of the four spins. They span $\cM_1(4)$, whose dimension is $\binom41-\binom40=3$. The exchange energy of equally coupled spins depends on their total spin alone.
+\end{proof}
+
+The family of a quark or a lepton is thus a state in $\cM_1(4)$, a state of the spins of the two couples between which it moves. The direction of the triplet is not a further label. It is combined with $f$ to total spin $\frac12$, so there are three families and not nine. In an exchange of $f$ with one spin of a singlet the triplet part has the probability $\frac34$.
+
+\textit{No fourth family.} The five spins have two more states with total spin $\frac12$. In these the four spins of the sites have total spin zero, as they have when the singlet mode is filled.
+
+\begin{proposition}
+\label{prop:fourth}
+In the two states in which the four spins of the sites have total spin zero, the exchange of $f$ with any one of the four, whether at $X$ or at $Y$, has the matrix elements
+\begin{equation}
+ \langle\psi|P_{fx}|\psi'\rangle=\tfrac12\langle\psi|\psi'\rangle . \label{eq:nofourth}
+\end{equation}
+The singlet mode transfers nothing between two sites. From these states an exchange of $f$ leads only to the three families.
+\end{proposition}
+
+\begin{proof}
+The operator $\s_x$ is a vector under rotations of the four spins and has no matrix elements between states of total spin zero. Only the unit operator of Eq.~(\ref{eq:modes}) is left, with the factor $\frac12$. It is the same for the spins of $X$ and of $Y$. To transfer $f$ from one site to the other an operator has to distinguish them, and between these states the difference of two exchanges, $P_{fx}-P_{fy}$, is zero. The vector $\s_x$ takes total spin zero into total spin 1, which are the three states of the theorem.
+\end{proof}
+
+The spin $f$ then has no relation to the two sites. The sum $\sum_x\s_f\cdot\s_x$ is zero, whereas it is $-1$ in the three states of the theorem. The internal state of a site is what exchanges of its unpaired spin with the couple change (Sec.~\ref{sec:internal}). Here they change nothing, so $f$ belongs to no internal state and has no charge of the forces. The four spins are two couples of empty space, a factor of the state, and a factor has no interaction (chapter \ch{scales}). The two states go over into each other by exchanges among the four spins alone, without $f$. A particle with the charges of a fourth family does not exist, and a decay such as that of the $Z$ boson cannot produce it.
+
+This agrees with the charge 3 of the singlet mode in Eq.~(\ref{eq:conserve}). The quantum that would take a site of type $L$ to a full one supplies one spin in all, and with the charge 3 these are two $A$ spins more and one $B$ spin less. This is the one $B$ spin that the site needs, together with two $A$ spins that come and two $B$ spins that go. At the lowest energy the two of each species form a singlet. Closed pairs are again factors of the state, and what is left is one spin in the singlet mode, which by the proposition is not transferred.
+
+The number three follows from the two ends of a quantum. The spins of a single site have total spin 1 in one way, and those of three sites in nine. Two sites are also the only number for which there are as many states as fields in Table~\ref{tab:fields}, one for each triplet mode.
+
+\textit{Motion.} The position of a quantum is a relative rotation of the two species (chapter \ch{spacetime}). The four $B$ spins take part in this rotation together with $f$. The five form a block with total spin $\frac12$. By chapter \ch{scales} the generator of a subsystem that contains such a block is a sum of two parts. One belongs to the interior of the block, which is in a pure state and stays as it is, and the other contains the spins of the block only as their sum. What happens to a quantum on its way thus happens to the total spin of the five. A motion of $f$ alone would destroy its correlation with the four. A common rotation of the five spins leaves the state in $\cM_1(4)$ unchanged. The overlap of two positions is then that of a single spin $\frac12$. It is the same for each family and zero between two families, so a particle keeps its family on its way. When the quantum moves on, other couples take the place of those that it takes along. This is an exchange of whole pairs, which leaves $\Phi$ as it is (chapter \ch{singlet}), and all couples of space are in the same state. Exchanges among the four spins do act on the family. They are the permutations from which chapters \ch{leptons} and \ch{quarks} obtain the masses. None of the four is distinguished here. Which of them forms a singlet with $f$ is decided when the chirality changes (chapter \ch{leptons}). For $\Psi^c_i$ the species are exchanged and the two sites are of type $R$.
+
+\section{Gauge symmetry of the internal states}
+\label{sec:gauge}
+
+Nothing observable depends on the basis in which the internal states of a site are written. Choosing it freely at every place is a gauge symmetry, and this section finds its group.
+
+\subsection{The gauge field}
+
+The internal states of a site are distinguished by the coupling scheme of its spins. Rotations do not distinguish them, they have the same energy, and by Eq.~(\ref{eq:quarter}) they are equally probable.
+
+To name one of these states one has to say which two of the spins form a singlet. The spins of a site are equivalent, and nothing distinguishes the first two from the third. An observable of the site that treats its spins alike commutes with the permutations of its $A$ spins and, separately, of its $B$ spins. These act irreducibly on the internal space, so by Schur's lemma the observable is a number there, and it is unchanged by every unitary transformation of this space. No measurement on a site alone distinguishes a basis. The choice of a basis is therefore a convention, and it can be made at each site separately,
+\begin{equation}
+ \ket a_X\to\sum_b(V_X)_{ba}\ket b_X ,\qquad V_X\in\text{U(4)}\times\text{U(2)}\times\text{U(2)} , \label{eq:local}
+\end{equation}
+where the three factors act on the types of Table~\ref{tab:sites}.
+
+This is an exact symmetry of the singlet. Let $\ket a_X$ be the internal states of a full site whose spins belong to six different pairs, and $\ket{\bar a}_X$ the same states of the six other spins of these pairs. By Proposition~1 of chapter \ch{scales}, with the three pairs of the $A$ spins and the three of the $B$ spins as blocks, both enter $\Phi$ only through the state $\frac12\sum_a\ket a_X\ket{\bar a}_X$. Therefore
+\begin{equation}
+ (V_X\otimes\bar V_X)\,\Phi=\Phi,\qquad V_X\in\text{U(4)}, \label{eq:exact}
+\end{equation}
+and in the same way with U(2) for the three spins of one species at a site of type $L$ or $R$. A change of the basis at one site is undone by the conjugate change of the states of the partners. The singlet determines the relation between the two and no basis.
+
+This freedom determines the group. It does not by itself give a gauge field. Every theory with several equal states has such a freedom, and a change of the bases alone, $U_{XY}=V_XV_Y^\dagger$ between the sites $X$ and $Y$, gives the product one around every closed loop. The fields are those of Sec.~\ref{sec:quanta} for the transitions between internal states. The vectors among them, in Table~\ref{tab:fields}, have helicity $\pm1$ and are charged under the symmetry (\ref{eq:local}). They interact with the sites, and by the theorem of Weinberg and Witten \cite{ww} massless vectors with these charges can only be the gauge fields of the symmetry, as in chapter \ch{gravity}. Between two sites they are described by a unitary matrix $U_{XY}$, which transforms as
+\begin{equation}
+ U_{XY}\to V_XU_{XY}V_Y^\dagger . \label{eq:link}
+\end{equation}
+Only its products around closed loops are observable. This is the form that Kogut and Susskind gave to a gauge theory on a lattice \cite{kogutsusskind}. Here the sites are the couples of space, at any place.
+
+\textit{How two sites are compared.} One has to say which spins of one site correspond to which spins of the other, and the state specifies this. It does not change if two sites are exchanged in such a way that partners go over into partners. The six $B$ spins of two full sites can belong to their six $A$ spins in 720 ways. For each of them there are two or six correspondences of this kind, and with each of these the exchange of the two sites, that of their total spins, and that of their internal states are equal to one. The pairs that two sites have divided thus determine how their internal states are compared, and these are the quanta that have passed between them.
+
+\textit{The energy of a closed loop.} A block brings its internal state from place to place. By part (c) of the block theorem the product of the $U_{XY}$ around a closed loop is one in the vacuum. It is another one only where quanta $\varphi_{ab}$ are present, with which blocks have been exchanged on the way. Each of these quanta has the energy of its total spins. For a given pair of labels the vectors obey Maxwell's equations and have the energy $\frac12({\bf E}^2+{\bf B}^2)$ (chapter \ch{spacetime}). The freedom of the bases does not give this energy by itself. The fields have it because they consist of blocks that move.
+
+\textit{Exchanges as generators.} On the two states of three spins a permutation of two of them is a reflection $\Pi$ with $\Pi^2=1$ and $\tr\Pi=0$. The exchange of two $A$ spins acts on the four states of a full site as $\Pi\otimes1$ and that of two $B$ spins as $1\otimes\Pi$. As terms of a Hamiltonian they generate the six generators of $\text{SU(2)}\times\text{SU(2)}$. An evolution by such terms alone is a product of one operator for each species, and it contains no other transformation. If the exchange of two $A$ and two $B$ spins occurs as a single term, it acts as $\Pi\otimes\Pi$. Its repeated commutators with the six give the products $\sigma_i\otimes\sigma_j$, and together they are the 15 generators of SU(4).
+
+The complete symmetry also appears without a choice of terms if the partners are included. Let $D$ be the representation of the 36 permutations of the three $A$ and of the three $B$ spins on the four internal states. It is real and irreducible. If each permutation acts on the spins and on their partners, and no record shows which one has taken place, the amplitudes are added (chapter \ch{time}). By Schur's lemma the sum is
+\[
+ \sum_\pi D(\pi)\otimes D(\pi)=36\,\ket\chi\bra\chi,\qquad\ket\chi=\tfrac12\sum_a\ket a_X\ket{\bar a}_X .
+\]
+This is the projector on the state in which the site forms a singlet with its partners. It is invariant under $V_X\otimes\bar V_X$ for every $V_X$ in U(4), although the permutations themselves are a finite group. The nine products of an exchange of two $A$ and of two $B$ spins alone would leave only three commuting generators of it.
+
+\subsection{The group}
+
+Of the 24 vectors of Table~\ref{tab:fields} 21 act with the generators that the exchanges of spins, of one species or of both, generate. The other three would multiply all states of one type by a phase. No exchange does this. A phase is conjugate to numbers of spins, and the numbers of a site are definite below $M_3$. The phase is then not observable, and chapter \ch{scales} counts no vector for it. The three phases therefore give no forces. What remains of them are two conserved charges that count the spins (chapter \ch{families}). The four states of a full site are the quartet of SU(4), the two states of a site of type $L$ are the doublet of SU(2)$_L$, and those of type $R$ the doublet of SU(2)$_R$. The gauge group of the massless vectors is
+\begin{equation}
+ \text{SU(4)}\times\text{SU(2)}_L\times\text{SU(2)}_R , \label{eq:group}
+\end{equation}
+the group of Pati and Salam \cite{pati}. The fermions $(4,2,1)+(\bar4,1,2)$ are the 16 fields of one family of quarks and leptons with a right-handed neutrino.
+
+The gauge anomalies cancel. The cubic anomaly of SU(4) is $3\cdot2$ from the $\Psi_i$ and $-3\cdot2$ from the $\Psi^c_i$. The number of doublets of each SU(2) is $3\cdot4=12$, which is even, as is necessary \cite{witten}.
+
+\section{Cancellation of the gauge anomalies}
+\label{sec:three}
+
+The numbers of spins determine the gauge group. Conversely, the consistency of the gauge symmetry limits the numbers.
+
+\begin{proposition}
+\label{prop:three}
+Let the sites consist of $z$ couples with an unpaired spin of each species or of one species, let single spins pass between them, and let the choice of a basis of the internal states be a gauge symmetry. If the gauge anomalies cancel, $z\le1$. For $z=1$ they cancel.
+\end{proposition}
+
+\begin{proof}
+A site with $z$ couples and no unpaired spin is not correlated with the others (Sec.~\ref{sec:number}). Single spins pass without a change of energy between the sites
+\begin{align}
+ \text{full}&:(2z+1,2z+1), \nonumber\\
+ L&:(2z+1,2z),\quad R:(2z,2z+1) . \label{eq:types}
+\end{align}
+The numbers (\ref{eq:w}) are the Catalan numbers $C_z=1,1,2,5,14,\dots$ for $z=0,1,\dots$, with $w_{2z}=C_z$ and $w_{2z+1}=C_{z+1}$. The three types have
+\begin{equation}
+ n_{\rm F}=C_{z+1}^2,\qquad n_L=n_R=C_{z+1}C_z \label{eq:catalan}
+\end{equation}
+internal states, and by Eq.~(\ref{eq:conserve}) the left-handed fermions that carry a single spin are $3(n_{\rm F},\bar n_L)$ and $3(n_R,\bar n_{\rm F})$. No two of the sites differ by 3 in $N_A-N_B$, so there are no others.
+
+In units of the anomaly of the fundamental representation the cubic anomaly of SU($n_L$) is
+\begin{equation}
+ -3\,n_{\rm F} , \label{eq:cubic}
+\end{equation}
+and that of SU($n_R$) is $3\,n_{\rm F}$. The fundamental representation of SU($D$) has a cubic anomaly for every $D\ge3$ \cite{georgi}, and a gauge theory with an anomaly is inconsistent \cite{bim}. For $z\ge2$ the dimension $n_L$ is at least 10. Hence $z\le1$. For $z=1$ the sites are those of Table~\ref{tab:sites}, and the anomalies cancel (Sec.~\ref{sec:gauge}).
+\end{proof}
+
+\textit{Examples.} With two couples a full site has 25 internal states and the other two types have 10 each. The cubic anomaly of the group SU(10) of type $L$ is $-75$. Without a couple each site has a single state, and there is no gauge symmetry of this kind.
+
+The sites with one couple and no unpaired spin, $(2,2)$, are not in the theory. They would give each SU(2) $3(4+1)=15$ doublets, an odd number, which is not allowed \cite{witten}. This agrees with the statement that a couple by itself has no interaction.
+
+\section{The field theory of the sites}
+\label{sec:theory}
+
+The fields between the sites form a known theory with the gauge group U(8). The masses of some of its states and the conservation of the spins then leave the smaller theory that describes quarks, leptons and their forces.
+
+\subsection{The gauge group U(8)}
+
+Chapter \ch{scales} gives the fields of a patch as those of the $\cN=1^*$ theory with gauge group U($n$), here with $n=n_2$. The three matrices $\phi_i$ rotate the $n$ spin states, and a vacuum corresponds to a decomposition of the $n$ states into irreducible representations of SU(2). If the representation of dimension $\ell$ occurs $d_\ell$ times,
+\begin{equation}
+ \phi_i=m_2\bigoplus_\ell t_i^{(\ell)}\otimes1_{d_\ell},\qquad\sum_\ell\ell\,d_\ell=n , \label{eq:vacua}
+\end{equation}
+where the $t_i^{(\ell)}$ are the generators of SU(2) in this representation, the gauge symmetry U($n$) is broken to $\prod_\ell\text{U}(d_\ell)$. Each generator of U($d_\ell$) appears $\ell$ times on the diagonal of the $n\times n$ matrix, so the coupling of this factor is
+\begin{equation}
+ \alpha_\ell=\frac\alpha\ell . \label{eq:index}
+\end{equation}
+For example, the patch of chapter \ch{scales} with a single unpaired spin has $\ell=\frac n2$ and $d_\ell=2$. Section~\ref{sec:couplingforces} calculates the coupling for rotations of its axes from the single spins. For a site the rotations act irreducibly on the $n$ states. Its eight internal states occupy a separate factor on which the $\phi_i$ act trivially. The repetition factor $\ell$ in Eq.~(\ref{eq:index}) therefore does not count the internal states of a site.
+
+The interaction (\ref{eq:Hint}) connects each of the eight states to each of the eight. Between $M_2$ and $M_3$ the block theorem gives all 16 light states for each of the 64 entries, including the two helicities of a vector. The vectors that connect different types of sites carry charge under rotations of these types. By the Weinberg--Witten argument for massless charged vectors, these rotations must belong to the gauge symmetry. Commutators of the transition matrices generate the 63 traceless generators of SU(8). Since SU(8) is simple, the vectors have one coupling. The theorem of chapter \ch{gravity} on interactions without a scale gives their fermions and scalars the same coupling. Section~\ref{sec:coupling} obtains it directly from the absorption of a quantum by a site. Including the common phase, the symmetry of the eight states is
+\begin{equation}
+ \text{U(8)}\quad\text{with the coupling}\quad\alpha_1=\alpha . \label{eq:U8}
+\end{equation}
+The coupling $\alpha$ is that of a single pair of spins. Section~\ref{sec:coupling} calculates it and shows that it is the same between two sites. The energy $\frac9{16}T$ of chapter \ch{scales} is that of the fields at the end of level 2. The U(8) belongs to the spins that this energy excites in the patch of level 3 (Sec.~\ref{sec:one}).
+
+All 16 states in each entry remain light down to $M_3$. The reason lies in the time at which two sites can interact. The mass of a triplet mode is the energy of the triplet above the singlet of the two end spins. For spins in a single patch of level 2, singlets have formed by the end of that level and $m_2$ is large compared with $M_2$. This splitting separates the U(8) sector from the other entries.
+
+For a quantum exchanged between sites, the two end spins belong to different patches of level 2. One patch has energy for exactly one site (Sec.~\ref{sec:one}). A second site would require at least 1.4 times this energy. The probability of drawing the extra energy from the colder surroundings is below $10^{-3}$ (chapter \ch{scales}).
+
+The two spins first share a horizon at level 3. At the beginning of that level their correlations are independent of distance and breaking their singlet costs $2/R_3$. The same energy applies to the couple of a single site. Even if the couple formed at level 2, its spins are excited over a region of radius $R_3$. This is the volume available for excitation in Eq.~(\ref{eq:room}) that allows sites to form. The force exchanges spins over the shorter distance $R_2$, but its strength $\alpha$ raises the triplet by only $\frac43M_3$. Both contributions to the splitting are thus of order $M_3$ (Sec.~\ref{sec:scalars}).
+
+At energies between $M_2$ and $M_3$ where these masses are negligible, the 64 entries each carry the full 16 states of Eq.~(\ref{eq:Hint}). The Lagrangian of the resulting U(8) $\cN=4$ super-Yang-Mills theory is fixed by supersymmetry and a single coupling $g$, with $\alpha=g^2/4\pi$ \cite{brink}. To see how the same $g$ enters different vertices, consider the three-particle amplitude. Denote the internal matrices by $T_1,T_2,T_3$ and the momentum spinors by $\xi_1,\xi_2,\xi_3$. With $[xy]=\epsilon_{\rho\sigma}\xi_x^\rho\xi_y^\sigma$ and one Grassmann variable $\eta_x^I$ for each mode, the amplitude is \cite{nair}
+\begin{equation}
+ g\,\frac{\prod_{I=1}^4\bigl([12]\eta_1^I\eta_2^I+[23]\eta_2^I\eta_3^I+[31]\eta_3^I\eta_1^I\bigr)}{[12][23][31]}\;\tr T_1[T_2,T_3] . \label{eq:three}
+\end{equation}
+For each of the four modes we can contract the ends of particles 1 and 2, 2 and 3 or 3 and 1. These independent choices give $3^4=81$ terms. Once the spinor factors are taken out, each term carries the same coefficient. In particular the gauge and Yukawa vertices have equal couplings.
+
+\subsection{The projection}
+
+The masses of the triplet modes and the numbers of spins both become relevant at the scale $M_3$. Let $Q$ be the left-hand side of Eq.~(\ref{eq:conserve}) for one of the 1024 states. A state with $Q\ne0$ does not balance the numbers of the spins. It can be absorbed only if the interior of the site takes up or gives off $|Q|$ spins. Each of them leaves an unpaired spin with the energy $1/2R_3$. The absorption of one quantum requires the energy
+\begin{equation}
+ \frac{|Q|}{2R_3},\qquad|Q|=1,\dots,5 , \label{eq:threshold}
+\end{equation}
+and its mean over the 856 states with $Q\ne0$ is $0.98\,M_3$. This is an energy of the site and not a mass of the quantum. In a loop the states with $Q$ and $-Q$ occur in pairs, and the total energy of the pair decides (chapter \ch{couplings}). At energies above $M_3$ all 1024 states are exchanged. Below $M_3$ those with $Q=0$ remain. The length on which the numbers of a site are definite is $R_3$ and not the distance between the sites, because a change of a number costs an energy of the order $1/R_3$ and does not restrict a process of much higher energy.
+
+In terms of the fields $Q$ is the generator that acts on the entries of the matrix by the commutator with $Q_G=\mathrm{diag}(0,0,0,0,1,1,-1,-1)$, the matrix $q$ of Eq.~(\ref{eq:q}), and on the four modes by $Q_{\cal R}=\mathrm{diag}(1,1,1,-3)$. The modes $\Theta_I^\dagger$ form a quartet of the ${\cal R}$-symmetry SU(4)$_{\cal R}$, to which $Q_{\cal R}$ belongs because its trace is zero. Equation~(\ref{eq:conserve}) is the condition $Q=0$. This gives the following result.
+
+\begin{proposition}
+\label{prop:theory}
+Below $M_3$ the quanta between the sites are those of $\cN=4$ super-Yang-Mills theory with gauge group \textup{U(8)}, projected on the states that are invariant under the \textup{U(1)} with the generator $Q=Q_G+Q_{\cal R}$.
+\end{proposition}
+
+Every vertex of the $\cN=4$ theory conserves $Q$. In each term of Eq.~(\ref{eq:three}) every mode is filled in two of the three quanta, so the charges $Q_{\cal R}$ add up to $2\sum_Ir_I=0$, and the trace conserves $Q_G$. The interactions of the projected theory are the vertices between invariant fields, with the same coupling $g$. This theory is the subject of chapter \ch{families}, which starts from Proposition~\ref{prop:theory} and shows that it is the smallest such projection with three chiral families.
+
+\textit{Conserved charges.} The mass of the triplet modes does not conserve $Q$. The mass term of the fermions, Eq.~(\ref{eq:massterm}), consists of products of an entry and the transposed one with the same mode filled. Each product has $Q=2$ and $Q_G=0$. What remains of $Q$ as an exact conservation law is the parity $(-1)^Q$. Below $M_3$ this makes no difference. All fields of Proposition~\ref{prop:theory} have $Q=0$, no product of them changes $Q$, and the order parameters of chapter \ch{condensate} are such products. One of them replaces two unpaired $A$ by two unpaired $B$ spins, and with it $Q_G$ is conserved only modulo 4.
+
+The three families do not rest on the conservation of $Q$. The mass term joins each of the 48 light fermions to a field with $Q=2$. If below $M_3$ this field had particles without a mass of their own, they would form massive ones together with the light fermions, also if their absorption costs energy at a site. The conservation of the spins prevents this. In the closed system the numbers of $A$ and of $B$ spins do not change, and the mass term conserves the fermion number, which is a charge of U(8) (chapter \ch{families}). Where it acts on a light fermion, one spin of one species is therefore given off and one of the other taken up, and two spins are left unpaired. The field with $Q=2$ never occurs alone, but only together with them, as a state of three particles. The numbers of the spins of a frame are definite at every energy below $1/R_3$, because a frame has no state between 0 and $1/R_3$ (chapter \ch{expansion}). A single quantum with $Q=2$ is therefore no state of the theory below this energy. A state of several particles does not make a massless fermion massive, whatever its energy is. For this a single particle of the opposite handedness with the same gauge charges is necessary, since a particle at rest has both directions of the spin and a massless one has one helicity. States of three particles change the normalization of the light fermion, and its pole stays at $p^2=0$.
+
+\textit{The fourth family.} Its quantum has the same $Q_G$ as one of the other three and $Q=-4$. It leaves two $A$ and two $B$ spins, which can form singlets, so that the energy (\ref{eq:threshold}) does not exclude it. It is excluded by Proposition~\ref{prop:fourth}, whether $Q$ is conserved exactly or only modulo 4.
+
+The 24 fields with $a=b$ and one triplet mode filled have $Q=1$, and the mass term joins each of them with itself. No conservation law therefore forbids a mass of the particle of chapter \ch{darkmatter}, and the parity $(-1)^Q$ keeps it stable.
+
+\section{The handedness of the fermions}
+\label{sec:doubling}
+
+The fermions of Table~\ref{tab:fields} are chiral. The left-handed fields are $(4,2,1)$ and $(\bar4,1,2)$, and their conjugates do not occur. Two facts are behind this.
+
+The first is that the species of the spin determines the helicity. By chapter \ch{spacetime} a particle with one $B$ spin in excess has helicity $-\frac12$ at every momentum. Its states on a three-sphere of radius $R$ are a single irreducible representation, with the energies
+\begin{equation}
+ \frac\omega R,\quad\omega=\tfrac32,\tfrac52,\dots,\quad\text{and the degeneracy }\omega^2-\tfrac14 . \label{eq:weyl}
+\end{equation}
+This is the spectrum of one Weyl fermion.
+
+The second is that its partner is absent. A fermion of the opposite handedness with the same gauge charges would be a left-handed quantum in the transposed entries of the matrix, for example one that changes a full site into one of type $L$. This raises $N_A-N_B$ of the site by one, while a left-handed quantum with one triplet mode filled lowers it by one. The two sides of the balance differ by two, $Q=2$, and the interior of the site would have to give off a spin of one species and take up one of the other. A whole pair less at the site does not help, because the fermion number would change by two. The same holds for the quantum with the singlet mode filled, which has $Q=-2$. Below $M_3$ these quanta occur only together with the spins that they leave (Sec.~\ref{sec:theory}).
+
+By the theorem of Nielsen and Ninomiya \cite{nielsen} chiral fermions cannot be put on a lattice under quite general conditions, because additional states of the opposite handedness appear. The theorem concerns independent variables at the points of a periodic lattice. Here there is no lattice. The places are the elements of the group SU(2) (chapter \ch{spacetime}), a site is a couple at any place, and the states of a particle at two places have the overlap of chapter \ch{spacetime}. The states of the particle come first, one representation for each entry of the matrix, and nothing doubles them. The gauge anomalies, which the additional states of a lattice would cancel, cancel here between $\Psi_i$ and $\Psi^c_i$.
+
+\section{The common coupling of the forces}
+\label{sec:coupling}
+
+The strength of the forces is that of the exchange between two spins of a patch. It follows from the energy of an unpaired spin, which is known from chapter \ch{spacetime}, and the number of spins among which it is distributed.
+
+\subsection{Energy of an unpaired spin}
+
+Consider the patch of level 2, at whose end the sites arise. It has the radius $R=R_2$ and $K$ free spins of each species. The total spin $J$ of the patch is not definite. On the section at rest the mean of $2J+1$ is $n_2=R_2/L$ (chapter \ch{scales}), and in this section $n$ without an index stands for it.
+
+\textit{Spin by spin.} An unpaired spin $s$ is added to the patch. It is exchanged with each of the $K$ spins of its species. For two spins that are partners the interaction is $(P-\frac12)/R$. For two spins that are not known to be partners it is weaker by a number $\alpha$. The free spins of a patch are equivalent, so that it is the same for every pair (chapter \ch{time}),
+\begin{equation}
+ Y=\frac\alpha R\sum_{b=1}^K\bigl(P_{sb}-\tfrac12\bigr)=\frac{2\alpha}R\,\s\cdot\Jv . \label{eq:pairs}
+\end{equation}
+Chapter \ch{spacetime} has the energy of the added spin in another form. If the spin joins the total spin $J$ of the patch the energy increases by $1/2R$, and if it forms a singlet with it the energy decreases by $1/2R$. These are the same two states, with $J\pm\frac12$. Up to the constant $\alpha/2R$ the interaction (\ref{eq:pairs}) is $\alpha(2J+1)$ times this energy. For one value of $J$ the two agree if $\alpha=1/(2J+1)$. The exchange of a pair of spins does not depend on the total spin of the patch, so that $\alpha$ is one number, and the two forms cannot agree for all $J$. They can agree in the mean. The energies are $\pm\alpha(2J+1)/2R$ in the first form, up to the constant, and $\pm1/2R$ in the second. Equal mean values of their size require
+\begin{equation}
+ \alpha=\frac1{\langle2J+1\rangle}=\frac1n . \label{eq:rms}
+\end{equation}
+\textit{The two forms are one operator.} The energy of chapter \ch{spacetime} is $(2J+1)/2R$ for the spins of a species with the total spin $J$. If the spin $s$ is added, it changes by
+\begin{equation}
+ \frac{\hat J'-\hat J}R=\frac{\hat\alpha}R\Bigl[\sum_{b=1}^K\bigl(P_{sb}-\tfrac12\bigr)+\tfrac12\Bigr],\qquad\hat\alpha=\frac1{2\hat J+1} , \label{eq:oneoperator}
+\end{equation}
+where $\hat J$ and $\hat J'$ are the total spins without and with $s$, as operators. This follows from $4\,\s\cdot\Jv+1=\pm(2J+1)$ for the total spin $J\pm\frac12$. The energy of the added spin is thus an exchange with each spin of the patch, and its strength is one over the size.
+
+\textit{The halves that enter the mean.} Write $A_h=2\hat J_h+1=\sqrt{1+4\Jv_h^2}$ for one species in a set $h$ of $m$ out of $N=2m$ pairs. First let the spins of that species have total spin zero.
+
+\textit{Lemma on free pairs.} In the singlet $\Phi$ with no places recorded, every fixed half has the same mean size $b_N$. The mean operator over all subsets of size $m$ is $b_N$ times the identity on the singlet space. In terms of the multiplicity $d_j$ of spin $j$ in $m$ spins,
+\begin{align}
+ d_j&=\binom m{m/2-j}-\binom m{m/2-j-1},\nonumber\\
+ b_N&=\frac{\sum_j(2j+1)d_j^2}{\sum_jd_j^2}.
+ \label{eq:freehalves}
+\end{align}
+A binomial coefficient with negative lower index is zero. The sum goes from $0$ or $\frac12$ to $m/2$ in steps of one.
+
+\textit{Proof.} Tracing the other species out of $\Phi$ leaves the normalized singlet projector. Indeed simultaneous permutations of the pairs leave $\Phi$ invariant, and permutations act irreducibly on one species at total spin zero. A half of spin $j$ can form the singlet only with the same spin in its complement. For each of the $d_j^2$ pairs of copies it does so once. This gives Eq.~(\ref{eq:freehalves}) for every choice of $h$ independent of the state. The mean of the operators over all such subsets commutes with every permutation, so it is scalar by Schur's lemma. Its trace fixes that scalar. $\square$
+
+If the rule that selects a half is invariant under every permutation of the names and independent of the spins, its probabilities must all equal $1/\binom Nm$, since any half can be carried into any other. Even with other weights the free state gives the same expectation if the selection is independent of the spins. For one extra unpaired spin the fixed total spin is $\frac12$. In general, at fixed total spin $s$ the same count weights $2j+1$ by $d_j(m)d_k(N-m)$ for each $|j-k|\le s\le j+k$ with $j+k-s$ integral. Here $d_j(m)$ denotes the multiplicity for the indicated number of spins.
+
+\textit{When places are known.} Let $x=(x_1,\ldots,x_N)$ be the places on the unit three-sphere and $\rho_x$ the state of the species conditional on them. A great sphere with normal $u$ selects $h(u,x)=\{i:u\cdot x_i>0\}$. With a uniform direction the relevant mean is
+\begin{align}
+ B_x&=\int \frac{d\Omega_u}{2\pi^2}\, A_{h(u,x)},\nonumber\\
+ b(x)&=\tr(\rho_x B_x).
+ \label{eq:knownhalves}
+\end{align}
+This formula also allows the number of spins in a hemisphere to vary. A distribution of records $p(dx)$ gives $\int p(dx)\,b(x)$. Relabelling places and spins together preserves this integral but does not make the two factors inside the trace independent.
+
+\textit{Eight pairs.} Place them at the eight points $\pm e_i$ of four orthogonal axes. Every hemisphere except a set of measure zero selects one point of each axis. The 16 choices have equal weight, whereas the free count uses 70. Couple opposite spins into singlets. Each hemisphere then has four maximally mixed spins. Their sectors $j=0,1,2$ have dimensions $2,9,5$, so $b(x)=(2+27+25)/16=27/8$. The free count gives $b_8=(4+27+5)/14=18/7$. Thus $B_x$ need not be scalar on singlets. Even for the product of the eight place states projected onto zero total spin of both species, as in chapter \ch{scales}, Eq.~(\ref{eq:knownhalves}) gives $2.82230$.
+
+\textit{When geometry restores the free mean.} There is a sufficient symmetry weaker than independence of all the places. Suppose the joint weight of the places and the probe is unchanged by replacing any one $x_i$ by $-x_i$. The projected product of chapter \ch{scales} has this property for its density matrix. Each sign changes the product by an overall phase, also after projection. In particular a product of uniform place measures weighted by the squared norm of the projection has the symmetry. A record of which point is opposite which, as in the example, can break it.
+
+Fix the unoriented axes $\{x_i,-x_i\}$ and the normal $u$ away from the boundary. All $2^N$ sign choices now have equal weight and give the same spin density matrix. Flipping one sign moves just that spin across the great sphere. Thus each subset occurs once, and conditional on exactly $m$ spins inside we recover Eq.~(\ref{eq:freehalves}) for any singlet state. Without this condition the result is
+\begin{equation}
+ b_N^{\rm geom}=2^{-N}\sum_{k=0}^N\binom Nk b_{N,k},
+ \label{eq:signmean}
+\end{equation}
+where $b_{N,k}$ uses the same ratio as Eq.~(\ref{eq:freehalves}) with $d_j(k)d_j(N-k)$ in place of $d_j^2$. For 3440 spins this gives $46.8073$ instead of $46.8141$.
+
+\textit{Matching the field.} At fixed curvature the action is linear in the inverse coupling. If the same field probes halves with normalized weights $w_h$ and the actions add, Eq.~(\ref{eq:oneoperator}) gives the mean action density
+\begin{equation}
+ \frac{F^2}{16\pi}\sum_h w_h\tr(\rho A_h).
+ \label{eq:meanfieldaction}
+\end{equation}
+For an exchange that samples free pairs before their places are recorded, this gives $1/\alpha=b_N$. It also follows by matching the mean magnitude of the two energy shifts in Eq.~(\ref{eq:rms}). With places recorded the coefficient instead involves Eq.~(\ref{eq:knownhalves}) for a uniform direction.
+
+\textit{Matching the force.} We take transport through the later frames to preserve the free mean. This matching condition holds if the field samples the state before conditioning on positions, or if its weighted conditional mean equals the free mean. For a section with $N=3440$ the exact free mean is $46.8141$. The large-$N$ relation $b_N\simeq\sqrt{2N/\pi}$ and the radius of level 2 give $46.79$, the continuum value used below.
+
+This is the same mean that gives the patch its radius, since the energy of the patch is linear in the size as well.
+
+\textit{In field theory.} The same follows from the energy of the fields if the patch is described by the $\cN=4$ theory with gauge group U($n$) and an unknown coupling $\alpha$. This uses the matrix that describes a patch by its total spin alone (chapter \ch{gravity}), and one value of $n$. A spin that joins the patch acts on nothing else, by Eq.~(\ref{eq:pairs}).
+
+An unpaired spin that is added to the patch raises the dimension of its spin states from $n$ to $n+1$. The matrix of the fields receives one row and one column. The entries of the new row are in the fundamental representation of U($n$), so for the fields of the patch the unpaired spin is a charge in this representation. By supersymmetry it couples to one of the scalar fields with the same strength as to the vector field \cite{maldacena}. The generators are normalized to $\tr T^cT^d=\frac12\delta^{cd}$, and
+\begin{equation}
+ \sum_cT^cT^c=\frac n2 \label{eq:casimir}
+\end{equation}
+in the fundamental representation.
+
+The energy $1/2R$ of the unpaired spin is one of two (chapter \ch{spacetime}). If the spin has no partner in the patch, the energy is higher by $1/2R$, and if it forms a singlet with the patch, it is lower by $1/2R$. In the first case its partner is in another patch. The spin and its partner form a singlet in both cases, so that the partner is a charge in the conjugate representation. The two states differ in the distance of the two charges only.
+
+\textit{Both fields contribute alike.} Let the two charges have the fields of shells of the radius $R$, and let the scalar field vanish at a large distance, as the field of lowest energy does. A charge by itself has the electrostatic energy $\alpha\cdot\frac n2/2R$. The scalar field that it creates lowers the energy by the same amount, and the sum is zero. This holds for each of the two if they are far from each other. In the same patch the two charges add up to zero, and there is no vector field. For the scalar field opposite charges have the same sign \cite{erickson}, so that it is twice as large and lowers the energy by $4\cdot\alpha\frac n2/2R=n\alpha/R$. At a distance $r>2R$ the energy is $-n\alpha/r$, one half from each field. The state with the partner far away is thus higher by $n\alpha/R$. No value of the scalar field has to be given anywhere, and with the vector field alone the difference would be $n\alpha/2R$. The same result follows by inserting the explicit charges of U($n$). About the middle of the two states the energies are $\pm E$ with
+\begin{equation}
+ E=2\cdot\frac{\alpha\,\frac n2}{2R}=\frac{n\alpha}{2R} . \label{eq:fieldenergy}
+\end{equation}
+In chapter \ch{spacetime} they are $\pm1/2R$. The spin interacts with the others only by the exchange of these quanta, and it has no energy apart from its correlations with other spins. We therefore identify the two energies,
+\begin{equation}
+ \frac{n\alpha}{2R}=\frac1{2R},\qquad\alpha=\frac1n . \label{eq:alpha}
+\end{equation}
+The radius cancels, as it has to for a dimensionless coupling. For $n=n_2$,
+\begin{equation}
+ \alpha=\frac1{n_2}=\frac{27}{128\pi^2}=\frac1{46.79} . \label{eq:alphanum}
+\end{equation}
+The argument is that of the classical electron radius with known and unknown interchanged. For the electron the energy of the field outside a radius is equated to the known mass, and the result is the radius. Here the energy and the radius are known, and the result is the coupling.
+
+\subsection{Higher orders}
+
+Equation (\ref{eq:fieldenergy}) is of first order in $\alpha$. The product $g^2n$ on which corrections depend is $4\pi$, so it matters which quantity is meant beyond the first order. This subsection shows that the mean square of the action of the charge in its fields has no corrections. In the static patch at the temperature $1/2\pi R$ the world line of the charge is a circle in imaginary time. Between two of its points at the angles $\tau$ and $\tau'$ the exchange of the scalar and of the vector gives, with the factor $\frac n2$ of Eq.~(\ref{eq:casimir}),
+\begin{equation}
+ \frac n2\cdot\frac\alpha\pi\,\frac{1-\cos(\tau-\tau')}{2-2\cos(\tau-\tau')}=\frac{n\alpha}{4\pi} , \label{eq:constant}
+\end{equation}
+which does not depend on the angles \cite{erickson}. The action of the charge in the fields is then a constant matrix ${\cal I}$ in the fundamental representation, and its probability distribution in the full interacting theory is the Gaussian $\exp[-(2/g^2)\tr{\cal I}^2]$ with the coupling $g$ of the Lagrangian, as was shown by Pestun \cite{pestun}. Its mean square is, at any coupling,
+\begin{equation}
+ \langle({\cal I}^2)_{aa}\rangle=\frac{g^2n}4=\pi n\alpha . \label{eq:gauss}
+\end{equation}
+In first order it is the integral of Eq.~(\ref{eq:constant}) over both angles, and $2\pi R$ times the energy (\ref{eq:fieldenergy}). The relation to the field outside $R$ can be seen in the static patch, which is conformal to $R^2(d\tau^2+du^2+\sinh^2\!u\,d\Omega)$. Each of the two fields of a charge at $u=0$ has between $u_0$ and the horizon the energy
+\begin{equation}
+ \frac{n\alpha}{4R}\,(\coth u_0-1) , \label{eq:patchenergy}
+\end{equation}
+where in flat space the bracket would be $1/u_0$. For $u_0\to0$ the two fields together lack the energy $n\alpha/2R$, which is that of the field outside $R$. In the logarithm of the Wilson loop the scalar field contributes with the opposite sign and without a finite part,
+\begin{align}
+ \ln\langle\tr e^{\cal I}\rangle&\simeq-2\pi R\,\frac{n\alpha}{4R}\Bigl[\coth u_0-1-\frac1{\sinh u_0}\Bigr] \nonumber\\
+ &\to\frac{\pi n\alpha}2=\tfrac12\langle{\cal I}^2\rangle . \label{eq:lnW}
+\end{align}
+The finite part is that of one field. The energy of both fields is twice as large and corresponds to $\langle{\cal I}^2\rangle$.
+
+Over the circle the unpaired spin has the action $2\pi R\cdot\frac1{2R}=\pi$. The energy of a field is quadratic in the field, and Eq.~(\ref{eq:gauss}) is the mean square of the action of the charge in its fields. Here it is set equal to $\pi$. Since the distribution is Gaussian at any coupling, the result is $\alpha=1/n$ without an expansion in the coupling.
+
+We take the action $\pi$ of the spin to equal this mean square in the vacuum. Twice the logarithm of the Wilson loop, a free energy, would give $1/\alpha=37.2$, and twice its derivative with respect to $\ln\alpha$ would give 28.6. The measured couplings meet at $46.8(1)$ (chapter \ch{couplings}).
+
+\subsection{The coupling of the forces}
+\label{sec:couplingforces}
+
+\textit{From the patch to the sites.} The spins of two sites at the distance $r$ interact in the same way, each pair of one species with the strength $\alpha/r$. Section~\ref{sec:frames} shows that $\alpha$ is the number of level 2. In the states of the lowest total spins $\Jv$ and $\Jv'$ of the two sites the sum over the pairs is
+\begin{equation}
+ \sum_{k,l}\bigl(P_{kl}-\tfrac12\bigr)=2\,\Jv\cdot\Jv'=P_{JJ'}-\tfrac12 , \label{eq:one}
+\end{equation}
+because the three $W_k$ of Eq.~(\ref{eq:Wk}) add up to one. The nine exchanges are one exchange $P_{JJ'}$ of the two total spins, with the strength of a single pair, and the internal states stay as they are. If a record specifies which spins are the couples, only the two unpaired spins are exchanged, one pair in place of nine. The unpaired spin of a site then is its total spin, $W_k=1$, and the result is the same, as the Lemma on records requires. The total spins specify the places. After the exchange the spins that are found at the first place have the internal state that was at the second one. If the pairs of the two sites remain whole, this is an exchange of the internal states between two fixed places. With $P=2\sum_cT^c\otimes T^c$ for the generators of U($d$) it has the energy
+\begin{equation}
+ \frac{2\alpha}r\sum_cT^c\otimes T^c , \label{eq:siteforce}
+\end{equation}
+with the coupling $\alpha$. For two full sites this is the whole exchange if their places are a quarter of the circumference of the three-sphere apart. At other distances the state of a couple contributes as well [Eq.~(\ref{eq:both}) and the Lemma below].
+
+\textit{The coupling in the Lagrangian.} The number $\alpha$ of the exchange of a pair is the coupling of the vector field. Both are $1/n$, the first by Eq.~(\ref{eq:meanfieldaction}) and the second by the energy of a spin with its partner, Eq.~(\ref{eq:alpha}). For opposite charges in one patch the two descriptions agree (Sec.~\ref{sec:coupling}), and this determines the coupling. At a distance the vector and the scalar field add for opposite charges, with the energy $\frac{2\alpha}r\sum_cT^c\otimes T^c$ in which the generators of the second charge are those of the conjugate representation. \textit{Two equal charges} at rest have no force from massless fields. If the scalar field has the same value at a large distance for every $r$, the vector and the scalar field cancel \cite{erickson}. With the mass $m$ of the scalar field the energy is $\frac\alpha r(1-e^{-mr})\sum_cT^c\otimes T^c$, which stays finite for $r\to0$ at lowest order. Equation~(\ref{eq:siteforce}) is therefore not the energy of two equal charges at a distance below $R_3$. At distances that are large compared with $R_3$ the scalar field is absent because of its mass, and two charges have the energy $\frac\alpha r\sum_cT^c\otimes T^c$.
+
+\textit{A test at two distances.} Write $C$ for an eigenvalue of $\sum_c T^c\otimes T^c$ in a channel of two equal charges. Keep the boundary value of the scalar fixed. Differentiating the preceding potential gives the radial force
+\[
+ F(r)=\frac{\alpha C}{r^2}\,[1-(1+mr)e^{-mr}] .
+\]
+For $mr\ll1$ the first surviving term is $\alpha C m^2/2$. For $mr\gg1$ only the vector force remains. Thus a nonzero matrix element at contact and a vanishing static force for $m=0$ can occur together. The energy of a prepared pair and its derivative when the charges are separated answer different questions.
+
+\textit{Which exchanges are forces.} Two sites of type $L$ exchange their $A$ spins and two of type $R$ their $B$ spins. The spins of the other species are in a singlet, which specifies no place, and go with their pairs. For two full sites the exchanges $P_A$ and $P_B$ of the two species add, and
+\begin{equation}
+ P_A+P_B-1=P_AP_B-4\,C_AC_B , \label{eq:both}
+\end{equation}
+where $C_A$ and $C_B$ project on the states in which the spins of a species of the two sites form a singlet. The first term exchanges the two blocks completely and leaves all pairs whole. For the types $L$ and $R$ the exchange $P_A$ or $P_B$ does the same by itself. The second term belongs to the one state in which the two sites are partners of each other in both species. This is a couple and no longer two sites.
+
+\begin{lemma}
+\label{lem:exchange}
+\textup{(a)}~Let two full sites of whole pairs be at the places $x$ and $y$, unit vectors in the space of the four states of the two total spins, with the internal states $a$ and $b$. The amplitude with which $P_A+P_B-1$ exchanges the internal states of the two places is
+\begin{equation}
+ 1-(x\cdot y)^2 , \label{eq:amplitude}
+\end{equation}
+the same for all $a$ and $b$, and without an exchange of the places its mean value is zero. For $x\cdot y=0$ it exchanges the internal states and does nothing else. \textup{(b)}~If the total spins of one of two sites are in singlets with spins elsewhere, the mean value is zero for every state of the other site.
+\end{lemma}
+
+\textit{Proof.} (a) On the total spins $P_AP_B$ takes $x\otimes y$ into $y\otimes x$, and $4\,C_AC_B$ takes it into $(x\cdot y)\sum_\mu e_\mu\otimes e_\mu$ with four orthogonal unit vectors $e_\mu$. The overlap of the result with $x\otimes y$ is $(x\cdot y)^2-(x\cdot y)^2$, and the overlap with $y\otimes x$ is $1-(x\cdot y)^2$. In $y\otimes x$ the block with the internal state $a$ is at $y$ and the one with $b$ at $x$. (b)~$P_A+P_B-1=2\,\Jv_A\cdot\Jv'_A+2\,\Jv_B\cdot\Jv'_B$, and a spin that is in a singlet with a spin elsewhere has the mean value zero in every direction. $\square$
+
+At different places the exchange of two sites is thus that of their internal states, with the coupling $\alpha$ and the amplitude of Eq.~(\ref{eq:amplitude}). At one place the internal states are not exchanged. The spins of a site of the vacuum are in singlets with others, so that it is no charge.
+
+A full site and one of type $L$ have only the $A$ spins in common. The exchange of these alone would divide the whole pairs of the full site between the two places. A divided pair is a quantum between the sites (Proposition~\ref{prop:lepton}). The exchange therefore emits quanta. Its matrix element between states with whole pairs is zero, and there is no force that connects SU(4) with SU(2)$_L$ or SU(2)$_R$. Between the types $L$ and $R$ the sum (\ref{eq:one}) vanishes.
+
+\textit{How a site takes up a quantum.} A quantum with the indices $a$ and $b$ consists of a block in the state $a$ and one in the state $b$. When a site in the state $c$ has taken it up, the site consists of the spins of the block $a$, and there is no quantum any more. The spins of the block $b$ and those that the site had before are left without a relation to anything else. Their total spin is zero, and they carry no internal label. The basis of the internal states is a choice at each site, Eq.~(\ref{eq:local}), so that their state cannot depend on it. There is one such state, $\sum_b\ket{\bar b}\ket b$ up to its norm, by Schur's lemma. The amplitude is the overlap with it. It vanishes unless $b$ and $c$ are the same state, compared through the link (\ref{eq:link}). This agrees with the block theorem, by which the block that leaves a site has the internal state in which the site was.
+
+\textit{Quanta between sites of different types.} The quarks, the leptons, and the $\Xi_i$ connect sites of different types. A site of type $L$ takes up a $W$, with a block $a$ of type $L$, or a quark, with a full block $a$. In both cases the block $b$ is of type $L$, its $A$ spin forms a singlet with that of $a$, and the overlaps are equal. The additional $B$ spin of the full block takes no part. A filled mode turns the total spin of a block by a Pauli matrix and does not change the overlap. A quark and a $W$ therefore couple to a site of type $L$ with the same strength, and in the same way for type $R$. Chapter \ch{couplings} uses this for the coupling to the Higgs field. At a full site a gluon shares the total spins of both species with the block that stays, and a quark that of one. Each shared spin gives the overlap a factor $\frac12$, and each shared species can lead the exchange, as in Eq.~(\ref{eq:both}). This is $2\cdot\frac14$ for a gluon and $\frac12$ for a quark and for a $W$. All entries of the matrix thus have the coupling $\alpha$, and gauge and Yukawa couplings are equal at $M_3$. The sum (\ref{eq:one}) between sites of the types $L$ and $R$ does not contradict this. It is the exchange of single pairs in first order, which cannot move an $A$ spin in one direction and a $B$ spin in the other, as an $\Xi_i$ does.
+
+\subsection{The spins that carry the force}
+\label{sec:frames}
+
+The sites meet in a patch of level 3. Its free spins have a strength of their own. Equation~(\ref{eq:rms}) gives $1/n_3=1/1459$ for each pair of them. The force between two sites has the strength $1/n_2$, because the two exchanges are different.
+
+\textit{The exchange of the free spins} does not depend on distance. All free pairs share one rotation, and each spin has the same correlation with all others. By chapter \ch{expansion} (Proposition~1) an exchange of this kind only multiplies the state by a phase, for any strengths. This phase is the time of the patch, and the energy $1/2R_3$ of an unpaired spin is its rate. It specifies no place and no internal state, and it is not a force.
+
+\textit{The exchange that depends on distance} takes place with coupled pairs. They connect the frames of space, and they alone transport a spin state from place to place (chapters \ch{gravity} and \ch{expansion}). When the sites meet, the coupled pairs are those that level 2 has left. They form closed sections of the radius $R_2$ that contain the same number of pairs as the patch did. We take the size $2J+1$ on one half of such a section to have the same mean $n_2$ as for the free pairs, whatever the share of the coupled ones is (chapter \ch{scales}). It is the size of $\frac\pi8n_2^2=860$ spins whose partners are on the other half. Equation~(\ref{eq:meanfieldaction}) then gives
+\begin{equation}
+ \alpha=\frac1{n_2} . \label{eq:frame}
+\end{equation}
+It is the strength with which a spin is exchanged with a frame, and the frames pass it on from one to the next.
+
+\textit{The coupled pairs do not add to the energy at level 3.} If the strength $1/n_2$ held for all pairs of spins in a patch of level 3, the energy of an added spin would be $n_3/n_2=31$ times too large. It does not. A couple of which both pairs are at the same distance from the added spin contributes $\s\cdot(\s_a+\s_b)=0$. In a region that is large compared with a frame all couples but those at its surface are of this kind.
+
+\textit{The forces do not add to it either.} The free pairs with which level 3 begins share one rotation. They are one subsystem at one place (chapters \ch{spacetime} and \ch{expansion}), and at one place two sites exchange nothing by Eq.~(\ref{eq:amplitude}). The exchange between these pairs is the energy of the subsystem, which is $\pm1/2R_3$ for an unpaired spin and belongs to the strength $1/n_3$. The unpaired spins that level 2 has left are among them, one for the volume $2\pi^2R_2^3$ (chapter \ch{scales}). These are 7588 of each species in the first patch of level 3, and with the strength $1/n_2$ already 860 spins would supply all of the energy. When the pairs have found partners the sites are at different places. The spins of the sites of the vacuum are then in singlets, and by Lemma~\ref{lem:exchange} these sites act on nothing.
+
+\textit{Two strengths of one coupling.} The strength at level 3 follows from the exchange of single spins. For a patch that is a single spin, Eq.~(\ref{eq:oneoperator}) has the strength $\frac12$, because $2J+1=2$. The axes of a patch of level 2 are those of the $K_2=\frac13n_2^2$ spins whose partners are outside. A turn of the axes turns all of them, and each divided couple resists it as the couple of a single spin does. A closed couple does not change. The energy of the field of the axes is thus the sum of $K_2$ equal parts. Since the energy of a field with a given strength of its curvature is proportional to $1/\alpha$, the inverse strengths add,
+\begin{equation}
+ \frac1{\alpha_{\rm axes}}=2K_2=\tfrac23\,n_2^2=n_3 . \label{eq:handon}
+\end{equation}
+The unpaired spins of different patches exchange this field, and $1/n_3$ is the strength of the free spins of the next level. The equality holds for every $n$. The size of a level is the number of the spins of both species that have partners outside a patch of the level before. This uses neither the energy $\frac9{16}T$ nor Einstein's equation, from which chapter \ch{scales} obtains the same number. With Einstein's equation it gives the energy $\frac9{16}T$ of a patch at the end of a level without the trace anomaly.
+
+\textit{The total spin gives another number.} If the entries of a patch acted on each other as one matrix, the rotations of the unpaired spin would occur $\ell=n_2/2$ times in the $n_2$ spin states, with the strength $2/n_2^2$ [Eq.~(\ref{eq:index})]. The size of the next level would be $\frac12n^2$ and the unified coupling $1/19.7$, where $1/46.79(7)$ is measured. The entries therefore act on each other spin by spin, as chapter \ch{gravity} shows.
+
+The numbers $1/46.79$ and $1/1459$ therefore belong to one exchange. The first is its strength for a spin that meets a patch of level 2, and with it for the internal states, which make the forces. The second is that for the directions of the spins, which make the next level.
+
+\textit{Gravity.} A change that is the same for all spins of the patch has a strength of the order $1/n^2$. The horizon of the patch has the area $\Ar=n^2G$, so that this is $G/\Ar$, the strength of gravity at the size of the patch. Gravity acts on all states of a patch alike and a force on one of them. This is why gravity is weaker, by the factor $n$.
+
+\textit{Between the scales.} The number $\alpha$ is determined in the frames of level 2. The spins of two sites come within one horizon only at level 3 (Sec.~\ref{sec:theory}). Between $M_2$ and $M_3$ there are no two sites that could exchange anything, and nothing changes the coupling. Later frames are larger, and the coupling does not follow them, because it belongs to the field and not to the couples (Sec.~\ref{sec:after}). The forces between the sites begin at $M_3$ with the strength $\alpha$. The loops of the fields contain energies above $M_3$. There all 16 states of a quantum are present, and in first order their contributions to the running are proportional to
+\begin{equation}
+ \tfrac{11}3-4\cdot\tfrac23-6\cdot\tfrac16=0 , \label{eq:beta}
+\end{equation}
+for the vector, four Weyl fermions and six real scalars. The sum vanishes for each entry of the matrix by itself, whatever two sites it connects. For this cancellation the entries between sites of different types need not have the coupling of the others. With the full symmetry U(8) it holds to all orders \cite{mandelstam}. The value (\ref{eq:alphanum}) is thus valid at $M_3=2.97\times10^{16}$ GeV, where the projection begins. The masses and thresholds near $M_3$ change $1/\alpha$ by less than one (chapter \ch{couplings}). The three factors of the group (\ref{eq:group}) are subgroups of U(8) with the same normalization of the generators, so they have the same coupling:
+
+\begin{proposition}
+\label{prop:coupling}
+At $M_3=2.97\times10^{16}$ GeV,
+\begin{equation}
+ \alpha_4=\alpha_L=\alpha_R=\frac1{n_2}=\frac1{46.79} . \label{eq:unified}
+\end{equation}
+\end{proposition}
+
+The equality of the three couplings determines the weak mixing angle at $M_3$ (chapter \ch{families}). Below $M_3$ the couplings run with the fields of Table~\ref{tab:fields} that are light. This is the subject of chapter \ch{couplings}.
+
+\textit{Example.} The coupling is $g=(4\pi/46.79)^{1/2}=0.518$. An unpaired spin in a patch of level 2 has the energy $\frac12M_2=4.6\times10^{17}$ GeV. A single entry of the matrix would have the coupling $\alpha=1$ if its field alone were to supply this energy. The free spins of the patch have the same size in the mean as 860 independent spins.
+
+\textit{Every level.} The argument applies to a patch of any level. In units of the temperature $1/2\pi R$ the energy of the fields is $\frac14g^2n$ and that of the unpaired spin is $\pi$, so $g^2n=4\pi$ at every level. The same comparison, $\frac14n_0^2=\pi$, determined level 0 in chapter \ch{scales}. In the language of the large-$n$ expansion the 't Hooft coupling is a fixed number, as it should be at a fixed point of the renormalization group. The number 46.79 enters because the internal states arise at the end of level 2 and at no other level (Sec.~\ref{sec:one}).
+
+\section{The masses of the turned states}
+\label{sec:scalars}
+
+A quantum with one or two filled triplet modes takes the singlet of the two spins between which it is exchanged into their triplet, and one with none or all three filled leaves it unchanged (chapter \ch{scales}). The first is called a turned state. A scalar has one or two filled triplet modes, so that all scalars are turned states. Of the four fermions the three with one filled triplet mode are, and the fourth, with the singlet mode, is not. A turned state has the energy by which the exchange of the two spins raises their triplet above their singlet. Between the spins of two sites two exchanges act (Sec.~\ref{sec:frames}), and each has an energy of its own.
+
+\textit{The exchange of the free spins.} In a patch of level 3 two spins of the same species, one at each of two sites, interact by $2\,\s_k\cdot\s_l/R_3=(P_{kl}-\frac12)/R_3$ (chapter \ch{expansion}, Sec.~IV\,D). The permutation is $-1$ on their singlet and $+1$ on their triplet. At rest a turned state therefore has the energy
+\begin{equation}
+ m=\frac2{R_3}=2M_3=5.9\times10^{16}\ \text{GeV} \label{eq:mass}
+\end{equation}
+above a quantum that turns nothing. By the Lemma of chapter \ch{expansion} the zero-point energy has to be counted, because the singlet is a single state without energy. The energy increases when short-range correlations form between the sites, since the energy of a triplet above a singlet increases with their correlation (chapter \ch{time}). This exchange is equal for all spins of a frame of level 3 and depends only on their total spin. It is the only one that acts between sites of the types $L$ and $R$, which have no unpaired species in common, and it gives the scalars $\Xi_i$ their mass.
+
+\textit{The exchange that is the force.} Between two sites of the same type the exchange that depends on distance acts as well. It takes place in the frames of level 2, which pass it on from one to the next, with the energy $(\alpha/R_2)(P-\frac12)$ for each pair of spins [Eqs.~(\ref{eq:pairs}) and (\ref{eq:frame})]. A quantum on its way is such an exchange at every place. If it has turned one of the two spins, the energy is higher by $2\alpha/R_2$ wherever it is, and this is a mass,
+\begin{equation}
+ m_{\rm t}=\frac{2\alpha}{R_2}=\tfrac43\,M_3 . \label{eq:turned}
+\end{equation}
+The second form is exact. By chapter \ch{scales} the scale that follows $M_2$ is $M_3=\frac32M_2/n_2$, and with $\alpha=1/n_2$
+\begin{equation}
+ M_3=\frac{3\alpha}{2R_2} . \label{eq:onesinglet}
+\end{equation}
+This is the energy with which the exchange of the force binds a singlet, because $P-\frac12$ is $-\frac32$ in the singlet and zero in the mean over the states of two uncorrelated spins. The scale of level 3 and the energy that opens a singlet of the force are thus the same number. The turned states of the forces are lost at the scale at which the numbers of the spins become definite. Above it all 16 states pass between any two sites and the couplings of all entries are equal. Below it the three forces part (chapter \ch{couplings}).
+
+Between a full site and one of the type $L$ or $R$ there is no such energy. The energy (\ref{eq:turned}) is the same at every distance of the sites, so that the two ends go with the quantum. Such a quantum also carries an unpaired spin, and by Sec.~\ref{sec:families} this spin does not move without the others. All of them have one rotation. The strength of an exchange depends on the relative rotation of two spins alone, and it is therefore the same for all pairs of them. Their exchange energy is $J(J+1)\,\alpha/R_2$ up to a constant, with $J$ their total spin. For the partner of a gauge field $J$ is 1 in place of 0, and this is Eq.~(\ref{eq:turned}). With the unpaired spin $J$ is $\frac12$, whether the ends are turned or not. Equal strengths are also necessary: the five states with total spin $\frac12$ have one energy only if the ten strengths are equal. The partners of the quarks and leptons have no mass and are excluded by the numbers of the spins alone.
+
+\textit{In a loop} the total energy of the pair of quanta decides in which of the two exchanges it takes part. If it is larger than $1/R_3$ the pair is within one frame of level 3, and the total spin of this frame does not change. The exchange of the free spins then costs nothing. The exchange of the force does, because the frames of level 2 are smaller than the pair. The partners of the gauge fields therefore leave the loops with the mass (\ref{eq:turned}). The measured gauge couplings require $1.32(2)\,M_3$ (chapter \ch{couplings}).
+
+In terms of the fields these are mass terms of the $\cN=1^*$ theory,
+\begin{equation}
+ -\tfrac12m\sum_{i=1}^3\tr\lambda^i\lambda^i+{\rm H.c.}-m^2\sum_{i=1}^3\tr\chi_i^\dagger\chi_i , \label{eq:massterm}
+\end{equation}
+where $\lambda^i$ are the fermions with the triplet mode $i$ filled and $\chi_i$ the complex scalars with the mode $i$ and the singlet mode filled ($\phi^{i4}$ in chapter \ch{families}), as $8\times8$ matrices on the internal states. The mass $m$ is that of the entries that the projection keeps, Eq.~(\ref{eq:mass}), and $m_{\rm t}$ for those between sites of the same type. The projection removes the fermion mass and keeps the scalar mass. The fermion term contains the products $(\lambda^i)_{ab}(\lambda^i)_{ba}$. By Eq.~(\ref{eq:conserve}) an entry of $\lambda^i$ is invariant if $q_a-q_b=-1$, and the transposed entry then is not. The fermion mass term has no invariant part, and quarks and leptons remain massless. This agrees with Theorem~\ref{th:families}. In units of the common coupling of the five spins, the exchange energy of the four spins at the two sites is $\frac12J(J+1)=1$ above that of their singlets, and the interaction of the transported spin with them, $\s_f\cdot\Jv=-1$, takes it back. This holds for every size of the coupling. The energies of chapter \ch{spacetime} lead to the same result, since five spins with total spin $\frac12$ have one unpaired spin, as the transported spin alone does. Both terms come from the term $\tr\chi_i^2$ of a superpotential. It also gives a coupling of three scalars, $\tr\chi_i^\dagger[\chi_j,\chi_k]$, that is proportional to $gm$ (chapter \ch{scales}). It changes $Q$ by 2 like the fermion mass and has no invariant part either, so that the $\Xi_i$ do not couple in this way. In the loops with states that the projection excludes it takes part (chapter \ch{couplings}). The scalar mass term is a sum of squares $|(\chi_i)_{ab}|^2$, and the invariant entries $\Xi_i$ keep their mass,
+\begin{equation}
+ m_\Xi^2=4M_3^2>0 . \label{eq:mphi}
+\end{equation}
+
+Loops of the projected theory change $m_\Xi^2$ by about a thousandth if they are cut off at $M_3$ (chapter \ch{families}). The scalars therefore have no expectation value and do not break the gauge symmetry.
+
+\section{Leptons and quarks}
+\label{sec:lepton}
+
+The four internal states of a full site are equivalent as long as nothing selects one of them. This section shows that the vacuum does so, and that this distinguishes leptons from quarks.
+
+\subsection{The state of the vacuum}
+
+\begin{proposition}
+\label{prop:lepton}
+In the vacuum the full sites are in the state $\ket\Omega$ of Eq.~\textup{(\ref{eq:omega})}. This breaks \textup{SU(4)} to $\text{\textup{SU(3)}}\times\text{\textup{U(1)}}_{B-L}$ at the scale $M_3$, and six vectors of \textup{SU(4)} are heavy.
+\end{proposition}
+
+\begin{proof}
+A site of type $L$ or $R$ contains one spin of a pair whose other spin is at another place. In a full site this is not necessary, because its six spins can be those of three whole pairs, the two of the couple and a third. Every pair that is divided between two full sites is a quantum between them. A quantum that carries an $A$ or a $B$ spin has helicity $\pm\frac12$, and by chapter \ch{spacetime} it has at least the energy $\frac32/R_3$. The state of lowest energy, which is the vacuum, has no such quanta, and the full sites consist of three whole pairs.
+
+This state can be reached from every distribution of the spins. Let a site of type $L$ have the unpaired spin $A_0$ and a site of type $R$ the unpaired spin $B_0$ of the same divided pair, and let a pair 1 have its spin $B_1$ in the first and its spin $A_1$ in the second site. Two pairs are then divided between two full sites. The permutation of $B_0$ and $B_1$ gives a state in which each site has one of them as a whole pair. It does not change the exchange energy, and the two quanta are gone. In general let the $A$ spins stay in place and permute the $B$ spins. A full site receives the partners of its three $A$ spins, a site of type $R$ those of its two, and a site of type $L$ those of two of its three. One partner is left for each site of type $L$ and goes to a site of type $R$. There are equally many of both types, because the spins of the sites form pairs. The permutation keeps the numbers of spins of every site, and it is a product of exchanges.
+
+The internal state of three whole pairs follows from the singlet $\Phi$ alone. By Proposition~1 of chapter \ch{scales} three pairs with total spin $\frac12$ of each species are in the pure state $\ket{\Omega_{1/2}}=\ket\Omega$, for every state of the others. The reason is the invariance of $\Phi$ under permutations of the three pairs. They act as $\Pi\otimes\Pi$ on the internal states, and $\ket\Omega$ is the only state that all of them leave unchanged.
+
+A pure state is defined up to a phase, so what the vacuum defines is the projector $\ket\Omega\bra\Omega$. The generators of SU(4) that commute with it form
+\begin{equation}
+ \text{SU(3)}\times\text{U(1)},\quad B-L=\mathrm{diag}\bigl(\tfrac13,\tfrac13,\tfrac13,-1\bigr), \label{eq:bl}
+\end{equation}
+where $B-L$ generates the U(1), in a basis with $\ket\Omega$ as the last state. The other six change the vacuum. The states $\ket\Omega_X$ and $\ket\Omega_Y$ of two sites can be compared, and for a small distance $\delta$ between them
+\begin{equation}
+ |\bra{\Omega}_XU_{XY}\ket\Omega_Y|^2\simeq1-g^2\delta^2\sum_{c=1}^3|{\cal A}_{c\Omega}|^2 , \label{eq:six}
+\end{equation}
+where ${\cal A}$ is the component of the gauge field along the link and $c$ labels the three states that are orthogonal to $\ket\Omega$. The three complex entries ${\cal A}_{c\Omega}$ are the six vectors that acquire a mass.
+
+The other two groups are not broken. A site of type $L$ consists of a couple and the $A$ spin of a third pair. Its two $B$ spins form a singlet, and so do the $A$ spins of these two pairs. Nothing distinguishes which of its three $A$ spins this is. The mean of the projectors on the three states in which two given $A$ spins form a singlet is $\frac12\,{\bf1}$, so no internal state is distinguished. The same holds for type $R$.
+
+The state $\ket\Omega$ presupposes that a site has three spins of each species. These numbers are definite below $M_3$. Above $M_3$ quanta of all kinds carry single spins from site to site, the density matrix of a full site is $\frac14\,{\bf1}$, and SU(4) is not broken. The scale of the breaking is therefore $M_3$.
+\end{proof}
+
+\textit{The mass of the six vectors.} A full site of three whole pairs is in the state $\ket\Omega$ with certainty. A vector that leads from $\ket\Omega$ to one of the three orthogonal states changes the vacuum and has a mass. How large it is follows from the rate at which the vacuum ends such a vector. As long as nothing relates the internal states of two sites, the vectors that turn one of them against the other are massless. This is so above $M_3$, where a site has no definite state. From the beginning of level 4 on all full sites are in $\ket\Omega$, and the exchange of the internal states of any two of them changes nothing. Chapter \ch{condensate} calls two spins with this property bonded and makes two statements about them, which hold for the sites as well. (i) Bonds are lost at the rate at which space separates what is bonded, and in a vacuum that is the same at all times as many are formed. The number of the sites is fixed, one for each frame of level 2 (Sec.~\ref{sec:one}), and every place has the state $\ket\Omega$ by itself (Sec.~\ref{sec:after}). New space thus brings sites with all their bonds as fast as it takes them away. The rate is that of the expansion, $H=0.972\,M_4$ at level 4 (chapter \ch{scales}), whatever the strength of the force is. (ii) A particle that is ended at the rate $R$ by an exchange that leads to an orthogonal state has the mass $m^2=\varsigma\,\MP R$, whatever interactions it has and however many other particles the same exchange ends. A vector from $\ket\Omega$ to a color is ended when it breaks a bond, and the site is then in an orthogonal state. With $M_3^2=\varsigma\,\MP M_4$ (chapter \ch{scales})
+\begin{align}
+ m_X^2&=\varsigma\,\MP H=0.972\,M_3^2 ,\nonumber\\
+ m_X&=0.986\,M_3=2.92\times10^{16}\ {\rm GeV} . \label{eq:six2}
+\end{align}
+This mass contains no coupling. In loops the vectors have the mass $0.966\,M_3$, and the measured gauge couplings require $0.95(2)\,M_3$ (chapter \ch{couplings}). It is also the smallest mass that a particle can have in a space that expands at this rate (chapter \ch{darkenergy}). The masses of the $W$ bosons of both kinds follow from the same relation with the rates of the vacua in which their bonds first exist (chapter \ch{condensate}). In later spaces the six vectors keep their mass, for the reasons of Sec.~\ref{sec:after}. The gluons lead from one of the three states to another and leave $\ket\Omega$ as it is. They break no bond and have no mass.
+
+\textit{Bond replacement at the expansion rate.} The force exchanges the spins of neighboring sites 400 times as fast as space expands. If it ended the vectors, their mass would be $20\,M_3$. But the exchanges of the force and those of all other spins of a region depend on the total spins of the sites alone. They leave the internal states as they are, so that at no time do they break a bond or end a turned site. The state at a place changes only if one site leaves and another one comes. The pairs of the site are then exchanged with whole pairs from outside, and each species has the splitting $\pi H$ (chapter \ch{condensate}). The three pairs go together. A block leaves its place as a whole (block theorem), and an exchange of the vacuum takes all the time that there is (chapter \ch{condensate}), so that none of the three can wait for another. One after another they would break the bonds of the site three times, and the mass would be $1.71\,M_3$. Following the exchange spin by spin shows that the bonds of the site break once and form once, and they are all there again when the phase of the exchange is $\pi$, whether one, two or all three of its pairs are replaced. Half way, at $\frac12\pi$, the pairs are divided. A site with a color, all of whose pairs are replaced, is orthogonal to its state at the beginning for the first time at the phase $\pi$. A single spin does the same. Neither the two species nor the three pairs of a site thus add a factor. The rate is $H$.
+
+\textit{Energy of a relative rotation.} The force acts on the total spins of the sites. A turn of the internal state of a site, by any element of U(4), leaves all total spins as they are and costs no energy. An energy can only come from the spins that are exchanged when a site gets a color. Let neighboring sites $X$ and $Y$ be in singlets with their partner sites $V$ and $W$, in both species. If one spin of one species is exchanged between $X$ and $Y$, only two of the three colors can occur, because the exchange of a single spin acts on the internal states with real symmetric matrices. Both singlets of this species are then open, and the energy is
+\begin{equation}
+ \Delta E=(2+2-k)\,\frac\alpha{R_2} , \label{eq:turnedsites}
+\end{equation}
+where $k$ is the strength of the contacts of $X$ or $V$ with $Y$ or $W$. The third color needs one spin of each species and has twice this energy, whatever $k$ is. With two spins of one species the energies are different again, and they are the same for all colors only if all three spins are exchanged. But SU(3)$_c$ turns the colors into each other and is exact. The six vectors have one mass, and an energy that is not the same for the three colors cannot be its origin. The masses that one finds in this way are of the size of Eq.~(\ref{eq:six2}), because by Eq.~(\ref{eq:onesinglet}) every energy of the force is of the order of $M_3$. The rate at which space separates the sites is the same for each color, and so is the mass (\ref{eq:turned}) of the turned states, which belongs to the total spins. Chapter \ch{condensate} obtains the masses of the $W$ bosons also from the response to a potential that is constant in time and space. For a full site the same calculation would require the energy that holds one site in $\ket\Omega$ relative to its neighbors. The force depends only on total spin and supplies no such restoring energy.
+
+\textit{The fourth fermion of these entries.} It turns no spin, as the vectors do, and the mode $\Theta_0$ that leads from the one to the other acts on the spins of the two ends as a number (chapter \ch{scales}). It could therefore have the mass of the six vectors. But this mass is due to the bonds of the sites, and the sites of the vacuum have definite numbers of spins. They can take up a vector, which leaves the numbers as they are, and not the fourth fermion, which changes $N_A-N_B$ by three. No bond ends it, and only the numbers exclude it. The couplings agree. They exclude that both have the mass $M_3$, with 23 for the sum of the three squared deviations in place of 2.8, and that all sixteen states have the mass $\frac43M_3$ of the turned ones, with 16. They would allow a common mass of $1.17(4)\,M_3$, which the rate does not give.
+
+\textit{Least energy and mass.} The states of one quantum form a representation of the Poincar\'e group with positive energy (chapter \ch{spacetime}), so that $E^2=m^2+p^2$. A quantum can extend over any number of frames, and $p$ can be as small as one likes. The lower limit of its energy is therefore its mass. This is what remains when it is spread out. The zero-point energy does not remain. It belongs to the motion within one frame and decreases as the inverse of the extension, as the whole energy $\frac32/R$ of a massless fermion does. An energy that is needed at every place, wherever the quantum is, remains. For the turned states this is the energy (\ref{eq:turned}), because the frames of level 2 are smaller than the quantum. The six vectors turn no spin. What remains of them at rest is due to the bonds that they break, Eq.~(\ref{eq:six2}). The gap of a closed frame (chapter \ch{expansion}, Sec.~IV\,D), by which chapter \ch{couplings} counts the states that only the numbers of the spins exclude, does not give it. A turn of a site from $\ket\Omega$ into one of the other three states acts on the multiplicity space alone. It commutes with the total spins and leaves the number of spins at every site as it is, as a gluon does. For the same reason the six vectors have a mass and the excluded states have none. A state that balances the numbers can exist as a single quantum, and its least energy is a mass. One that does not balance them exists only in pairs, and what counts is the total energy of the pair. The couplings confirm that the zero-point energy does not count. With it the mass would be $2/R_3$ or $3/R_3$, and $\sin^2\theta_W(M_Z)$ would be 0.2291 or 0.2280 in place of 0.2311(1), where 0.2312 is measured. The mass is that of a state with a finite life. The six vectors decay into quarks and leptons with a width of $\alpha\,m_X$, 2\% of the mass.
+
+This separation of the lepton direction from the three colors occurs at $M_3$. The neutrino condensate of chapter \ch{condensate} forms at a lower scale. It selects a direction within the right-handed doublet when the six vectors connecting quarks with leptons are already heavy.
+
+A quantum that leads to $\ket\Omega$ is a lepton, and one that leads to the three orthogonal states is a quark with three colors. The six heavy vectors connect quarks with leptons and are absent below $M_3$. They carry baryon number $\frac13$ and lepton number $-1$, or the opposite, and conserve both. Chapter \ch{families} shows that the proton does not decay.
+
+\textit{Example.} In terms of the coupling schemes $\ket\Omega$ is the state in which the three $B$ spins of the site are coupled exactly as its three $A$ spins, in any scheme. In the other three states the two species are coupled differently.
+
+\subsection{Energy of the orthogonal state}
+\label{sec:orthogonal}
+
+The two internal states of a site of type $L$ or $R$ have the same energy as long as the three spins of one species are equivalent. Chapter \ch{condensate} needs the energy when the vacuum has selected one of them.
+
+\begin{proposition}
+\label{prop:orthogonal}
+If all sites of type $L$, or all of type $R$, are in one internal state $\ket v$ in the vacuum, the orthogonal internal state has the energy $2/R_3$ above it.
+\end{proposition}
+
+\begin{proof}
+The basis of the internal states can be chosen such that $\ket v$ is the state in which the spins 1 and 2 of the three form a singlet and the spin 3 is unpaired. The spin 3 has no correlation with the spins 1 and 2. Every state $\ket v$ defines one reflection $\Pi_v=1-2\ket v\bra v$, and which reflection is called $P_{12}$ is part of the choice of the basis. By chapter \ch{time} uncorrelated spins do not interact, so the exchange interaction within the site is $P_{12}/R_3$ up to a constant (chapter \ch{expansion}). In the state $\ket v$ it is $-1/R_3$. In the orthogonal state the spins 1 and 2 form a triplet, and it is $+1/R_3$.
+\end{proof}
+
+A rotation of $\ket v$ into the orthogonal state thus opens the singlet of the site. If no state is selected, each two of the three spins interact with equal strength, and by Eq.~(\ref{eq:exchange}) the two states have the same energy.
+
+\textit{The size of this energy.} If the whole site were one particle, its energy would depend on its total spin alone. This is $\frac12$ in both internal states, and they would have the same energy. But the state $\ket v$ is a product of the singlet of the spins 1 and 2 and the state of the spin 3, and by chapter \ch{spacetime} subsystems that are not correlated are several particles. A known singlet is a single state and has no energy, and two unpaired spins of one species have the energy $2/R_3$ (chapter \ch{expansion}, Sec.~IV\,D, Lemma). By chapter \ch{time} the interaction follows from the state, here that of the vacuum, in which the spin 3 is not correlated with the two others. It acts on the spins 1 and 2 alone. The triplet therefore has the energy $2/R_3$ also in the orthogonal state, where it is coupled with the spin 3 to total spin $\frac12$.
+
+The energy can be compared with experiment in chapter \ch{condensate}, where the square of the expectation value of the Higgs field is inversely proportional to it. The expectation value is 239 GeV for $2/R_3$. It would be 338 GeV without the zero-point energy, and it would have no limit if the two states had the same energy. The measured value, 246 GeV, is 3\% above the first, and the renormalization of the field increases it by 3.7\%, with an uncertainty of about 1\% (chapter \ch{couplings}).
+
+\section{Sites and fields after level 3}
+\label{sec:after}
+
+The sites of level 3 do not last. The expansion of levels 3 and 4 moves their couples apart by more than $e^{50}$, and the space between them is filled by new pairs. This changes neither the internal states nor the forces, for two reasons.
+
+\textit{The sites are the couples of space.} New space consists of couples as the old one does. An unpaired spin is beside a couple wherever it is, and a quark or a lepton moves from couple to couple. The gauge group, the charges and the number of families follow from three equal spins and from two couples, and they are the same in every space of couples. So is the state of the vacuum. By Proposition~\ref{prop:lepton} three whole pairs are in the state $\ket\Omega$, which is the only state that is invariant under their permutations. It is not a memory of level 3 that new space would have to receive. Every place has it by itself.
+
+\textit{The strengths of the fields are those of level 3.} The coupling (\ref{eq:unified}), the energy $2/R_3$ of a broken singlet, and the normalization of the fields are determined when the internal states first take part in the exchange. They pass to every later space for three reasons.
+
+(i) The fields continue to exist. New space arises because pairs join, and they end as couples. A couple is a factor of the state, and the state of all other spins does not depend on it (chapter \ch{singlet}). The correlations over long distances, which are the long waves of the fields, are therefore the same with the new couples as without them.
+
+(ii) An old site keeps its energies. The interior of a couple has no correlations with the rest, and therefore nothing outside has an influence on it (chapter \ch{time}).
+
+(iii) A new couple is in the same state as an old one, $\Phi$ does not change if the two are exchanged, and nothing records which of them is new (chapter \ch{expansion}, Lemma on new pairs). Since the state of a system alone determines its evolution, a new couple has the same inertia as an old one. The value of a field does not follow from this alone, because a closed couple carries none. It stays for the reason in (i). A closed couple is in a pure state and a factor of every state of the whole, so that all correlations of the field between the old places are the same after it has joined. With both a field acts on a new couple as on an old one. This was so at level 3 already. The couples of its sites had formed at different levels, and the energy $2/R_3$ was the same for all of them. The energy belongs to the field and not to the couple. The exchange between the free spins of level 4 is another field, with the energy $2/R_4$.
+
+What does change is the shortest wave. In level 4 larger frames take the place of those of level 3. Their radius is $R_4=1/M_4$ with $M_4=3.05\times10^{13}$ GeV (chapter \ch{scales}). The fields have no waves shorter than the size of a frame, up to a factor $\sqrt\pi$ (chapter \ch{gravity}), so the waves between $5\times10^{13}$ GeV and $M_3$ disappear. The coupling of the long waves changes by the effect of the waves that are lost. This is the renormalization of the coupling between the two scales, as in every transition from smaller to larger blocks. The fields of today thus have the strengths of level 3, renormalized to low energies.
+
+The expectation value of the Higgs field tests this. Chapter \ch{condensate} obtains 239 GeV from the energy $2/R_3$, and the measured value is 246 GeV. If the frames of level 4 determined this energy anew, as $2/R_4$, it would be 7450 GeV. The coupling could not be determined anew at a later level either, because the patches of these levels have the energy for many couples, for which there is no consistent gauge symmetry (Sec.~\ref{sec:one}).
+
+The scale $M_3$ at which the three couplings are equal is therefore the scale at which the forces began. The space of today contains no waves of this energy. The largest is $\sqrt\pi\,M_4=5\times10^{13}$ GeV.
+
+\begin{table*}
+\caption{Spin multiplicities, gauge representations and the strength of the exchange. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{.93}\fontsize{7.7}{8.9}\selectfont
+\begin{tabular}{>{\raggedright\arraybackslash}p{.255\textwidth}>{\raggedright\arraybackslash}p{.685\textwidth}}
+Result & Rests on \\
+\colrule
+Sites of one couple and an unpaired spin, Eq.~(\ref{eq:mixture}) & space consists of couples (\ch{expansion}); energy of a patch (\ch{scales}) \\
+Gauge group, Eq.~(\ref{eq:group}) & internal states of a site whose basis is not observable \\
+Three families, Theorem~\ref{th:families} & exchange with one spin at each end; four equivalent spins \\
+168 light states, Propositions~\ref{prop:states} and \ref{prop:theory} & exchanges conserve the numbers of both species (\ch{time}) \\
+Coupling $1/n$, Eq.~(\ref{eq:alpha}), with $n_2$, Eq.~(\ref{eq:frame}) & energy of an added spin (\ch{spacetime}); frames of level 2 (\ch{scales}) \\
+Masses of the heavy states, Eqs.~(\ref{eq:mphi}), (\ref{eq:turned}) & energy of a broken singlet in a patch (\ch{expansion}) \\
+Lepton state of the vacuum, Propositions~\ref{prop:lepton} and \ref{prop:orthogonal} & three whole pairs in $\Phi$ (\ch{scales}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Comparison with other work}
+\label{sec:compare}
+
+\textit{Lepton number as a color.} Pati and Salam \cite{pati} proposed that the three colors of the quarks and lepton number are four states of one group SU(4), and that the weak interaction acts on left-handed and on right-handed particles in the same way. The group (\ref{eq:group}) and the fermions $(4,2,1)+(\bar4,1,2)$ are theirs. In their work the group is a hypothesis, the number of families is taken from experiment, and scalar fields with a suitable potential break the symmetry. Here the four states are the $2\times2$ ways in which the $A$ and the $B$ spins of a site have total spin $\frac12$, and the two groups SU(2) belong to the sites that are short of a spin of one species. The number of families is the number of states of the spins at the two ends of a quantum. The vacuum breaks SU(4) without a scalar field, because a full site in the state of lowest energy consists of three whole pairs.
+
+\textit{Unification of the forces.} In SU(5) \cite{georgiglashow} and SO(10) \cite{fritzsch} the forces are equal at a high scale because their gauge groups are parts of one simple group. The common coupling is a free parameter, and gauge bosons that connect quarks with leptons and antiquarks make the proton decay. Here the three groups are parts of U(8), whose other vectors change the numbers of the spins of a site and do not occur below $M_3$. The coupling follows from the size of the patch in which the internal states arise, $\alpha=1/n_2$. The forces between sites begin at $M_3$ and pass through the frames that this patch has left. The value 46.79 can be compared with the measured couplings when their running below $M_3$ is known. They give $46.8(1)$ (chapter \ch{couplings}).
+
+\textit{Chiral fermions.} In lattice gauge theory \cite{kogutsusskind} additional states of the opposite handedness appear, and removing them is a problem of its own. It does not arise here, because the places of a particle are not the points of a lattice (Sec.~\ref{sec:doubling}).
+
+\textit{Gauge symmetry of spins.} Quantum spin systems are known to have local symmetries that come from the freedom of a description. In the representation of a spin $\frac12$ by fermions the Heisenberg model has a local SU(2) symmetry \cite{affleck}. The freedom to choose a basis of the internal states of a site is of the same kind. It determines the group of the forces. That there are fields that carry them does not follow from the freedom. It rests on the two factors of the state of a block, its total spin and its internal state, by the block theorem (Sec.~\ref{sec:matrix}).
+
+\section{Summary}
+\label{sec:summary}
+
+Two independent arguments fix the number of couples at a site. The energy available at the end of level 2 permits one couple, and the same number cancels the gauge anomalies. The unpaired spins beside it supply the internal states. Local changes of their basis give the gauge group, and transitions between them supply the gauge fields. The common coupling is the inverse of the number of spin states of the patch.
+
+The two ends of an exchange play different roles in the spectrum. Taken together, the four spins of one species on the two couples have three independent spin-1 states for each magnetic quantum number. These label the three families of the projected $\cN=4$ theory. A full site contains three whole pairs. The symmetry of these pairs selects the lepton direction and leaves three orthogonal color states. New couples of space have the same symmetry, so this distinction persists after the original space of level 3 has disappeared (Table~\ref{tab:steps}).
+
+The projection in Proposition~\ref{prop:theory} fixes the charges studied in chapter \ch{families}. The spectrum of sites (Proposition~\ref{prop:sites}) and the two orthogonal internal sectors (Propositions~\ref{prop:lepton} and \ref{prop:orthogonal}) determine which spins can condense in chapter \ch{condensate}. The coupling of Proposition~\ref{prop:coupling} also sets the initial condition for the running in chapter \ch{couplings}. The four spins of Theorem~\ref{th:families} enter the mass matrices of chapters \ch{leptons} and \ch{quarks}. Their total spin fixes the family multiplicity. Which of them takes part in an exchange determines the mixing.
+
+\begin{thebibliography}{99}
+\bibitem{ww} S. Weinberg and E. Witten, Limits on massless particles, Phys. Lett. B \textbf{96}, 59 (1980).
+\bibitem{kogutsusskind} J. Kogut and L. Susskind, Hamiltonian formulation of Wilson's lattice gauge theories, Phys. Rev. D \textbf{11}, 395 (1975).
+\bibitem{pati} J. C. Pati and A. Salam, Lepton number as the fourth ``color'', Phys. Rev. D \textbf{10}, 275 (1974).
+\bibitem{witten} E. Witten, An SU(2) anomaly, Phys. Lett. B \textbf{117}, 324 (1982).
+\bibitem{georgi} H. Georgi and S. L. Glashow, Gauge theories without anomalies, Phys. Rev. D \textbf{6}, 429 (1972).
+\bibitem{bim} C. Bouchiat, J. Iliopoulos, and P. Meyer, An anomaly-free version of Weinberg's model, Phys. Lett. B \textbf{38}, 519 (1972).
+\bibitem{brink} L. Brink, J. H. Schwarz, and J. Scherk, Supersymmetric Yang-Mills theories, Nucl. Phys. \textbf{B121}, 77 (1977).
+\bibitem{nair} V. P. Nair, A current algebra for some gauge theory amplitudes, Phys. Lett. B \textbf{214}, 215 (1988).
+\bibitem{nielsen} H. B. Nielsen and M. Ninomiya, Absence of neutrinos on a lattice. I. Proof by homotopy theory, Nucl. Phys. \textbf{B185}, 20 (1981).
+\bibitem{anandan} J. Anandan and Y. Aharonov, Geometry of quantum evolution, Phys. Rev. Lett. \textbf{65}, 1697 (1990).
+\bibitem{maldacena} J. Maldacena, Wilson loops in large $N$ field theories, Phys. Rev. Lett. \textbf{80}, 4859 (1998), \arx{hep-th/9803002}.
+\bibitem{erickson} J. K. Erickson, G. W. Semenoff, and K. Zarembo, Wilson loops in $\cN=4$ supersymmetric Yang-Mills theory, Nucl. Phys. \textbf{B582}, 155 (2000), \arx{hep-th/0003055}.
+\bibitem{pestun} V. Pestun, Localization of gauge theory on a four-sphere and supersymmetric Wilson loops, Commun. Math. Phys. \textbf{313}, 71 (2012), \arx{0712.2824}.
+\bibitem{mandelstam} S. Mandelstam, Light-cone superspace and the ultraviolet finiteness of the $\cN=4$ model, Nucl. Phys. \textbf{B213}, 149 (1983).
+\bibitem{georgiglashow} H. Georgi and S. L. Glashow, Unity of all elementary-particle forces, Phys. Rev. Lett. \textbf{32}, 438 (1974).
+\bibitem{fritzsch} H. Fritzsch and P. Minkowski, Unified interactions of leptons and hadrons, Ann. Phys. (N.Y.) \textbf{93}, 193 (1975).
+\bibitem{affleck} I. Affleck, Z. Zou, T. Hsu, and P. W. Anderson, SU(2) gauge symmetry of the large-$U$ limit of the Hubbard model, Phys. Rev. B \textbf{38}, 745 (1988).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,586 @@
+\documentclass[aps,pra,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\n}{\mathbf n}
+\newcommand{\m}{\mathbf m}
+\newcommand{\SU}{{\rm SU}}
+\newcommand{\one}{\openone}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{Why spin $\frac12$}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+There is nothing outside the Universe relative to which it could have a position, a direction or a date. All that can be observed are relations between its parts, and this is the axiom of the manuscript. This chapter asks what the parts must then be and which laws they obey. Nothing is uncertain about the whole, so whatever is uncertain about a part is its relation to other parts. For parts that can be examined separately this leads to quantum mechanics, with complex probability amplitudes and with probabilities equal to their squared moduli. We then look for the smallest relation, one that contains no other. It connects exactly two systems, and it must specify by itself which observable on one side corresponds to a given observable on the other. Relations connect alike systems, and between two of them this is possible only if each has two levels. The elementary systems are therefore spins $\frac12$. Their relation is the singlet, in which measurements of any common component give opposite outcomes.
+\end{abstract}
+
+\maketitle
+
+\section{A Universe described from the inside}
+
+Physics usually describes a system from outside. An apparatus prepares it, a clock measures its time and a second apparatus records the outcome. For the Universe as a whole this is not possible, because the apparatus, the clock and the record are themselves parts of it. There is nothing outside relative to which the Universe could have a position, a direction or a date. This manuscript takes as its axiom that everything that can be observed is a relation between parts of the Universe. This chapter asks what the parts must then be and which laws they obey.
+
+In a familiar system the whole has no direction, while its parts have directions relative to each other. In Bohm's version of the experiment of Einstein, Podolsky and Rosen \cite{epr,bohm} a source emits two spins $\frac12$ in the singlet state. When the same component is measured on both, the outcomes are opposite, whichever component is chosen. The pair as a whole has no component of the spin, although each member has one relative to the other. The singlet thus assigns no preferred direction to the pair and gives a definite relation for every choice of axis. It is usually regarded as a special state of two special systems. We shall find that it is the elementary relation.
+
+The argument has two steps. The first asks what can be uncertain about a part. If the whole were a mixture of several states, these would be different ways in which the whole could be, and the axiom excludes this. Nothing is then uncertain about the whole, and what is uncertain about a part must lie in its relations to the other parts. For parts that can be examined separately, this restriction determines how the states of two parts combine. It leads to a vector space of states and to the square law for probabilities, with which quantum mechanics usually begins.
+
+The second step looks for the smallest relation, one that contains no smaller relation. It connects two systems, and it has to specify which observable of one corresponds to a given observable of the other. If this had to be said in addition, it would be a property of the relation. Only a relation between two alike systems with two levels contains it already. The elementary systems are therefore spins $\frac12$, connected in pairs, and each pair is in a singlet. All later chapters begin with these pairs.
+
+Section~\ref{sec:axiom} states the axiom and three postulates for the parts. Sections~\ref{sec:qm} and \ref{sec:complex} show that they lead to quantum mechanics for systems of arbitrary size, and Secs.~\ref{sec:relation} and \ref{sec:pair} apply it to the elementary systems. The mathematical proofs are in the appendix.
+
+\subsection*{The argument in brief}
+
+\textit{Quantum mechanics.} Three statements about parts are needed. Parts can be examined separately. What is uncertain about a part is its relation to another one, and the two together are in a pure state. Two relations of the same part differ only by a reversible change of the other one. It follows that a measurement on the second part can find the first in every state that its mixture contains, and that a reversible change connects any two pure states. These two properties leave only a few kinds of states, and if several systems are to fit together only the density matrices remain, with real or complex elements. What is left to the rule is the choice between the two and possible labels (Sec.~\ref{sec:complex}). An outcome $e$ has the probability $\tr(\rho e)$ in the state $\rho$ (Sec.~\ref{sec:qm}).
+
+\textit{Complex numbers.} With real amplitudes a system with two levels has 3 independent observables, and two such systems have 10. Their products are only $3\times3=9$. One observable of the two is thus missing in the description of the single systems. Every observable is named relative to other systems, which we call a rule, and the rule used here is not complete. One further system in the rule supplies the missing observable. It says which square root of $-1$ is called $i$, and then the numbers fit, $4\times4=16$ (Sec.~\ref{sec:complex}).
+
+\textit{Two members.} A relation of $m$ systems is in a pure state. Let $r_a$ be the number of levels of the member $a$ that occur in it. If the relation contains no smaller one, the others are unrelated without $a$, and
+\[
+ r_a=\prod_{b\ne a}r_b ,\qquad\text{so that}\quad r_a^2=R=r_1r_2\cdots r_m
+\]
+for every $a$. The product of these equations is $R^2=R^m$. Either $m=2$, or $R=1$ and nothing is related.
+
+\textit{Two levels.} The two members are alike, so there is an exchange that takes the one into the other. Nothing but their relation $\ket x$ can say which exchange this is. The exchange then has the form
+\[
+ E=1+c\,\ket x\bra x ,\qquad|1+c|=1 ,
+\]
+and for two systems with $d\ge2$ levels it is an exchange only if $|c|=d$. The first condition puts $c$ on a circle of radius one about $-1$, so $|c|$ is at most two. A nontrivial member has at least two levels. The only possibility is therefore $d=2$ and $c=-2$. The members are spins $\frac12$, and $E\ket x=-\ket x$ selects the singlet, with opposite values for every common component of spin (Sec.~\ref{sec:relation}).
+
+\textit{The pairs.} All relations are identical, and the Universe consists of nothing else. If the directions of the two members are named separately, one rotation $g$ connects the names, the same for all pairs. Relative to it $k$ pairs are in the state $\ket g^{\otimes k}$ (Sec.~\ref{sec:pair}).
+
+\subsection*{Other reconstructions of quantum mechanics}
+
+Quantum mechanics has been obtained before from postulates about what can be done in a laboratory \cite{hardy,masanes,chiribella}. These reconstructions typically address systems of arbitrary dimension and leave open which systems exist. Here the same argument gives the formalism and the systems. It also gives a reason for two conditions that the reconstructions have to postulate. One of them says that every mixed state of a part belongs to a pure state of a larger system, its purification \cite{purification}. This holds here because the uncertainty of a part lies in its relations to the rest. The other one selects complex amplitudes over real ones, which often requires a separate condition \cite{barnum23}. Here the complex amplitudes follow from the common rule by which laboratories compare their results.
+
+\section{The axiom}
+\label{sec:axiom}
+
+\subsection{A whole with nothing outside it}
+
+\textit{Axiom.} The Universe as a whole has no property. What can be observed are relations between its parts.
+
+\textit{Property.} A property is something that could be different. To have one value rather than another is to be distinguished from other possible cases, and for a part of the Universe other parts make this distinction. A body is at a place relative to other bodies. For the Universe there is nothing that could make this distinction. So it has a single state. A direction, a common rule for its parts or their order could be different, and so could a largest number of them. The whole has none of these.
+
+What follows from the parts and their relations alone is not a property in this sense, because it could not be different. The first members of two different pairs, for example, form a singlet with the frequency $\frac14$ (chapter \ch{singlet}). This number is the same in every description of the whole.
+
+\textit{Name.} A name distinguishes parts or values without being a relation between them. The number that is given to a particle, the sign that is given to one of two values and the direction that is called $z$ are names. A change of names changes no relation and therefore changes nothing.
+
+\textit{The whole is not a mixture.} A mixture of several states describes a system that is in one of them, while it is not known which, or a system that is related to another one. In the first case the whole could be in several ways. In the second there would be something outside.
+
+\textit{The number of relations.} Suppose that the Universe consists of a finite number of identical relations. The number could be different, so it would be a property. A Universe with one more relation must therefore be the same Universe. This is not possible for any finite number, and zero is no exception, since to be empty is to contain a definite number of parts. The number is thus unlimited, and it is the same with one more relation as without it. Statements about all relations hold in the limit of an unlimited number.
+
+\subsection{Relations, and the systems that name observables}
+\label{sec:rule}
+
+A relation connects systems, its members, and has no property besides connecting them. Systems are \textit{unrelated} if the frequencies of what is found on them multiply. A relation is \textit{elementary} if it contains no other relation. If some of its members are left out of account, the others are unrelated. The Universe consists of elementary relations. All of them are identical, and an exchange of two of them changes nothing. Relative to a rule, as explained next, the members of a relation are related to nothing else, and systems that no relation connects are unrelated.
+
+An observable can be named only relative to other systems. An instruction to measure a spin along $z$, for example, requires a physical system that defines $z$. Any such reference is called a \textit{rule}. A rule can simply supply names, as bodies do when they fix a direction. It can also complete the observables of a system by assigning to each observable an observable on the system and the rule together. The assignment preserves sums and products and leaves intact every outcome the system has on its own.
+
+A rule is \textit{common} to like systems if exchanging any two systems while keeping the rule fixed carries the outcomes of one into those of the other. Since the rule consists of systems and their number is unlimited, we may always extend it. In this chapter one rule is kept fixed. For the Universe as a whole a particular rule would be a property, and chapter \ch{singlet} finds the state of all pairs together, in which no rule is distinguished.
+
+\subsection{Three postulates for the parts}
+\label{sec:postulates}
+
+To apply the axiom to the parts, we first say how a part is described. A \textit{block} is a finite set of systems. It is described by the relative frequencies of the outcomes that are found on it in many identical cases. The \textit{probability} of an outcome is defined as this frequency, and a \textit{state} is defined as the list of the probabilities of all outcomes. They have no other meaning. A state is \textit{pure} if it is not a mixture of other states. A finite number of frequencies describes a block. Outcomes can be combined, and a limit of states or of outcomes is a state or an outcome. What is found after further systems have been prepared beside a block and all of them have been changed reversibly is an outcome on the block as well.
+
+\textit{Postulate 1 (separate parts).} Blocks without common systems can be examined separately, relative to any rule that is common to all systems. What is measured on one does not change the probabilities for another, and two blocks can be unrelated.
+
+This is what it means to be a part. The other two statements apply the axiom to the parts.
+
+\textit{Postulate 2 (no mixture without a relation).} If the state of a block is mixed, the block is related to others, and together with them it is in a pure state. One further block of the same kind is sufficient. The whole is not a mixture, so what is uncertain about a part is always its relation to other parts. Relations connect alike systems, and a relation that a block can have to the rest it can also have to a block like itself.
+
+\textit{Postulate 3 (a relation has no property).} If two pure states of the blocks $X$ and $R$ agree on $X$, they differ only by a reversible change of $R$, one that can be undone and does not involve other blocks. If two relations of $X$ to $R$ could not be turned into each other in this way, the difference between them would belong neither to $X$ nor to $R$. It would be a property of the relation, which has none besides connecting them.
+
+Evolution in time needs no further postulate. Chapter \ch{time} finds it from what it means that a part has a property.
+
+\section{Quantum mechanics of the parts}
+\label{sec:qm}
+
+The three postulates mention neither vectors nor amplitudes. They nevertheless determine the laws by which the parts are observed.
+
+\begin{theorem}
+\label{thm:qm}
+Relative to a rule that contains sufficiently many systems, the parts obey quantum mechanics with complex amplitudes. A system has a number $d\ge2$ of levels. The states of $N$ systems are the density matrices $\rho$ with $d^N$ rows. The outcomes are all matrices $e$ with $0\le e\le1$, and $e$ has the probability $\tr(\rho e)$. The reversible changes of a block are all unitary transformations.
+\end{theorem}
+
+The proof is given in Appendix~\ref{app:qm}. This section describes its steps up to the point at which real and complex amplitudes are both possible. Section~\ref{sec:complex} describes the last step, which selects the complex ones.
+
+\textit{Pure parts make a pure whole.} If two unrelated blocks are each in a pure state, so are the two together. Relate the two blocks to a third one such that all three are in a pure state (Postulate 2). The first block is pure by itself. By Postulate 3 its relation to the rest cannot be told apart from having none, and this is only possible if the rest is pure as well. The same argument for the second block leaves the third one pure by itself, and then the first two together are pure. As a consequence there is a reversible change between any two pure states of a block, which many reconstructions of quantum mechanics postulate.
+
+\textit{Every mixture can be found.} Let the state of a block $X$ be a mixture of certain states, and let $X$ and another block $X'$ together be in a pure state. By a suitable measurement on $X'$ one can then find $X$ in each of these states with its frequency. To see this, let a record say which of the states $X$ is in, and relate $X$ and the record to further systems such that everything is pure. This is one way in which $X$ is related to the rest, and the relation to $X'$ is another. By Postulate 3 they differ by a change of the rest. Reading the record in the first case is therefore a measurement on $X'$ in the second. Schr\"odinger noticed this in quantum mechanics and found it disturbing \cite{schroedinger}. Here it is a consequence of the fact that a relation has no property.
+
+\textit{Every allowed outcome occurs.} It follows that every outcome occurs whose probability would lie between 0 and 1 in all states (Lemma~\ref{lem:all}). No further law excludes some of them.
+
+\textit{The states of one block.} There is a map that preserves the set of all states, up to normalization, and takes any state in its interior into any other. This follows from the measurements on $X'$. There is also a reversible change between any two pure states. Barnum, Ududec and van de Wetering have shown that sets of states with these two properties belong to Euclidean Jordan algebras \cite{barnum23}, and all of these algebras are known \cite{jordan34}. The states are then density matrices with real, complex or quaternionic elements, or they form a ball, or they belong to one exceptional case with octonions. The algebra can also be a sum of several equal ones. The number of the term is then a \textit{label}, an observable that is compatible with all others.
+
+\textit{Two blocks.} If $r$ states of one system can be told apart with certainty, $r^m$ states of $m$ systems can. In a ball there are only two such states, and in the exceptional case three. So for enough systems the states are density matrices, and so are those of one system, which are found among them. Appendix~\ref{app:qm} shows that this also holds for a sum of several algebras.
+
+\textit{Counting observables.} The remaining possibilities can be tested by counting. An outcome on each of two systems is an outcome on both, so the products of the observables of the single systems have to fit among the observables of the two. For two quaternionic levels there are $6\times6=36$ linearly independent products of outcomes, but four quaternionic levels have only 28 observables. The products do not fit, for two levels or any larger number. For complex amplitudes there are 16 products and 16 observables. For real amplitudes there are 9 products and 10 observables. The one that is left over is the product of two imaginary Pauli matrices, and no separate measurement on the two systems shows it.
+
+Classical physics violates Postulate 2. If a classical whole is in a definite state, so is each of its parts, and nothing is uncertain anywhere.
+
+\section{Complex amplitudes}
+\label{sec:complex}
+
+The steps so far leave two things open. The amplitudes can be real or complex, and the systems can carry labels that are compatible with all observables. Both depend on the rule, the further systems relative to which an observable is named.
+
+\subsection{From real to complex amplitudes}
+
+A theory with real amplitudes becomes one with complex amplitudes if one more system belongs to the rule. Let the amplitudes be real, and let $R$ be one further system that belongs to the rule. Let $P$ be the projector onto a vector of $R$ with the components $(1,i,0,\dots)/\sqrt2$, and $\bar P$ its complex conjugate, which is orthogonal to it. To a Hermitian matrix $E$ of a block belongs the matrix
+\begin{equation}
+ \tilde E=E\otimes P+\bar E\otimes\bar P , \label{eq:tilde}
+\end{equation}
+which is real and symmetric. If $0\le E\le1$, it is an outcome of the block and $R$. The rule includes that $R$ is found in the two levels of $P$ and $\bar P$, which is an outcome on $R$ alone with the projector $\Pi_R=P+\bar P$. This is needed if the systems have more than two levels. In these cases a real $E$, with $\tilde E=E\otimes\Pi_R$, is the same outcome as $E$ on the block by itself.
+
+\begin{proposition}
+\label{prop:rule}
+Let the amplitudes be real. Relative to a rule that contains $R$ the parts obey quantum mechanics with complex amplitudes. The state $\rho$ is represented by $\frac12\tilde\rho$, with $\tr(\frac12\tilde\rho\tilde E)=\tr(\rho E)$, sums and products of matrices are preserved, and the outcomes $\tilde E$ and $\tilde F$ on two separate blocks commute and are together the outcome that belongs to $E\otimes F$. A unitary change $U$ is represented by the orthogonal one $\tilde U+1\otimes(1-\Pi_R)$.
+\end{proposition}
+
+This follows by inserting Eq.~(\ref{eq:tilde}), since $P\bar P=0$ and $\Pi_R$ is the unit operator on the two levels. The algebra is that of the known embeddings of complex quantum mechanics into the real one \cite{stueckelberg,ubit,mckague}. The system $R$ is not an addition to the theory. Every observable needs a rule, and a rule consists of systems. What $R$ says is which of the two square roots of $-1$ is called $i$. This is a name.
+
+A rule is \textit{complete} if a further system gives no new observable that can be asked in the same way on all parts together. New means that it is not a combination of products of an outcome on the part and an outcome on the rule alone. With real amplitudes a rule without $R$ is not complete, since $R$ raises the number of independent observables of a two-level system from 3 to 4. After this nothing new comes. The real symmetric matrices are outcomes that a system has by itself and stay what they are, so $i$ becomes a real matrix $J$ of the rule alone, with $J^2=-1$ on the levels in which the rule is found. A larger rule contains several of them, and each can take the place of $i$. If two systems use two of them, $J$ and $J'$, their outcomes exclude each other unless $J$ and $J'$ commute. Then $JJ'$ is an observable of the rule alone, and the observables with $J'$ are products of those with $J$ and this one. All parts together have one $i$. With complex amplitudes the rule is complete for systems without labels, because the products of outcomes on two systems span all of their observables. The next section removes the labels.
+
+The observables of a part are by definition those that can be asked relative to a complete rule. Since the number of systems is unlimited there always is one. The amplitudes are therefore complex.
+
+That the products of outcomes span all observables of two systems is known as local tomography. Most reconstructions of quantum mechanics postulate it. Here it is the statement that the rule is complete.
+
+\subsection{Labels that are compatible with all observables}
+
+If a system carries a label, no observable of the system by itself connects states with different labels. A label is a missing part of the rule in the same way as the sign of $i$. The labels of several systems add up, as charges do, and only the total is compatible with everything (Lemma~\ref{lem:add}). Let a further system $R$ belong to the rule. It has whatever label the others leave, and all superpositions of the labels of the others occur together with it. An outcome that connects two labels of the system 1 moves an amount of the label between 1 and $R$. For two alike systems 1 and 2 these operations either commute or anticommute (Lemma~\ref{lem:rule}),
+\begin{equation}
+ X_1X_2=\pm X_2X_1 . \label{eq:pm}
+\end{equation}
+With the upper sign the systems have all matrices as outcomes relative to the rule, and there is no label. With the lower sign, as for the states of a fermion that are occupied or empty \cite{dariano14}, the outcomes on 1 and on 2 exclude each other relative to a common rule. The two are then not separate parts, against Postulate 1. A fermion is therefore not an elementary system. In this manuscript it is a spin in excess together with the pairs that accompany it (chapter \ch{spacetime}).
+
+\section{The elementary relation and spin \texorpdfstring{$\frac12$}{1/2}}
+\label{sec:relation}
+
+Quantum mechanics holds for systems with any number of levels. Which systems the Universe consists of is decided by the relations between them, because its elementary relations contain no smaller ones and have no property besides connecting their members.
+
+\begin{theorem}
+\label{thm:pair}
+(a) An elementary relation connects two systems. (b) If the two are alike, they are spins $\frac12$, and the relation is their singlet.
+\end{theorem}
+
+\subsection{An elementary relation connects two systems}
+
+Let an elementary relation have $m$ members. Relative to a rule they are related to nothing else, so by Postulate 2 their state is pure. Let $r_a$ be the number of levels that occur in the state of the member $a$, the rank of its density matrix. In a pure state this is also the rank of all other members together. If $a$ is left out of account, the others are unrelated, because the relation contains no smaller one, and their rank is the product of their single ranks. With $R=r_1r_2\cdots r_m$ this means that $r_a=R/r_a$, or
+\begin{equation}
+ r_a^2=R \label{eq:ranks}
+\end{equation}
+for every member. The product of these $m$ equations is $R^2=R^m$. For $m\ge3$ it requires $R=1$. Each member is then in a pure state, and nothing is related. An elementary relation therefore connects two systems.
+
+This holds for any number of levels. A system whose state is completely accounted for by its relation to a second one has nothing left that a third could share. Three quarks in a baryon are a relation of three alike systems with three levels, and their state is the same in all names. If one of them is left out, the state of the other two has the rank 3 and not 9 (Fig.~\ref{fig:relation}). They are related without the third, and the relation of the three is not elementary. The pair is the smallest relation, and every larger one contains a smaller one.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_relation}
+\caption{(a) Leaving out one member of a relation. Of a pair nothing remains. In a baryon, a relation of three alike systems with three levels, the other two are still related, so it is not elementary. (b) The number of independent ways in which two alike systems with $d$ levels can differ, $\frac12d(d-1)$, and in which they can be equal, $\frac12d(d+1)$. Only for $d=2$ is there exactly one way to differ. For $d=1$ there is one way to be equal and nothing to be observed.}
+\label{fig:relation}
+\end{figure}
+
+\subsection{The two systems have two levels}
+
+An elementary relation has to say by itself which observables of its two members correspond to each other. Nothing compares the two members of a relation except the relation itself. That they are alike means that an exchange of the two takes the outcomes on the one into those on the other (Sec.~\ref{sec:rule}), so the relation has to determine this exchange. It has no property and singles out no observable of its members. Each of them by itself is then in the state $1/d$, in which no observable is distinguished. With suitable names for the second member the state of the two is
+\begin{equation}
+ \ket x=\frac1{\sqrt d}\sum_{j=1}^d\ket{jj} . \label{eq:maximal}
+\end{equation}
+
+An exchange is a reversible change of the two, and by Theorem~\ref{thm:qm} it is a unitary matrix $E$. If $\gamma(a)$ is the observable of the second member that is the same as the observable $a$ of the first,
+\begin{equation}
+ E\,(a\otimes1)\,E^\dagger=1\otimes\gamma(a) . \label{eq:exchange2}
+\end{equation}
+If the relation alone determines $E$, it does not change when the first member is renamed by a unitary matrix $h$ and the second by $\bar h$, which leaves $\ket x$ as it is. The only matrices with this property are the combinations of 1 and $\ket x\bra x$. Up to a phase
+\begin{equation}
+ E=1+c\,\ket x\bra x ,\qquad|1+c|=1 . \label{eq:compare}
+\end{equation}
+Expand $E$ in products of orthonormal matrices on the two members. In its diagonal form an exchange has $d^2$ coefficients, all of modulus one. In that of Eq.~(\ref{eq:compare}) one coefficient is $d+c/d$ and the others are $c/d$. For $d\ge2$ this requires $|c|=d$, while $|1+c|=1$ allows only $|c|\le2$. So $d=2$ and $c=-2$. For $d=1$ there is a single state, about which nothing can be asked. Two systems that can be exchanged by nothing but their relation therefore have two levels.
+
+For $d=2$ Eqs.~(\ref{eq:exchange2}) and (\ref{eq:compare}) give
+\begin{equation}
+ \gamma(a)=\tr(a)-a^{\sf T}=\sigma_2\,a\,\sigma_2 ,\qquad E\ket x=-\ket x , \label{eq:opposite}
+\end{equation}
+with the Pauli matrix $\sigma_2$. The state changes its sign when the two are exchanged. In the common names, in which $\gamma(a)$ is called $a$, it is the singlet
+\begin{equation}
+ \ket s=\frac1{\sqrt2}\bigl(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}\bigr) . \label{eq:s}
+\end{equation}
+If an outcome $e$ of rank one is found on the first member, $e^{\sf T}=1-\gamma(e)$ is certain on the second, and the same outcome $\gamma(e)$ does not occur. The two members have opposite values of every observable. The sign of $i$ is the same for both, because a unitary exchange takes $i$ into $i$.
+
+A count of states leads to the same result. If two systems have common names, a change of names takes the same $h$ for both. It mixes all states that do not change when the two are exchanged with each other, and also all states that then change their sign (Appendix~\ref{app:relation}). The numbers of independent states of the two kinds are
+\begin{equation}
+ \tfrac12d(d+1)\qquad\text{and}\qquad\tfrac12d(d-1) . \label{eq:differ}
+\end{equation}
+A state is the same in all common names only if one of the numbers is one, for $d=1$ or for $d=2$. The antisymmetric states are the ways in which two alike systems can differ. With two levels there is exactly one, and to say that the two differ is to say everything about them. With three levels there are three ways to differ, and which of them it is would have to be specified. The same holds for being equal, for which even two levels have three ways. That a relation connects two systems, that each observable has two values and that the two values are opposite are results. \qed
+
+A system with more levels is composed of several spins. The states of $d-1$ spins $\frac12$ with the largest total spin, for example, form a system with $d$ levels. By Theorem~\ref{thm:qm} every quantum system with a finite number of levels can be obtained in this way.
+
+\section{The states and correlations of the pairs}
+\label{sec:pair}
+
+The Universe thus consists of pairs of spins $\frac12$. The following chapters use the states of these pairs and the correlations between their members, which this section collects.
+
+\subsection{The rotation \texorpdfstring{$g$}{g} between the two spins of a pair}
+
+The Universe consists of an unlimited number of pairs. One member of each pair is called $A$ and the other $B$. The relation itself gives common names to the directions of the two, and the outcomes for the same direction are then always opposite [Eq.~(\ref{eq:opposite})]. The state of the pair is then the singlet $\ket s$. If the directions are named for $A$ and for $B$ separately, the state is
+\begin{equation}
+ \ket g=(g\otimes1)\ket s ,\qquad g\in\SU(2) . \label{eq:g}
+\end{equation}
+Let $e_\n=\frac12(1+\n\cdot\boldsymbol\sigma)$ be the outcome that the spin is found along the unit vector $\n$, with the Pauli matrices $\boldsymbol\sigma$. The outcomes $e_\n$ on $A$ and $e_\m$ on $B$ are found together with the probability
+\begin{equation}
+ \tfrac14\bigl(1-\n\cdot R_g\m\bigr) , \label{eq:pair}
+\end{equation}
+where $R_g$ is the rotation that belongs to $g$, $g\,(\m\cdot\boldsymbol\sigma)\,g^\dagger=(R_g\m)\cdot\boldsymbol\sigma$. The outcomes for the direction $\m$ on $B$ and the direction $R_g\m$ on $A$ are always opposite. Each member by itself has both outcomes with the probability $\frac12$ in every direction.
+
+The rotation $g$ is the rule that says which directions of $A$ and $B$ are the same. For one pair it is only a name. All pairs are identical, so they have the same $g$, and that they have the same one is a relation between them, which can be observed. For the Universe as a whole a particular $g$ would be a property.
+
+\subsection{Different pairs are independent}
+
+For a given rule the members of a pair are related to each other and to nothing else. The frequencies of different pairs multiply, and the state of $k$ pairs is
+\begin{equation}
+ \ket g^{\otimes k} . \label{eq:kpairs}
+\end{equation}
+What is uncertain about a spin is its relation to its partner, the other member of its pair, and to nothing else. In the later chapters the partner of a spin is the spin of the same species with which it forms a singlet.
+
+\subsection{Preparing one spin by measuring its partner}
+\label{sec:partners}
+
+A measurement on one member of each pair determines the state in which the other members are left. By Lemma~\ref{lem:steering} every state of $N$ spins $A$ can be prepared by a measurement on their partners. For $g=1$ the outcome $f$ on the $N$ partners occurs with the probability $2^{-N}\tr f$ and leaves the spins $A$ in the state
+\begin{equation}
+ \rho_f=\frac{\hat f}{\tr f} ,\qquad\hat f=\sigma_2^{\otimes N}\,\bar f\,\sigma_2^{\otimes N} , \label{eq:flip}
+\end{equation}
+which is $f$ with all spins reversed. The states of the spins $A$ are thus the outcomes on their partners, up to normalization and the reversal.
+
+The correlations (\ref{eq:pair}) violate Bell's inequality \cite{bell}. In the form of Clauser, Horne, Shimony and Holt they reach $2\sqrt2$, while values that each spin had by itself could reach only 2 \cite{chsh,tsirelson}. What is measured on $B$ nevertheless does not change the probabilities for $A$ (Postulate 1). The outcomes are therefore not values that the single spins have by themselves.
+
+\subsection{The three components of a spin}
+\label{sec:three}
+
+An observable of a system with two levels is a Hermitian $2\times2$ matrix. Besides the unit matrix there are three independent ones, the components of the spin. With real amplitudes there would be two, and the third appears when the rule is completed. The number three thus follows from two levels and complex amplitudes, before there is a space. The rotations $g$ also form a space of three dimensions. Chapter \ch{spacetime} obtains the directions and the points of space from them.
+
+\section{Worked examples}
+\label{sec:examples}
+
+Most of the examples use the state $\ket g$ of a pair and measurements on its members. Later chapters often return to one of them, the sum of the correlations of a spin with all others.
+
+\subsection{A rotated pair}
+
+If one member of a pair is rotated by the angle $\theta$, the pair is found in its original state with the probability
+\begin{equation}
+ |\bra sg\rangle|^2=\tfrac14(1+\tr R_g)=\cos^2\tfrac\theta2 . \label{eq:rot}
+\end{equation}
+For $\theta=90^\circ$ this is $\frac12$, and for $\theta=180^\circ$ it is zero. The rotations by $180^\circ$ about the three axes take $\ket s$ into three states that are orthogonal to it and to each other. They are the three ways in which two spins can be equal, one for each axis. The outcomes are equal along the two other axes and still opposite along the axis itself.
+
+\subsection{Two spins from different pairs}
+
+Take two pairs in the state $\ket s$, and measure on $B_1$ and $B_2$ which of these four states they are in. Each result has the probability $\frac14$. By Eq.~(\ref{eq:flip}) the spins $A_1$ and $A_2$ are then in the same one of the four states. In one case of four they are in a singlet, although nothing was done to them and they have never been together. The relation is selected by the result that is found on their partners. This is entanglement swapping \cite{swapping}, and the same measurement is used in teleportation \cite{teleportation}.
+
+\subsection{The third spin component from two real ones}
+
+This example shows how a further system supplies what real amplitudes lack. A system with two levels and real amplitudes has the observables 1, $\sigma_1$ and $\sigma_3$. Let $R$ be a second system of this kind that belongs to the rule. In Eq.~(\ref{eq:tilde}) $P-\bar P$ is the matrix $\sigma_2$ of $R$, and
+\begin{equation}
+ \tilde\sigma_1=\sigma_1\otimes1 ,\quad \tilde\sigma_3=\sigma_3\otimes1 ,\quad \tilde\sigma_2=\sigma_2\otimes\sigma_2 . \label{eq:third}
+\end{equation}
+The matrix $\sigma_2$ is imaginary, but the product of two of them is real. The third component of the spin is a comparison of the system with $R$. The three matrices obey the algebra of the Pauli matrices, with $i$ represented by $1\otimes i\sigma_2$, which is real as well. For two systems 1 and 2 that are compared with the same $R$, the product of $\tilde\sigma_2$ for the one and for the other is $\sigma_2\otimes\sigma_2$ of the two systems alone. This is the tenth observable of Sec.~\ref{sec:qm}, which no separate measurement could show. With the rule it is a product of two separate ones.
+
+\subsection{Correlations shared among several systems}
+
+A system that is strongly correlated with one other system has less in common with the rest, and the total can be calculated. Let $\mathbf T_a$ be the $d^2-1$ generators of the changes of names for the member $a$, with $\mathbf T_a^2=(d^2-1)/(2d)$. For $d=2$ these are the components of the spin. In a pure state of $m$ systems that is the same in all common names the sum of the $\mathbf T_a$ is zero, and its square gives
+\begin{equation}
+ \sum_{a\ne b}\langle\mathbf T_a\cdot\mathbf T_b\rangle=-\frac{m\,(d^2-1)}{2d} . \label{eq:pairs}
+\end{equation}
+For the three quarks of a baryon, $d=3$ and $m=3$, the sum is $-4$. Each of the six ordered pairs contributes $-\frac23$, the value of two quarks in an antisymmetric state. For four spins $\frac12$ with total spin zero the sum is $-3$. There are two independent states of this kind, and for both the sum is what two singlets contribute, four times $-\frac34$. If the spins 1 and 2 are in a singlet and 3 and 4 as well, the other pairs contribute nothing. In general the relation of the four is shared between the pairs, and the sum is the same. For one spin and all others the sum is $-\frac34$ in every state with total spin zero, the value of one singlet. What a spin has in common with the others adds up to one singlet, which it can have with one of them or in parts with many. In a state with the total spin $J$ the sum is $-\frac34+J(J+1)/m$ on average over the $m$ spins. The following chapters use this in many places.
+
+\subsection{The relation of two spins 1}
+
+Systems with more levels have relations that are composed of several pairs. Two spins that are found to be equal form a spin 1, a system with three levels. Let two pairs be selected in which $A_1$ and $A_2$ are in a triplet state, and hence also $B_1$ and $B_2$. This is the case for $\frac34$ of them. Let $t(\n)$ be the state with the component 0 along $\n$. It is found on both sides, for the axes $\n$ and $\m$, with the probability $\frac13(\n\cdot\m)^2$. For $\n=\m$ the two sides agree. If one side has the component 0, so has the other, and if one side has the component $+1$, the other has $-1$. The two spins 1 are therefore equal in one respect and opposite in another. Their relation is composed of two pairs.
+
+\section{Comparison with other reconstructions}
+\label{sec:compare}
+
+Reconstructions of quantum mechanics from physical postulates began in their present form with Hardy \cite{hardy}. Daki\'c and Brukner \cite{dakic}, Masanes and M\"uller \cite{masanes} and Chiribella, D'Ariano and Perinotti \cite{chiribella} continued them. The postulates refer to what can be done in a laboratory. Systems of equal capacity are equivalent, reversible changes connect pure states or mixed states have purifications. That they give quantum mechanics was a great step, and it left open why the world should satisfy them. For the postulate that every mixed state is part of a pure one, unique up to a reversible change \cite{purification}, the axiom gives the reason. A part is in a mixed state only because it is related to the rest, and the whole is pure because there is nothing to which it could be related.
+
+Barnum, Ududec and van de Wetering obtain quantum mechanics with real or complex amplitudes from postulates on the set of states, on pure products and on the outcomes that are allowed \cite{barnum23}, and Dumont obtains it from purification \cite{dumont}. Nakahira obtains the complex amplitudes from purification and a postulate equivalent to local tomography \cite{nakahira}. This chapter uses the theorem of the first authors on single systems, and its conditions follow here from the three postulates.
+
+\textit{Real or complex.} Without local tomography or a condition in its place, reconstructions end with the real and the complex theory together \cite{barnum23,dumont}. That an additional system turns the one into the other has been known since Stueckelberg \cite{stueckelberg,ubit,mckague}. An experiment with independent sources of pairs was proposed that excludes real amplitudes \cite{renou}. The real theory agrees with the complex one if the laboratories share additional systems \cite{mckague}. Here these systems are part of the rule. Laboratories that compare their results have a rule in common, and what they find has complex amplitudes.
+
+\textit{The three directions.} The three dimensions of the ball of states of a spin have been obtained from local tomography and a continuous interaction between two systems \cite{masanes14}, and together with the dimension of space from the way in which systems carry information about a direction \cite{muellermasanes}. Here the ball is not a starting point. The three directions follow from the two levels of a system in an elementary relation and from complex amplitudes.
+
+\textit{Relations.} That the state of a system is relative to another system is the content of relational quantum mechanics \cite{rovelli}, and Mermin proposed that physics is about correlations and not about what is correlated \cite{mermin98}. These are interpretations of a given formalism. Here the formalism follows from the relations, and also which systems are related.
+
+Table~\ref{tab:theories} shows what becomes of the other known theories of parts.
+
+\begin{table}
+\caption{Theories of parts under Postulates 1 to 3.}
+\label{tab:theories}
+\begin{ruledtabular}
+\begin{tabular}{ll}
+Theory & What becomes of it \\
+\colrule
+Classical & violates Postulate 2 \\
+Quaternionic amplitudes, & violate Postulates 1 to 3 \\
+\quad other balls, octonions & \quad for several systems \\
+Labels with a & violate Postulate 1 relative \\
+\quad fermionic sign & \quad to a common rule \\
+Real amplitudes, & quantum mechanics \\
+\quad all other labels & \quad with an incomplete rule \\
+Complex amplitudes & satisfy all postulates \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Summary}
+\label{sec:summary}
+
+If only relations between its parts can be observed, the parts of the Universe obey quantum mechanics with complex amplitudes, and the elementary parts are spins $\frac12$ related in pairs. Two counts determine the elementary relation. The ranks of the reduced states fix the number of members at two. The two are alike, and requiring the relation itself to specify their exchange fixes the number of levels of each at two. Table~\ref{tab:steps} shows how the results follow from each other.
+
+\begin{table*}
+\caption{The elementary systems and their state.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.39\textwidth}>{\raggedright\arraybackslash}p{.55\textwidth}}
+Result & Rests on \\
+\colrule
+Quantum mechanics, Theorem~\ref{thm:qm} & three postulates for the parts \\
+Complex amplitudes, no labels, Proposition~\ref{prop:rule}, Lemma~\ref{lem:rule} & a rule consists of systems, of which there is an unlimited number \\
+An elementary relation connects two systems, Eq.~(\ref{eq:ranks}) & it contains no other relation, and its state is pure \\
+Spin $\frac12$ and opposite values, Eq.~(\ref{eq:opposite}) & two alike members, whose relation alone says how they compare \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Relative to a common rule the state of a pair is $\ket g=(g\otimes1)\ket s$, where $g$ in SU(2) says which directions of the two spins are the same, and the outcomes of the same measurement are always opposite. The outcomes on any number of spins are the matrices $e$ with $0\le e\le1$, and their states are what measurements on the partners can prepare. Chapter \ch{singlet} applies the axiom to all pairs together, for which no $g$ can be distinguished, and finds the state of the Universe.
+
+\appendix
+
+\section{Proof of Theorem~\ref{thm:qm}}
+\label{app:qm}
+
+\subsection{States, outcomes and blocks}
+
+The frequency of an outcome is a function of the state. If a state occurs in a fraction $p$ of many cases and another one in the rest, the frequencies are weighted means. The states of a block $X$ therefore form a convex set $\Omega_X$ in a real vector space $V_X$, and the outcomes are linear functionals on $V_X$ with values between 0 and 1 on $\Omega_X$ \cite{barrett,mueller,plavala}. The space $V_X$ has a finite dimension, and $\Omega_X$ and the set of outcomes are closed and convex. States in which all outcomes have the same frequencies are the same. The outcome $u$ has the frequency 1 in all states, and with an outcome $e$ there is the outcome $u-e$ that $e$ is not found. The multiples $\lambda\alpha$ of states $\alpha$ with $\lambda\ge0$ form the cone $C_X$, those of the outcomes form the cone $D_X$, and $D_X$ is contained in the dual cone $C_X^*$ of all functionals that are nonnegative on $C_X$. That the two are equal will be shown. A reversible change of $X$ is a linear map of $V_X$ that takes $\Omega_X$ onto itself and that can be made in the presence of other blocks.
+
+By Postulate 1, two blocks $X$ and $Y$ without common systems have product states $\alpha\otimes\beta$ and product outcomes $e\otimes f$, which are linear in both factors, with $(e\otimes f)(\alpha\otimes\beta)=e(\alpha)f(\beta)$. If $e$ is found on $X$ in the state $\omega$ of $XY$, then $Y$ is left in the state $\omega_e\in C_Y$ given by $f(\omega_e)=(e\otimes f)(\omega)$, whose normalization is the frequency of $e$. In the same way $\omega_f\in C_X$ for an outcome $f$ on $Y$. The state $\omega_u$ of one of the blocks is called the part of $\omega$ on this block. A change $T$ of $Y$ acts on the states of $XY$ with $(e\otimes f)(T\omega)=(e\otimes fT)(\omega)$ and $T(\alpha\otimes\beta)=\alpha\otimes T\beta$. The numbers $(e\otimes f)(\omega)$ are not assumed to determine $\omega$.
+
+A block $X'$ is of the same kind as $X$ if it consists of the same number of systems, and its states are then identified with those of $X$. Postulate 2 states that every state of $X$ is the part on $X$ of a pure state of $XX'$. Postulate 3 states that if two pure states of $XR$ have the same part on $X$, a reversible change of $R$ takes one into the other. This holds for any block $R$.
+
+\begin{lemma}
+\label{lem:pure}
+(a) If a pure state of $XR$ has a pure part on $X$, its part on $R$ is pure. (b) The product of two pure states is pure. (c) A pure state of $XR$ with a pure part on $X$ is a product. (d) A reversible change takes any pure state of a block into any other.
+\end{lemma}
+
+\begin{proof}
+(a) Let $\varphi$ be the part on $X$ and $\psi$ any pure state of $R$. Write $\varphi\otimes\psi$ as a mixture of pure states of $XR$. Their parts are mixed to the pure states $\varphi$ and $\psi$, so each of them has the parts $\varphi$ and $\psi$. By Postulate 3 the given state is obtained from one of them by a reversible change $T$ of $R$. Its part on $R$ is $T\psi$, which is pure.
+
+(b) Let $\Gamma$ be a pure state of $XRZ$ with the part $\varphi\otimes\psi$ on $XR$, where $\varphi$ and $\psi$ are pure and $Z$ is of the same kind as $XR$. The part of $\Gamma$ on $X$ is pure, and by (a) so is the part on $RZ$. The part of this state on $R$ is $\psi$, and by (a) its part on $Z$ is pure. Now (a) is applied once more, with $Z$ in the place of $X$, and the part of $\Gamma$ on $XR$ is pure.
+
+(c) By (a) both parts $\varphi$ and $\psi$ are pure, and by (b) so is $\varphi\otimes\psi$. It has the same part on $X$ as the given state, which is therefore $T(\varphi\otimes\psi)=\varphi\otimes T\psi$.
+
+(d) For pure states $\psi$ and $\psi'$ of $R$ and a pure state $\varphi$ of $X$, the states $\varphi\otimes\psi$ and $\varphi\otimes\psi'$ are pure and have the same part on $X$. By Postulate 3, $\psi'=T\psi$.
+\end{proof}
+
+Parts (a) and (b) are also in Ref.~\cite{dumont}. A consequence of (c) is used below. If $\omega$ is a state of $XX'$ and $\eta$ a pure state of a block $Z$, then
+\begin{equation}
+ (\omega\otimes\eta)_g=\omega_g\otimes\eta \label{eq:untouched}
+\end{equation}
+for every outcome $g$ on $X$. The part of the left side on $Z$ is a multiple of $\eta$, so all pure states of which it is a mixture have the pure part $\eta$ on $Z$ and are products, and its part on $X'$ is $\omega_g$.
+
+\subsection{One block}
+
+\begin{lemma}
+\label{lem:steering}
+Let $\omega$ be a pure state of $XX'$ whose part $\alpha$ on $X$ is in the interior of $\Omega_X$. The map $f\to\omega_f$ is linear and one-to-one from the dual space of $V_{X'}$ onto $V_X$, and it takes $D_{X'}$ onto $C_X$.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha=p\,\alpha_1+(1-p)\,\alpha_0$ with states $\alpha_1$ and $\alpha_0$. Take an outcome of some system that has different frequencies in two of its states, and let $M$ consist of $n$ copies of this system. Let $\rho_1$ be the state in which all copies are in the first state and $\rho_0$ the one in which all are in the second. If the outcome is asked on each copy, the number of times that it is found distinguishes $\rho_1$ from $\rho_0$. This gives an outcome $e_n$ on $M$ with $e_n(\rho_1)\to1$ and $e_n(\rho_0)\to0$ for $n\to\infty$. Let $\Gamma$ be a pure state of $XMX'M'$ with the part
+\begin{equation}
+ p\,\alpha_1\otimes\rho_1+(1-p)\,\alpha_0\otimes\rho_0
+\end{equation}
+on $XM$, and let $\eta$ be a pure state of $MM'$. The states $\Gamma$ and $\omega\otimes\eta$ are pure and have the same part $\alpha$ on $X$. By Postulate 3, $\Gamma=T(\omega\otimes\eta)$ with a reversible change $T$ of $MX'M'$. If $e_n$ is found on $M$ in the state $\Gamma$, $X$ is left in $p\,e_n(\rho_1)\,\alpha_1+(1-p)\,e_n(\rho_0)\,\alpha_0$. The same is achieved in the state $\omega\otimes\eta$ by the outcome $h=(e_n\otimes u)T$ on $MX'M'$. Let $f_n$ be the outcome on $X'$ that is obtained if $MM'$ is prepared in $\eta$, $T$ is made, and $e_n$ is found, $f_n(\beta)=h(\beta\otimes\eta)$. With Eq.~(\ref{eq:untouched}), for every outcome $g$ on $X$,
+\begin{equation}
+ (g\otimes h)(\omega\otimes\eta)=h(\omega_g\otimes\eta)=f_n(\omega_g)=(g\otimes f_n)(\omega) ,
+\end{equation}
+so that $\omega_{f_n}\to p\,\alpha_1$. The outcomes on $X'$ form a closed and bounded set, and a limit $f$ of the $f_n$ is an outcome with $\omega_f=p\,\alpha_1$. Since $\alpha$ is in the interior, every state $\alpha_1$ of $X$ occurs in a decomposition of this kind. The map takes $D_{X'}$ onto $C_X$ and hence the dual space of $V_{X'}$ onto $V_X$. The two spaces have the same dimension, so the map is one-to-one. Since $C_X$ is closed, so is $D_{X'}$.
+\end{proof}
+
+The use of many copies and of the limit follows Dumont \cite{dumont}. That steering makes the cone of states homogeneous was shown in Refs.~\cite{steering,barnum23}.
+
+\begin{lemma}
+\label{lem:all}
+Any state in the interior of $C_X$ is taken into any other by a linear map of $C_X$ onto itself. Every functional on $V_X$ with values between 0 and 1 on $\Omega_X$ is an outcome.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha$ and $\beta$ be states in the interior, and let $\omega$ and $\omega'$ be pure states of $XX'$ of which they are the parts. The map $A$ with $A\omega_f=\omega'_f$ takes $C_X$ onto itself and $\alpha=\omega_u$ into $\beta=\omega'_u$. Together with positive factors these maps connect all points in the interior of $C_X$.
+
+The outcome $u$ is in the interior of $D_X$, because $D_X$ spans the space and contains $u-e$ with every outcome $e$. The part of $\omega$ on $X'$ is in the interior of $\Omega_{X'}$. Otherwise there is an $h\ne0$ in $C_{X'}^*$ that vanishes on it. Then $\omega_h$ is nonnegative on $D_X$ and $u(\omega_h)=0$, so $\omega_h=0$ and $h=0$. Lemma~\ref{lem:steering} therefore holds with $X$ and $X'$ exchanged, and $e\to\omega_e$ takes $D_X$ onto $C_{X'}$. From
+\begin{equation}
+ f(\omega_{eA})=(eA)(\omega_f)=e(\omega'_f)=f(\omega'_e)
+\end{equation}
+it follows that $\omega_{eA}=\omega'_e$, so that $e\to eA$ takes $D_X$ onto itself. Maps that act transitively on the interior of $C_X$ act transitively, by $e\to eA$, on the interior of $C_X^*$ \cite{faraut}. Now $D_X$ is closed, is taken into itself and contains $u$, an interior point of $C_X^*$. It contains the whole interior and is equal to $C_X^*$.
+
+Let $e$ have values between 0 and 1. Then $\omega_e$ and $\omega_{u-e}$ are in $C_{X'}$ and add up to the part of $\omega$ on $X'$. By the proof of Lemma~\ref{lem:steering} there is an outcome $e'$ with $\omega_{e'}=\omega_e$, and $e=e'$.
+\end{proof}
+
+The second statement is due to Dumont \cite{dumont}, whose proof is adapted here. By Lemmas~\ref{lem:pure}(d) and \ref{lem:all} the theorem of Ref.~\cite{barnum23} applies to $C_X$, by which $C_X$ is also self-dual. According to Koecher and Vinberg, $C_X^*$ is then the set of squares in a Euclidean Jordan algebra $J_X$, whose unit can be chosen to be the interior point $u$ \cite{faraut}. The outcomes are the elements $e$ with $0\le e\le u$, the states are the elements $\rho\ge0$ with trace 1, and $e(\rho)=\tr(e\circ\rho)$. Each pure state is a primitive idempotent, and the same element is an outcome that is certain in this state. The largest number of states that can be told apart with certainty is the rank of $J_X$. A set of this number of such states is called a basis, the corresponding outcomes add up to $u$, and every state is a mixture of the states of a basis. The algebra is a direct sum of simple ones \cite{jordan34}. These are the algebras of Hermitian $n\times n$ matrices over the real numbers, the complex numbers or the quaternions, which have rank $n$, the spin factors, which have rank 2 and whose states form a ball, and the algebra of Hermitian $3\times3$ matrices over the octonions. Since reversible changes connect all pure states, all summands of $J_X$ are of the same kind. Let their number be $k$ and their rank $r$. Which summand a state belongs to is the \textit{label}. The projectors onto the summands are compatible with all outcomes. For one system $kr\ge2$, since otherwise there would be nothing to ask.
+
+\subsection{Two blocks}
+
+\begin{lemma}
+\label{lem:two}
+Let $J_X$ have $k$ summands of rank $r$ with $kr\ge2$. Then $J_{XX'}$ has $k$ summands of rank $kr^2$. For each summand of $J_{XX'}$ and each label of $X'$ there is exactly one label of $X$ such that the products of pure states with these labels are in the summand. Every pure state of $XX'$ is a superposition of products of pure states.
+\end{lemma}
+
+\begin{proof}
+\textit{Labels.} The pure states of a simple algebra form a connected set. The products of pure states with the labels $a$ and $b$ are therefore all in one summand $c(a,b)$. For $b\ne b'$ the summands $c(a,b)$ and $c(a,b')$ are different. Otherwise there are products $\varphi\otimes\psi$ and $\varphi\otimes\psi'$ in the same summand, and further pure states are contained in the mixture of the two. Their part on $X$ is $\varphi$, so by Lemma~\ref{lem:pure}(c) they are products $\varphi\otimes\psi''$, where $\psi''$ is contained in the mixture of $\psi$ and $\psi'$. But $\psi$ and $\psi'$ are in different summands of $J_{X'}$, and their mixture contains no other pure state.
+
+By Postulate 2 every state of $X'$ is the part of a pure state of $XX'$. By Postulate 3 the summands that contain pure states with a given part on $X'$ are taken into each other by changes of $X$. Collect the summands of $J_{XX'}$ that are taken into each other in this way into classes. The states of $X'$ are then divided into closed sets that do not overlap, one for each class. They form a connected set, so there is only one class. Since a change of $X$ does not change the part on $X'$, every summand contains a pure state with any given part on $X'$. If this part is a pure state $\psi$, the state is a product $\varphi\otimes\psi$. For each summand and each $b$ there is therefore an $a$, by the first paragraph only one, and the number of summands is $k$.
+
+\textit{Superpositions.} Let $\beta=\sum_j\lambda_j\varphi'_j$ be a state of $X'$ with a basis $\varphi'_1,\dots,\varphi'_{kr}$, and let $S$ be a summand of $J_{XX'}$. By the first part there is a basis $\varphi_j$ of $X$ such that all $\varphi_j\otimes\varphi'_j$ are in $S$. Let $q_j$ and $q'_j$ be the outcomes that belong to the states of the two bases. The products are told apart by the outcomes $q_j\otimes q'_j$ and are orthogonal primitive idempotents. Let $\ket{jj}$ be their vectors. Every simple algebra contains the real symmetric matrices with respect to a basis, so $S$ contains the pure state $\rho$ with the vector $\sum_j\sqrt{\lambda_j}\,\ket{jj}$. The outcome $q_j\otimes q'_j$ is certain in $\ket{jj}$ and impossible in the other $\ket{ll}$, and for $i\ne j$ the outcome $q_i\otimes q'_j$ is impossible in all of them. Hence $(q_i\otimes q'_j)(\rho)=\lambda_j\delta_{ij}$. If $q_j$ is found on $X$, then $q'_j$ is certain on $X'$, which is in the state $\varphi'_j$, and so the part of $\rho$ on $X'$ is $\beta$. If $\sigma$ is any pure state of $XX'$ with the part $\beta$ on $X'$, then $\sigma=T\rho$ with a reversible change $T$ of $X$, and $\sigma$ is a superposition of the products $T\varphi_j\otimes\varphi'_j$. An outcome that is impossible in all products of pure states is therefore impossible in every state, and a product of states in the interior is in the interior of $\Omega_{XX'}$.
+
+\textit{Rank.} Let $Y$ and $Y'$ be further blocks of the kind of $X$. Let $\omega$ be a pure state of $XY$ and $\omega'$ one of $X'Y'$ whose parts on $X$ and $X'$ are in the interior. Then $\omega\otimes\omega'$ is pure, and its part on $XX'$ is in the interior. Lemma~\ref{lem:steering} applies to the block $XX'$ and its relation to $YY'$, and the map $h\to(\omega\otimes\omega')_h$ takes the extreme rays of the cone of outcomes on $YY'$ into those of the cone of states of $XX'$, and only these. For primitive idempotents $q$ and $q'$ the image of $q\otimes q'$ is $\omega_q\otimes\omega'_{q'}$. This is a product of multiples of pure states and lies on an extreme ray. Hence $q\otimes q'$ is a multiple of a primitive idempotent, and it is one because it is certain in some state. The unit is the sum of the $q_i\otimes q'_j$ over two bases. For each label of $X'$ there are $r^2$ of them in a given summand, so its rank is $kr^2$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:numbers}
+The summands consist of Hermitian matrices, either real ones for all blocks or complex ones for all blocks.
+\end{lemma}
+
+\begin{proof}
+The summands of a block of $2^n$ systems have a rank $r_n$ with $r_0=r$ and $r_{n+1}=kr_n^2$. Since $kr\ge2$, it grows without limit, and a simple algebra of rank 4 or more consists of matrices over the real numbers, the complex numbers or the quaternions. By Lemma~\ref{lem:pure}(c) the states of $XX'$ whose part on $X$ is a given pure state $\varphi$ are the products $\varphi\otimes\beta$. Those in which $X'$ has a given label are the density matrices on a subspace. The summands of $J_{X'}$ thus consist of matrices over the same numbers as those of $J_{XX'}$.
+
+Now let $X$ be a block with $r\ge2$. The states of $XX'$ in which both labels are given are the density matrices on a subspace of dimension $r^2$. A linear combination of products of outcomes of two summands that vanishes in all products of their states is zero. For quaternions, Hermitian $n\times n$ matrices have $2n^2-n$ real parameters, and
+\begin{equation}
+ (2r^2-r)^2-(2r^4-r^2)=2r^2(r-1)^2>0 . \label{eq:quaternions}
+\end{equation}
+The products do not fit into the space. For complex matrices both dimensions are $r^4$, and the products span the space. For real matrices the difference is $-\frac14r^2(r-1)^2$.
+\end{proof}
+
+\subsection{Labels add up}
+
+\begin{lemma}
+\label{lem:add}
+The labels of a system can be identified with the elements of a finite abelian group $\Gamma$ such that the label of a block is the sum of the labels of its systems.
+\end{lemma}
+
+\begin{proof}
+Take four systems and fix the labels of three of them. By Lemma~\ref{lem:two}, applied first to the two pairs and then to their product, varying the fourth label runs through all $k$ labels of the block. Denote by $\Gamma_i$ the permutation group induced on the block labels by reversible changes of system $i$. Transitivity follows from Lemma~\ref{lem:pure}(d).
+
+A permutation commuting with a transitive group is determined by the image of one label. Indeed, if it fixes that label, it fixes the whole orbit. Changes of distinct systems commute, so each $\Gamma_i$ has at most $k$ elements and, by transitivity, exactly $k$. The centralizer of $\Gamma_1$ has room for only $k$ permutations. Both $\Gamma_2$ and $\Gamma_3$ fill it. They coincide and commute with one another, hence are abelian. Repeating the argument with another system in the role of the first gives one abelian group $\Gamma$ for all four systems.
+
+It remains to identify the group elements corresponding to the same change on different systems. Let $\lambda_{ij}(T)$ be a change on $i$ with the same action on the block labels as $T$ on $j$, unique up to changes that preserve the labels. On the induced permutations these maps are invertible. All $\lambda_{ij}$ for distinct $i,j$ are the same since the systems are alike. The composition law $\lambda_{12}\lambda_{23}=\lambda_{13}$ then makes this common map the identity. A change adds the same element of $\Gamma$ wherever it is made. Choose a reference label of one system as zero and the label of the block of four such systems as zero. The block label is the sum of the four individual labels. Grouping the systems into blocks gives the same addition law for any number of systems.
+\end{proof}
+
+\textit{Vectors.} By the lemmas a pure state of a block with the label $c$ is a vector in the space
+\begin{equation}
+ H_c=\bigoplus_{a_1+\dots+a_N=c}V_{a_1}\otimes\dots\otimes V_{a_N} , \label{eq:Hc}
+\end{equation}
+where $V_a$ has the dimension $r$. The lemmas give this for blocks of $2^n$ systems. A block of $N$ systems is part of such a block. With the others in given pure states its states are matrices over the same numbers. The products of the states of bases show that the rank for each label is at least $k^{N-1}r^N$, and since the ranks for all states of a basis of the others add up to that of the larger block, it is not larger.
+
+There is a choice of complex conjugation in identifying the products in Eq.~(\ref{eq:Hc}). A reversible change of one system and an exchange of two alike systems preserve the transition probabilities. Wigner's theorem therefore represents each by a unitary or antiunitary operator, up to a phase for each $c$ \cite{bargmann}. A further system or block with two levels of the same label can distinguish the alternatives. An operator leaving every state of this additional block unchanged must be unitary. In the complex case an antiunitary operator fixing the two basis rays and their equal sum would change the relative phase $i$ to $-i$.
+
+Consider the exchange of systems 1 and 2. In a sufficiently large block every $H_c$ contains a sector with $a_1=a_2$ on which the exchange leaves the additional block unchanged. The exchange is therefore unitary. It conjugates a change $T_1$ on system 1 into the same change $T_2$ on system 2, up to a phase. Thus $T_1$ and $T_2$ have the same linearity and $T_1T_2^{-1}$ is unitary.
+
+A sequence of changes on one system which restores its label also acts unitarily, since it leaves the other systems unchanged. We can consequently choose a convention for one $H_c$ and transport it to the others, using complex conjugate vectors where necessary. Returning to the original label preserves the convention. All changes are now unitary.
+
+Finally, with the other systems held fixed, the map from the states of one system of label $a$ into the block is linear or antilinear by the same theorem. Changing the other states by unitaries preserves this choice, and exchanging systems gives the same choice at every position. Conjugating the vectors of each label where necessary makes all the maps linear.
+
+\textit{Reversible changes.} Let $\omega$ be a pure state of $XX'$ with a part in the interior. For every orthogonal or unitary $U$ that does not change the label of $X'$, the state $(1\otimes U)\omega$ has the same part on $X$. By Postulate 3 there is a reversible change $T$ of $X'$ with $T\omega=(1\otimes U)\omega$, and since $f\to\omega_f$ is one-to-one, $T$ and $U$ agree on the states of $X'$. The vector of $\omega$ contains all labels of $X'$, so $T=U$ up to a number, also in the phases that depend on the label. All these transformations are therefore reversible changes.
+
+\subsection{Completing the rule}
+\label{app:rule}
+
+If the amplitudes are real, add a system to the rule, or a block of two if $r=1$, and use Proposition~\ref{prop:rule} with a vector of two components of the same label. It holds for matrices $E$ that do not connect different labels of the block. From here on the amplitudes are complex.
+
+\begin{lemma}
+\label{lem:rule}
+Let the group $\Gamma$ be a product of cyclic groups with the generators $s_\alpha$ of the order $k_\alpha$. Relative to a rule that contains one further system $R_\alpha$ for each $\alpha$, any $N$ systems have all $d^N\times d^N$ matrices as outcomes, with $d=kr$, unless for some $\alpha$ the outcomes on two systems that connect the labels $a$ and $a+s_\alpha$ exclude each other relative to every common rule.
+\end{lemma}
+
+\begin{proof}
+Let $T^\alpha$ be a reversible change of a system that adds $s_\alpha$ to its label. A change that leaves the labels unchanged can be added to it, such that its power $k_\alpha$ leaves all states of the system unchanged. Let $T^\alpha_i$ be the unitary operator on the vectors of a block if the change is made on the system $i$. Changes of different systems commute, so their operators commute up to a number that depends only on the label of the block. Such a number is called a factor. The operator
+\begin{equation}
+ D^\alpha_{ij}=T^\alpha_i\,(T^\alpha_j)^{-1}
+\end{equation}
+moves the amount $s_\alpha$ of the label from $j$ to $i$. Up to factors, $D^\alpha_{ij}D^\alpha_{jl}=D^\alpha_{il}$, and an exchange of alike systems exchanges the indices.
+
+(i) $D^\alpha_{12}$ and $D^\beta_{34}$ commute. They commute up to a factor $\nu$, which is the same for any four systems. Since $D^\beta_{35}$ is $D^\beta_{34}D^\beta_{45}$ up to a factor, $\nu=\nu^2$ and $\nu=1$.
+
+(ii) $D^\alpha_{12}D^\alpha_{23}=\mu\,D^\alpha_{23}D^\alpha_{12}$ with $\mu=\pm1$. That $\mu$ is a factor follows because the operators $T^\alpha_2$ in the two commute. An exchange of the systems 1 and 3 takes $D^\alpha_{12}$ and $D^\alpha_{23}$ into the inverse of $D^\alpha_{23}$ and of $D^\alpha_{12}$, which gives $\mu=\mu^{-1}$. In a larger block with a fixed label the label of the three systems takes all values, so $\mu$ does not depend on it.
+
+(iii) With a suitable choice of $T^\alpha$ the power $k_\alpha$ of $D^\alpha_{12}$ is a factor. Let $n=k_\alpha$. The operator $(T^\alpha_1)^n$ leaves the states of the system 1 unchanged. It commutes with every $D^\beta_{23}$, because its factor is the same for $D^\beta_{24}$ and $D^\beta_{43}$ and is 1 for the reason given in (i). It therefore multiplies the vectors with the label $a_1=a$ by a number $w(a)$, up to a factor. As it commutes with $T^\alpha_1$, the ratio $w(a+s_\alpha)/w(a)=\varepsilon$ does not depend on $a$, and $\varepsilon^n=1$. Up to a factor $(D^\alpha_{12})^n$ is $w(a_1)/w(a_2)$. Since $D^\alpha_{23}$ adds $s_\alpha$ to $a_2$, (ii) gives $\varepsilon=\mu^n$ or its inverse. For even $n$ this is 1. For odd $n$ it is $\mu$, and with $\varepsilon^n=1$ both are 1, so that only labels of even order can have the lower sign. Hence $w$ has the same value for $a$, $a+s_\alpha,a+2s_\alpha,\dots$, and it is removed if $T^\alpha$ is multiplied by a phase that depends on the label, which is also a reversible change.
+
+Now let the systems $R_\alpha$ belong to the rule, and let $X^\alpha_i=D^\alpha_{iR_\alpha}$. Together with the outcomes on the system $i$ itself these operators generate an algebra $\mathcal A_i$. The $X^\alpha_i$ take any space $V_a$ of the system $i$ into any other, their powers $k_\alpha$ are factors, and for $\alpha\ne\beta$ the operators $X^\alpha_i$ and $X^\beta_i$ commute up to an operator on the system $i$ that leaves its label unchanged. So $\mathcal A_i$ is the algebra of all matrices on $\bigoplus_aV_a$, which has the dimension $d=kr$. For $i\ne j$ the elements of $\mathcal A_i$ and $\mathcal A_j$ commute by (i), except that $X^\alpha_iX^\alpha_j=\mu_\alpha X^\alpha_jX^\alpha_i$ by (ii).
+
+If all $\mu_\alpha=1$, the algebras $\mathcal A_1,\dots,\mathcal A_N$ commute and generate all $d^N\times d^N$ matrices. They leave the label of the $N$ systems and the rule together unchanged, so by Lemma~\ref{lem:all} all matrices $E$ among them with $0\le E\le1$ are outcomes. If $\mu_\alpha=-1$, let any common rule be given. It leaves the outcomes on the system 1 unchanged that do not change its label. It therefore takes $T^\alpha_1$ into $T^\alpha_1K$, where $K$ commutes with these outcomes. So $K$ acts on the rule, by an operator $K_a$ that can depend on the label $a$ of the system 1, and it takes up the label $s_\alpha$. As a rule preserves products, the $K_a$ are unitary, and because of the exchange the same $K_a$ belong to $T^\alpha_2$. Each is a product of $(T^\alpha_R)^{-1}$ for a system $R$ of the rule and an operator that leaves the labels unchanged and commutes with $T^\alpha_1$ and $T^\alpha_2$. On the vectors in which the systems 1 and 2 have the same label $a$ the two orders thus differ by the sign,
+\begin{equation}
+ (T^\alpha_1K_a)(T^\alpha_2K_a)=-(T^\alpha_2K_a)(T^\alpha_1K_a) .
+\end{equation}
+The outcomes on the two systems that contain these operators exclude each other.
+\end{proof}
+
+Labels that form an abelian group, with the two signs, are also what Dumont finds in his classification \cite{dumont}.
+
+By Postulate 1 blocks can be examined separately relative to every common rule, so all $\mu_\alpha=1$. This proves Theorem~\ref{thm:qm}, with $d=kr\ge2$. Every unitary $d^N\times d^N$ matrix is a reversible change of the $N$ systems relative to the rule, since it is one of the $N$ systems and the rule together that leaves their label unchanged. \qed
+
+\textit{The converse.} Quantum mechanics satisfies the postulates. A state of $X$ with the eigenvalues $\lambda_j$ is the part of the pure state with the vector $\sum_j\sqrt{\lambda_j}\,\ket j\ket j$, two vectors with the same part on $X$ differ by a unitary transformation of the rest, and the reversible changes are the unitary ones. Every matrix is an outcome that a block has by itself, so it is the same relative to every common rule, and outcomes on two blocks commute.
+
+\section{States that are the same in all names}
+\label{app:relation}
+
+A state that singles out no observable of its members has the density matrix $1/d$ on each of them, since only multiples of the unit matrix do not change under all $h\in\SU(d)$, and with suitable names it is Eq.~(\ref{eq:maximal}). Under $h\otimes\bar h$ the space of the two is the sum of $\ket x$ and an irreducible space of dimension $d^2-1$, so that by Schur's lemma only the combinations of 1 and $\ket x\bra x$ do not change. A phase that depends on $h$ is excluded, because $\SU(d)$ has no other one-dimensional representation than the trivial one. A matrix with the property (\ref{eq:exchange2}) is $E=F(u\otimes v)$ with unitary matrices $u$ and $v$ and the exchange $F=\sum_kB_k\otimes B_k^\dagger$ of the vectors, where the $B_k$ are $d^2$ orthonormal matrices, $\tr(B_k^\dagger B_l)=\delta_{kl}$. In its diagonal form it has $d^2$ coefficients of modulus one, whatever $u$ and $v$ are. With $B_0=1/\sqrt d$ the unit matrix is $d\,B_0\otimes B_0$, and $\ket x\bra x=\frac1d\sum_kB_k\otimes\bar B_k$. This gives the coefficients $d+c/d$ and $c/d$.
+
+In common names, a state that changes only by a phase under all common changes $h\in\SU(d)$ does not change at all, because $\SU(d)$ has no one-dimensional representation except the trivial one. The symmetric and the antisymmetric states of two systems are irreducible under $\SU(d)$ \cite{fulton}, with the dimensions of Eq.~(\ref{eq:differ}). A pure state of two systems that does not change exists only if one of the two dimensions is one. For $d=2$ it is the singlet.
+
+In a pure state of $m$ systems that does not change, the generators $\sum_a\mathbf T_a$ of the common changes give zero, and the expectation value of the square of this sum is Eq.~(\ref{eq:pairs}).
+
+\begin{thebibliography}{99}
+\bibitem{epr} A. Einstein, B. Podolsky, and N. Rosen, Can quantum-mechanical description of physical reality be considered complete?, Phys. Rev. \textbf{47}, 777 (1935).
+\bibitem{bohm} D. Bohm, \textit{Quantum Theory} (Prentice-Hall, New York, 1951), Chap.~22; D. Bohm and Y. Aharonov, Discussion of experimental proof for the paradox of Einstein, Rosen, and Podolsky, Phys. Rev. \textbf{108}, 1070 (1957).
+\bibitem{schroedinger} E. Schr\"odinger, Discussion of probability relations between separated systems, Proc. Cambridge Philos. Soc. \textbf{31}, 555 (1935).
+\bibitem{barnum23} H. Barnum, C. Ududec, and J. van de Wetering, Self-duality and Jordan structure of quantum theory follow from homogeneity and pure transitivity, \arx{2306.00362}.
+\bibitem{jordan34} P. Jordan, J. von Neumann, and E. Wigner, On an algebraic generalization of the quantum mechanical formalism, Ann. Math. \textbf{35}, 29 (1934).
+\bibitem{stueckelberg} E. C. G. Stueckelberg, Quantum theory in real Hilbert space, Helv. Phys. Acta \textbf{33}, 727 (1960).
+\bibitem{ubit} A. Aleksandrova, V. Borish, and W. K. Wootters, Real-vector-space quantum theory with a universal quantum bit, Phys. Rev. A \textbf{87}, 052106 (2013), \arx{1210.4535}.
+\bibitem{mckague} M. McKague, M. Mosca, and N. Gisin, Simulating quantum systems using real Hilbert spaces, Phys. Rev. Lett. \textbf{102}, 020505 (2009), \arx{0810.1923}.
+\bibitem{dariano14} G. M. D'Ariano, F. Manessi, P. Perinotti, and A. Tosini, The Feynman problem and fermionic entanglement: Fermionic theory versus qubit theory, Int. J. Mod. Phys. A \textbf{29}, 1430025 (2014), \arx{1403.2674}.
+\bibitem{bell} J. S. Bell, On the Einstein Podolsky Rosen paradox, Physics \textbf{1}, 195 (1964).
+\bibitem{chsh} J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt, Proposed experiment to test local hidden-variable theories, Phys. Rev. Lett. \textbf{23}, 880 (1969).
+\bibitem{tsirelson} B. S. Cirel'son, Quantum generalizations of Bell's inequality, Lett. Math. Phys. \textbf{4}, 93 (1980).
+\bibitem{swapping} M. \.Zukowski, A. Zeilinger, M. A. Horne, and A. K. Ekert, ``Event-ready-detectors'' Bell experiment via entanglement swapping, Phys. Rev. Lett. \textbf{71}, 4287 (1993).
+\bibitem{teleportation} C. H. Bennett, G. Brassard, C. Cr\'epeau, R. Jozsa, A. Peres, and W. K. Wootters, Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels, Phys. Rev. Lett. \textbf{70}, 1895 (1993).
+\bibitem{hardy} L. Hardy, Quantum theory from five reasonable axioms, \arx{quant-ph/0101012}.
+\bibitem{dakic} B. Daki\'c and \v C. Brukner, Quantum theory and beyond: Is entanglement special?, in \textit{Deep Beauty}, edited by H. Halvorson (Cambridge University Press, Cambridge, 2011), p. 365, \arx{0911.0695}.
+\bibitem{masanes} Ll. Masanes and M. P. M\"uller, A derivation of quantum theory from physical requirements, New J. Phys. \textbf{13}, 063001 (2011), \arx{1004.1483}.
+\bibitem{chiribella} G. Chiribella, G. M. D'Ariano, and P. Perinotti, Informational derivation of quantum theory, Phys. Rev. A \textbf{84}, 012311 (2011), \arx{1011.6451}.
+\bibitem{purification} G. Chiribella, G. M. D'Ariano, and P. Perinotti, Probabilistic theories with purification, Phys. Rev. A \textbf{81}, 062348 (2010), \arx{0908.1583}.
+\bibitem{dumont} Y. Dumont, Purification and the structure of operational theories: Unrestricted effects, quantum reconstruction, and complete composition classification, preprint, version 1.2, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.23295131}{doi:10.5281/zenodo.23295131}.
+\bibitem{nakahira} K. Nakahira, Two operational principles single out quantum theory, \arx{2605.23217}.
+\bibitem{renou} M.-O. Renou, D. Trillo, M. Weilenmann, T. P. Le, A. Tavakoli, N. Gisin, A. Ac\'in, and M. Navascu\'es, Quantum theory based on real numbers can be experimentally falsified, Nature (London) \textbf{600}, 625 (2021), \arx{2101.10873}.
+\bibitem{masanes14} Ll. Masanes, M. P. M\"uller, D. P\'erez-Garc\'ia, and R. Augusiak, Entanglement and the three-dimensionality of the Bloch ball, J. Math. Phys. \textbf{55}, 122203 (2014), \arx{1111.4060}.
+\bibitem{muellermasanes} M. P. M\"uller and Ll. Masanes, Three-dimensionality of space and the quantum bit: An information-theoretic approach, New J. Phys. \textbf{15}, 053040 (2013), \arx{1206.0630}.
+\bibitem{rovelli} C. Rovelli, Relational quantum mechanics, Int. J. Theor. Phys. \textbf{35}, 1637 (1996), \arx{quant-ph/9609002}.
+\bibitem{mermin98} N. D. Mermin, What is quantum mechanics trying to tell us?, Am. J. Phys. \textbf{66}, 753 (1998), \arx{quant-ph/9801057}.
+\bibitem{barrett} J. Barrett, Information processing in generalized probabilistic theories, Phys. Rev. A \textbf{75}, 032304 (2007), \arx{quant-ph/0508211}.
+\bibitem{mueller} M. P. M\"uller, Probabilistic theories and reconstructions of quantum theory, SciPost Phys. Lect. Notes 28 (2021), \arx{2011.01286}.
+\bibitem{plavala} M. Pl\'avala, General probabilistic theories: An introduction, Phys. Rep. \textbf{1033}, 1 (2023), \arx{2103.07469}.
+\bibitem{steering} H. Barnum, C. P. Gaebler, and A. Wilce, Ensemble steering, weak self-duality, and the structure of probabilistic theories, Found. Phys. \textbf{43}, 1411 (2013), \arx{0912.5532}.
+\bibitem{faraut} J. Faraut and A. Kor\'anyi, \textit{Analysis on Symmetric Cones} (Oxford University Press, Oxford, 1994).
+\bibitem{bargmann} V. Bargmann, Note on Wigner's theorem on symmetry operations, J. Math. Phys. \textbf{5}, 862 (1964).
+\bibitem{fulton} W. Fulton and J. Harris, \textit{Representation Theory: A First Course} (Springer, New York, 1991).
+\end{thebibliography}
+\end{document}

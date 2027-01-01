@@ -1,0 +1,1173 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage{array,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\s}{\mathbf s}
+\newcommand{\Jv}{\mathbf J}
+\newcommand{\MP}{M_{\rm Pl}}
+\newcommand{\MR}{M_{W_R}}
+\newcommand{\BL}{B\!-\!L}
+\newcommand{\eps}{\epsilon}
+\newcommand{\epsp}{\epsilon_{\rm p}}
+\newcommand{\mb}{\bar m}
+\newcommand{\cL}{{\cal L}}
+\newcommand{\cD}{{\cal D}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\nineFamilies}{1}   % 09_gauge_forces th:families
+\newcommand{\nineFourth}{3}     % 09_gauge_forces prop:fourth
+\newcommand{\nineteenMoment}{7} % 19_balance prop:moment
+\newcommand{\elevenReal}{5}     % 11_condensate prop:real
+\newcommand{\twelveAbove}{1}     % 12_couplings prop:above
+\newcommand{\twelveYukawa}{1}    % 12_couplings th:yukawa
+\newcommand{\fourteenSign}{11}   % 14_quarks prop:sign
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem*{lemma}{Lemma}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{Lepton masses and mixing}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+The Standard Model takes the masses of the electron, the muon and the tau and the properties of the neutrinos from experiment. This chapter calculates them from the exchange of spins between a lepton and the vacuum. The three lepton families are three states of four spins with total spin 1. The vacuum couples to the total spin and carries no record of the family. This fixes the sum of the charged lepton masses for a given expansion rate of the vacuum (chapter \ch{condensate}). Minimizing the energy at fixed sum gives Koide's relation. The response of the spins within the horizon gives the electron its small mass, with $m_\mu/m_e=206.768(1)$ compared with 206.7683 measured. One neutrino has the state of the vacuum and is massless. For the other two, $\Delta m^2_{21}/\Delta m^2_{31}=17-12\sqrt2=0.0294$, and the heaviest mass is 50.1(1)~meV. The charged leptons and neutrinos select different bases in the same family space. Their relative orientation gives $\sin^2\theta_{13}=0.0223$, $\sin^2\theta_{12}=0.3181$, $\theta_{23}=45^\circ$ and maximal $CP$ violation.
+\end{abstract}
+
+\maketitle
+
+\section{Mass relations in the lepton families}
+
+Chapter \ch{couplings} found the mass of the top quark from the exchange of its spin with those of the vacuum. The masses of the leptons are much smaller and come from a finer effect, which depends on the family. It is seen best in the leptons, where no gluons are involved. Chapter \ch{quarks} applies it to the quarks.
+
+The exchange that gives the top quark its large mass leaves all three charged leptons massless. For a lepton the internal state of the site coincides with that of the vacuum. The first nonzero contribution must resolve a finer distinction. It depends on which of the four spins defining the family forms a singlet with the transported spin.
+
+The masses of the electron, the muon and the tau are among the most precisely measured numbers of particle physics, and the Standard Model takes all three from experiment. They satisfy a relation that Koide found \cite{koide82,koide83},
+\begin{equation}
+ \frac{m_e+m_\mu+m_\tau}{\bigl(\sqrt{m_e}+\sqrt{m_\mu}+\sqrt{m_\tau}\bigr)^2}=\frac23 . \label{eq:koide}
+\end{equation}
+With the measured pole masses \cite{codata,pdg} the left-hand side is 0.666664(5). The relation has been known for more than forty years, and there is no accepted explanation of it. This combination is independent of the overall mass scale. Its value constrains how the total mass is distributed among the three families.
+
+The family of a lepton labels one of the three spin-1 multiplets of four spins (chapter \ch{forces}). The vacuum couples to their total spin, which has the same value in every multiplet (chapter \ch{scales}, Proposition~1). A record of the family in the vacuum would change a coherent superposition of the multiplets.
+
+The absence of such a record fixes the sum of the three masses. Their differences can vary up to a limit. The vacuum of lowest energy lies at this limit, where the masses satisfy Eq.~(\ref{eq:koide}). The symmetric state, the electron, remains massless in the first approximation. The other spins within the horizon supply its leading nonzero mass.
+
+A neutrino has the internal state of the condensed spins. One linear combination of the families is indistinguishable from the vacuum and remains massless. The other two neutrinos have a fixed mass ratio. Their large mixing with the charged leptons reflects the different bases selected by the two interactions.
+
+\textit{The relations for the neutrinos.} The mass-squared differences of the neutrinos satisfy \cite{alikhanov,alikhanov2}
+\begin{equation}
+ \frac{\sqrt{\Delta m^2_{31}}+\sqrt{\Delta m^2_{21}}}{\sqrt{\Delta m^2_{31}}-\sqrt{\Delta m^2_{21}}}=\sqrt2 \label{eq:alikhanov}
+\end{equation}
+within the errors, and the first column of the mixing matrix is close to that of the tribimaximal matrix \cite{albright}. Both relations follow from the geometry of the family states.
+
+The absence of a family record enters twice, in the relation between the muon and tau masses and in the normalization of a transition. Successive transitions also encounter the same vacuum. Its energy can select only distinctions that survive those transitions. This fixes the final state of a neutrino.
+
+To compare a mass relation with experiment we must also identify the state whose energy it gives. An electron, for instance, can enter with all its photons or with the field restricted to the site.
+
+Sections~\ref{sec:partner} to \ref{sec:pole} contain the charged leptons, Sec.~\ref{sec:neutrinos} the neutrinos and Sec.~\ref{sec:mixing} the mixing. Units are $\hbar=c=k_B=1$.
+
+\subsection*{The argument in brief}
+
+\textit{The process.} The four spins that a lepton carries have total spin 1, which is possible in three ways, the three families. When a lepton changes from left-handed to right-handed, its transported spin forms a singlet with one of the four. In the mean over the families this has the probability $\frac12$. In the family in which the other three spins are parallel it is not possible, because they cannot form a singlet with the unpaired spin of the vacuum. This family has no mass at first. It is the electron (Sec.~\ref{sec:partner}).
+
+\textit{The vacuum.} The three other spins can follow each other in two cyclic orders, and the vacuum is in one of the two. This distinguishes the muon from the tau. Two conditions determine their masses. The vacuum contains no information on the family, and the sum of the masses only counts how often the singlet forms. With a common scale $m_0$ the masses are then
+\[
+ 0,\qquad\tfrac34(1-x)\,m_0,\qquad\tfrac34(1+x)\,m_0,\qquad|x|\le\tfrac{\sqrt3}2
+\]
+(Proposition~\ref{prop:return}).
+
+\textit{Koide's relation.} Every transition finds the vacuum again as it was. A vacuum with this property is at the limit $x=\frac{\sqrt3}2$ or does not distinguish the two orders at all. At a fixed sum the energy is lower if the masses differ, so the vacuum is at the limit (Sec.~\ref{sec:return}). There the masses are squares of simple numbers, and
+\[
+ \sqrt{m_\tau}+\sqrt{m_\mu}=\tfrac32\sqrt{m_0},\qquad m_\tau+m_\mu=\tfrac32\,m_0 .
+\]
+The ratio of the sum to the square of the sum of the roots is $\frac32/\frac94=\frac23$. This is Eq.~(\ref{eq:koide}). The number is one over the three families times the probability $\frac12$ of the singlet.
+
+\textit{The electron.} The three spins are not alone. The electron has no mass because a direct and an exchange term cancel. The other spins inside the horizon have a total spin of the dimension $8\pi$, and the exchange term is smaller by the fraction $1/8\pi$, since the spin that comes in can be exchanged with them as well. The relation stays as it is, and the electron obtains the fraction $1/384\pi^2$ of the sum of the masses (Sec.~\ref{sec:electron}). With the corrections by the photon and by the loop of the tau with the Higgs field this gives $m_\mu/m_e=206.768$.
+
+\textit{The neutrinos.} A neutrino has the internal state of the condensed spins, so that only its four spins distinguish it from the vacuum. One of the three families does not differ from the vacuum at the end where the chirality changes, and it has no mass. For the two others a spin at one end of the neutrino changes places with one of the two spins at the other end. The couples at the ends determine this up to a mirror image. The vacuum distinguishes the two mirror images and nothing else, so that both transitions end in the same state. The heavy neutrino is half way between the beginning and the end. This gives $m_2/m_3=\tan^2\frac\pi8$ and the angle $\frac\pi{12}$ in the mixing. The mass eigenstates of the neutrinos belong to reflections, and those of the charged leptons to a cyclic order. These two kinds of states have little in common, and this is why the mixing of the leptons is large (Secs.~\ref{sec:neutrinos} and \ref{sec:mixing}).
+
+\subsection*{Comparison with earlier work}
+
+The charged leptons are eigenstates of cyclic permutations of the spins. The neutrinos are selected by pair exchanges. The change of basis fixes all three mixing angles and, up to its sign, the $CP$ phase. In particular, the squared overlap of the electron with the massless neutrino is $2/3$, independent of the masses.
+
+Koide's relation has been known since 1982 \cite{koide82}. Parametrizations of the charged lepton matrix leave an angle to be fitted \cite{koide00,strumia}. The spins inside the horizon determine that angle here, giving $m_\mu/m_e=206.768$. Discrete symmetries can also reproduce patterns of neutrino mixing \cite{krishnan,kingzhou}. In the present calculation the same exchanges determine the mass ratio and the mixing angles. The solar angle, the phase and the vanishing lightest mass give separate experimental tests.
+
+\section{The family space and its interactions}
+\label{sec:used}
+
+\textit{Chapters \ch{singlet} and \ch{time}.} The universe is in the singlet $\ket\Phi$ of $N$ pairs of spins $\frac12$, $A$ and $B$. Each species has total spin zero, and the state is invariant under permutations of the pairs. The operator $P_{ab}=\frac12+2\,\s_a\cdot\s_b$ exchanges two spins of a species, and $\frac12(1-P_{ab})$ is the projector on their singlet. A subsystem evolves with a Hamiltonian that follows from its correlations. For the spins of one species it is an exchange interaction, and equally correlated spins have equal couplings. Spins that are not connected by a chain of correlations do not interact. In the mean over its outcomes, a measurement on the complement of a subsystem does not change the energy of the subsystem. The complement can have a record of a property of the subsystem if and only if the property commutes with the density matrix of the subsystem. It then does not change in time.
+
+\textit{Chapters \ch{spacetime}, \ch{gravity} and \ch{scales}.} A site of radius $R$ has the de Sitter temperature
+\begin{equation}
+ T=\frac1{2\pi R} . \label{eq:T}
+\end{equation}
+A state with the multiplets of dimension $n_A$ and $n_B$ of the total spins has the energy $(n_A+n_B)/2R$. Each entry $\ket m\bra{m'}$ of the interaction of a horizon with its exterior has the energy $\frac14T$.
+
+\textit{Chapter \ch{forces}.} A site is a couple with the unpaired spins beside it, and its numbers of spins are definite below $M_3=2.97\times10^{16}$~GeV. A lepton is the transport of one spin $f$ between two sites, a $B$ spin for a left-handed and an $A$ spin for a right-handed one. It has four more spins of the same species, those of the two couples at its ends, which move with it. They have total spin 1, and together with $f$ total spin $\frac12$. There are three such states for each direction of the total spin (Theorem~\nineFamilies). They are the families, and the permutations of the four spins act irreducibly on their space, the family space. States in which the four spins have total spin zero do not occur for a lepton on its way, since $f$ would then have no relation to the two sites, and nothing would be transferred (Proposition~\nineFourth). The gauge fields act on the internal states of the sites. The internal state is an index of the field of the lepton and is not carried by the five spins.
+
+\textit{Chapter \ch{condensate}.} The vacuum violates the charge $X+F$ by four units (Proposition~\elevenReal), so that Dirac masses are allowed. Inflation leaves unpaired spins of both species, one spin for each closed section of radius $R_4$. The unpaired $A$ spins form a condensate of right-handed neutrinos with $T_{3R}=\frac12$. It gives the three right-handed neutrinos equal pairing energies and the mass $\mu_0=4.27\times10^{10}$~GeV, and the right-handed $W$ the mass $\MR=7.05\times10^{10}$~GeV. The last exchanges between blocks are completed at the expansion rate $\Gamma=63.3$~GeV.
+
+\textit{Chapter \ch{couplings}.} The direct replacement of its spin and the exchange with a condensed spin give a lepton no coupling of the order of that of the top quark (Proposition~\twelveAbove\ and Theorem~\twelveYukawa). The vacuum contains no information on the family.
+
+\section{The transition of a charged lepton}
+\label{sec:partner}
+
+A charged lepton does not take over its $A$ spin from the condensate, because the right-handed one has $T_{3R}=-\frac12$. It can still change its chirality. Its $B$ spin forms a singlet with another $B$ spin, and it takes an $A$ spin from a singlet. For each of the two species the transition acts through the projector $\frac12(1-P)$ on the singlet of the transported spin and its partner. This is, up to a factor, the only operator on the two spins that is invariant under rotations and leads to the singlet. For the $A$ spins the transition runs in the opposite direction, with the adjoint operator.
+
+Let $b$ be the partner of $f$ in the singlet and $u$ the unpaired spin of the vacuum, which has the same species as $f$. All other spins of the species have partners of their own (chapter \ch{scales}). The species as a whole and each of these singlets have total spin zero, and so have the four spins, $f$, and $u$ together.
+
+No spin of another singlet can be the partner. Such a spin is not correlated with $f$ and does not interact with it. If $f$ is nevertheless found in a singlet with a spin $c$ whose partner was $d$, the state is up to a factor the one before with $d$ in the place of $f$,
+\begin{equation}
+ \tfrac12(1-P_{fc})\,\ket{\psi}_f\ket0_{cd}=\pm\tfrac12\,\ket{\psi}_d\ket0_{cf} , \label{eq:swapped}
+\end{equation}
+where $\ket\psi_f$ is any state of $f$ with the four spins and $u$, and $\ket0$ is the singlet. The lepton has exchanged one spin for an equivalent one. It has the same chirality and the same family as before.
+
+\begin{proposition}
+\label{prop:partner}
+\textup{(a)} The spins $f$ and $u$ are in a triplet for every family, so $b$ is one of the four spins. \textup{(b)} Let $\ket s$ be the state of the family space that is symmetric in the three other spins, and $\ket j$ with $j=1,2,3$ the state in which $b$ and the spin $j$ of these three form a triplet and the two others also form a triplet, with signs such that the permutations of the three spins permute the $\ket j$. The $\ket j$ are orthonormal, $\ket s=\frac1{\sqrt3}\sum_j\ket j$, and in the family space
+\begin{equation}
+ \bra jP_{fb}\ket k=\tfrac12(1-\delta_{jk}),\qquad \tfrac12(1-P_{fb})=\tfrac34\bigl(1-\ket s\bra s\bigr) . \label{eq:Pfb}
+\end{equation}
+\textup{(c)} Of the squared norm of $P_{fb}\ket j$ one half is in the family space, and the other half is in the two states in which the four spins have total spin zero. \textup{(d)} After the transition $u$ and the three spins other than $b$ have total spin zero.
+\end{proposition}
+
+\begin{proof}
+(a) The total spin of all six is zero, so the total spin of $f$ and $u$ is that of the four, which is 1. (b) Let $\mathbf S$ be the total spin of the four. For $S=1$ and total spin $\frac12$ with $f$, $\s_f\cdot\mathbf S=-1$. Within the family space the vector $\s_b$ is $\Lambda_b\mathbf S$, where $\Lambda_b$ acts on the families alone and commutes with the permutations of the three other spins, $\Lambda_b=\beta+\beta'\ket s\bra s$. In $\ket s$ the three others have total spin $\frac32$, and $\s_b\cdot\mathbf S=\frac12(2+\frac34-\frac{15}4)=-\frac12$ gives $\beta+\beta'=-\frac14$. The four operators $\Lambda_b$ have equal traces and the sum 1, so $3\beta+\beta'=\frac34$. Hence $\Lambda_b=\frac12-\frac34\ket s\bra s$ and $P_{fb}=\frac12-2\Lambda_b=-\frac12+\frac32\ket s\bra s$. The product of the exchange of $b$ with the spin $j$ and the exchange of the two others has the eigenvalue 1 on $\ket j$ and $-1$ on the other two states, which makes the three orthogonal. The sum of the $\ket j$ is invariant under the permutations of the three spins and is therefore proportional to $\ket s$. (c) $P_{fb}$ is unitary and conserves the total spin $\frac12$ of the five. The four can then have total spin 1 or 0. The first part has the squared norm $\frac14+\frac14$ by (b). (d) $f$ and $b$ are in a singlet and all six have total spin zero.
+\end{proof}
+
+The choice of $b$ distinguishes one of the four spins from the three others, which are equivalent. The electron is the state $\ket s$. It has no mass at this order, because the three other spins then have total spin $\frac32$ and $u$ cannot form a singlet with them.
+
+\section{The mass matrix of the charged leptons}
+\label{sec:charged}
+
+The transition involves one of the four spins that define the family, and the strength of each possibility has to be found. Two properties of the vacuum determine them. It contains no record of the family, and it is the same after every transition.
+
+\subsection{A vacuum without a record of the family}
+\label{sec:return}
+
+The two states in which the four spins have total spin zero are a doublet of the permutations of the three equivalent spins, like the states orthogonal to $\ket s$ in the family space. In these two states $f$ is in a singlet with $u$, and there is no lepton. They occur only between the transition of one chirality and that of the other.
+
+\textit{The two chiralities.} The transition takes place in both species, with the $B$ spins of the left-handed and the $A$ spins of the right-handed lepton. The mass term also describes the creation of a right-handed lepton together with the antiparticle of a left-handed one from the vacuum. The spins $f$, $u$, and the four belong to six pairs, and in the vacuum these are in the invariant state of six pairs. The six spins of one species have total spin zero and therefore five states, the three families and the two others. The invariant state connects each of them with the same state of the other species and contains nothing else (chapter \ch{singlet}, Theorem~1). Three things follow.
+
+(1) The exchange of two $A$ spins has the same effect on this state as the exchange of the $B$ spins of the same pairs. The projector $Q=\frac12(1-P_{fb})$ thus acts for both chiralities, with the same amplitude. The condensate does not change this, because a right-handed charged lepton has $T_{3R}=-\frac12$ and the condensed spins have $T_{3R}=\frac12$.
+
+(2) If $f$ and $b$ of one species are in a singlet, those of the other species are in one as well. The partners in the two chiralities belong to the same pair.
+
+(3) The state between the two transitions is one of the five states, and nothing else specifies it.
+
+Without any influence of the vacuum the mass matrix is then $m_0\,\Pi Q\,\Pi$ with a constant $m_0$ and the projector $\Pi$ on the family space. By Eq.~(\ref{eq:Pfb}) the muon and the tau have the equal masses $\frac34m_0$.
+
+\textit{Cyclic order in the vacuum.} Two equal masses are not the state of lowest energy. At a fixed sum of the masses the energy of the vacuum is the lower the more they differ (Proposition~\ref{prop:return}). The vacuum therefore distinguishes states of the three equivalent spins, and there are several vacua, which the exchanges of these spins turn into each other. Let $E_v$ be the operator on the states of the five spins that belongs to the vacuum $v$, with $\sum_vE_v=1$. The vacuum is permanent. A lepton makes the transition again and again, and it finds the same vacuum every time, also with pairs that have entered in the meantime, because they are like those that were there (chapter \ch{quarks}, Lemma on the pairs that enter), so that $E_v^2=E_v$ on the states that occur between the transitions. In these the three spins have total spin $\frac12$. There are four such states, two families and the two states with total spin zero of the four.
+
+\begin{proposition}
+\label{prop:order}
+If the exchanges of the three spins turn the permanent vacua into each other, there are two of them, which belong to the two cyclic orders of the three spins. A cyclic permutation leaves each vacuum as it is, and an exchange of two spins interchanges them.
+\end{proposition}
+
+\begin{proof}
+The $E_v$ are projectors with the sum 1 and hence orthogonal to each other. The exchanges turn them into each other, so they have equal ranks, and their number divides the number 4 of the states. It also divides the number 6 of the permutations of three spins. It is therefore 1 or 2, and one vacuum would distinguish nothing. Each of two vacua is invariant under half of the permutations. The only such subgroup consists of the cyclic ones.
+\end{proof}
+
+Three vacua, each of which singles out one of the three spins, would give the same masses. But their operators would be $\frac23$ of a projector, and the second transition would find the vacuum of the first one only with the probability $\frac23$. The site gives the same answer. Which of the three spins is singled out would be a property of the pairs of the full site, and the state $\ket\Omega$ of a lepton is invariant under all their exchanges. This also holds for a quark. The exchanges of the pairs of the site are rotations of the colors, and a vacuum that conserves color can only depend on the family. A position that the vacuum cannot distinguish can still be a property of the fermion. The four spins of a neutrino are two couples, and these single out one of the three spins (Sec.~\ref{sec:operators}).
+
+The operators of the two vacua are $\frac12(1\pm O)$ with a Hermitian operator $O$, $O^2=1$ on the four states. In $\ket s$ the three spins are parallel and have no order, so that $O\ket s=0$. The mass matrix is the mean of the transition under the condition that the vacuum is in this state,
+\begin{equation}
+ M_\ell=\frac{m_0}p\,\Pi\,Q\,\tfrac12(1\pm O)\,Q\,\Pi , \label{eq:Mell}
+\end{equation}
+where $p$ is the probability of the state. The operator has two properties. (i) An exchange of any two of the three spins changes its sign, and a cyclic permutation leaves it unchanged (Proposition~\ref{prop:order}). (ii) The vacuum contains no information on the family (chapter \ch{couplings}). Its two states then have the same probability for every state of the families, $\Pi O\,\Pi=0$ and $p=\frac12$.
+
+\begin{proposition}
+\label{prop:return}
+\textup{(a)} The sum of the masses is $\frac32m_0$ for every $O$ with the property \textup{(i)}. \textup{(b)} For every $O$ with both properties the masses are
+\begin{equation}
+ 0,\qquad\tfrac34(1-x)\,m_0,\qquad\tfrac34(1+x)\,m_0,\qquad|x|\le\tfrac{\sqrt3}2 . \label{eq:massa}
+\end{equation}
+\textup{(c)} The energy of the vacuum is lowest for $|x|=\frac{\sqrt3}2$. The mass matrix is then $M_\ell=m_0K^2$ with
+\begin{equation}
+ K=\tfrac12(1-H),\qquad H=xC+x^*C^{-1},\qquad x=\tfrac12(1\pm i) , \label{eq:H}
+\end{equation}
+where $C\ket j=\ket{j+1}$. In the family space
+\begin{align}
+ H&=P_{fb}\pm2\,\s_1\cdot(\s_2\times\s_3) , \label{eq:triple}\\
+ M_\ell&=\tfrac12m_0\,(1-P_{fb})\,\bigl[1\mp2\,\s_1\cdot(\s_2\times\s_3)\bigr] \label{eq:Mtriple}
+\end{align}
+with the three equivalent spins, and
+\begin{equation}
+ \frac{\tr K^2}{(\tr K)^2}=\frac23 . \label{eq:ratioK}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+(a) The exchange of two of the three spins commutes with $Q$ and $\Pi$ and reverses the sign of $O$, so $\tr\Pi QOQ=0$. The sum of the masses is $m_0\tr\Pi Q=\frac32m_0$ by Eq.~(\ref{eq:Pfb}).
+
+(b) $Q$ vanishes on $\ket s$. The states $\ket{e_\pm}=\frac1{\sqrt3}\sum_je^{\pm2\pi ij/3}\ket j$ have opposite cyclic order, and the doublet with total spin zero contains one state $\ket{o_\pm}$ of each order. For each order $Q$ projects on one state, which is $\ket{q_\pm}=\frac{\sqrt3}2\ket{e_\pm}-\frac12\ket{o_\pm}$ with a choice of the phase of $\ket{o_\pm}$, so that the mass is $\frac34m_0\,(1\pm\bra{q_\pm}O\ket{q_\pm})$. By (i) $O$ does not connect the two orders, and by (ii) its matrix in the basis of $\ket{e_\pm}$ and $\ket{o_\pm}$ is
+\begin{equation}
+ \begin{pmatrix}0&z\\z^*&w\end{pmatrix},\qquad|z|^2\le1-|w| ,
+\end{equation}
+where the inequality is $O^2\le1$. Hence $|\bra qO\ket q|=|\frac w4-\frac{\sqrt3}2\re z|\le\frac{|w|}4+\frac{\sqrt3}2\sqrt{1-|w|}\le\frac{\sqrt3}2$. The equal sign holds only for $w=0$ and $z=\pm1$. For a permanent vacuum, $O^2=1$, only the phase of $z$ is open, with $w=0$ and $|z|=1$. By (i) the two orders have opposite signs.
+
+(c) A lepton of mass $m$ contributes $-2\sqrt{p^2+m^2}$ to the energy of the vacuum for each momentum $p$. This function of $m$ is concave. By (a) the sum of the masses is fixed, and the energy is the lower the larger the ratio of the two masses is \cite{weyl}. Loops change the energy by a fraction of the order of the square of a coupling divided by $16\pi^2$. For $|x|=\frac{\sqrt3}2$ the masses are $\frac34\pm\frac{3\sqrt3}8=(\frac34\pm\frac{\sqrt3}4)^2$ in units of $m_0$. The triple product has the eigenvalues $\pm\frac{\sqrt3}4$ on $\ket{e_\pm}$ and zero on $\ket s$, and $P_{fb}$ has the eigenvalues $-\frac12$ and 1, which gives Eqs.~(\ref{eq:triple}) and (\ref{eq:Mtriple}). $H$ commutes with the cyclic permutations, and Eq.~(\ref{eq:H}) has its eigenvalues 1 and $-\frac12\pm\frac{\sqrt3}2$. The traces are $\tr K=\frac32$ and $\tr K^2=\frac32$.
+\end{proof}
+
+The masses are 0, 0.1005 and 1.3995 in units of $m_0$. Equation~(\ref{eq:ratioK}) is Koide's relation (\ref{eq:koide}), since no eigenvalue of $K$ is negative.
+
+\textit{The lowest energy.} The vacua that are compared here have the same numbers of $A$ and $B$ spins and the same charges, so no conservation law separates them. Which one is realized follows from the state of a patch. With the horizon at the distance $R$ it is a thermal state at the temperature $T=1/2\pi R$, and a constant energy density $\rho$ contributes the energy $\frac{4\pi}3R^3\rho$ (chapter \ch{gravity}). For two vacua with the energy densities $\rho_1$ and $\rho_2$ the ratio of the probabilities is
+\begin{equation}
+ \frac{p_2}{p_1}=\exp\Bigl[-\tfrac{8\pi^2}3R^4\,(\rho_2-\rho_1)\Bigr] . \label{eq:select}
+\end{equation}
+The exponent is also the difference of the entropies of the two horizons. The masses of the charged leptons and the routes of the quarks are settled at $M_3$, and level 4 begins with a patch of the radius $R_4$, which is 970 times the wavelength $1/M_3$. In this patch a difference of $4\times10^{-14}M_3^4$ gives a factor $e$. The differences are much larger. In second order virtual fermions and Higgs bosons of all momenta up to $M_3$ have the energy density
+\begin{equation}
+ \rho=-\frac{4.7}{(16\pi^2)^2}\;\tr Y^2\,M_3^4 \label{eq:rho2}
+\end{equation}
+for each lepton or color, where $Y$ is the coupling matrix. For the charged leptons the exponent between the limit $|x|=\frac{\sqrt3}2$ and equal masses is $2\times10^5$, and for the route of the strange and the charm quark it is $7\times10^6$ (chapter \ch{quarks}). The patch is therefore in the vacuum with the lowest energy, and by inflation it becomes the whole region that we observe. This region is in one of the two orders with $|x|=\frac{\sqrt3}2$.
+
+The neutrinos and the quarks take their states in the same patch. Their matrices contain the exchange with an unpaired spin of the vacuum. Today these spins are condensed. At the beginning of level 4 they are the free spins that level 3 has left, and the exchange with them takes place as well (chapter \ch{quarks}). The position of a neutrino is determined by its own couples and not by the vacuum. What is left for the vacuum is one sign, which is the same for a neutrino and an upper quark (Sec.~\ref{sec:operators}).
+
+\textit{What the energy can select.} Equation~(\ref{eq:select}) compares two states of the patch. The energy can therefore select only what two permanent vacua can differ in.
+
+\textit{Lemma.} (a) Of several cases that can occur in a transition a permanent vacuum fixes one for all transitions, or it does not distinguish them. (b) It can fix a case only if the projector on this case commutes with the interaction of the spins after the transition. (c) It cannot fix whether two equal blocks have been exchanged.
+
+\textit{Proof.} (a) If one of two cases had the weight $w$, the operator of the vacuum would satisfy $E_v^2=E_v-w(1-w)$, and the next transition finds the same vacuum with certainty only for $w=0$ or 1. (b) Between two transitions the spins evolve with this interaction. A projector that does not commute with it changes, and the next transition can find another vacuum. This is the lemma of chapter \ch{time}. (c) The exchange leaves the state $\ket\Phi$ of the whole as it is (chapter \ch{singlet}), so that both cases belong to one state of the vacuum. $\square$
+
+The energy thus selects from a finite list. It does not set a probability, and it does not turn a state that changes between the transitions. The cases that a permanent vacuum cannot fix are all in every transition, with amplitudes of equal modulus (chapter \ch{quarks}).
+
+For the charged leptons the list has two entries. The spin $f$ leaves the three equivalent spins and takes up the spin $b$, so that the interaction after the transition is $P_{fq}-P_{fb}$ up to a factor and a number (Sec.~\ref{sec:operators}). This is the reflection $\cal R$ of Eq.~(\ref{eq:Rf}). In the proof of Proposition~\ref{prop:return} the phase of $z$ was left open for a permanent vacuum. The operator $O$ commutes with $\cal R$ only for $z=\pm1$. It is not even necessary to know the interaction in detail. Every sum of exchanges that treats the three spins alike is a real combination of $P_{fb}$, $P_{fq}$ and $P_{qb}$, and by the property (ii) the only one that commutes with $O$ is $\cal R$, except for a number. If the interaction were a number, every phase would be permanent, and the energy would select the same point. The vacuum therefore has $|x|=\frac{\sqrt3}2$, or it does not distinguish the two orders and the masses are equal. The energy selects between these two, with the exponent $2\times10^5$ given above. The number $\frac23$ depends neither on the size nor on the form of the energy. $CP$ leads to the same list. With a phase other than $\pm1$ and $\pm i$ it would turn the two vacua into two more, and for $z=\pm i$ the masses are equal. The measured masses leave at most $0.3^\circ$ for the phase.
+
+\textit{The number $\frac23$.} Both traces in Eq.~(\ref{eq:ratioK}) are $\tr\Pi Q=3\cdot\frac12$, the number of families times the mean probability of a singlet of $f$ and $b$. This probability is $\frac12$ because the four spins add up to the total spin 1, which has $\s_f\cdot{\bf S}=-1$, and each of them contributes $-\frac14$ in the mean over the families. The ratio is one over this number. It would be $\frac13$ for three equal masses and $\frac12$ for two.
+
+\textit{The sum of the masses.} A record in the surroundings of a system does not change its mean energy (chapter \ch{time}). The sum of the masses is an example. It counts the singlets that form, and since the two states of the vacuum are mirror images, it has the same value in both. The vacuum can only distribute it. An operator $O$ that is even under the exchanges would favor or suppress the singlet itself and says nothing about the order.
+
+\textit{The state of the vacuum.} The operator at the limit is the product of two reflections, one that is $\pm1$ for the two cyclic orders and one that interchanges the states with total spin 1 and total spin zero of the four [Eq.~(\ref{eq:Rf})]. The cyclic order alone would distinguish the muon from the tau. Only in the combination with the second reflection does it leave the family unknown.
+
+\textit{One partner.} The states of the families do not determine which of the four spins is the partner. After the transition of a charged lepton the pairs of $f$ and $b$ are in singlets in both species. They are a couple of empty space (chapter \ch{forces}). The partner thus goes over to the vacuum together with $f$, and $u$ takes its place among the four. The vacuum then contains the information which of the four was the partner, and the contributions of different partners to the mass matrix are added with their probabilities $p_b$. The sum of the masses is $\frac32m_0$ for each partner and does not depend on the $p_b$. A permanent vacuum fixes one partner or has equal $p_b$. The mass matrix is linear in them, and the energy of the vacuum is a concave function of the matrix, so it is lower if one of the four has the probability 1. The vacuum thus selects one partner, and the permutations of the four spins are broken to those of the three others.
+
+\subsection{The same matrix as a sum over untold steps}
+\label{sec:drawing}
+
+The matrix can also be obtained without the energy of the vacuum. Let the transition of each chirality take place at any moment of an exchange of two of the three equivalent spins. If nothing records the moment, the exchange $P$ leaves the factor $(1-iP)/\sqrt2$ (chapter \ch{balance}, Sec.~``Coherence of alternative paths''). Between the two chiralities two of the three spins form a singlet, and two pairs of the site form one in both species. The latter has the mean value $\frac12$ in the state of a lepton. The exchange has to be that of another pair than the one that closes, because the exchange of two spins in a singlet only changes a phase. The cyclic order says which one, and it is the only property of the three spins that the vacuum distinguishes (Proposition~\ref{prop:order}). The singlets of both chiralities are at the same pair, because the partners of the two belong to one pair (Sec.~\ref{sec:return}). The three pairs are added,
+\begin{equation}
+ \frac{M_\ell}{m_0}=\frac12\sum_{j=1}^3U_{j+1}\,\tfrac12(1-P_j)\,U_{j+1}^\dagger,\qquad U_j=\tfrac1{\sqrt2}(1-iP_j) , \label{eq:drawing}
+\end{equation}
+where $P_j$ exchanges the spins of the pair $j$, and the pairs are numbered cyclically. This is the matrix of Eq.~(\ref{eq:Mtriple}) for one of the two vacua, element by element, and with $U_{j-1}$ for the other. The masses $\frac34(1\pm\frac{\sqrt3}2)\,m_0$ and with them Koide's relation follow as a sum. With the exchange of the pair itself, $U_j$, the muon and the tau would have equal masses.
+
+For the ratios of the masses the two calculations are independent. The first one takes the vacuum with the lowest energy, and the second one adds the amplitudes of what leaves no record. That they agree means that the lowest energy belongs to the vacuum in which each step is made at an untold moment of one exchange.
+
+\subsection{The symmetry that remains}
+\label{sec:symmetry}
+
+The two signs in Eq.~(\ref{eq:H}) are the two vacua, which have the same energy. An odd permutation of the $\ket j$ exchanges them, and so does $CP$, which replaces $H$ by $H^*$. Their product leaves both invariant. The symmetry of the mass matrix is thus the group $Z_3\rtimes Z_2^{CP}\simeq S_3$ of the cyclic permutations and the odd permutations combined with $CP$. A symmetry of this kind is called a generalized $CP$ symmetry \cite{feruglio,holthausen}. It makes the matrix circulant and Hermitian and fixes its eigenvectors $\ket s$ and $\ket{e_\pm}$ for all values of the masses. The masses of the muon and the tau differ because the vacuum distinguishes the two cyclic orders, and this is the origin of the $CP$ violation in the mixing of the leptons (Sec.~\ref{sec:mixing}).
+
+\subsection{Koide's relation as an angle}
+\label{sec:angle}
+
+Koide's relation can also be read as the right angle between two reflections. On the states orthogonal to $\ket s$ the three equivalent spins have total spin $\frac12$, denoted by $\mathbf q$, and with $P_{fq}=\frac12+2\,\s_f\cdot\mathbf q$ and $P_{qb}=\frac12+2\,\mathbf q\cdot\s_b$
+\begin{equation}
+ P_{fb}^2=P_{fq}^2=P_{qb}^2=1,\qquad P_{fb}+P_{fq}+P_{qb}=0 . \label{eq:three}
+\end{equation}
+$P_{qb}$ is $+1$ if the four spins have total spin 1 and $-1$ if they have total spin zero. The reflection
+\begin{equation}
+ {\cal R}=\tfrac1{\sqrt3}\,(P_{fq}-P_{fb}),\qquad {\cal R}P_{qb}+P_{qb}{\cal R}=0 , \label{eq:Rf}
+\end{equation}
+interchanges the two values. Let $\ket i$ be a state of the family space orthogonal to $\ket s$. The normalized states $\ket{r_\pm}\propto(1\pm{\cal R})\ket i$ have the overlap $1/\sqrt2$ with $\ket i$, and
+\begin{equation}
+ \frac{\bra{r_\pm}P_{fb}\ket i}{\braket{r_\pm}i}=-\tfrac12\mp\tfrac{\sqrt3}2 . \label{eq:rel}
+\end{equation}
+These are the two eigenvalues of $H$ on the doublet. Koide's relation thus expresses that total spin 1 and total spin zero of the four are equally probable between the two transitions, which is the property (ii) at the limit of Eq.~(\ref{eq:massa}). Matrix elements between an initial and a final state divided by their overlap are known as weak values \cite{aav}. The eigenvalues of $H$ are such relative amplitudes and can be larger than 1.
+
+$P_{qb}$ interchanges $P_{fb}$ and $P_{fq}$, reverses ${\cal R}$ and leaves $\ket i$ unchanged. The three eigenvalues of $H$ are therefore also the relative matrix elements of $P_{qb}$, $P_{fb}$ and $P_{fq}$ for the single final state $\ket{r_-}$.
+
+\section{The mass of the electron}
+\label{sec:electron}
+
+So far the electron has no mass, because two terms cancel. The other spins within the horizon disturb this cancellation, and the electron obtains a small mass from them.
+
+\subsection{Three energies of an unpaired spin}
+\label{sec:energies}
+
+The energy of a single unpaired spin in a region of radius $R$ appears in this manuscript with three values. They are energies of different things (Table~\ref{tab:energies}).
+
+\begin{table}
+\caption{Three energies that belong to one unpaired spin in a region of radius $R$ with $T=1/2\pi R$.}
+\label{tab:energies}
+\begin{ruledtabular}
+\begin{tabular}{p{.17\columnwidth}>{\raggedright}p{.45\columnwidth}>{\raggedright\arraybackslash}p{.27\columnwidth}}
+Energy & It is the energy of & It determines \\
+\colrule
+$\frac1{2R}=\pi T$ & the spin as an excitation, the increase of the energy of the region if the spin is added (ch.~\ch{spacetime}) & the gauge coupling (ch.~\ch{forces}), upper level in Eq.~(\ref{eq:eighth}) \\[2pt]
+$\frac9{16}\,T$ & the vacuum of the fields that rotate the spin, three vectors and three Weyl fermions, in the ball around it (ch.~\ch{scales}) & the expansion rate, all scales (chs.~\ch{scales}, \ch{condensate}) \\[2pt]
+$\frac18\,T$ & a pair that the horizon divides, one half of an entry (Sec.~\ref{sec:value}), or the mean change of the levels if the spin is added to others & the scale of the masses \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The first is the largest. It is the cost of an excitation and is counted from the state without the spin. The second is not an energy of the spin itself. It is the energy of the vacuum of the fields that exist because the spin can be compared with spins of other regions, and it is a source of gravity. The third is the energy that the horizon loses if the partner of the spin is outside. It does not depend on how many other spins there are inside. If the direction of the spin is recorded, its energy is the first one with either sign, and the two nearly cancel in the mean. The mass of a lepton is an energy of the third kind (Sec.~\ref{sec:scale}).
+
+\subsection{The surroundings}
+\label{sec:surroundings}
+
+The mass of the electron comes from other spins inside the horizon of the site, which we call the surroundings. Without them $K\ket s=0$, because for the electron the direct and the exchange term in $K=\frac12(1-H)$ are equal and cancel. The surroundings make the exchange term smaller.
+
+Let $\Jv$ be the total spin of the surroundings and $\s_x$ one of the five spins of the lepton. The observable
+\begin{equation}
+ \Sigma_x=\frac{1+4\,\s_x\cdot\Jv}{2J+1} ,\qquad\Sigma_x^2=1 , \label{eq:sigma}
+\end{equation}
+is $+1$ if the two are parallel, with total spin $J+\frac12$, and $-1$ if they are antiparallel. It is the only question about the spin that the surroundings can answer if all of them have the same relation to it. For $J=\frac12$ it is the operator that exchanges two spins. For a spin that is not correlated with the surroundings, and surroundings that return to their state, it has the mean value
+\begin{equation}
+ \eps=\tfrac12\tr_x\Sigma_x=\frac1{2J+1} , \label{eq:eps1}
+\end{equation}
+where $\tr_x$ is the trace over the states of the spin.
+
+\textit{The record of the exchange.} When $f$ and $b$ have formed a singlet, the surroundings can still record which of the three equivalent spins is set apart. Let $\ket{\hat\jmath}$ be the state in which the spin $j$ is antiparallel to them, $\Sigma_j=-1$, and the two others are in a triplet, for the total spin $J+\frac12$ of the three and the surroundings. The permutations of the three spins permute these states like the $\ket j$ of Proposition~\ref{prop:partner}, and for $n\to\infty$ they are orthonormal.
+
+\begin{lemma}
+\textup{(a)} Two of the states have the overlap $\braket{\hat\jmath}{\hat k}=\eps$. The exchange $P_{jk}$ takes $\ket{\hat k}$ into $\ket{\hat\jmath}$, and the amplitude of the change is $\bra{\hat\jmath}(P_{jk}-1)\ket{\hat k}=1-\eps$. \textup{(b)} For the total spin $J-\frac12$, where $\Sigma_j=1$ belongs to the spin that is set apart, it is $1+\eps$. If the spin is not correlated with the surroundings, the two cases have the probabilities $\frac12(1\pm\eps)$, and the mean is $1-\eps^2$.
+\end{lemma}
+
+\begin{proof}
+(a) If $\Sigma_j=-1$ the two others are in a triplet, so that $\Sigma_j=1-2\ket{\hat\jmath}\bra{\hat\jmath}$ on the three states. Let $o$ be the overlap, which is the same for all pairs. In $\ket{\hat\jmath}-\ket{\hat k}$ the spins $j$ and $k$ form a singlet. The spin $j$ then has no direction, and the mean value of $\Sigma_j$ is $\eps$. By the first formula it is $1-(1-o)=o$. (b) Here $\Sigma_j=-1+2\ket{\hat\jmath}\bra{\hat\jmath}$, and in the same way $o=-\eps$.
+\end{proof}
+
+The proof uses only that $\Sigma_j$ has the values $\pm1$ and the mean value $\eps$.
+
+\textit{The exchange term.} By Eq.~(\ref{eq:Pfb}) the exchange $P_{fb}$ takes each position to the two others with the amplitude $\frac12$ and leaves nothing at the first one. This is also the case beside the surroundings. They act on the lepton through its total spin, which commutes with all exchanges of its spins (Sec.~\ref{sec:returnrest}), so that they cannot change the probabilities of the positions. The diagonal of $H$ therefore remains zero. The surroundings also do not change how often $f$ and $b$ form a singlet. This probability is still $\frac12$ in each of the states $\ket j$, and the sum of the masses remains $\frac32m_0$. With $M_\ell=m_0K^2$ the cyclic symmetry then gives for each $\ket j$
+\begin{equation}
+ \tfrac14\Bigl(1+\sum_k|H_{jk}|^2\Bigr)=\tfrac12 , \label{eq:rows}
+\end{equation}
+so that the rows of $H$ have unit norm. What changes is the part of $H$ that comes from $P_{fb}$. By the rule of chapter \ch{couplings} the amplitude for a change of the state is the difference between the exchange and the unit operator. By the Lemma it is $1-\eps$ for the exchange of two positions. With the amplitude $\eps$ the surroundings find one position in the other without any exchange. This part is no change. It is contained in the direct term, which is the state itself, and is not counted twice. Hence
+\begin{equation}
+ P_{fb}\;\to\;(1-\eps)\,P_{fb} . \label{eq:weaker}
+\end{equation}
+The triple product (\ref{eq:triple}) vanishes on $\ket s$, and
+\begin{equation}
+ H\ket s=(1-\eps)\,\ket s . \label{eq:eps}
+\end{equation}
+The direct and the exchange term of the electron no longer cancel, and $K\ket s=\frac12\eps\ket s$. In the rule for the top quark the exchanged state differs from the vacuum by its color, in that for the neutrinos by the state of a couple (Sec.~\ref{sec:neutrinos}), and here by the position that the surroundings record.
+
+\textit{One value for all transitions.} Whether a lepton is parallel to its surroundings commutes with all exchanges. By the Lemma of Sec.~\ref{sec:return} a permanent vacuum can fix it. With $1+\eps$ in place of $1-\eps$ the sum of the squares of the masses would be $1.920\,m_0^2$, and it is $2.010\,m_0^2$ in the parallel case, which has the lower energy.
+
+The two vacua are still interchanged by the odd permutations and by $CP$, and $H$ is invariant under the products of both. With the eigenvalue (\ref{eq:eps}) this determines
+\begin{equation}
+ x=\tfrac12\Bigl(1-\eps\pm i\sqrt{1+2\eps-\eps^2}\Bigr) , \label{eq:x}
+\end{equation}
+and the eigenvalues of $K$ are
+\begin{equation}
+ K_e=\frac\eps2,\qquad K_{\mu,\tau}=\frac{3-\eps}4\mp\frac{\sqrt3}4\sqrt{1+2\eps-\eps^2} , \label{eq:roots}
+\end{equation}
+shown in Fig.~\ref{fig:masses}(a). Since $\tr K=\tr K^2=\frac32$, Koide's relation holds as long as no eigenvalue is negative, for $0\le\eps\le(3-\sqrt3)/2$. The electron is the lightest lepton for $\eps<1-1/\sqrt2$. The mass of the electron is the fraction
+\begin{equation}
+ \frac{m_e}{m_e+m_\mu+m_\tau}=\frac{\eps^2}6 \label{eq:share}
+\end{equation}
+of the sum. Equation~(\ref{eq:rows}), the unit norm of the rows of $H$, is called the norm condition and Eq.~(\ref{eq:share}) the electron condition. In terms of Sec.~\ref{sec:angle} the surroundings rotate $P_{qb}$ and ${\cal R}$ by an angle $\zeta$, in opposite senses for the two cyclic orders, with $\cos\zeta-\sin\zeta=1-\eps$. The vector of the three square roots of the masses is rotated by the same angle about the direction $(1,1,1)$ \cite{koide07}.
+
+\textit{The partner.} The number $\eps$ has a second meaning. A total spin $J$ of the surroundings consists of $2J$ unpaired spins, each in a block of its own, and with the lepton there are $n=2J+1$ such blocks. The $2J$ spins are parallel, and equal sites have the same internal state (chapter \ch{condensate}), so that the state of the vacuum does not change if two of these blocks are exchanged. The vacuum has selected the partner $b$, and it can distinguish $b$ from the three other spins only by such exchanges. Let $P_{xk}$ exchange the block of the lepton, with the spin $x$ as the partner, and the block $k$. The projector on the states that are invariant, $\Pi_x=\frac1n(1+\sum_kP_{xk})$, has the mean value 1 for $x=b$. For another spin every exchange leads to an orthogonal state, and only
+\begin{equation}
+ \langle\Pi_x\rangle=\frac1n=\eps \label{eq:accept}
+\end{equation}
+is left. In quantum information this is the permutation test for the equality of $n$ states, and no test that accepts equal states with certainty has a smaller error \cite{barenco,kada,buhrman}. For a mass term the surroundings have to return to their initial state, and the amplitude for a test to accept the spin and to leave them as they were is the same mean value, 1 for $b$ and $\eps$ for each of the others. The four spins are equivalent before the test, so each is presented with the same weight. If the test accepts $x$, this spin is the partner and the transition is $Q_x=\frac12(1-P_{fx})$. If it rejects $x$, $b$ remains the partner. The exchanges of $f$ with the four spins add up to $2+2\,\s_f\cdot\mathbf S$ with the total spin $\mathbf S$ of the four, which vanishes for every family, and the amplitude of one chirality is
+\begin{equation}
+ \bigl(1-\tfrac34\eps\bigr)Q_b+\tfrac14\eps\sum_{j=1}^3Q_j=\tfrac12\bigl[1-(1-\eps)P_{fb}\bigr] . \label{eq:fourpartners}
+\end{equation}
+This is Eq.~(\ref{eq:weaker}) again. The electron gets its mass from the three spins that are not selected. In its state $Q_b$ is zero and each $Q_j$ has the mean value $\frac23$, which gives the amplitude $3\cdot\frac14\eps\cdot\frac23=\frac12\eps$ for one chirality. Chapter \ch{quarks} uses this for the mixing of the quarks.
+
+\subsection{The return of the surroundings}
+\label{sec:returnrest}
+
+The transition of one chirality begins and ends with a lepton on its way, which consists of $f$ and the four spins that move with it. All five belong to one species, and nothing distinguishes them for the surroundings. The surroundings therefore act on them through their total spin $\mathbf F$ alone, which is $\frac12$ for every family (chapter \ch{forces}). The lepton is not correlated with the state $\ket\Psi$ of the surroundings before the transition. With
+\begin{equation}
+ \Sigma_F=\frac{1+4\,\mathbf F\cdot\Jv}{2J+1},\qquad\Sigma_F^2=1 , \label{eq:sigmaF}
+\end{equation}
+the action of the lepton changes this state to
+\begin{equation}
+ \Sigma_F\ket\Psi=\eps\ket\Psi+\ket g,\qquad\braket\Psi g=0,\qquad\braket gg=1-\eps^2 , \label{eq:g}
+\end{equation}
+where $\eps$ is the part that does not act on the lepton. A mass is an amplitude between two states of a lepton in the same vacuum. The surroundings therefore have to return to $\ket\Psi$. The two chiralities belong to different species, whose surroundings consist of different spins, and by the Lemma below each of these returns by itself. The amplitude contains one operator that acts on the lepton and one that returns the surroundings,
+\begin{equation}
+ \bra\Psi\Sigma_F\,(\Sigma_F-\eps)\ket\Psi=1-\eps^2 . \label{eq:returnrest}
+\end{equation}
+This is the mean value in part (b) of the Lemma of Sec.~\ref{sec:surroundings}. We take the spin of a transition to be uncorrelated with the surroundings at its beginning and at its end, where it belongs to the vacuum, so that both cases occur. In the exchange term the lepton on its way is parallel to them. The part $\eps$ is left out here as in the exchange term, because it is a number. A number in the operator by which the lepton and its surroundings act on each other changes no state, and it is no energy (chapters \ch{time}, \ch{expansion}). What acts is $\Sigma_F-\eps$, both when the surroundings take up the action and when they return, and the amplitude is the mean square $\bra\Psi(\Sigma_F-\eps)^2\ket\Psi=1-\eps^2$. This is the part of the two actions that is correlated. The rest, $\eps^2$, is there whether or not the second action belongs to the same lepton as the first.
+
+This holds for each family, and it contains the correlations of the five spins with each other completely. In terms of the single spins the amplitude is $(1-\eps^2)$ times the sum of $\frac43\,\s_x\cdot\s_y$ over all $x$ and $y$ of the five, which is $\frac43\mathbf F^2=1$. For the electron the three equivalent spins, which are parallel to each other, contribute 5 to this sum, and the terms with $f$ and $b$ contribute $-4$.
+
+The total spin commutes with the permutations of the four spins. The return therefore leaves the family as it is, the surroundings contain no information on it afterwards, and the factor $1-\eps^2$ multiplies the whole amplitude $K$. It changes the scale of the masses by $(1-\eps^2)^2$ for the two chiralities and leaves their ratios unchanged.
+
+\textit{Each species by itself.} The surroundings of the two species have the same size, since the interior consists of whole pairs. They are nevertheless read independently of each other.
+
+\textit{Lemma.} In each species let the lepton, the unpaired spin $u$, and the spins of the vacuum that take part have total spin zero at the beginning and at the end of the transition. (a) A spin in a singlet leaves the surroundings of the vacuum as they are, $\frac12\tr_x\Sigma_x\ket\Psi=\eps\ket\Psi$. (b) Whatever exchanges within the species and whatever actions of the surroundings take place in between, in any order and at any times, the amplitude is the product of a number for the $A$ spins and a number for the $B$ spins. (c) Let the lepton on its way have $\Sigma_F=1$ or $-1$. After a singlet of $f$ and $b$ the surroundings read the same value for the total spin of the three others. After a singlet of the lepton with a spin $c$ of the vacuum they read the mean value $\eps$ in both cases.
+
+\textit{Proof.} (a) A spin in a singlet has no direction, so that its action on the surroundings is $\frac12\tr_x\Sigma_x$. A singlet is a single state and is empty space (chapter \ch{expansion}). If it changed the surroundings, they would contain a record of empty space. (b) Each of these operations is unchanged if all spins of one species are rotated together. Between states of total spin zero the operations of one species therefore leave an operator on its surroundings that is invariant under rotations. For a given size this is a number, and the numbers needed here follow from $\Sigma_x^2=1$ and part (a) and are the same for every size. No relation between a direction of the $A$ and of the $B$ spins can enter. (c) The exchanges within the lepton commute with its total spin $\mathbf F$, and $\mathbf F$ is that of the three others if $f$ and $b$ are in a singlet. For the singlet with $c$ let $\Sigma_F=A+2\,\mathbf F\cdot\mathbf V$ with operators $A$ and $\mathbf V$ of the surroundings. The term with $\mathbf F$ changes the total spin of the spins from zero to one and has no amplitude to a state of total spin zero. What the surroundings have recorded of the lepton is lost, and a spin in a singlet is read by $A$ alone. $\square$
+
+By part (a) $\eps$ is not the mean of $1/(2J+1)$ over several sizes of the surroundings. The surroundings change their size while they record a spin, and they return to it (Sec.~\ref{sec:sizes}).
+
+\textit{One event for each chirality, or one for both.} The surroundings act on a lepton on its way, and Eq.~(\ref{eq:returnrest}) belongs to an event between two leptons on their way. Let $O$ be the action on the surroundings in such an event, with $O^2=1$, and let $\eta$ be its mean value. The part $\eta$ leaves the surroundings as they are and is no change, so that the amplitude is $\bra\Psi O\,(O-\eta)\ket\Psi=1-\eta^2$. If one species acts, $\eta=\eps$. The transition of one chirality of a charged lepton changes spins of one species and leaves the site in the lepton state. A lepton is on its way between the two chiralities, there are two events, and the factor is $(1-\eps^2)^2$. If both species act in one event, $O=\Sigma_A\Sigma_B$ has by the Lemma the mean value $\eps^2$, and
+\begin{equation}
+ 1-\eta^2=1-\eps^4 , \label{eq:oneevent}
+\end{equation}
+which differs from 1 by $2.5\times10^{-6}$. This is so if nothing is on its way between the chiralities, as on the second route and in the first family of the quarks (chapter \ch{quarks}) and for a neutrino (Sec.~\ref{sec:size}).
+
+\subsection{The value of \texorpdfstring{$\epsilon$}{epsilon}}
+\label{sec:value}
+
+\textit{The energy of a divided pair.} The partner of the unpaired spin of a lepton is outside of the horizon. Let $n_A$ and $n_B$ be the dimensions of the total spins of the two species inside. As a whole each species has total spin zero, so that the interior and the exterior share $n_An_B$ equal terms. For whole pairs $n_A=n_B$, and these are the $n^2$ entries of chapter \ch{gravity}. Couples are separate factors of the state and are left out.
+
+\begin{lemma}
+\textup{(a)} Exchanges of the spins of one species leave the distributions of $n_A$ and of $n_B$ in every region as they are in $\ket\Phi$. They decrease the mean number of the entries by $\frac12\langle(n_A-n_B)^2\rangle$. \textup{(b)} Let the unpaired spins of a region belong to one species and have the total spin $S$, and let surroundings of the dimension $n$ not be correlated with them. Then
+\begin{equation}
+ \langle(n_A-n_B)^2\rangle=\tfrac43\,S(S+1),\quad|\langle n_A-n_B\rangle|=\frac1n\,\tfrac43\,S(S+1) . \label{eq:moments}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(a) The state is $d^{-1/2}\sum_\mu\ket\mu\ket\mu$ with the $d$ ways $\ket\mu$ in which the spins of a species have total spin zero (chapter \ch{singlet}). The dimension $n$ of a region is a matrix on them. Exchanges of $A$ spins act as a unitary operator on the first factor. The distribution of $n_A$ is that of the eigenvalues of this matrix, which do not change, and that of $n_B$ is not affected. The rest is $n_An_B=\frac12(n_A^2+n_B^2)-\frac12(n_A-n_B)^2$. (b) The spins and the surroundings have the total dimension $n+x$ with $x=-2S,-2S+2,\dots,2S$ and the probability $(n+x)/n(2S+1)$. The odd powers of $x$ add up to zero, and $\sum x^2/(2S+1)=\frac43S(S+1)$.
+\end{proof}
+
+What is inside a horizon takes its energy from the entries, $\frac14T$ from each (chapter \ch{gravity}). The unpaired spins of a region therefore have the energy
+\begin{equation}
+ E=\frac T8\,\langle(n_A-n_B)^2\rangle=\frac T6\,S(S+1) . \label{eq:dividedpair}
+\end{equation}
+It is zero for a singlet, $\frac18T$ for one spin, and twice this for two spins without correlation, so that the energies of independent spins add up. The five spins of a lepton have total spin $\frac12$ in every family. The lepton has the energy $\frac18T$ as a whole, and since $(n_A-n_B)^2=1$ for both directions of its spin, no exchange with the surroundings changes it. If a spin were added to the region together with its share of the horizon, there would be one more entry in the mean, with $\frac14T$. A lepton is not an added spin. An exchange has left it of a pair, and by the Lemma an exchange adds no entries.
+
+\textit{The surroundings.} They can record whether the spin is parallel to them. It then changes the dimension of its species by $+1$ or $-1$. By chapter \ch{spacetime} the levels of the total spins have the energy $(n_A+n_B)/2R$, so the two cases have the energies $1/2R$ and $-1/2R$. By chapter \ch{time} a measurement on the complement does not change the mean energy of a subsystem. With the probabilities $\frac12(1\pm\eps)$, for which $\Sigma_x$ has the mean value $\eps$,
+\begin{equation}
+ \frac{1+\eps}2\,\frac1{2R}-\frac{1-\eps}2\,\frac1{2R}=\frac\eps{2R}=\frac T8 , \label{eq:eighth}
+\end{equation}
+and with Eq.~(\ref{eq:T})
+\begin{equation}
+ \eps=\frac{TR}4=\frac1{8\pi},\qquad n=\frac1\eps=8\pi . \label{eq:value}
+\end{equation}
+The radius of the site cancels.
+
+\textit{Matching the two energies.} The left-hand side is the mean energy of the open spin inside the region, and $\frac18T$ is what the horizon has lost. (a) By part (a) of the Lemma an exchange that leaves a spin without its partner takes $\frac12\langle(n_A-n_B)^2\rangle=\frac12$ of an entry from the horizon. This number does not depend on the size of the surroundings, and each entry has $\frac14T$ for every number of pairs (chapter \ch{gravity}). (b) A horizon gives off heat only to what is inside. The energy of a body in the region is $\frac14T$ for each entry that the horizon has lost, which is Einstein's equation (chapter \ch{gravity}). (c) Nothing else inside takes up the energy. The other spins of the lepton keep their total spin, couples have no energy, and a record on the complement does not change the mean energy of the region (chapter \ch{time}). The mean energy of the open spin is thus $\frac18T$, and its two levels are $\pm1/2R$. This gives $\eps$ without the size $n$. Equation (\ref{eq:mean}) is a consequence and holds at one size alone.
+
+The second equation gives the dimension of surroundings that are not correlated with the spin [Eq.~(\ref{eq:eps1})]. The masses do not contain it. They depend on the surroundings only through $\Sigma_x^2=1$ and the mean value $\eps$. The energy shows the division of the exchange in Sec.~\ref{sec:surroundings}. Of the energy $1/2R$ of a parallel spin the part $\frac18T$ is there without the surroundings, and the exchange has the fraction $1-\eps$. The eigenvalue $K_e=\frac12\eps$ is the energy $\frac18T$ divided by the distance $1/R$ of the two directions. By Eq.~(\ref{eq:moments}) the same $n$ follows for every total spin $S$, because $\langle x\rangle/2R$ is equal to $\frac18T\langle x^2\rangle$ for $n=4/TR$, where $x=n_A-n_B$. The levels and the horizon thus give the same energy for whatever is inside, and for the surroundings themselves they do so as well,
+\begin{equation}
+ \frac nR=\frac T4\,n^2 . \label{eq:mean}
+\end{equation}
+The energy $1/2R$ of an unpaired spin at a site without other unpaired spins is the case $n=1$.
+
+For $\eps=1/(8\pi)$ the eigenvalues of $K$ are 0.01989, 0.29047 and 1.18963, the angle $\zeta$ is $2.24^\circ$, and
+\begin{equation}
+ \frac{m_e}{m_e+m_\mu+m_\tau}=\frac1{384\pi^2} . \label{eq:share2}
+\end{equation}
+Without electromagnetic corrections $m_\mu/m_e=213.18$ and $m_\tau/m_\mu=16.773$, 3\% above and 0.3\% below the measured values.
+
+\subsection{The scale of the masses}
+\label{sec:scale}
+
+The ratios of the masses do not depend on the temperature. The scale has a unit and a temperature, and the unit gives the mass of the electron once more.
+
+\textit{The unit.} A mass term turns a left-handed lepton, which has an unpaired $B$ spin, into a right-handed one with an unpaired $A$ spin. The part of the energy (\ref{eq:dividedpair}) that contains both species is $-\frac14T\,n_An_B$. Let the $A$ and the $B$ spin of one pair be parallel or antiparallel to the surroundings, $\Sigma_A=\pm1$ and $\Sigma_B=\pm1$. A region can contain one of the two spins, which are the two chiralities, or both, or none. By Eq.~(\ref{eq:dividedpair}) the mean energy of the first two cases is $\frac18T\,\Sigma_A\Sigma_B$ above that of the two others. In $\ket\Phi$ the total spins of the two species in a region are equal, so that $\Sigma_A\Sigma_B=1$ for a pair. A lepton that changes its chirality with certainty thus has the mass $\frac18T$, and this is also its energy (\ref{eq:eighth}) at rest. With the amplitude $K$ for each of the two species and the return of the surroundings, Eq.~(\ref{eq:returnrest}), the mass matrix is $M_\ell=m_0K^2$ with $m_0=\frac18T\,(1-\eps^2)^2$.
+
+\textit{The electron.} In the electron $f$ and $b$ are in a triplet, and the three other spins are parallel. As long as nothing distinguishes these three it does not reach a state in which its spins have formed singlets, in any order of exchanges and with any action of the surroundings. The reason is that $f$ and $b$ in a singlet and the three with $u$ in total spin zero are two states, which the permutations of the three transform into each other, while $\ket s$ is symmetric. The electron can form a singlet with a spin $c$ of the vacuum. Let $c$ and $d$ be in a singlet. As in Eq.~(\ref{eq:swapped}), with the total spin $\mathbf F$ in the place of $f$,
+\begin{equation}
+ \tfrac12(1-P_{Fc})\,\ket0_{Fu}\ket0_{cd}=\pm\tfrac12\,\ket0_{Fc}\ket0_{du} . \label{eq:withvacuum}
+\end{equation}
+The amplitude is $\frac12$ in every family, and the family remains. No spin of the species is unpaired afterward, and the transition of this chirality is made. The other chirality does the same with a spin of the other species.
+
+The two ways differ in what the surroundings read. After a singlet of $f$ and $b$ the three other spins are still unpaired, with total spin $\frac12$. A lepton on its way is parallel to its surroundings (Sec.~\ref{sec:surroundings}), and by the Lemma of Sec.~\ref{sec:returnrest} the three spins are still read as parallel. This holds in each species, so that $\Sigma_A\Sigma_B=1$. After Eq.~(\ref{eq:withvacuum}) nothing is unpaired. The relation is lost, and the mean value of $\Sigma_F$ is $\eps$ in each species. Nothing is open between the two chiralities, so that they are two events (chapter \ch{balance}, ``The end of an event''). By part (b) of the Lemma the two species contribute a product, $\langle\Sigma_A\rangle\langle\Sigma_B\rangle=\eps^2$. The return of the surroundings takes place while the lepton is on its way, and it is the same factor for both ways. With the amplitude $\frac12$ for each species the electron has the mass
+\begin{equation}
+ m_e=\bigl(\tfrac12\bigr)^2\,\eps^2\,m_0 , \label{eq:meenergy}
+\end{equation}
+which is Eq.~(\ref{eq:roots}). The zero diagonal and the unit rows of $H$ then determine the two other masses. The factor $1-\eps$ of the exchange term thus follows twice, from the positions that the surroundings distinguish and from the energy. The two ways also agree in the sign. For a lepton antiparallel to its surroundings the first way of forming singlets is read as $-1$ in each species and the second as $\eps$, so that $K_e=-\frac12\eps$. This is the factor $1+\eps$ in part (b) of the Lemma of Sec.~\ref{sec:surroundings}.
+
+\textit{The temperature.} The unpaired spin $u$ of the vacuum changes its species together with the lepton. Before the transition $f$ and $u$ are unpaired $B$ spins, and after it two $A$ spins are unpaired in their place [Proposition~\ref{prop:partner}(d)]. A block of the vacuum with an unpaired $B$ spin has become one with an unpaired $A$ spin. A mass is an amplitude between two states of a lepton in the same vacuum, and the vacuum is the same for the two kinds of blocks if they have been exchanged with each other. By chapter \ch{condensate} the vacuum by itself completes this exchange once, at the expansion rate $\Gamma=\frac13\MP\,(4\sqrt\pi/3)^{-45}$. The horizon of the region in which it takes place has the radius $1/\Gamma$. The exchange belongs to the spins that level 4 has left and not to the last spins of level 5, and its rate is that of these spins by themselves (chapter \ch{condensate}, Lemma on several exchanges). How two blocks evolve relative to each other follows from the region that contains both (chapter \ch{time}), so that $R=1/\Gamma$ and $T=\Gamma/2\pi$. The last exchange of the sequence of levels, which determines the mass of the $W$, does not change the species and has no part in the masses of the leptons. The result is
+\begin{equation}
+ m_0=\tfrac23\sum_km_k=\frac\Gamma{16\pi}\,(1-\eps^2)^2=1255.43\ {\rm MeV} . \label{eq:m0}
+\end{equation}
+The sum of the measured pole masses is $\frac32m_0$ for $m_0=1255.40(6)$~MeV. The calculated number for the pole masses is 1255.41~MeV, because a loop makes the tau lighter by $2\times10^{-5}$ (Sec.~\ref{sec:loop}). The Planck mass is the only measured quantity in Eq.~(\ref{eq:m0}), and its uncertainty contributes 0.01~MeV.
+
+\section{Pole masses and running masses}
+\label{sec:pole}
+
+The relations found so far hold for the spins of a lepton. A measured mass also contains the energy of the fields around it. This section finds which part of this energy belongs to each relation and compares the masses with experiment.
+
+\subsection{The state to which each condition applies}
+
+From here on $m_k$ denotes the pole mass of the lepton $k=e,\mu,\tau$ and $\mb_k(\mu)$ its running mass in the $\overline{\rm MS}$ scheme.
+
+\textit{The rule.} A relation between spins can give two kinds of quantities. If it gives the energy of a state at rest, it refers to the complete state, with all the fields that belong to it. The energy at rest of this state is the pole mass. If there is no such state, the relation gives an amplitude at the site. It then holds at the scale $M_3$, below which the states of the sites are definite, or at a lower scale if the process takes place only below that.
+
+\textit{One reason for all cases.} Let $U$ describe the evolution that dresses two states with field modes above a given momentum. If those modes see the same charges, $U$ commutes with the exchange $P$ that takes one state into the other. Evolution is unitary on the state and its field together, so $U^\dagger P U=P$. We can include the common field without changing the relation between the two states. Once the field distinguishes them we must calculate its effect separately.
+
+The charged leptons have the same gauge charges at all scales. A quark and a lepton share a multiplet above $M_3$ and have different charges below it. The two components of a right-handed doublet separate at $\MR$. This rule determines which field is common to the states. The dynamics of a particular process can set a lower scale, as in the Dirac transition of a neutrino. We leave out the finite threshold corrections of order $\alpha/\pi$ at $M_3$.
+
+\textit{The norm.} A charged lepton at rest with its photons is a state of the first kind. The gauge fields act on the internal states of the sites and commute with the exchange operators of the spins that define the family (chapter \ch{forces}). The evolution of a lepton and its field is unitary on the two together. It changes neither what the complement contains of them nor the inner products of their states, so the operators of Sec.~\ref{sec:partner} and the probabilities in Proposition~\ref{prop:return} refer to the lepton with its complete field. A running mass belongs to a state from which the photons of long wavelength have been removed. Removing them is not a unitary operation, and since the field depends on the mass, it changes the three states by different factors and leaves information on the family in the photons. The norm condition, and with it Koide's relation and the scale (\ref{eq:m0}), therefore holds for the pole masses. The only correction to this is the loop of the Higgs field (Sec.~\ref{sec:loop}). If it held at $M_3$ or at any other common scale, the tau would have the mass 1756.6~MeV, and 1776.93(9)~MeV is measured. The difference is due to the photon, and 88\% of it comes from photon momenta between $m_e$ and $m_\tau$.
+
+\textit{Quarks and neutrinos.} A quark is never at rest by itself, because its gluon field does not end. Its relations are those of the site and hold at $M_3$. This includes the photon, which belongs to the same site. The Dirac mass of a neutrino is no energy at rest either. It connects a light field with a heavy one through an exchange with a condensed spin, which takes place only below $\MR$. Section~\ref{sec:size} shows that its relation holds at the mass $\mu_0$ of the heavy field.
+
+\textit{The electron.} The exchange with the surroundings takes place at the site. Let $\ket{L_j}$ be the state $K\ket j$ with its field, and $\ket{c_j}$ the part of it that remains if all of the field outside the site is removed. This operation treats the three states alike. Without the surroundings $\sum_j\ket{L_j}=0$, since $K\ket s=0$, and hence $\sum_j\ket{c_j}=0$ for every field. The electron has no mass in the site either. The surroundings act on the spins, treat the three states alike and do not act on the field. Let $\ket{c_j}=\sum_i\ket{\psi_i}\ket{\phi_i^{(j)}}$ with the spin states $\ket{\psi_i}$ that belong to $\ket i$. By the cyclic symmetry $\sum_j\ket{c_j}=0$ implies $\sum_i\ket{\phi_i^{(j)}}=0$. An operator with the matrix elements $A_0$ for $i=k$ and $A_1$ for $i\ne k$ between the $\ket{\psi_i}$ has the mean value
+\begin{multline}
+ A_0\sum_i\bigl\|\phi_i^{(j)}\bigr\|^2+A_1\sum_{i\ne k}\braket{\phi_i^{(j)}}{\phi_k^{(j)}}\\
+ =(A_0-A_1)\sum_i\bigl\|\phi_i^{(j)}\bigr\|^2 , \label{eq:reading}
+\end{multline}
+which is proportional to the norm of $\ket{c_j}$ with a factor that does not depend on the field. The mass of the electron in the site is the mean value of such an operator. It is the part of the sum of the masses that belongs to $\ket s$, the mean value of a projector on the spins, and the surroundings change this operator without regard to the field. They preserve the total norm, so the sum of the norms is the sum of all three masses. The mass of the electron in the site is thus the same fraction of this sum as for a state without a field,
+\begin{equation}
+ \frac{\mb_e(\mu)}{\sum_k\mb_k(\mu)}=\frac{\eps^2}6=\frac1{384\pi^2} , \label{eq:runningshare}
+\end{equation}
+for the running masses at $\mu\sim1/R$. Because gauge interactions change the three running masses by a common factor when $\mu$ changes, the fraction is the same at every scale above $m_\tau$. The running masses do not satisfy the norm condition, so Eqs.~(\ref{eq:eps}) and (\ref{eq:runningshare}) are not equivalent for them. The state in the site is a density matrix, since the field outside has been left out. An energy is linear in it, and the eigenvalue, which is the root of a mass, is not.
+
+\textit{The same from the field in common.} The fraction does not compare the three leptons with each other. It compares a spin of the lepton with the unpaired spins of the surroundings, with which it can be exchanged (Sec.~\ref{sec:surroundings}). These have the internal state $v$ of the condensed spins (chapter \ch{condensate}) and no electric charge. The waves of the photon act on the lepton alone, so that they do not commute with this exchange. By the reason given above for all cases the fraction then holds without the field of the photon, and the relation between the three leptons holds with it.
+
+\subsection{The electromagnetic correction}
+
+Photon momenta between $m_k$ and $\mu$ contribute a logarithm to the pole mass \cite{tarrach},
+\begin{equation}
+ \mb_k(\mu)=m_k\left[1-\frac\alpha\pi\left(1+\frac34\ln\frac{\mu^2}{m_k^2}\right)+O(\alpha^2)\right] , \label{eq:running}
+\end{equation}
+so that
+\begin{equation}
+ \ln\frac{m_k}{m_e}-\ln\frac{\mb_k(\mu)}{\mb_e(\mu)}=-\frac{3\alpha}{2\pi}\ln\frac{m_k}{m_e}+O(\alpha^2) . \label{eq:shift}
+\end{equation}
+At fixed running masses this lowers $m_\mu/m_e$ by 1.8\% and $m_\tau/m_e$ by 2.8\%. The pole masses satisfy the norm condition and are given by Eq.~(\ref{eq:roots}) with $\eps$ replaced by a parameter $\epsp$. They satisfy $\sum_km_k/m_e=6/\epsp^2$, whereas Eq.~(\ref{eq:runningshare}) gives $\sum_k\mb_k/\mb_e=6/\eps^2$. With the fractions $p_k=m_k/\sum_jm_j$
+\begin{equation}
+ \ln\frac{\epsp}\eps=\frac{3\alpha}{4\pi}\sum_kp_k\ln\frac{m_k}{m_e} \label{eq:eps0}
+\end{equation}
+to first order in $\alpha$. At second order $\alpha$ is replaced by the effective coupling at the momentum of the virtual photon, which includes the vacuum polarization by leptons and hadrons (Appendix~\ref{app:qed}).
+
+\subsection{The loop of the Higgs field}
+\label{sec:loop}
+
+The Higgs correction distinguishes the tau from the lighter leptons at the level of $10^{-5}$. Its size depends on how far up in energy the three families run differently. The answer follows from the change in the field content at $\MR$.
+
+\textit{Above the right-handed scale.} The large direct exchange cancels for a lepton (chapter \ch{couplings}). The small transitions through singlets still couple the leptons to the light field. There is one real bidoublet $h$ (chapter \ch{condensate}). Unbroken SU(2)$_R$ therefore puts the same family matrix $Y$ in both columns of the local Yukawa interaction $\bar L_L h Y L_R$. This equality of matrices, including their directions in family space, is what controls the logarithm.
+
+Write $s_a=(1,i\sigma_1,i\sigma_2,i\sigma_3)$ for the four isospin matrices of the real components of $h$, and $Y_a=s_a\otimes Y/\sqrt2$. With the left-handed index first, the family-dependent part of the one-loop beta function is \cite{machacek}
+\begin{align*}
+ 16\pi^2\beta_a\big|_{\rm family}
+ &=\tfrac12\sum_b\bigl(Y_bY_b^\dagger Y_a
+                 +Y_aY_b^\dagger Y_b\bigr)\\
+ &\quad +2\sum_b Y_bY_a^\dagger Y_b .
+\end{align*}
+The two external legs give $2s_a\otimes YY^\dagger Y/\sqrt2$ together. Since $\sum_b s_b s_a^\dagger s_b=-2s_a$, the vertex gives precisely its negative. Gauge corrections and the scalar wave function multiply the whole matrix by a common factor. Thus there is no one-loop logarithm from $M_3$ to $\MR$ in the ratios of the charged-lepton couplings.
+
+\textit{Below the right-handed scale.} The columns now have distinct matrices $Y_\nu$ and $Y_e$. The charged column of the same expression gives \cite{xing}
+\[
+ 16\pi^2\beta_e\big|_{\rm family}
+ =\tfrac32(Y_eY_e^\dagger-Y_\nu Y_\nu^\dagger)Y_e .
+\]
+Below the heavy-neutrino mass only the charged term remains. The left-handed leg contributes $\frac12$, the right-handed leg 1, and the vertex vanishes. Running downwards lowers the tau mass relative to the electron. At leading logarithmic order, taking a common upper threshold $\MR$ and $y_\tau=0.0102$, the fractional reduction is
+\begin{equation}
+ \delta_\tau=\frac{3\,y_\tau^2}{32\pi^2}\,\ln\frac{\MR}{M_Z}=2.0\times10^{-5} , \label{eq:tauloop}
+\end{equation}
+and the reduction for the muon is $7\times10^{-8}$. The logarithm measures the length of the interval of running. Resolving the two upper thresholds gives a short interval $\ln(\MR/\mu_0)=1/2$ in which the neutrino term is still present. With sharp decoupling and the tree-level Dirac matrix of Sec.~\ref{sec:size}, the subtraction from the tau result is
+\[
+ \frac{3}{32\pi^2}(Y_\nu Y_\nu^\dagger)_{\tau\tau}
+          \ln\frac{\MR}{\mu_0}\simeq 2.3\times10^{-7}.
+\]
+This estimates the size of the interval. Equation~(\ref{eq:tauloop}) keeps the large logarithm. To apply it we must distinguish the norm of the spin state from the energy of the transition.
+
+\textit{Lemma.} Let the transition with the vacuum reverse the chirality of a lepton and leave the quanta that are present as they are. Let $\ket{\hat L}$ and $\ket{\hat R}$ be the two chiralities at rest with all their quanta. The mass at rest is $o\,m_0K^2$, with the eigenvalue $K$ for the spins and the overlap $o$ of $\ket{\hat R}$ with the state that the transition makes of $\ket{\hat L}$. (a) If the quanta leave the chirality as it is and both chiralities emit them alike, then $o=1$. (b) If the emission of a quantum reverses the chirality, and the two chiralities emit different quanta, then $o=[(1-p_L)(1-p_R)]^{1/2}$ to first order in the probabilities $p_L$ and $p_R$ that a quantum is present.
+
+\textit{Proof.} The mass is the amplitude between the two states. The transition acts on the spins alone, so that this amplitude is $m_0K^2$ times the overlap. (a) The part of $\ket{\hat L}$ with given quanta becomes the part of $\ket{\hat R}$ with the same quanta and the same weight. (b) While a quantum is present, the lepton in $\ket{\hat L}$ is right-handed. The transition makes it left-handed and leaves the quantum. In $\ket{\hat R}$ a left-handed lepton occurs only beside a quantum of the other kind. The two parts are orthogonal, and only the parts without a quantum contribute. $\square$
+
+Photons belong to (a). Quanta of the Higgs field belong to (b), because a left-handed tau emits a quantum that takes over its weak isospin, and a right-handed one emits the antiparticle of such a quantum. In units of $y_\tau^2/16\pi^2$ for each unit of $\ln\mu$ the probabilities are $p_L=1$ and $p_R=2$, since the right-handed tau emits both members of the doublet. The mean $\frac12(p_L+p_R)=\frac32$ is the loop above, and the orthogonality is the reason why the vertex does not contribute.
+
+\textit{The norm condition refers to the masses without the reduction.} It is a statement on $K$. The sum of the masses counts the singlets that form, and Koide's relation follows from the state of the spins between the two transitions (Proposition~\ref{prop:return}). Neither depends on whether quanta are present. A quantum of the Higgs field also leaves the family as it is, because the coupling to this field is the mass matrix itself. Both relations therefore hold for $m_0K^2$, which is the mass at rest divided by $o$. For photons this is the mass at rest, as in Sec.~\ref{sec:pole}, and for the tau with its loop it is $m_\tau(1+\delta_\tau)$.
+
+\textit{The electron condition refers to the masses with the reduction.} It is a share of the energy in the site, and this energy belongs to the transitions. While a quantum of the Higgs field is present there is no transition that contributes, and the states $\ket{c_j}$ have lost this part. The rest is as before, $\sum_j\ket{c_j}=0$ without the surroundings, and with them Eq.~(\ref{eq:reading}). The electron thus has its share of what is left. The lengths say the same. The surroundings lie inside a horizon of the radius $1/\Gamma$ (Sec.~\ref{sec:scale}). The quanta of the loop have shorter wavelengths, so that the loop belongs to the mass in the site. What lies outside is only the field of the photons.
+
+\textit{The weak bosons} leave the chirality as it is, but they couple to the two chiralities with different strengths. In the Landau gauge, in which chapter \ch{couplings} defines the expectation value of the Higgs field, the loop of a gauge boson does not change the normalization of a massless fermion, and there is no reduction of this kind. Other effects of these loops are the same for the three leptons, up to terms of the relative order $\alpha m_\tau^2/\pi M_W^2\simeq10^{-6}$. They could only change the common scale. With $m_\tau(1+\delta_\tau)$ in the sum of the masses the measured scale is $m_0=1255.42(6)$~MeV, and it differs from Eq.~(\ref{eq:m0}) by $-1(5)\times10^{-5}$.
+
+\subsection{Comparison with experiment}
+\label{sec:results}
+
+\begin{table}
+\caption{Mass ratios of the charged leptons for $\eps=1/(8\pi)$ and the relative deviation of $m_\mu/m_e$ from the measured value. The first four rows give the ratios without a correction, with the first-order electromagnetic correction (\ref{eq:shift}), with the second-order correction of Appendix~\ref{app:qed}, and with the loop of the tau (\ref{eq:tauloop}) in addition. The measured pole masses are $m_e=0.51099895069(16)$ MeV, $m_\mu=105.6583755(23)$ MeV, and $m_\tau=1776.93(9)$ MeV \cite{codata,pdg}.}
+\label{tab:results}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & $m_\mu/m_e$ & Deviation & $m_\tau/m_\mu$ \\
+\colrule
+No correction & 213.18 & $+3.1\times10^{-2}$ & 16.773 \\
+First order & 206.81 & $+1.8\times10^{-4}$ & 16.8178 \\
+Second order & 206.764 & $-2.1\times10^{-5}$ & 16.8181 \\
+Loop of the tau & 206.768(1) & $0.0(5)\times10^{-5}$ & 16.8177 \\
+Measured & 206.7683 & $\cdots$ & 16.8177(9) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:results} compares the ratios with the measured ones. The result is $m_\mu/m_e=206.768(1)$, and it agrees with the measured value. The error contains the higher orders and the uncertainty of the hadronic vacuum polarization. The ratio $m_\tau/m_\mu$ agrees with the measured value within the experimental error of 5 parts in $10^5$. The two conditions can also be tested separately. With the electron and muon masses as input, Koide's relation for $m_\tau(1+\delta_\tau)$ gives $m_\tau=1776.93(1)$ MeV, and so does Eq.~(\ref{eq:runningshare}). Without the loop Koide's relation would give 1776.97 MeV. The world average is 1776.93(9) MeV \cite{pdg}, and the most precise single measurement is 1777.09(14) MeV \cite{belle}. The measured masses give
+\begin{equation}
+ \frac1\eps=\left[\frac{\sum_k\mb_k(\mu)}{6\,\mb_e(\mu)}\right]^{1/2}=25.1327(6) , \label{eq:inverse}
+\end{equation}
+where the error comes from the measured tau mass, and $8\pi=25.1327$.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig_masses}
+\caption{(a) Eigenvalues of $K=\sqrt{M_\ell/m_0}$ as functions of the parameter $\eps$ of Eq.~(\ref{eq:eps}). The dots and the dashed line mark $\eps=1/(8\pi)$. (b) Ratios of the pole masses for $\eps=1/(8\pi)$. The line shows Koide's relation. The filled symbols show the ratios obtained if the norm condition and the electron condition (\ref{eq:share2}) are both imposed on the pole masses (square), both on the running masses at a common scale (triangle), and on the pole masses and the running masses, respectively (dot). The open circle marks the measured ratios. The experimental errors are smaller than the symbols.}
+\label{fig:masses}
+\end{figure*}
+
+Figure~\ref{fig:masses}(b) compares the assignments of the two conditions to the pole masses and the running masses. If both are imposed on the pole masses, $m_\mu/m_e=213.2$ and $m_\tau/m_\mu=16.77$. If both are imposed on the running masses at a common scale, $m_\mu/m_e=209.2$ and $m_\tau/m_\mu=16.61$. The norm condition for the running masses and the electron condition for the pole masses give 215.7 and 16.56. Only the assignment made here agrees with the data.
+
+\subsection{The mass to which a relation refers}
+\label{sec:which}
+
+\begin{table*}
+\caption{To which mass the relations of chapters \ch{condensate}, \ch{leptons}, and \ch{quarks} refer, and what the other assignment would give. The measured values agree with the first one in each case.}
+\label{tab:which}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.22\textwidth}>{\raggedright}p{.31\textwidth}>{\raggedright\arraybackslash}p{.41\textwidth}}
+Relation & Physical assignment & Alternative \\
+\colrule
+$M_W=[3/(4\sqrt\pi)]^{46}\MP$ (ch.~\ch{condensate}) & the Breit-Wigner mass with energy-dependent width & $\sqrt{\mathrm{Re}\,s_{\rm p}}$, 27 MeV lower, 3.5 times the experimental error \\
+Koide's relation and the scale (\ref{eq:m0}) & the pole masses, with $m_\tau(1+\delta_\tau)$ for the tau & with $m_e$ and $m_\mu$ fixed at their measured values, Koide at one common running scale gives $m_\tau=1756.6$ MeV, measured 1776.93(9) MeV \\
+The electron's fraction $1/(384\pi^2)$ & the running masses, that is, the mass in the site & both conditions on the pole masses give $m_\mu/m_e=213.2$, measured 206.77 \\
+Matrices of the quarks (ch.~\ch{quarks}) & couplings at $M_3$ that are renormalized as parts of the common matrix above $\MR$ & a separate $Y_d$ above $\MR$ gives $m_b/m_s=55.0$ in the leading logarithm, measured 54.07(12) \\
+Dirac matrix of the neutrinos & the process of the two transitions at $\mu_0$, $m_3=50.1(1)$ meV & equality with the charged-lepton couplings at $M_3$ gives $m_3=48.4$ meV. The unit at rest gives $m_3=63.4$ meV. The measured value is 50.1(2) meV \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The part of the field that belongs to a particle in an exchange differs from case to case. The energy of a lepton at rest includes its field. The electron's share of the coupling concerns the amplitude at a site. For the quarks the sites acquire their states at $M_3$, whereas the two transitions that give the neutrino its Dirac mass take place at $\mu_0$ (Sec.~\ref{sec:size}). One rule covers all of them. A relation for an energy refers to the mass of the particle itself, and a relation for an amplitude refers to the coupling at the scale at which the process takes place. The first two lines of Table~\ref{tab:which} are energies and the other three are amplitudes. That the quarks use a common matrix above $\MR$ is then no further choice, because the right-handed doublets are unbroken there. The rule was stated with the measurements known. The last column shows how much the comparisons depend on it.
+
+For the unstable $W$ the relation refers to the energy at which the exchange in the closed system is complete. In chapter \ch{condensate} this happens when the scattering phase passes through $\pi/2$. With an energy-dependent width this energy is the Breit-Wigner mass parameter. The pole $s_{\rm p}$ of the decaying state in the squared energy gives a second scale $\sqrt{\re s_{\rm p}}$, lower by 27~MeV. We use the phase criterion throughout.
+
+\section{The mass matrix of the neutrinos}
+\label{sec:neutrinos}
+
+The right-handed neutrinos have the Majorana mass $\mu_0$ of the condensate, and the light neutrinos obtain their masses from the seesaw mechanism \cite{minkowski,seesaw}. This section finds the Dirac matrix $m_{\rm D}$ that connects the two.
+
+\subsection{The four spins and the massless state}
+
+For a neutrino the four spins are the same as for a charged lepton, and $b$ is the one that the vacuum selects as the partner for the charged leptons (Sec.~\ref{sec:return}). They are the spins of the two couples at the ends of the lepton (chapter \ch{forces}). Which spins form the couples changes in a transition (Sec.~\ref{sec:operators}). Let $X$ be the couple that contains $b$ after it, and let the spin 2 be its other spin. The spins 3 and 1 then form the couple $Y$ at the other end. In the state with the largest component of the total spin one of the four spins is reversed. In terms of the amplitudes $(a_3,a_2,a_1,a_b)$ with $\sum a=0$ for the spin that is reversed, the normalized states used below are
+\begin{align}
+ \ket s&=\tfrac1{\sqrt{12}}(1,1,1,-3), & \ket c&=\tfrac1{\sqrt2}(1,0,-1,0), \nonumber\\
+ \ket d&=\tfrac1{\sqrt6}(1,-2,1,0), & \ket z&=\tfrac12(1,-1,1,-1), \nonumber\\
+ \ket{\nu_1}&=\tfrac1{\sqrt2}(0,1,0,-1) . \label{eq:four}
+\end{align}
+In the basis of the states $\ket j$ they are $\ket s=(1,1,1)/\sqrt3$, $\ket c=(1,0,-1)/\sqrt2$, $\ket d=-(1,-2,1)/\sqrt6$, $\ket z=(0,1,0)$ and $\ket{\nu_1}=(1,0,1)/\sqrt2$, where $\ket s$ is the electron. In $\ket c$ the couple $X$ is in a triplet and $Y$ in a singlet, in $\ket{\nu_1}$ it is the other way round, and in $\ket z$ both are in triplets. These are the three states from which chapter \ch{forces} obtains the families (Theorem~\nineFamilies).
+
+\textit{The exchange with a condensed spin.} The right-handed neutrino has $T_{3R}=\frac12$ and $\BL=-1$, which is the internal state of the condensed spins. Its $A$ spin and a condensed spin are identical fermions. An amplitude that ends with a right-handed neutrino therefore consists of a direct term and an exchange term with the opposite sign, $1-P$, as in chapter \ch{couplings}. Here $P$ interchanges the two spins with everything that distinguishes them. A right-handed charged lepton has $T_{3R}=-\frac12$, and there is no exchange term.
+
+\textit{Exchange of sites.} The site comprises an unpaired spin and the couple beside it. Isospin and $\BL$ are states of a site, and a spin by itself has no internal state (chapter \ch{forces}). If the two spins were interchanged and the couples stayed, the internal states would stay as well. The exchange term would then be the same for a neutrino and a charged lepton. The interchange therefore includes the couple beside each of the two spins. For a condensed spin this is a couple of empty space, which is in a singlet.
+
+\textit{Both spins of a condensed pair.} The condensed spins are in singlets with each other (chapter \ch{condensate}). A pair of them is present at the site in one state of space, and an identical fermion can be exchanged with each of its two spins. Let $c$ and $d$ be these spins and let the exchange take place at the end $X$. If the couple $X$ is in a singlet, the interchange of the couples changes nothing. For the spins
+\begin{equation}
+ (P_{fc}+P_{fd})\,\ket0_{cd}=\bigl[1+2\,\s_f\cdot(\s_c+\s_d)\bigr]\ket0_{cd}=\ket0_{cd} , \label{eq:bothspins}
+\end{equation}
+whatever the state of $f$ is. The two exchange terms together have the value 1 and cancel the direct one. With one of the two spins alone the value would be $\frac12$, and nothing would cancel. The equation is the Pauli principle. Three spins $\frac12$ have no antisymmetric state, so that a neutrino that differs in nothing from the two condensed spins finds no place beside them. If $X$ is in a triplet, the neutrino differs from them in the state of its couple. The state after the interchange is orthogonal to the one before, for $c$ as for $d$, and only the direct term is left. The transition thus contains the factor
+\begin{equation}
+ 1-\tfrac12(1-P_{2b})=\tfrac12(1+P_{2b}) , \label{eq:oneminus}
+\end{equation}
+where $\frac12(1-P_{2b})$ is the projector on the singlet at $X$. It is the rule that gives the top quark its coupling. There the internal state of the site differs from that of the vacuum, and here the state of the couple.
+
+\textit{The coupling of the top quark.} In chapter \ch{couplings} the condensed spin replaces the transported one, and $P$ is 1 for every family of a lepton (Theorem~\twelveYukawa). There the five spins of the lepton remain a block, and all other spins are correlated with a block only through its total spin (chapter \ch{scales}). The block is exchanged like a single spin $\frac12$. In a transition by singlets $f$ forms a singlet with one of the four. This opens the block, and it is the site that meets the vacuum.
+
+\textit{One end for all transitions.} The two members of a left-handed doublet have the same four spins. The vacuum distinguishes one of them, the partner $b$. With four equivalent partners the three charged leptons would have equal masses, and $\tr K^4$ would be $\frac34$ in place of $\frac{63}{32}$, which is an exponent of $3\times10^5$ in Eq.~(\ref{eq:select}). The spin $b$ belongs to one of the two couples, so that the two ends are distinguished for a neutrino as well. The neutrino has one unpaired spin, which is at one place, and a transition contains one exchange for each chirality (chapter \ch{quarks}). The exchange is therefore at one end or at the other, and by the Lemma of Sec.~\ref{sec:return} it is at the same one in every transition.
+
+\textit{The end of the partner.} It is the end $X$, at which $b$ is. An exchange at one couple leaves the spins of the other couple as they are. The state in which the other couple is in a singlet is therefore among the states before the transition and among those after it. For an exchange at $X$ this is $\ket c$. In the eigenstates of the interaction before the transition, Eq.~(\ref{eq:LD}), it has the weights $\frac34$ and $\frac14$ for $\cL=-1$ and 1, and zero for the electron. For an exchange at $Y$ it would be $\ket{\nu_1}$, with the weights $\frac1{12}$, $\frac14$ and $\frac23$. The transition would then begin with three states and end with two, and it could not conserve the norm. The energy also prefers $X$, because at $\cD=1$ the couple $Y$ is in a singlet with the probability 0.933 and the exchange term would cancel most of the transition.
+
+\textit{The massless neutrino.} The factor (\ref{eq:oneminus}) vanishes on $\ket{\nu_1}$ and is 1 on all states orthogonal to it. One neutrino therefore remains massless, and the two others have equal strengths. The operator commutes with $P_{2b}$, so the left-handed and the right-handed states that take part are both in the plane $\Pi_2$ of $\ket c$ and $\ket z$. The electron has the weight
+\begin{equation}
+ |\braket s{\nu_1}|^2=\tfrac23 \label{eq:twothirds}
+\end{equation}
+in the massless neutrino. This number is fixed by two symmetries. The electron is even under all exchanges of the three equivalent spins, and the massless neutrino is odd under one exchange that includes the fourth. For every such exchange the overlap is $\frac23$, and for the others it is zero. A value in between would need an exchange at both ends, which a permanent vacuum excludes.
+
+\subsection{The state after a transition}
+\label{sec:operators}
+
+On the families the singlet of $f$ and its partner is a sum of singlets of two of the three equivalent spins,
+\begin{equation}
+ \tfrac12(1-P_{fb})=\tfrac12\bigl[\tfrac12(1-P_{21})+\tfrac12(1-P_{32})+\tfrac12(1-P_{31})\bigr] . \label{eq:positions}
+\end{equation}
+Both sides vanish on $\ket s$. On the doublet the three exchanges add up to zero, and both sides are $\frac34$. A transition thus forms or opens a singlet of two of the three spins. Which two they are follows from the couples.
+
+\begin{figure}
+\includegraphics[width=.96\columnwidth]{fig_couples}
+\caption{The couples at the two ends of a lepton. Before the transition the spin 3 is beside the partner $b$ (left). An exchange between the two ends leads to one of the two other divisions of the four spins (right). They are mirror images of each other, and the vacuum determines which of them belongs to a fermion with its isospin along the condensed spins. The figure shows one of the two cases.}
+\label{fig:couples}
+\end{figure}
+
+\textit{The position.} Four spins can be divided into two couples in three ways, which differ in the spin that is beside $b$. The family of a lepton is the state of the two couples at its ends (chapter \ch{forces}, Theorem~\nineFamilies), so that its four spins are always divided in one of these ways. The division does not change while the lepton moves, because only the total spin of the five takes part in the motion (chapter \ch{forces}). It changes in a transition, by an exchange between the two ends (Fig.~\ref{fig:couples}). Let 3 be the spin that is beside $b$ before the transition, so that the spins 2 and 1 form the other couple. If 3 and 2 change places, the couples are $\{2,b\}$ and $\{3,1\}$ afterwards, and if 3 and 1 change places, $\{1,b\}$ and $\{3,2\}$. An exchange of $b$ in place of 3 leads to the same two divisions. The couples thus distinguish one of the three equivalent spins, and only the choice between two mirror images is left. The reverse step brings the four spins back into the same couples. A neutrino at rest goes back and forth between two divisions and has the same position in all its transitions.
+
+\textit{Why the vacuum does not determine it.} With three positions and two mirror images there would be six vacua. Their operators on the doublet would have the sum 1, so that each is a third of a projector, whereas the operator of a permanent vacuum is a projector (Sec.~\ref{sec:return}). A neutrino can thus have a position although its transitions leave no record in the vacuum (Sec.~\ref{sec:final}). The three positions are only names of the spins. A cyclic permutation of the three spins leaves the matrix (\ref{eq:H}) of the charged leptons as it is. In the mixing matrix it multiplies the rows of the muon and the tau by constant phases, which changes no mass, no oscillation, and not the phase $\delta$. If the spins are named by their places, 3 is the one beside $b$ before a transition, and there is no choice. A charged lepton has the same couples, but its transition singles out only the partner $b$.
+
+\textit{The interaction before and after.} Before the transition the spin 3 has the same relation to the two spins 2 and 1 of the other couple. The exchanges with them enter the interaction with equal strengths, as $P_{31}+P_{32}$. Let the spins 3 and 2 change places. The transition then distinguishes two exchanges, $P_{32}$, which it leaves, and $P_{31}$, which it takes up. All others have one common strength, and their sum is a number on the families. After the transition the spins 3 and 2, which have gone over, are in singlets with two spins $3'$ and $2'$. In this state
+\begin{equation}
+ P_{3'1}=1-P_{31},\qquad P_{3'2'}=P_{32} , \label{eq:after}
+\end{equation}
+since the two spins of a singlet are opposite. The interaction after the transition, taken exchange by exchange, is therefore $P_{32}-P_{31}$ and a number. On the plane $\Pi_1$ of $\ket c$ and $\ket d$, a doublet of the permutations of the spins 1, 2 and 3, one has $P_{31}+P_{32}+P_{21}=0$, and
+\begin{equation}
+ \cL=P_{31}+P_{32}=-P_{21},\qquad \cD=\frac1{\sqrt3}\bigl(P_{32}-P_{31}\bigr) \label{eq:LD}
+\end{equation}
+satisfy
+\begin{equation}
+ \cL^2=\cD^2=1,\qquad\cL\cD+\cD\cL=0 . \label{eq:anti}
+\end{equation}
+The triplet of the spins 2 and 1 has $\cL=-1$, and their singlet has $\cL=1$.
+
+\begin{proposition}
+\label{prop:right}
+Let nothing record the moment of a transition. \textup{(a)} It then leads from an eigenstate of the interaction before it to an eigenstate of the interaction after it. \textup{(b)} The transition of a neutrino begins with the spins 2 and 1 in a singlet or in a triplet. It does not begin with $\ket s$. \textup{(c)} It ends in an eigenstate of $\cD$, whose overlap with each of the two states before has the modulus $1/\sqrt2$.
+\end{proposition}
+
+\begin{proof}
+(a) Let $A$ and $B$ be the interactions before and after the transition $W$. At another time $\tau$ the transition is $e^{-iB\tau}We^{iA\tau}$. The map $W\to BW-WA$ is symmetric for the product $\tr W_1^\dagger W_2$ and has real eigenvalues $\omega$. Hence $W=\sum_\omega W_\omega$, where each $W_\omega$ connects eigenstates of $A$ and $B$ and only acquires a phase with $\tau$. In the mean over $\tau$ the products of parts with different $\omega$ vanish. (b) On the families $P_{31}+P_{32}$ has the eigenvalues $\mp1$ on the triplet and the singlet of the spins 2 and 1, and 2 on $\ket s$. The exchange (\ref{eq:oneminus}), with which the transition ends, involves the spins 2 and $b$ and leaves the spins 3 and 1 as they are. Of the two states that arrive (Sec.~\ref{sec:final}) $\ket c$, in which these are in a singlet, is therefore among the states before it as well. It has the weight $\frac34$ on $\cL=-1$, $\frac14$ on $\cL=1$, and zero on $\ket s$. A transition connects two ends and conserves the norm, so that two states before it belong to the two that arrive. (c) By (a) the end is an eigenstate of $\cD$. By Eq.~(\ref{eq:anti}) $\cD$ takes each of the two states before into the other, up to a sign.
+\end{proof}
+
+\textit{One end for both.} The couples leave open whether the spin 2 or the spin 1 changes places with the spin 3. By the Lemma of Sec.~\ref{sec:return} the vacuum distinguishes the two mirror images for all transitions or not at all. Let it distinguish them. The exchange of the spins 1 and 2 turns the two vacua into each other. Let $\frac12(1\pm S)$ be their operators on $\Pi_1$. Then $S^2=1$, because the vacuum is permanent, and $SP_{21}+P_{21}S=0$. With the cyclic order ${\cal G}=\ket{e_+}\bra{e_+}-\ket{e_-}\bra{e_-}$ of the three spins these conditions leave
+\begin{equation}
+ S=\cos\eta\,\cD+\sin\eta\,{\cal G} , \label{eq:S}
+\end{equation}
+with one free angle, like the phase of $z$ for the charged leptons. By the Lemma of Sec.~\ref{sec:return} $S$ commutes with the interaction after the transition. This is a sum of exchanges and therefore real. It is not a number, because it distinguishes the exchange that the transition leaves from the one that it takes up. Hence $\eta=0$ and $S=\pm\cD$, and the interaction is $\cD$ up to a factor and a number. The right angle thus follows a second time, without reading the interaction exchange by exchange as in Eq.~(\ref{eq:after}). The operators of the two vacua add up to 1 because the couples single out the spin 3. If they singled out the spin 2 or the spin 1, the mirror image of $\cD$ would not be $-\cD$. Like the two vacua of the charged leptons, those of the neutrinos are exchanged by an odd permutation of the three spins and left as they are by a cyclic one, if the couples are permuted with the spins.
+
+By itself the transition is a number on the families, Eq.~(\ref{eq:one}) below, and does not change the state. What changes it is the vacuum. As in Eq.~(\ref{eq:Mell}) it projects on the states between the transitions, here on one eigenstate of $\cD$, which is found from each of the two states before with the probability $\frac12$. Both transitions therefore end in the same state. The vacuum cannot take them to different ones. It would have to know the state before, an eigenstate of $\cL$, and $\cL$ does not commute with $\cD$.
+
+\textit{Which end.} Before the transition the spin 3 is in a singlet with the spin 1 as often as with the spin 2, with the probability $\frac34$ for $\cL=-1$ and $\frac14$ for $\cL=1$. For $\cD=1$ it is in a singlet with the spin 1 with the probability $\frac12(1+\frac{\sqrt3}2)=0.933$ and with the spin 2 with 0.067, and for $\cD=-1$ it is the other way round. If the spins 3 and 2 change places, the transition thus ends at $\cD=1$. The new couple $Y$ of the spins 3 and 1 is then in a singlet as nearly as an eigenstate of the interaction allows, and the couple $X$ of the spins 2 and $b$ is in a triplet with the probability 0.978. The mirror image ends at $\cD=-1$ with the spin 1 beside $b$. The final state is
+\begin{equation}
+ \ket{\nu_3'}=\cos\frac\pi{12}\,\ket c-\sin\frac\pi{12}\,\ket d , \label{eq:end}
+\end{equation}
+which the map $V$ of Theorem~\ref{th:neutrinos} takes to the neutrino $\ket{\nu_3}$.
+
+\textit{Real states.} There is a second reason for $\eta=0$. A neutrino leaves no record of its partner, and the four partners contribute alike to the sum (\ref{eq:one}). For each of them the three other spins have a cyclic order, and over the four partners these orders add up to zero on the families. The order that the vacuum distinguishes for the charged leptons therefore does not enter. This matters, because the energy (\ref{eq:qlhere}) below would be lowest for $|\eta|=80^\circ$, close to the cyclic order of the tau, with $m_2/m_3=0.71$. The measured ratio leaves $|\eta|<6^\circ$.
+
+\textit{The sign.} Which of the two mirror images takes place depends on the isospin of the fermion along the condensed spins. The two members of a doublet have opposite ends (chapter \ch{quarks}). Without a comparison with the condensed spins the vacuum only has the cyclic order of the three spins. The exchange of the spins 1 and 2 reverses the order, and so does $CP$, whereas $\cD$ is real and only the exchange reverses it. The part of the end that does not depend on the isospin therefore contains no $\cD$, also if the couples are given.
+
+The sign does not depend on the color. Let it be the value of an operator $S_c$ on the spins of the site. An event has at most two cases that nothing records, because more of them would show which one is the original (chapter \ch{quarks}, Lemma). Here these are no exchange and one exchange $X$ of two pairs of the site, so that $S_c=a+bX$ with values between $-1$ and 1. The exchange is 1 for a lepton. Among the three colors it has the eigenvalues 1, $-1$ and $-1$. The end of an upper quark is definite, because its energy requires it (chapter \ch{quarks}), and the mean of $S_c$ over the colors, $\frac13(a+b)+\frac23(a-b)$, is 1 or $-1$. Both brackets then have this value. Hence $b=0$, and $S_c$ is the same for a lepton. Quarks and leptons also have the same couples, because the vectors that convert them into each other leave the four spins as they are. A neutrino therefore has the position and the end of an upper quark.
+
+The matrices $\cL$ and $\cD$ are again two reflections at a right angle, as in Sec.~\ref{sec:angle}. There they act on the total spin of the four, and here on the doublet of the three equivalent spins.
+
+\subsection{Amplitudes and final states}
+\label{sec:final}
+
+\textit{The amplitude.} In a transition a spin with the internal state $x$ of the fermion goes over to the vacuum, whose spins have the internal state $v$. The states of the vacuum for two different partners have the overlap $|\braket vx|^2$. It is 1 for a neutrino and 0 for every other fermion, in which the isospin or the color is different. The transition of a neutrino therefore leaves no record of the partner of the transported spin, and the amplitudes of the four partners are added. Each of the four has the probability $\frac14$ and the amplitude $\frac12$. With Eq.~(\ref{eq:Pfb}) for each partner the sum on the families is
+\begin{equation}
+ \tfrac12\sum_b\tfrac12(1-P_{fb})=1 . \label{eq:one}
+\end{equation}
+It does not depend on the family, and it is exactly 1 in the unit in which the charged leptons have the amplitude $K$. The sum gives the strength. That $\ket s$ has no part in the transition follows from what arrives, Proposition~\ref{prop:right}(b), and not from the partner.
+
+By Proposition~\ref{prop:right}(c) the amplitude from each of the two states $\ket{l_1}$ and $\ket{l_2}$ to an eigenstate of $\cD$ is $\pm1/\sqrt2$. Between two transitions the four spins are equivalent and all six exchanges have the same coupling. Their sum is 2 on all three families, so there is no difference in energy between the families, and a state does not change until the next transition. The end of a transition lasts beyond the next one as well, because the light masses that result belong to the two eigenvalues of $\cD$ [Eq.~(\ref{eq:nufinal})].
+
+\textit{The other patterns.} The couples and the sign have fixed the end. For comparison let each of the two transitions end at $\cD=1$ or $\cD=-1$, with any of the three spins beside $b$. These are twelve patterns, which form pairs of mirror images. The one that was found is the first of them. If the two transitions end at different eigenvalues, both masses found below are equal to the scale $m_\nu$. If they end at the same one, the masses are $m_\nu(1\pm1/\sqrt2)$. Table~\ref{tab:patterns} lists the patterns.
+
+\begin{table}
+\caption{The patterns of the two transitions of a neutrino. The second column is the element of the Dirac matrix in the state of the top quark in units of $\sqrt{\mu_0m_\nu}$. The energy (\ref{eq:qlhere}) is lowest where it is largest. For equal masses the angles are not defined.}
+\label{tab:patterns}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Ends, spin beside $b$ & $\bra{t}Y_\nu\ket t$ & $m_2/m_3$ & $\sin^2\theta_{13}$ & $\sin^2\theta_{12}$ \\
+\colrule
+$1,1$; spin 2 & 0.825 & 0.172 & 0.022 & 0.318 \\
+$-1,-1$; spin 1 & 0.825 & 0.172 & 0.022 & 0.318 \\
+$1,1$ or $-1,-1$; spin 3 & 0.770 & 0.172 & 0.167 & 0.200 \\
+different; any spin & 0.770 & 1 & $\cdots$ & $\cdots$ \\
+$-1,-1$; spin 2 & 0.715 & 0.172 & 0.311 & 0.032 \\
+$1,1$; spin 1 & 0.715 & 0.172 & 0.311 & 0.032 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{proposition}
+\label{prop:sign}
+Let the couplings of the upper quarks and of the neutrinos add in the energy as in chapter \ch{quarks}, Eq.~(\ref{eq:qlhere}). The energy of each of the two transitions is then lowest if it ends at $\cD=1$ with the spin 2 beside $b$, or in the mirror image at $\cD=-1$ with the spin 1 beside $b$. This is the end (\ref{eq:end}).
+\end{proposition}
+
+\begin{proof}
+The heavy vectors of the site convert a quark into a lepton and leave the family as it is. Their exchange between the two lines of a fermion loop lowers the energy in proportion to (chapter \ch{quarks})
+\begin{equation}
+ \tr\bigl(Y_uY_\nu^\dagger+Y_dY_e^\dagger\bigr) . \label{eq:qlhere}
+\end{equation}
+The second part is the same for all patterns. In the first the top quark has 99.7\% of the trace of $Y_u$. Its state $\ket t$ is that of the tau, one of the states $\ket{e_\pm}$, and $\ket{e_\pm}$ and $\ket s$ are complete. For the Hermitian part of a real matrix
+\begin{equation}
+ \bra tY_\nu\ket t=\tfrac12\bigl(\tr Y_\nu-\bra sY_\nu\ket s\bigr) , \label{eq:toppart}
+\end{equation}
+so that the matrix with the smallest part of the electron has the lowest energy. This is linear in $Y_\nu$ and hence a sum over the two transitions. With the half steps of Eq.~(\ref{eq:half}) and the spin 2 beside $b$ the transition from $\cL=-1$ contributes 0.451 if it ends at $\cD=1$ and 0.396 if it ends at $\cD=-1$, and the one from $\cL=1$ contributes 0.374 and 0.319. With the spin 1 the two ends are interchanged, and with the spin 3 the sums are 0.770 for all ends.
+\end{proof}
+
+The largest sum is $\frac12\bigl(\frac53\cos\frac\pi8+\frac1{2\sqrt3}\sin\frac\pi8\bigr)=0.825$. If the two transitions had opposite signs, the element would be 0.077, so that the energy also fixes this sign.
+
+\textit{The final state from the energy.} The energy gives an independent check on the final state. Beside the ends and the spin beside $b$ one can vary the roles of all four spins, the couple that is exchanged and what the vacuum fixes. Of these 360 patterns the realized one has the largest element, and the next one has 0.770. With the estimates of chapter \ch{quarks} for the exchange of the heavy vector and for the exchange with a free spin the exponent in Eq.~(\ref{eq:select}) between the two is about 300, and between 54 and 1100 at the limits of these estimates. The three positions and their mirror images have the same element, and only the second family of the quarks distinguishes them. The position is not free here, because a quark and the lepton into which it is converted have the same couples. In the units of chapter \ch{quarks} the second family contributes 0.113 for the end of the upper quarks and 0.041 for the opposite one. The energy thus agrees with the sign found in Sec.~\ref{sec:operators}, with an exponent between 1.2 and 24.
+
+\textit{Two further energies.} (i) The masses of the neutrinos alone do not prefer one common end. For the charged leptons unequal masses with the same sum have the lower energy. For a neutrino with a heavy partner this holds only for momenta below $0.786\,\mu_0$, and above it equal masses are preferred. With the probability $F(p^2)=\MR^2/(p^2+\MR^2)$ of an exchange with the condensate (chapter \ch{couplings}) the two parts cancel to 1\%, and what is left prefers equal masses. (ii) The loops of the charged leptons and the Higgs field change the Dirac matrix. In the Standard Model the matrix ${\cal C}$ of the neutrino mass operator satisfies \cite{antusch}
+\begin{equation}
+ 16\pi^2\,\frac{d{\cal C}}{d\ln\mu}=-\tfrac32\bigl[(Y_e^2)^{\sf T}\,{\cal C}+{\cal C}\,Y_e^2\bigr]+\dots , \label{eq:loop}
+\end{equation}
+where $Y_e\propto K^2$ is the coupling matrix of the charged leptons and the dots stand for terms that are the same for all families. If the amplitudes are given at $M_3$, this prefers $\cD=1$ as well, but by $7\times10^{15}\,{\rm GeV}^4$ only, which is an exponent of $2\times10^{-37}$ in the patch of level 4. The sign cannot change at a later time, because the quarks would have to change it as well (chapter \ch{quarks}).
+
+\textit{The heavy neutrinos.} A light neutrino at rest makes the transition and the reverse transition again and again. Let $\ket{n_i}$ be the right-handed state that couples to $\ket{l_i}$, and $t_{ij}=\braket{l_i}{n_j}$. Three conditions determine it.
+
+(i) The amplitude has the modulus 1 for each family, so the $\ket{n_i}$ are normalized.
+
+(ii) A site is symmetric under the interchange of the species, so the real matrix $t$ is symmetric. With (i) its two diagonal elements are equal or opposite. The amplitude (\ref{eq:one}) is the same number for both transitions, so they are equal, and
+\begin{equation}
+ t=\cos\varphi+\sin\varphi\,\cD . \label{eq:phi}
+\end{equation}
+With a different end for each transition $t$ would be a rotation, which is not symmetric. The symmetry of the species thus requires one common end as well.
+
+(iii) A neutrino goes from $\ket{l_i}$ to $\ket{\nu_3'}$ and back again and again, and $\ket{n_i}$ is the state between. An exchange is real and its own inverse, so that the step and the reverse step have the same amplitude, whatever its size is. With the sign of $\ket{l_i}$ chosen such that $\braket{\nu_3'}{l_i}=1/\sqrt2$, the operator of the two, $\ket{\nu_3'}\bra{l_i}+\ket{l_i}\bra{\nu_3'}$, has the eigenstates $\ket{l_i}\pm\ket{\nu_3'}$ with the eigenvalues $\frac1{\sqrt2}\pm1$. At each repetition the second state decreases by the factor $(\sqrt2-1)/(\sqrt2+1)=0.17$ relative to the first one, which is left. The overlaps of $\ket{n_i}$ with $\ket{l_i}$ and $\ket{\nu_3'}$ are therefore equal, $\cos\varphi=(\cos\varphi+\sin\varphi)/\sqrt2$, and
+\begin{equation}
+ \tan\varphi=\sqrt2-1,\qquad\varphi=\frac\pi8 . \label{eq:phivalue}
+\end{equation}
+The symmetry of the site under the interchange of the species leads to the same angle, because the two steps, one in each species, are then the same change of the state.
+
+The state is half way between the two,
+\begin{equation}
+ \ket{n_i}\propto\ket{l_i}+\ket{\nu_3'} , \label{eq:half}
+\end{equation}
+with the overlap $\cos22.5^\circ$ with each of them. The three conditions agree only for the $\ket{\nu_3'}$ of Proposition~\ref{prop:right}. If its overlaps with $\ket{l_1}$ and $\ket{l_2}$ were not equal, the matrix $t$ of the half steps would not be symmetric. The states $\ket{n_1}$ and $\ket{n_2}$ make angles of $22.5^\circ$ with $\ket{\nu_3'}$ on either side and have the overlap $1/\sqrt2$ [Fig.~\ref{fig:neutrinos}(a)].
+
+\textit{Why the energy does not move it.} The energy (\ref{eq:qlhere}) would be lower for other states $\ket{n_i}$. If it could turn them freely, $m_2/m_3$ would be 0.49 in place of 0.17. By the Lemma of Sec.~\ref{sec:return} it cannot. Between the transitions $\cD$ is conserved, because the light masses belong to its eigenvalues, and the projector on $\ket{n_i}$ does not commute with it. After a long time the state would be found again with the probability $\frac34$ only. No permanent vacuum has it as a property, and no two vacua differ in it. What is left is the exchange itself, with equal amplitudes for the step and the reverse step. The measured ratio of the masses gives $22.50(8)^\circ$ for the angle between $\ket{l_i}$ and $\ket{n_i}$.
+
+\subsection{The light masses}
+
+\begin{theorem}
+\label{th:neutrinos}
+The light neutrinos have mass matrix
+\begin{equation}
+ M_\nu=m_\nu\,V\Bigl(1+\frac1{\sqrt2}\,\cD\Bigr)V^{\sf T} \label{eq:nufinal}
+\end{equation}
+on $\Pi_2$ and zero on $\ket{\nu_1}$, where $V\ket c=\ket c$ and $V\ket d=\ket z$. In the basis of the states $\ket j$
+\begin{equation}
+ M_\nu=m_\nu\begin{pmatrix}\xi&-\frac14&-\xi\\[2pt]-\frac14&\eta&\frac14\\[2pt]-\xi&\frac14&\xi\end{pmatrix} \label{eq:Mnumatrix}
+\end{equation}
+with $\xi=\frac12+\sqrt3/(4\sqrt2)=0.806$ and $\eta=1-\sqrt3/(2\sqrt2)=0.388$.
+\end{theorem}
+
+\begin{proof}
+The condensate binds the unpaired spin of a heavy neutrino to its partner. The four spins that specify the family take no part in this binding (chapter \ch{matter}). Thus in the real family basis $\ket j$ the heavy Majorana matrix is $\mu_0$ times the identity.
+
+We first compute what a single projection does to the two directions of the initial plane $\Pi_1$. Restricting Eq.~(\ref{eq:oneminus}) to this plane gives $W=\frac12(1+P_{2b})$ with
+\[
+ W\ket c=\ket c,\qquad W\ket d=\sqrt{2/3}\,\ket z .
+\]
+The two singular values, 1 and $\sqrt{2/3}$, are both positive. The corresponding channels therefore exchange at different rates. To obtain the amplitude at completion consider the space of initial and final states, $\Pi_1\oplus\Pi_2$. The interaction between the two planes and its square are
+\[
+ h=\begin{pmatrix}0&W^\dagger\\W&0\end{pmatrix},
+ \qquad h^2=\begin{pmatrix}W^\dagger W&0\\0&WW^\dagger\end{pmatrix}.
+\]
+We take the completed exchange $E$ to transfer both channels with unit amplitude. It is odd in $h$ and obeys $E^2=1$. In a channel of singular value $s$ the interaction is $s$ times the matrix interchanging the two states. Its odd functions are multiples of that same matrix. The involution condition fixes the modulus of the multiple to one. The positive amplitudes in both channels fix its sign, giving $E=\operatorname{sgn} h$. Its block from $\Pi_1$ to $\Pi_2$ is the polar isometry
+\[
+ V=W(W^\dagger W)^{-1/2},\qquad V\ket c=\ket c,\quad V\ket d=\ket z .
+\]
+On $\ket d$ the inverse square root supplies the factor $\sqrt{3/2}$. Turning the plane from $\Pi_1$ to $\Pi_2$ in many small steps gives the same map.
+
+Both chiralities occupy $\Pi_2$, so both indices of the transition matrix transform. The Dirac matrix is
+\begin{equation}
+ m_{\rm D}=\sqrt{\mu_0m_\nu}\;V\,t\,V^{\sf T},\qquad t=\sum_{i=1,2}\ket{l_i}\bra{n_i} . \label{eq:mD}
+\end{equation}
+In $m_{\rm D}m_{\rm D}^{\sf T}/\mu_0$ the two inner factors cancel because $V^{\sf T}V=1$ on $\Pi_1$. In the $\ket{l_i}$ basis the remaining matrix $t\,t^{\sf T}$ has elements $\braket{n_i}{n_j}$. The diagonal entries are 1 and the off-diagonal entries $1/\sqrt2$. With the chosen signs $\cD$ interchanges $\ket{l_1}$ and $\ket{l_2}$, so $t\,t^{\sf T}=1+\cD/\sqrt2$ on the plane. This gives Eq.~(\ref{eq:nufinal}) and leaves the orthogonal state $\ket{\nu_1}$ massless.
+\end{proof}
+
+The real symmetric matrix $m_{\rm D}$ has eigenvalues 0, 0.541 and 1.307 in units of $\sqrt{\mu_0m_\nu}$. The map $V$ fixes the orientation of the two massive states in family space. Their mass ratio depends only on the overlap of the two intermediate states.
+
+The symmetric and antisymmetric combinations of $\ket{l_1}$ and $\ket{l_2}$ diagonalize $t\,t^{\sf T}$ with eigenvalues $1\pm1/\sqrt2=1\pm\sin(\pi/4)$. The light masses are therefore $m_\nu(1\pm1/\sqrt2)$ and their ratio is
+\begin{equation}
+ \frac{m_2}{m_3}=\frac{\sqrt2-1}{\sqrt2+1}=3-2\sqrt2=\tan^2\frac\pi8 . \label{eq:tan}
+\end{equation}
+
+\subsection{The scale of the neutrino masses}
+\label{sec:size}
+
+\textit{The unit.} By Eq.~(\ref{eq:one}) the amplitude of a neutrino is 1 where that of a charged lepton is $K$. This is a statement in the unit in which $\tr K=\tr K^2=\frac32$, and it holds for leptons with their complete field (Sec.~\ref{sec:pole}). The running couplings have no such unit. The sum of the masses and $\tr K$ give two values for it, which differ by 0.17\%, and both change with the scale. What does not change is the energy $\frac18T=\Gamma/16\pi$ of an unpaired spin, Eq.~(\ref{eq:eighth}). For the charged leptons it is multiplied by the factor of the return of the surroundings. Between the two transitions of a neutrino there is no neutrino on its way, because the heavy one leaves no record (see below). The whole process, from one light neutrino to the other, is therefore one event, in which each species acts on its surroundings twice. The second transition returns what the first one has changed. In place of Eq.~(\ref{eq:returnrest})
+\begin{equation}
+ \bra\Psi\Sigma_F\,\Sigma_F\ket\Psi=1 , \label{eq:noreturn}
+\end{equation}
+up to the $2.5\times10^{-6}$ of Eq.~(\ref{eq:oneevent}) for the part that does not act. The unit $\sqrt{\mu_0m_\nu}$ of the Dirac matrix is therefore $\Gamma/16\pi=1259.4$~MeV, and
+\begin{equation}
+ m_\nu=\frac1{\mu_0}\Bigl(\frac\Gamma{16\pi}\Bigr)^2=37.1\ {\rm meV} . \label{eq:mnu}
+\end{equation}
+
+\textit{The scale.} The transition of a neutrino is an exchange with a condensed spin. At the wave number $k$ it takes place with the probability $\MR^2/(k^2+\MR^2)$ (chapter \ch{couplings}), which is $6\times10^{-12}$ at $M_3$. A relation for it holds below $\MR$ and not at $M_3$, like the factor $\frac43$ of the top quark. The heavy neutrino between the two transitions leaves no record either. In a region of radius $R$ with the temperature (\ref{eq:T}) two states whose energies differ by $\mu_0$ have the relative probability $e^{-2\pi\mu_0R}$. With the probabilities $p$ and $1-p$ a transition between them is correlated with the complement by
+\begin{equation}
+ 2\sqrt{p(1-p)}=\frac1{\cosh\pi\mu_0R} , \label{eq:unseen}
+\end{equation}
+which is 0.4\% for $R=2/\mu_0$ and 0.02\% for $R=3/\mu_0$. The two transitions are thus one process with the extension $1/\mu_0$, and the relations of the spins give one number for it, Eq.~(\ref{eq:mnu}). The relation therefore belongs to a scale between $\mu_0$ and $\MR$. Above $\MR$ the transition does not take place, and below $\mu_0$ it is over. The whole interval changes the masses by 0.02\%, so that nothing depends on the place in it. At lower energies there is no transition any more. What is left is a coupling of two light neutrinos to the Higgs field, which changes with the scale through the known light fields.
+
+\textit{Why the relation does not hold for the mass at rest.} The mass of a charged lepton is an inner product of two states with the same charge. A unitary operator adds the field to both and drops out. The mass of a neutrino connects it with its antiparticle. The weak charge changes its sign, and the fields before and after the process are those of opposite charges. One mode of frequency $\omega$, which a charge at rest displaces by the amplitude $q$, shows the difference. Between the two transitions there is no charge, and the mass is multiplied by
+\begin{equation}
+ \Bigl\langle\pm q\Bigr|\,\frac{\mu_0}{\mu_0+\omega\,\hat n}\,\Bigl|q\Bigr\rangle , \label{eq:mode}
+\end{equation}
+with the coherent states $\ket{\pm q}$ and the number $\hat n$ of quanta. The lower sign belongs to a neutrino and the upper one to a process that conserves the charge. For $\omega\gg\mu_0$ both factors are $e^{-q^2}$. Such a mode is a part of the process and does not distinguish the two cases. For $\omega\ll\mu_0$ they are 1 and $e^{-2q^2}$. A slow mode leaves a mass unchanged if the charge is conserved, and it decreases the mass of a neutrino. For small $q$ the ratio of the two is $1-2q^2\mu_0/(\mu_0+\omega)$. If there are equally many modes in each interval of $\ln\omega$, this counts all modes below $\mu_0$ and none above, without a further constant. The evolution to low energies therefore begins at $\mu_0$. The mode represents the exchange of the light $Z$ and $W$ between the two ends. The larger part of the evolution comes from the top quark, which acts on the Higgs field.
+
+\textit{The masses.} In the evolution from $\mu_0$ to the mass of the top quark the light masses decrease by the factor 1.251 at one loop \cite{antusch} and 1.264 at two loops \cite{ibarra}. The second loop is mainly due to the gluons. The one-loop constants at the mass of the top quark change it by less than 0.1\%. This gives $m_\nu=29.35$~meV and, with the loops discussed below,
+\begin{equation}
+ m_3=\Bigl(1+\frac1{\sqrt2}\Bigr)m_\nu=50.1(1),\quad m_2=8.60(2)\ {\rm meV} . \label{eq:m3}
+\end{equation}
+The measured value is $m_3=(\Delta m^2_{31})^{1/2}=50.1(2)$~meV.
+
+\textit{The loops at $\MR$ and at $\mu_0$.} The right-handed $W$ and $Z$ act alike on the three families, and the heavy neutrinos have equal masses. Their loops therefore multiply both light masses by one factor and leave the ratio and the mixing unchanged. The factor depends on what the unit already contains. It would be 0.997 if the unit were a running coupling at $\mu_0$. The unit is not a coupling. It is the energy $\frac18T$ of an unpaired spin. Such an energy is a count of spins, and no interaction can change it by a small amount (chapter \ch{condensate}, first Lemma on the masses). It therefore contains all loops of the process, as for the charged leptons, and the factor is 1. The exchange of the light gauge and Higgs bosons between the two ends adds 0.08\% \cite{zhangzhou}. If the unit held at $\MR$ in place of $\mu_0$, the masses would change by 0.02\%.
+
+The masses of the light neutrinos thus follow from the Planck mass, through $\Gamma$ and $\mu_0$. They are small because the unit of the lepton masses appears twice and the mass of the condensed spins once.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig_neutrinos}
+\caption{(a) The plane $\Pi_2$ of the two massive neutrinos, with the states $\ket{l_i}$, $\ket{\nu_i}$, and $\ket{n_i}$ carried over by the map $V$. The mass eigenstates are the sum and the difference of $\ket{l_1}$ and $\ket{l_2}$. The dashed lines are the two heavy states. They bisect the angles between $\ket{l_{1,2}}$ and $\ket{\nu_3}$ and enclose an angle of $45^\circ$. (b) Solar and reactor mixing angles. The line is the relation (\ref{eq:tm1}). The dark and light boxes are the $1\sigma$ and $3\sigma$ ranges of NuFit \cite{nufit}, and the vertical band is the $1\sigma$ range of JUNO \cite{juno}. The dot shows the values of Eqs.~(\ref{eq:theta13}) and (\ref{eq:theta12}), which are also those of Ref.~\cite{krishnan}. The square shows the values of Ref.~\cite{kingzhou} at the seesaw scale, and the triangle shows the fit of Ref.~\cite{strumia} with two phases.}
+\label{fig:neutrinos}
+\end{figure*}
+
+\section{Lepton mixing}
+\label{sec:mixing}
+
+The charged leptons and the neutrinos select different states of the same four spins as their families. The mixing matrix contains the overlaps of the two sets of states.
+
+\subsection{The mixing angles and the phase}
+
+The mass eigenstates of the charged leptons are $\ket s$ and $\ket{e_\pm}$, the columns of
+\begin{equation}
+ U_\ell=\frac1{\sqrt3}\begin{pmatrix}1&1&1\\1&\omega&\omega^2\\1&\omega^2&\omega\end{pmatrix},\qquad \omega=e^{2\pi i/3} , \label{eq:fourier}
+\end{equation}
+independently of the masses. For the upper sign in Eq.~(\ref{eq:x}) the three columns correspond to the electron, the muon, and the tau, in this order. The electromagnetic correction respects the symmetry and does not change the eigenvectors. The mixing matrix is $U=U_\ell^\dagger U_\nu$, where the columns of $U_\nu$ are $\ket{\nu_1}$ and
+\begin{align}
+ \ket{\nu_3}&=\cos\frac\pi{12}\,\ket c-\sin\frac\pi{12}\,\ket z , \nonumber\\
+ \ket{\nu_2}&=\sin\frac\pi{12}\,\ket c+\cos\frac\pi{12}\,\ket z . \label{eq:nu23}
+\end{align}
+
+\textit{Masses.} The lightest neutrino is massless, and by Eq.~(\ref{eq:tan})
+\begin{equation}
+ \frac{\Delta m^2_{21}}{\Delta m^2_{31}}=17-12\sqrt2=0.02944 . \label{eq:ratio}
+\end{equation}
+This is Alikhanov's relation (\ref{eq:alikhanov}). Only normal ordering is possible, because the massless state has $|U_{ei}|^2=\frac23$, whereas in inverted ordering it would be the state with the small element $U_{e3}$.
+
+\textit{Angles.} The first row of $U$ contains the overlaps with $\ket s$,
+\begin{equation}
+ |U_{e1}|^2=\tfrac23,\quad |U_{e2}|^2=\tfrac13\cos^2\tfrac\pi{12},\quad |U_{e3}|^2=\tfrac13\sin^2\tfrac\pi{12} . \label{eq:row}
+\end{equation}
+The reactor angle is
+\begin{equation}
+ \sin^2\theta_{13}=\tfrac13\sin^2\tfrac\pi{12}=\frac{2-\sqrt3}{12}=0.0223 . \label{eq:theta13}
+\end{equation}
+From
+\begin{equation}
+ \cos^2\theta_{12}\cos^2\theta_{13}=\tfrac23 \label{eq:tm1}
+\end{equation}
+the solar angle follows as
+\begin{equation}
+ \sin^2\theta_{12}=\frac{17+8\sqrt3}{97}=0.3181 . \label{eq:theta12}
+\end{equation}
+
+\textit{Changing the vacuum.} The two signs of the cyclic order complex conjugate the mixing matrix up to phases. Interchanging the names of the spins permutes the same axes in both scalar products. Neither change alters $|\braket s{\nu_1}|^2$. There is a stronger test. Even a rotation of the two massive states through another angle, with $\ket{\nu_1}$ held fixed, preserves
+\[
+ |U_{e2}|^2+|U_{e3}|^2=1-|\braket s{\nu_1}|^2=\tfrac13.
+\]
+Thus one can test the first column with the two disappearance measurements alone. Put $u=\sin^2\theta_{13}$. The solar prediction is $(1/3-u)/(1-u)$, with slope $-2/[3(1-u)^2]$. Near the calculated reactor angle a change of $0.001$ in $u$ shifts the solar prediction by only $0.00070$ in the opposite direction. Changing the scale of the neutrino masses has no effect at all.
+
+The vectors $\ket{\nu_i}$ are real, and the eigenvectors of the muon and the tau are complex conjugates of each other. Therefore $|U_{\mu i}|=|U_{\tau i}|$, which is called $\mu$-$\tau$ reflection symmetry \cite{harrisonscott} and implies
+\begin{equation}
+ \theta_{23}=45^\circ,\qquad|\sin\delta|=1 . \label{eq:maximal}
+\end{equation}
+The Jarlskog invariant has the modulus $1/(12\sqrt6)=0.034$. With the upper sign in Eq.~(\ref{eq:x}) the phase is $\delta=270^\circ$, and in the other vacuum of Sec.~\ref{sec:symmetry} it is $90^\circ$. The cyclic order of the tau and the sign of $\cD$ depend on the names of the spins, because an exchange of two of them reverses both. Their product does not, and $CP$ reverses it. It is tied to the $CP$ violation of the quarks. The neutrinos have the end of the upper quarks (Sec.~\ref{sec:operators}), and the top and the bottom quark have the cyclic order of the tau (chapter \ch{quarks}). The Jarlskog invariants of the quarks and the leptons then have opposite signs, so that $\delta=270^\circ$ belongs to the measured $\gamma>0$. The $CP$ violation in the mixing thus comes from the triple product in the mass matrix of the charged leptons.
+
+\subsection{Comparison with experiment}
+
+\begin{table}
+\caption{Results for the neutrinos compared with the global fit NuFit~7.0 for normal ordering (variant with ATM-IC23) \cite{nufit}, which includes the data of JUNO, and with the analysis of JUNO \cite{juno}, which uses external constraints on $\theta_{13}$ and $\Delta m^2_{31}$. The value of $\delta$ in parentheses is that of the other vacuum. The last three rows are for the calculated masses, Eq.~(\ref{eq:m3}).}
+\label{tab:neutrinos}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & This chapter & NuFit & JUNO \\
+\colrule
+$\Delta m^2_{31}$ ($10^{-3}\,{\rm eV}^2$) & 2.51(1) & 2.514(15) & 2.509(26) \\[2pt]
+$\Delta m^2_{21}/\Delta m^2_{31}$ & 0.02944 & 0.02964(33) & 0.02945(44) \\[2pt]
+$\sin^2\theta_{12}$ & 0.3181 & $0.3039^{+0.0054}_{-0.0055}$ & 0.3036(64) \\[2pt]
+$\sin^2\theta_{13}$ & 0.0223 & $0.0224^{+0.0005}_{-0.0006}$ & $\cdots$ \\[2pt]
+$\sin^2\theta_{23}$ & 0.5 & $0.480^{+0.076}_{-0.015}$ & $\cdots$ \\[2pt]
+$\delta$ & $270^\circ$ ($90^\circ$) & $(207^{+24}_{-38})^\circ$ & $\cdots$ \\[2pt]
+$m_1,m_2,m_3$ (meV) & 0, 8.60, 50.1 & $\cdots$ & $\cdots$ \\[2pt]
+$\sum_im_i$ (meV) & 58.7(1) & $\cdots$ & $\cdots$ \\[2pt]
+$m_{\beta\beta}$ (meV) & 3.8 & $\cdots$ & $\cdots$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:neutrinos} compares these values with the data. The calculated $\Delta m^2_{31}$, the ratio of the mass-squared differences, and the reactor angle agree with the measurements within $1\sigma$. In the global fit $\theta_{23}=45^\circ$ is within $1\sigma$. The value $\delta=90^\circ$ is excluded at $3\sigma$, in agreement with the sign that follows from the quarks. The value $\delta=270^\circ$ is $63^\circ$ above the best fit, 2.6 times the quoted error, and lies within the $3\sigma$ range from $117^\circ$ to $406^\circ$.
+
+\textit{The solar angle.} The value 0.3181 is $2.3\sigma$ above that of JUNO and $2.6\sigma$ above that of the global fit. The comparison tests one number, $|U_{e1}|^2=\frac23$, since Eq.~(\ref{eq:tm1}) with the measured reactor angle also gives $\sin^2\theta_{12}=0.318$. By Eq.~(\ref{eq:twothirds}) this number follows from the symmetry of the electron and of the massless neutrino under exchanges of the four spins. The surroundings treat the three equivalent spins alike and leave both symmetries intact, and the running between $\mu_0$ and low energies changes the ratios and the angles by relative amounts of at most $3\times10^{-5}$. The solar angle is therefore a prediction without a theoretical error of the size that matters. If the error of JUNO decreases by a factor of 2 at the present central value, the singlet at one end as the origin of the massless neutrino is excluded at $4.5\sigma$. If the value moves to 0.318, the measurement confirms a ratio of two numbers of spins.
+
+\textit{Masses.} The sum of the neutrino masses is 58.7(1) meV. Since the two nonzero masses are positive and the elements $U_{ei}$ are real, their contributions to the effective mass in neutrinoless double beta decay add up, and $m_{\beta\beta}=|U_{e2}|^2m_2+|U_{e3}|^2m_3=3.8$ meV is the largest value that is possible for these masses and angles.
+
+\section{Worked examples}
+\label{sec:examples}
+
+\subsection{The families as amplitudes}
+
+In the state with the largest component of the total spin one of the four spins is reversed. Let $(a_1,a_2,a_3,a_b)$ with $\sum a=0$ be the amplitudes for the spin that is reversed. Then $\ket1=\frac12(-1,1,1,-1)$, $\ket2=\frac12(1,-1,1,-1)$, $\ket3=\frac12(1,1,-1,-1)$ and $\ket s=\frac1{\sqrt{12}}(1,1,1,-3)$. In $\ket s$ the spin $b$ is the reversed one with the probability $\frac34$, so its mean component along the total spin is $\frac12(\frac14-\frac34)=-\frac14$, which is $\beta+\beta'$. For a state orthogonal to $\ket s$ one has $a_b=0$, and the component is $\frac12=\beta$.
+
+For the exchange $P_{fb}$ this gives the second form of Eq.~(\ref{eq:Pfb}). Applied to $\ket1$ it leads to $\frac12(\ket2+\ket3)$ in the family space. The diagonal elements of $P_{fb}$ are zero, so that $f$ and $b$ form a singlet with the probability $\frac12$ in each of the three states $\ket j$. The three probabilities add up to $\frac32$, the sum of the masses in units of $m_0$.
+
+\subsection{Another angle between the reflections}
+
+Let the final state be an eigenstate of a reflection at another angle to $P_{qb}$, with the overlap $\braket ri$. The three reflections of Eq.~(\ref{eq:three}) are $\mathbf n_k\cdot\boldsymbol\sigma$ with Pauli matrices $\boldsymbol\sigma$ and unit vectors $\mathbf n_k$ at $120^\circ$ in the plane of the real states. If $\mathbf a$ and $\mathbf b$ are the directions of $\ket i$ and $\ket r$, $\bra r\boldsymbol\sigma\ket i/\braket ri=(\mathbf a+\mathbf b)/(1+\mathbf a\cdot\mathbf b)$ in this plane, a vector with the square $1/\braket ri^2$. The squares of its projections on the $\mathbf n_k$ add up to $\frac32$ of this, so $\tr H=0$, $\tr H^2=3/(2\braket ri^2)$, and
+\begin{equation}
+ \frac{\tr K^2}{(\tr K)^2}=\frac13+\frac1{6\braket ri^2} . \label{eq:angleQ}
+\end{equation}
+For a right angle $\braket ri^2=\frac12$ and the ratio is $\frac23$. For $80^\circ$ and $100^\circ$ it is 0.617 and 0.737. The right angle is the case in which the vacuum contains no information on the family. The measured masses give $89.9996(9)^\circ$.
+
+\subsection{The spins of the surroundings}
+\label{sec:sizes}
+
+For $n=8\pi$ and a site of radius $R$ the levels of the total spins have the energy $n/R=25.13/R$. The horizon has $n^2=632$ entries with the energy $\frac14T=1/(8\pi R)$ each, together $25.13/R$. Since $8\pi=25.13$ is not an integer, the surroundings do not have one fixed size. Two neighboring values are sufficient, for example $2J+1=25$ and 27 with the probabilities 0.934 and 0.066, for which the mean size is $8\pi$. If the surroundings kept their size, $\Sigma_x$ would have the mean values $\frac1{25}$ and $\frac1{27}$ in the two. By the Lemma of Sec.~\ref{sec:returnrest} it has the mean value $1/8\pi$ in both. This is possible with $\Sigma_x^2=1$ if the action changes the size. For each total spin $J_{\rm t}$ of $\s_x$ and the surroundings there are two sizes, $2J_{\rm t}$ and $2J_{\rm t}+2$, and $\Sigma_x$ is a reflection that connects them. For 25 and 27 it changes the size in about 1\% of its actions.
+
+\subsection{The sum of the masses from the Planck mass}
+
+With $(4\sqrt\pi/3)^{45}=2.36327^{45}=6.429\times10^{16}$ and $\MP=1.22089\times10^{19}$~GeV the rate is $\Gamma=63.305$~GeV. The energy of an unpaired spin at the temperature $\Gamma/2\pi$ is $\Gamma/16\pi=1259.42$~MeV. The factor $(1-\eps^2)^2=0.99684$ reduces it to $m_0=1255.43$~MeV, and the sum of the three masses is $\frac32m_0=1883.15$~MeV, or 1883.12~MeV with the loop of the Higgs field. The measured sum is 1883.10(9)~MeV.
+
+\subsection{The two corrections by hand}
+
+To first order Eq.~(\ref{eq:eps0}) can be evaluated by hand. With $p_\mu=0.0561$, $p_\tau=0.9436$, $\ln(m_\mu/m_e)=5.33$ and $\ln(m_\tau/m_e)=8.15$ the sum in Eq.~(\ref{eq:eps0}) is 7.99, and $3\alpha/4\pi=1.742\times10^{-3}$ gives $\epsp/\eps=1.0140$. Equation~(\ref{eq:roots}) with $\epsp=0.040347$ yields $K_\mu/K_e=14.381$ and $K_\tau/K_\mu=4.101$, and the squares are the ratios 206.8 and 16.82.
+
+For the loop of the Higgs field $y_\tau=\sqrt2\cdot1.777/246.2=0.01021$ and $3y_\tau^2/32\pi^2=9.9\times10^{-7}$. From $M_Z$ to $\MR=7.05\times10^{10}$~GeV there are 20.5 units of the logarithm, and $\delta_\tau=2.0\times10^{-5}$. This is 0.036~MeV of the mass of the tau, and it raises $m_\mu/m_e$ by 0.004.
+
+\subsection{The neutrinos in numbers}
+
+All steps for the neutrinos can be followed with the amplitudes $(a_3,a_2,a_1,a_b)$ of Eq.~(\ref{eq:four}), on which an exchange of two spins acts by interchanging two entries.
+
+\textit{The massless state.} $P_{2b}$ interchanges the second and the fourth entry. It leaves $\ket c=(1,0,-1,0)/\sqrt2$ and $\ket z=\frac12(1,-1,1,-1)$ unchanged and reverses the sign of $\ket{\nu_1}=(0,1,0,-1)/\sqrt2$. The operator $\frac12(1+P_{2b})$ has the eigenvalues 1, 1 and 0.
+
+\textit{The two reflections.} In the plane of $\ket c$ and $\ket d=(1,-2,1,0)/\sqrt6$ the interchange of the first and the third entry gives $P_{31}=\mathrm{diag}(-1,1)$, and that of the first and the second gives $P_{32}$. The operators (\ref{eq:LD}) are
+\begin{equation}
+ \cL=-\frac12\begin{pmatrix}1&\sqrt3\\\sqrt3&-1\end{pmatrix},\qquad\cD=\frac12\begin{pmatrix}\sqrt3&-1\\-1&-\sqrt3\end{pmatrix} . \label{eq:LDmatrix}
+\end{equation}
+A reflection with the entries $\cos2\phi$ and $\sin2\phi$ in the first row has the eigenvalue 1 in the direction $\phi$. For $\cD$ this is $\phi=-15^\circ$, and for $\cL$ it is $-60^\circ$. The eigenstates of the two are $45^\circ$ apart, which is the right angle between the reflections. The angle $\frac\pi{12}$ is the direction of the eigenstate of $\cD$ relative to $\ket c$.
+
+\textit{The heaviest neutrino.} The map $V$ replaces $\ket d$ by $\ket z$, and $\ket{\nu_3}=0.966\,\ket c-0.259\,\ket z$. In the basis of the $\ket j$, with $\ket c=(1,0,-1)/\sqrt2$ and $\ket z=(0,1,0)$, this is $(0.683,-0.259,-0.683)$. The electron is $(1,1,1)/\sqrt3$ in this basis. The overlap is $-0.259/\sqrt3=-0.149$, and its square is $\sin^2\theta_{13}=0.0223$. In the same way $\ket{\nu_2}=(0.183,0.966,-0.183)$ has the overlap 0.558 and $\ket{\nu_1}=(1,0,1)/\sqrt2$ the overlap 0.816. The squares 0.667, 0.311 and 0.022 add up to 1.
+
+\textit{The masses.} The eigenvalues of Eq.~(\ref{eq:nufinal}) are $1+0.707$ and $1-0.707$ in units of $m_\nu$. The ratio is 0.1716 and its square 0.0294. With $m_3=50.1$~meV the second mass is $0.1716\times50.1=8.60$~meV.
+
+\textit{The size.} The unit is $\Gamma/16\pi=1.2594$~GeV, and $m_\nu=(1.2594\ {\rm GeV})^2/(4.274\times10^{10}\ {\rm GeV})=37.1$~meV at $\mu_0$. The factor 1.264 leads to 29.35~meV, $m_3=1.7071\times29.35=50.1$~meV, and $m_2=0.2929\times29.35=8.60$~meV. The loops at $\MR$ and $\mu_0$ change these numbers by $-0.3$ to $+0.1\%$.
+
+\section{Comparison with other work}
+\label{sec:others}
+
+The matrix $1-H$ is the circulant matrix that Koide introduced \cite{koide00}. It has been used with a fitted angle \cite{strumia,saad,kleppe}, and the equality of the norms of its diagonal and off-diagonal parts is a known form of his relation \cite{koide07}. Here the equality expresses that the vacuum contains no information on the family, and the angle follows from the spins inside the horizon of the site. If Koide's relation held at a high scale, an additional interaction would have to cancel the electromagnetic correction \cite{sumino,sumino09}. Relations between the masses that use the angle $\chi$ of the parametrization $\sqrt{m_n}\propto1+\sqrt2\cos(\chi+2\pi n/3)$ describe the data as well. The value $\chi=2/9$ \cite{brannen,rosen,zenczykowski} is close to 0.22222, the value for the pole masses here. The angle found here contains $\alpha$ through the electromagnetic correction.
+
+A matrix with elements of equal modulus, like Eq.~(\ref{eq:fourier}), was proposed as a leptonic mixing matrix before neutrino oscillations were observed \cite{cabibbo,wolfenstein}. The mixing matrix is the one that Krishnan obtained from a model with the symmetry group $S_4$ \cite{krishnan}, in which the masses depend on a fitted parameter. The model of King and Zhou \cite{kingzhou} also has a massless neutrino, the first column of the tribimaximal matrix, and $\mu$-$\tau$ reflection symmetry, with $\sin^2\theta_{13}=0.0185$ at the seesaw scale. Mass matrices that satisfy Eqs.~(\ref{eq:koide}) and (\ref{eq:alikhanov}) were studied by Strumia \cite{strumia} and by Saad \cite{saad}. The mass ratio of these matrices is the one found here, and phases or integer elements are chosen to fit the angles.
+
+\section{Summary}
+\label{sec:summary}
+
+The transported spin forms a singlet with one of the four spins that define the family. The total spin of the species vanishes, so one of these four must supply the partner. The symmetric family state has zero mass at this order. The permanent vacuum can distinguish the two cyclic orders of the other three spins and carries no record of the family. The sum of the masses then counts how often a singlet forms. Requiring every transition to recover the same vacuum admits two extremes, equal masses or the largest possible splitting. The split spectrum has lower energy and satisfies Koide's relation. Its coefficient is the reciprocal of the product of the number of families and the singlet probability, $1/(3\times\frac12)=\frac23$.
+
+The horizon divides the lepton pair. The pair receives half the energy of an entry, $\frac18T$. The spins inside the horizon can record the direction of the pair while preserving its mean energy. This reduces the exchange term by $1/(8\pi)$ and gives the electron a fraction $1/(384\pi^2)$ of the mass sum. The temperature is that of the vacuum completing its last exchanges between blocks with an $A$ and a $B$ spin. Including the electromagnetic correction and the tau loop with the Higgs field gives the three masses in terms of the Planck mass, the fine-structure constant and the hadronic vacuum polarization. They agree with the measured masses to $1\times10^{-5}$, the uncertainty of the Planck mass.
+
+A neutrino has the internal state of the condensed spins. In one combination of the families the couple beside it is in a singlet, like the couples of empty space. It then does not differ from the vacuum and is massless, by the rule that gives the top quark its mass. Since the transition time leaves no record, the initial spin pair is in a singlet or a triplet and the final state is an eigenstate of the next interaction. The corresponding reflections are at right angles. The couples at the two ends of the neutrino determine which spins change places, up to a mirror image. The vacuum distinguishes the two mirror images and not the state before, so that both transitions have the same end. It is that of an upper quark. Each exchange is its own inverse, so the heavy neutrino lies halfway between the initial and final states. This gives the mass ratio $\tan^2(\pi/8)$ of the two others and the angle $\pi/12$ in the mixing, without use of the energy of the neutrinos.
+
+The amplitudes for the four possible partners sum to 1, so the neutrinos have the same unit as the charged leptons, and their masses follow from the Planck mass as well, with 50.1(1)~meV for the heaviest. The large mixing of the leptons arises because the charged leptons are eigenstates of the cyclic permutations and the neutrinos are not.
+
+The solar angle tests the family projection directly. The spin count gives $|U_{e1}|^2=\frac23$, which fixes $\sin^2\theta_{12}=0.3181$ for the calculated reactor angle. For the charged leptons both conditions give the tau mass 1776.93~MeV from the masses of the electron and the muon. Without the loop of the Higgs field Koide's relation would give 1776.97~MeV, and a measurement with an error of 0.01~MeV would decide between the two.
+
+\begin{table*}
+\caption{Spin exchanges that determine the lepton masses and mixing angles. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.255\textwidth}>{\raggedright\arraybackslash}p{.685\textwidth}}
+Result & Rests on \\
+\colrule
+Partner in the singlet and mass matrix, Proposition~\ref{prop:partner}, Eq.~(\ref{eq:Mell}) & total spin zero of each species (\ch{singlet}); the four spins of the family (\ch{forces}) \\
+Koide's relation, Propositions~\ref{prop:order} and \ref{prop:return} & a vacuum that is the same in every transition; its lowest energy \\
+Mass of the electron, $\eps=1/8\pi$, Eq.~(\ref{eq:value}) & energy $\frac14T$ of an entry (\ch{gravity}) \\
+Unit of the masses, Eq.~(\ref{eq:m0}) & the rate $\Gamma$ (\ch{condensate}); return of the surroundings, Eq.~(\ref{eq:returnrest}) \\
+One massless neutrino, Eq.~(\ref{eq:twothirds}) & direct and exchange term (\ch{couplings}); the condensed pairs (\ch{condensate}) \\
+Light masses and mixing, Theorem~\ref{th:neutrinos}, Eq.~(\ref{eq:mnu}) & a completed exchange at the scale $\mu_0$ (\ch{condensate}); the permanent vacuum \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The distinction between the energy of a dressed state and a transition at the site also enters the quark calculation. In particular the electron fraction that sets the scale of the mixing in chapter \ch{quarks} is the fraction in Eq.~(\ref{eq:runningshare}).
+
+Chapter \ch{quarks} uses the mass matrix of the charged leptons at $M_3$, the states $\ket s$ and $\ket{e_\pm}$, and the reflections of Sec.~\ref{sec:operators}. Chapter \ch{matter} uses the Dirac matrix (\ref{eq:mD}).
+
+\appendix
+
+\section{The electromagnetic correction at second order}
+\label{app:qed}
+
+\textit{One-loop correction.} The one-loop difference $\delta m$ between the pole mass $m$ of a lepton and its bare mass can be written as an integral over the Euclidean momentum $Q$ of the photon \cite{neubert},
+\begin{gather}
+ \frac{\delta m}m=\frac\alpha\pi\int_0^\infty\frac{dQ^2}{Q^2}\,w\!\left(\frac{Q^2}{m^2}\right) , \nonumber\\
+ w(t)=\frac1{1+r}+\frac1{(1+r)^2},\qquad r=\sqrt{1+\frac4t} . \label{eq:kernel}
+\end{gather}
+For $t\to\infty$ the function $w$ approaches $3/4$, and for $t\to0$ it vanishes as $\sqrt t/2$. The logarithmic divergence at large $Q$ is common to all leptons and cancels in mass ratios, and so does the $\overline{\rm MS}$ renormalization constant, which is the same for leptons of equal charge. The ratios of the running masses are therefore those of the bare masses, and
+\begin{align}
+ \Delta_k&\equiv\ln\frac{m_k}{m_e}-\ln\frac{\mb_k(\mu)}{\mb_e(\mu)} \nonumber\\
+ &=\int_0^\infty\frac{dQ^2}{Q^2}\,\frac{\alpha(Q^2)}\pi\left[w\!\left(\frac{Q^2}{m_k^2}\right)-w\!\left(\frac{Q^2}{m_e^2}\right)\right] . \label{eq:delta}
+\end{align}
+For constant $\alpha$ the integral is $-w(\infty)\ln(m_k^2/m_e^2)$, which gives Eq.~(\ref{eq:shift}).
+
+\textit{Vacuum polarization.} Vacuum-polarization insertions in the photon propagator replace $\alpha$ by
+\begin{equation}
+ \alpha(Q^2)=\frac\alpha{1-\Delta\alpha(Q^2)} , \label{eq:alphaQ}
+\end{equation}
+where $\Delta\alpha$ is the sum of the contributions of the electron, the muon, the tau, and the hadrons at the spacelike momentum $q^2=-Q^2$. A lepton of mass $m$ contributes, with $\rho=\sqrt{1+4m^2/Q^2}$,
+\begin{equation}
+ \Delta\alpha_\ell=\frac\alpha{3\pi}\left[\rho^2-\frac83+\frac{3-\rho^2}2\,\rho\,\ln\frac{\rho+1}{\rho-1}\right] . \label{eq:leptonvp}
+\end{equation}
+The hadronic contribution is $\Delta\alpha_{\rm had}=4\pi\alpha\,\bar\Pi$, where lattice QCD \cite{lattice} gives, for $Q^2\le7\;{\rm GeV}^2$ and with $y=Q^2/{\rm GeV}^2$,
+\begin{equation}
+ \bar\Pi=\frac{0.1094\,y+0.093\,y^2+0.0039\,y^3}{1+2.85\,y+1.03\,y^2+0.0166\,y^3} . \label{eq:pade}
+\end{equation}
+For larger $Q^2$ we use $d\Delta\alpha_{\rm had}/d\ln Q^2=\alpha R_{\rm had}/(3\pi)$, matched at $7\;{\rm GeV}^2$, where $R_{\rm had}=3.5$ approximates the ratio of the cross sections for hadron and muon-pair production in $e^+e^-$ annihilation. As a check, Eq.~(\ref{eq:delta}) with the vacuum polarization of a massless fermion reproduces the logarithms of the known two-loop relation between pole and $\overline{\rm MS}$ masses \cite{gray}.
+
+\textit{Other two-loop diagrams.} The two-loop diagrams without a closed fermion loop contribute $-(3/16)(\alpha/\pi)^2$ to $d\ln\mb/d\ln\mu$ and add $-(3/16)(\alpha/\pi)^2\ln(m_k/m_e)$ to $\Delta_k$. This lowers $m_\mu/m_e$ by 0.002.
+
+\textit{Solution.} Without the loop of the Higgs field the pole masses are $m_k=m_0K_k^2(\epsp)$ with the eigenvalues $K_k$ of Eq.~(\ref{eq:roots}), and Eq.~(\ref{eq:runningshare}) becomes
+\begin{equation}
+ \sum_k\frac{K_k^2(\epsp)}{K_e^2(\epsp)}\,e^{-\Delta_k}=384\pi^2 , \label{eq:solve}
+\end{equation}
+where $\Delta_k$ is evaluated with the same pole masses. This determines $\epsp$. The scale $m_0=\frac23\sum_km_k$ enters only through the hadronic vacuum polarization. The solution is $\epsp/\eps=1.01402$ at first order and 1.01412 at second order. Expanding Eq.~(\ref{eq:alphaQ}) to first order in $\Delta\alpha$ gives $m_\mu/m_e=206.7645$ instead of 206.7640. A 3\% change of the hadronic contribution, or a variation of $R_{\rm had}$ between 3 and 4, changes the ratio by less than 0.0002. We therefore assign an error of 0.001 to $m_\mu/m_e$, which corresponds to 0.01 MeV in the tau mass from Eq.~(\ref{eq:runningshare}). With the loop the squares $K_\tau^2$ and $K_\mu^2$ in Eq.~(\ref{eq:solve}) are divided by $1+\delta_\tau$ and $1+\delta_\tau m_\mu^2/m_\tau^2$, and the ratio becomes 206.7683. If the loop ends at $M_W$ or at $m_H$ in place of $M_Z$, it changes by 0.0001.
+
+\section{Numerical checks}
+
+Propositions~\ref{prop:partner} and \ref{prop:return} and Sec.~\ref{sec:angle} were tested with the explicit operators of five and six spins $\frac12$, and Eq.~(\ref{eq:returnrest}) with those of five spins and surroundings of 2, 3 and 6 states. The operator $O$ of Eq.~(\ref{eq:Mell}) was varied over all operators with $\Pi O\,\Pi=0$ at a fixed sum of the masses, and no larger ratio of the masses was found. The energies were compared at momenta from 0.03 to 30 in units of $m_0$. Equations~(\ref{eq:g}) and (\ref{eq:returnrest}) were tested for surroundings of total spin up to 3.
+
+The Lemma of Sec.~\ref{sec:returnrest} was tested with one whole transition in both species, for surroundings of a fixed size and for those that change it, with random sequences of exchanges and actions. The Lemma of Sec.~\ref{sec:surroundings} was tested with three spins and surroundings of up to seven states, Eq.~(\ref{eq:withvacuum}) with eight spins, and the Lemma of Sec.~\ref{sec:value} with all exchanges of eight pairs and with total spins $S$ up to $\frac52$.
+
+The operators $O$ and $S$ were varied over all angles, for the charged leptons with five explicit spins. Equation~(\ref{eq:after}) was tested with five explicit spins, and the twelve patterns of Table~\ref{tab:patterns} and the 360 patterns of Sec.~\ref{sec:final} were calculated. The six choices of the roles of the three spins, the vacua with given couples, and the signs of the two $CP$ phases were calculated as well.
+
+The energy of the neutrino masses alone was integrated over all momenta. The electromagnetic correction was calculated by numerical integration of Eq.~(\ref{eq:delta}). The Lemma of Sec.~\ref{sec:loop} was tested with the lowest states of a lepton that emits up to three quanta of each kind, part (a) also with a strong coupling. The mixing matrix was obtained by diagonalization of the two mass matrices.
+
+\begin{thebibliography}{99}
+\bibitem{koide82} Y. Koide, Fermion-boson two-body model of quarks and leptons and Cabibbo mixing, Lett. Nuovo Cimento \textbf{34}, 201 (1982).
+\bibitem{koide83} Y. Koide, New view of quark and lepton mass hierarchy, Phys. Rev. D \textbf{28}, 252 (1983).
+\bibitem{codata} P. J. Mohr, D. B. Newell, B. N. Taylor, and E. Tiesinga, CODATA recommended values of the fundamental physical constants: 2022, Rev. Mod. Phys. \textbf{97}, 025002 (2025), \arx{2409.03787}.
+\bibitem{pdg} F. Takahashi \textit{et al.} (Particle Data Group), Review of particle physics, Int. J. Mod. Phys. A \textbf{41}, 2630011 (2026).
+\bibitem{alikhanov} I. Alikhanov, Another relation among the neutrino mass-squared differences?, J. High Energy Phys. \textbf{11} (2026) 162, \arx{2601.18781}.
+\bibitem{alikhanov2} I. Alikhanov, Novel dependence between neutrino mass splittings strongly supported by initial JUNO results, \arx{2610.06738}.
+\bibitem{albright} C. H. Albright and W. Rodejohann, Comparing trimaximal mixing and its variants with deviations from tri-bimaximal mixing, Eur. Phys. J. C \textbf{62}, 599 (2009), \arx{0812.0436}.
+\bibitem{weyl} H. Weyl, Inequalities between the two kinds of eigenvalues of a linear transformation, Proc. Natl. Acad. Sci. U.S.A. \textbf{35}, 408 (1949).
+\bibitem{feruglio} F. Feruglio, C. Hagedorn, and R. Ziegler, Lepton mixing parameters from discrete and $CP$ symmetries, J. High Energy Phys. \textbf{07} (2013) 027, \arx{1211.5560}.
+\bibitem{holthausen} M. Holthausen, M. Lindner, and M. A. Schmidt, $CP$ and discrete flavour symmetries, J. High Energy Phys. \textbf{04} (2013) 122, \arx{1211.6953}.
+\bibitem{aav} Y. Aharonov, D. Z. Albert, and L. Vaidman, How the result of a measurement of a component of the spin of a spin-$\frac12$ particle can turn out to be 100, Phys. Rev. Lett. \textbf{60}, 1351 (1988).
+\bibitem{koide07} Y. Koide, Tribimaximal neutrino mixing and a relation between neutrino- and charged lepton-mass spectra, J. Phys. G \textbf{34}, 1653 (2007), \arx{hep-ph/0605074}.
+\bibitem{tarrach} R. Tarrach, The pole mass in perturbative QCD, Nucl. Phys. B \textbf{183}, 384 (1981).
+\bibitem{belle} I. Adachi \textit{et al.} (Belle II Collaboration), Measurement of the $\tau$-lepton mass with the Belle II experiment, Phys. Rev. D \textbf{108}, 032006 (2023), \arx{2305.19116}.
+\bibitem{machacek} M. E. Machacek and M. T. Vaughn, Two-loop renormalization group equations in a general quantum field theory: (II). Yukawa couplings, Nucl. Phys. B \textbf{236}, 221 (1984).
+\bibitem{xing} Z.-Z. Xing and H. Zhang, On the Koide-like relations for the running masses of charged leptons, neutrinos and quarks, Phys. Lett. B \textbf{635}, 107 (2006), \arx{hep-ph/0602134}.
+\bibitem{minkowski} P. Minkowski, $\mu\to e\gamma$ at a rate of one out of $10^9$ muon decays?, Phys. Lett. B \textbf{67}, 421 (1977).
+\bibitem{seesaw} R. N. Mohapatra and G. Senjanovi\'c, Neutrino mass and spontaneous parity nonconservation, Phys. Rev. Lett. \textbf{44}, 912 (1980).
+\bibitem{antusch} S. Antusch, M. Drees, J. Kersten, M. Lindner, and M. Ratz, Neutrino mass operator renormalization revisited, Phys. Lett. B \textbf{519}, 238 (2001).
+\bibitem{ibarra} A. Ibarra, N. Leister, and D. Zhang, Complete two-loop renormalization group equation of the Weinberg operator, \arx{2411.08011}.
+\bibitem{zhangzhou} D. Zhang and S. Zhou, Complete one-loop matching of the type-I seesaw model onto the Standard Model effective field theory, J. High Energy Phys. \textbf{09} (2021) 163, \arx{2107.12133}.
+\bibitem{nufit} I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFit 7.0: global analysis of three-flavor neutrino oscillations: robustness or fragility of the mass ordering determination, \arx{2612.27390}.
+\bibitem{juno} T. Adam \textit{et al.} (JUNO Collaboration), Measurement of neutrino oscillation parameters at JUNO and indication of the neutrino mass ordering, \arx{2609.37895}.
+\bibitem{krishnan} R. Krishnan, TM$_1$ neutrino mixing with $\sin\theta_{13}=\frac1{\sqrt3}\sin\frac\pi{12}$, Eur. Phys. J. Plus \textbf{137}, 496 (2022), \arx{1912.02451}.
+\bibitem{kingzhou} S. F. King and Y.-L. Zhou, Littlest mu-tau seesaw, J. High Energy Phys. \textbf{05} (2019) 217, \arx{1901.06877}.
+\bibitem{strumia} A. Strumia, A texture of leptons for the Koide and Alikhanov relations, J. High Energy Phys. \textbf{11} (2026) 253, \arx{2610.10696}.
+\bibitem{harrisonscott} P. F. Harrison and W. G. Scott, $\mu$-$\tau$ reflection symmetry in lepton mixing and neutrino oscillations, Phys. Lett. B \textbf{547}, 219 (2002), \arx{hep-ph/0210197}.
+\bibitem{koide00} Y. Koide, Quark and lepton mass matrices with a cyclic permutation invariant form, \arx{hep-ph/0005137}.
+\bibitem{saad} S. Saad, A catalog of lepton mass textures from Koide and Alikhanov relations, \arx{2610.28143}.
+\bibitem{kleppe} A. Kleppe, Circulant mass matrices: decoupled quarks, Koide leptons, \arx{2612.28491}.
+\bibitem{sumino} Y. Sumino, Family gauge symmetry and Koide's mass formula, Phys. Lett. B \textbf{671}, 477 (2009), \arx{0812.2090}.
+\bibitem{sumino09} Y. Sumino, Family gauge symmetry as an origin of Koide's mass formula and charged lepton spectrum, J. High Energy Phys. \textbf{05} (2009) 075, \arx{0812.2103}.
+\bibitem{brannen} C. A. Brannen, The lepton masses (2006), \url{http://brannenworks.com/MASSES2.pdf}.
+\bibitem{rosen} G. Rosen, Heuristic development of a Dirac-Goldhaber model for lepton and quark structure, Mod. Phys. Lett. A \textbf{22}, 283 (2007).
+\bibitem{zenczykowski} P. \.Zenczykowski, Remark on Koide's $Z_3$-symmetric parametrization of quark masses, Phys. Rev. D \textbf{86}, 117303 (2012), \arx{1210.4125}.
+\bibitem{cabibbo} N. Cabibbo, Time reversal violation in neutrino oscillation, Phys. Lett. B \textbf{72}, 333 (1978).
+\bibitem{wolfenstein} L. Wolfenstein, Oscillations among three neutrino types and $CP$ violation, Phys. Rev. D \textbf{18}, 958 (1978).
+\bibitem{neubert} M. Neubert, Scale setting in QCD and the momentum flow in Feynman diagrams, Phys. Rev. D \textbf{51}, 5924 (1995), \arx{hep-ph/9412265}.
+\bibitem{lattice} M. C\`e \textit{et al.}, The hadronic running of the electromagnetic coupling and the electroweak mixing angle from lattice QCD, J. High Energy Phys. \textbf{08} (2022) 220, \arx{2203.08676}.
+\bibitem{gray} N. Gray, D. J. Broadhurst, W. Grafe, and K. Schilcher, Three-loop relation of quark (modified) $\overline{\rm MS}$ and pole masses, Z. Phys. C \textbf{48}, 673 (1990).
+\bibitem{barenco} A. Barenco, A. Berthiaume, D. Deutsch, A. Ekert, R. Jozsa, and C. Macchiavello, Stabilization of quantum computations by symmetrization, SIAM J. Comput. \textbf{26}, 1541 (1997), \arx{quant-ph/9604028}.
+\bibitem{kada} M. Kada, H. Nishimura, and T. Yamakami, The efficiency of quantum identity testing of multiple states, J. Phys. A \textbf{41}, 395309 (2008), \arx{0809.2037}.
+\bibitem{buhrman} H. Buhrman, D. Grinko, P. Verduyn Lunel, and J. Weggemans, Permutation tests for quantum state identity, \arx{2405.09626}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1042 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\s}{\mathbf s}
+\newcommand{\Jv}{\mathbf J}
+\newcommand{\MP}{M_{\rm Pl}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\cN}{{\cal N}}
+\newcommand{\cR}{{\cal R}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\newtheorem{proposition}{Proposition}
+\newtheorem*{theorem}{Theorem}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{The hierarchy of scales}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+The energy at which the forces of particle physics become equally strong and the expansion rate during inflation are both far below the Planck mass $\MP$. This chapter calculates them. When the pairs in a region find partners, the horizon leaves some spins out of reach of their partners. These residual spins are again in the singlet $\Phi$ with the same interaction, so that the same process repeats on a larger scale. Their free fields carry the energy $\frac9{16}T$ in a patch of temperature $T$. Einstein's equation then relates successive inverse radii by $M'=3M^2/(4\sqrt{\pi}\,\MP)$. The free pairs form a common frame when the first spin can pass. This fixes the smallest horizon. The third step gives the unification scale $M_3=2.97\times10^{16}$ GeV and the fourth the inflationary scale $M_4=3.05\times10^{13}$ GeV. The Hubble rate at the start of inflation is $\mu=0.972\,M_4$.
+\end{abstract}
+
+\maketitle
+
+\section{The separation of physical scales}
+\label{sec:question}
+
+Space, gravity and the expansion of space as described in the preceding chapters contain one scale, the Planck mass of about $10^{19}$ GeV. The scales of particle physics and of the early Universe are far below it. The gauge couplings meet at about $10^{16}$ GeV. The Hubble rate during inflation was at most a few times $10^{13}$ GeV. The levels connect both with the much smaller mass of the $W$, about $80$ GeV (chapter \ch{condensate}).
+
+Large ratios of this kind are a known problem. In most theories a scale far below the Planck mass is either put in or protected by an additional symmetry. The renormalization group offers another way. If a theory returns to its own form when it is considered at larger distances, the step can be repeated, and a few steps can lead very far. Here combining spins into blocks reproduces the same state and the same interaction on a larger length scale. The size of each step is determined by the energy that the previous step leaves behind.
+
+The state that recurs is the singlet $\Phi$. A region of free pairs expands, and pairs that find partners form space. The horizon of an observer divides some of the pairs, with one spin inside and the other outside, and spins beyond the horizon are out of reach. If an odd number of spins of one species is inside, one of them is left over at the end, whatever singlets the others form. This is so in half of all patches.
+
+These few spins are again in the state $\Phi$, with the same interaction as before. The process therefore begins again. Because there are few of them, their energy is low, the expansion is slower, and the horizon is much farther away. Spins that were out of reach of each other come within one horizon, find partners, and again leave a few without one. All levels take place in one space, which the earlier ones have made.
+
+Each step squares the entropy of the horizon, up to a constant factor. A repeated square soon leads to large numbers. After four steps the rate of expansion is $2.4\times10^{-6}$ of the Planck mass, although no small number was put in. The third step leads to the scale of gauge unification, $3.0\times10^{16}$ GeV, and the fourth to that of inflation, $3.05\times10^{13}$ GeV. Inflation is one step of this sequence, and the spins that it leaves are those of chapter \ch{condensate}.
+
+Section~\ref{sec:blocks} shows that the unpaired spins have the same state and the same interaction as the spins before them. Section~\ref{sec:patch} determines how many there are, and Sec.~\ref{sec:fields} which fields belong to them and with what energy. Sections~\ref{sec:step} to \ref{sec:scales} calculate the step, the first level and the scales.
+
+\textit{Levels.} The calculation proceeds in levels. A level begins with a region of free pairs. Its causal patches have the radius $R$, and $M=1/R$ is the scale of the level. The region expands, its pairs find partners, and the coupled pairs form the frames of which space consists from then on. Some spins remain unpaired. Their energy determines a larger radius $R'$, and they are the first free spins of the next level. The levels are numbered $k=0,1,\dots$, with the radii $R_k$ and the scales $M_k=1/R_k$. The rate at which level $k$ expands before its pairs find partners is $M_0$ for $k=0$ and 3\% below $M_k$ for the others (Sec.~\ref{sec:rate}).
+
+\subsection*{The argument in brief}
+
+A level begins with a horizon of radius $R$, whose total spin has the dimension $n$. The entropy $\frac14n^2$ of its entries is a quarter of its area in Planck units, so that $n=2\sqrt\pi\,R\,\MP$ (chapter \ch{gravity}).
+
+When the pairs have found partners, half of all patches contain a single unpaired spin. Such a spin can be rotated in three ways that other spins can distinguish, and a field belongs to each of them. The vacuum energy of these few fields is all the energy that is left. In a patch with the temperature $T=1/(2\pi R)$ it is $\frac9{16}T$ (Sec.~\ref{sec:energy}).
+
+This energy makes space expand again, at a much smaller rate. Einstein's equation gives
+\[
+ H^2=\frac{8\pi G}3\;\frac{\frac9{16}T}{\frac{4\pi}3R^3}=\frac{9\,G}{16\pi R^4} ,
+\]
+and the new horizon has the radius
+\[
+ R'=\frac1H=\varsigma\,\MP R^2,\qquad\varsigma=\frac{4\sqrt\pi}3=2.363 .
+\]
+In terms of the dimension this is $n'=\frac23n^2$. The spins that are left are again in the state $\Phi$, with the same interaction, so that the step can be repeated. The state $\Phi$ is in fact the same as the equal sum over all its divisions into blocks with one unpaired spin (Secs.~\ref{sec:blocks} and \ref{sec:step}).
+
+When the exchange opens in the common frame the first horizon has the radius of one Planck length and $n_0=2\sqrt\pi$ (Sec.~\ref{sec:first}). The dimensions that follow are 3.5, 8.4, 47, 1459 and $1.4\times10^6$. After $k$ steps the scale is
+\[
+ M_k=\frac\MP{\varsigma^{\,2^k-1}} ,
+\]
+which is $\MP/\varsigma^7=2.97\times10^{16}$ GeV for $k=3$ and $\MP/\varsigma^{15}=3.05\times10^{13}$ GeV for $k=4$. The first is the scale of gauge unification and the second that of inflation. The exponent doubles at every step, and this is why the scales are so far apart. The sequence ends when the spins that are left find partners before their energy has become the largest in space. By chapter \ch{condensate} this happens after level 4.
+
+Dimensional transmutation \cite{colemanweinberg} and a curved fifth dimension \cite{rs} both generate an exponential hierarchy. Here the exponent doubles at each step because the entropy is squared. The state $\Phi$ is an exact fixed point of the block transformation. Its expression as a sum over all divisions into blocks supplies the same initial state for successive steps.
+
+\section{The singlet, the horizon and the exchange}
+\label{sec:used}
+
+The units are $\hbar=c=k_B=1$, with $\MP=G^{-1/2}$.
+
+\textit{Chapter \ch{singlet}.} In the singlet $\Phi$ of $N$ pairs of spins $\frac12$, $A$ and $B$, the $A$ spins have total spin zero, the $B$ spins have total spin zero, and the state is invariant under permutations of the pairs. Let ${\cal M}_j(N)$ be the multiplicity space of total spin $j$ of $N$ spins $\frac12$. Its dimension is
+\begin{equation}
+ m_j(N)=\binom N{\frac N2-j}-\binom N{\frac N2-j-1} , \label{eq:mult}
+\end{equation}
+and $d_N=m_0(N)$ is the number of independent singlets of $N$ spins. The correlation of two spins of one species is normalized to one for a singlet, $c_{ab}=-\frac43\langle\s_a\cdot\s_b\rangle$. In a state of total spin zero $\sum_{b\ne a}c_{ab}=1$ for every spin $a$. If the spins of one species in a region have total spin $J$,
+\begin{equation}
+ \langle(2J+1)^2\rangle=1+3\sum_{a\,{\rm in},\,b\,{\rm out}}c_{ab} . \label{eq:entries}
+\end{equation}
+
+\textit{Chapters \ch{time} and \ch{spacetime}.} A subsystem with the density matrix $\rho$ evolves with the modular Hamiltonian $-\ln\rho$, in units of its temperature $T$. For two spins of one species, and for large subsystems, it is an exchange interaction $\sum J_{ab}\,\s_a\cdot\s_b$, in terms of the permutations $P_{ab}=\frac12+2\,\s_a\cdot\s_b$ of two spins, with couplings $J_{ab}$ that follow from the correlations. If two groups of spins are uncorrelated $\rho$ is a product, and they do not interact. For two spins with the correlation $c$ the triplet lies above the singlet by $T\ln[(1+3c)/(1-c)]$. A spin is unpaired in a region if it is not in a singlet with another spin of its species in this region. On a three-sphere of radius $R$ a massless state with $N_A$ unpaired spins $A$ and $N_B$ unpaired spins $B$ has the energy
+\begin{equation}
+ \frac\omega R,\qquad\omega=\frac{N_A+N_B}2+1=\frac{n_A+n_B}2 , \label{eq:omega}
+\end{equation}
+where $n_A=N_A+1$ and $n_B=N_B+1$ are the numbers of spin states. An unpaired spin thus raises the energy by $1/2R$. The phase $\omega t/R$ is conjugate to the number of unpaired spins.
+
+\textit{Chapter \ch{gravity}.} The horizon of a patch of radius $R$ is an $n\times n$ matrix of $\cN=4$ vector multiplets. Each of its $n^2$ entries occupies the area $G$, so that $R=nL$ with the length $L$ defined by $G=4\pi L^2$. The number $n^2$ is a mean value, and $n$ need not be an integer. The temperature is $T=1/2\pi R$. Conformal fields with the central charge $a$ have the energy
+\begin{equation}
+ E=a\,T \label{eq:EaT}
+\end{equation}
+and the entropy $E/T$ in the patch, with $360\,a=1$, $\frac{11}2$ and 62 for a real scalar, a Weyl fermion and a vector. An entry has $a=\frac14$. The energy $\frac14n^2T$ of all entries is the one that Einstein's equation requires for a horizon of this radius, for every $n$, and the entropy of the horizon is $S=\frac14n^2$. An energy $E$ in the patch reduces the entropy of the horizon by $E/T$. That each entry is a field of its own is the \textit{field theorem} of chapter \ch{gravity}. The entries act on each other spin by spin, and only a patch that acts through its total spin alone has the symmetry U($n$) of a matrix. The massless fields of Sec.~\ref{sec:massless} and the energy that follows from them belong to the rotations of one spin. Such a field has the 16 states of a multiplet, and the vectors are the gauge fields of the changes of the basis. The interactions preserve the operators $Q^\dagger_{\alpha i}=\xi^\dagger_\alpha\Theta_i^\dagger$, which add a spinor and fill a mode, and the 16 states are generated by four independent fermionic modes $\Theta_i^\dagger$, one for each of the four states of the two spins, $a$ on one side and $b$ on the other, between which the quantum is exchanged (Proposition 1 of chapter \ch{gravity}).
+
+\textit{Chapter \ch{expansion}.} A region of free pairs, which share one rotation, expands at a constant rate $M$. It contains $M/G$ pairs per unit volume, or $\frac13n^2$ in a patch. As the region expands free pairs find partners. Two pairs are a couple if their $A$ spins form a singlet and their $B$ spins form a singlet. In the end all pairs are coupled and the expansion stops. The radius of a frame is $1/G\nu$ for the density $\nu$ of its pairs, for free and for coupled pairs. The partners of the pairs of a frame are in the neighboring frames. The couples that a surface divides determine its area. They are there in every state of space and carry no energy. The entries of a horizon that carry its energy are those of the free pairs inside.
+
+\section{The state of the unpaired spins}
+\label{sec:blocks}
+
+The process can repeat only if the spins that are left over are in the same state as those with which it began. This section shows that they are, and that their interaction is the same as well.
+
+\subsection{Blocks of pairs}
+
+Kadanoff's block-spin transformation \cite{kadanoff,wilson} replaces the spins of a block by one variable. In general the variables inside the block have to be averaged over, and the new Hamiltonian contains terms that the old one did not have. For the singlet $\Phi$ the transformation is exact and gives the same state again.
+
+\begin{proposition}
+\label{prop:blocks}
+Let the $N$ pairs be divided into blocks of $N_1,N_2,\dots$ pairs. Then
+\begin{equation}
+ \ket\Phi=\sum_{j_1,j_2,\dots}\sqrt{p(j_1,j_2,\dots)}\;\ket{\Omega_{j_1}}\ket{\Omega_{j_2}}\cdots\ket{\Phi(j_1,j_2,\dots)} . \label{eq:block}
+\end{equation}
+Here $\ket{\Omega_{j_i}}$ is the maximally entangled state of the multiplicity spaces ${\cal M}_{j_i}(N_i)$ of the $A$ and of the $B$ spins of block $i$. The block has one spin $j_i$ of each species, and $\ket{\Phi(j_1,j_2,\dots)}$ is the maximally entangled state of the block spins of $A$ with those of $B$ in the space of the $d(j_1,j_2,\dots)$ singlets that the spins $j_1,j_2,\dots$ can form. The probability is
+\begin{equation}
+ p(j_1,j_2,\dots)=\frac{d(j_1,j_2,\dots)}{d_N}\,\prod_im_{j_i}(N_i) . \label{eq:p}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Up to normalization, $\Phi$ is the projection of a product of $N$ singlets, each of one $A$ and its own $B$, on total spin zero of the $A$ spins. The product of the $N_i$ singlets of a block is the maximally entangled state of the $2^{N_i}$ states of its $A$ spins with those of its $B$ spins. The space of the $A$ spins of a block is $\bigoplus_j{\cal M}_j(N_i)\otimes V_j$, where $V_j$ is the space of a spin $j$, and a maximally entangled state of a direct sum of products is the sum of products of maximally entangled states. For given $j_1,j_2,\dots$ it is $\ket{\Omega_{j_1}}\ket{\Omega_{j_2}}\cdots$ times the singlets of the spins $j_i$ of one species with those of the other. The projection on total spin zero acts on the $V_{j_i}$ alone. It leaves the $\ket{\Omega_{j_i}}$ unchanged and turns the last factor into $\Phi(j_1,j_2,\dots)$. All Schmidt coefficients of $\Phi$ are equal, so $p$ is the fraction of the $d_N$ singlets that have the block spins $j_1,j_2,\dots$.
+\end{proof}
+
+For given total spins the interior of each block is thus in a pure state of its own, and the rest of the system is correlated with the block only through its total spin. If every block has total spin $\frac12$, the last factor is
+\begin{equation}
+ \Phi(\tfrac12,\tfrac12,\dots)=\Phi , \label{eq:fixed}
+\end{equation}
+the singlet of as many pairs as there are blocks. The state is a fixed point of the transformation.
+
+\textit{Examples.} Four pairs in two blocks of two have $d_4=2$. The blocks have total spins $(0,0)$ or $(1,1)$ with probability $\frac12$ each. Six pairs in two blocks of three have $d_6=5$. The blocks have total spin $\frac12$ with probability $m_{1/2}(3)^2/5=\frac45$ and total spin $\frac32$ with probability $\frac15$. For twelve pairs in four blocks of three all blocks have spin $\frac12$ with probability $2^4\cdot2/132=0.24$. In $\Phi$ itself large blocks have a large spin, $\langle\Jv^2\rangle\simeq\frac34N_i$. They lose it when the pairs find partners (Sec.~\ref{sec:patch}).
+
+\textit{No division is distinguished.} The proposition holds for any given blocks. The whole does not distinguish its pairs (chapter \ch{singlet}), and then nothing has to be selected.
+
+\begin{proposition}
+\label{prop:names}
+Let the pairs be divided into $r$ blocks with odd numbers $N_1,\dots,N_r$ of pairs, let $\pi$ run over the permutations of all pairs, and let $p$ be the probability (\ref{eq:p}) that all blocks have total spin $\frac12$. Then
+\begin{equation}
+ \ket\Phi=\frac1{N!\,\sqrt p}\sum_\pi\pi\;\ket{\Omega_{1/2}}\cdots\ket{\Omega_{1/2}}\,\ket{\Phi_r} , \label{eq:names}
+\end{equation}
+where $\Phi_r$ is the singlet $\Phi$ of the $r$ spins of the blocks.
+\end{proposition}
+
+\begin{proof}
+Let $Q$ be the projection on total spin $\frac12$ of the $A$ spins in every block. By Proposition~\ref{prop:blocks} $Q\ket\Phi$ is $\sqrt p$ times the product in Eq.~(\ref{eq:names}). The sum of $\pi Q\pi^{-1}$ over all $\pi$ commutes with the permutations of the $A$ spins, which act irreducibly on the singlets of these spins. By Schur's lemma it is a number there, and its trace gives $N!\,p$. Since $\pi\Phi=\Phi$, applying it to $\Phi$ gives Eq.~(\ref{eq:names}).
+\end{proof}
+
+The singlet is thus the same as the equal sum over all its divisions into blocks with one unpaired spin each, whatever the odd sizes of the blocks are. That the state consists of such blocks, whose spins are again in the state $\Phi$, is not the result of a process. It is a way to read the state from which everything begins. What the expansion of space determines is the size of the blocks that an observer finds.
+
+The proposition holds for every division of the pairs. A pair that is not assigned to any block is a block of its own with spin $\frac12$, so it is no condition on the state that every pair belongs to a block.
+
+\subsection{Loops and chains}
+
+At the end of a level almost every spin is in a singlet with one other spin of its species. A spin that is in no singlet is unpaired. Each pair is then linked to at most two others, to one by its $A$ spin and to one by its $B$ spin. The pairs form closed loops, in which no spin is unpaired, and open chains. The shortest loop is a couple.
+
+Along a chain the links alternate between the two species. A chain with an odd number of pairs has an unpaired $A$ spin at one end and an unpaired $B$ spin at the other. If the number is even both ends belong to the same species. The spins of the other species are then all in singlets, their total spin is zero, and by Proposition~\ref{prop:blocks} that of the two ends is zero as well. The two are in a singlet with each other, and the chain is a loop with one long link. In the following an open chain has an odd number of pairs. A long link matters only for a patch that contains one of its two spins. For this patch the spin has no partner within reach, like the end of an open chain.
+
+Let every loop and every chain be a block in the sense of Proposition~\ref{prop:blocks}. The $A$ spins of a loop have total spin zero, and so do its $B$ spins. In a chain all $A$ spins but one are in singlets, so its $A$ spins have total spin $\frac12$, which is that of the unpaired one, and the same holds for the $B$ spins. The state is
+\begin{equation}
+ \prod_{\rm loops}\ket{\Omega_0}\;\otimes\prod_{\rm chains}\ket{\Omega_{1/2}}\;\otimes\;\ket{\Phi_{\rm unpaired}} . \label{eq:divided}
+\end{equation}
+The last factor is the singlet $\Phi$ of as many pairs as there are chains. Each of these pairs consists of the unpaired $A$ spin and the unpaired $B$ spin of one chain. The exchange interactions within a loop or a chain act on its multiplicity spaces alone and leave $\ket{\Phi_{\rm unpaired}}$ as it is. They act on each species separately and by themselves would not change the entanglement of the two species in $\ket{\Omega_0}$ and $\ket{\Omega_{1/2}}$. A singlet that forms gives off energy, and the quanta that carry it away are a record of which spins are paired (chapter \ch{time}). For each record the loop or chain is in a product of singlets. The unpaired spins are thus in the state in which the spins began, and they are the first free spins of the next level [Fig.~\ref{fig:blocks}(a)]. The two ends of a long link join them, because at the next level each of the two is again without a partner within reach. With the pairs that enter during the expansion both kinds soon become a small part of the free spins.
+
+This does not depend on where the spins are. The loops and chains extend from frame to frame, and the space of the frames is connected everywhere. What depends on the geometry is the number of unpaired spins, which Sec.~\ref{sec:patch} determines.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_blocks}
+\caption{(a) Three patches at the end of a level. The $A$ spins (blue) and the $B$ spins (red) have formed singlets (gray lines), also across the horizons (circles). Two patches contain one unpaired spin (large dots), and one contains none. The two unpaired spins are the ends of a chain (dashed line) and a pair of the singlet $\Phi$ of the next level. (b) The closed section of space at rest. The patches of two opposite observers share one horizon and fill the section. The same pairs are divided for both (dashed lines), so either each patch keeps an unpaired spin or none does.}
+\label{fig:blocks}
+\end{figure}
+
+\subsection{The interaction}
+
+By chapter \ch{time} a subsystem with the density matrix $\rho$ evolves with its modular Hamiltonian $-\ln\rho$, and for the spins of one species this is an exchange interaction with couplings that follow from their correlations. Let the subsystem consist of the spins of one species in $r$ blocks, all with total spin $\frac12$, and let $\Jv_1,\dots,\Jv_r$ be their total spins. At the end of a level these are the unpaired spins of $r$ chains. In the state (\ref{eq:divided}), and also in the term of Eq.~(\ref{eq:block}) with $j=\frac12$ for all blocks, its density matrix is a product,
+\begin{equation}
+ \rho=\bigotimes_{X=1}^r\sigma_X\otimes\rho_\Phi(\Jv_1,\dots,\Jv_r) . \label{eq:product}
+\end{equation}
+Here $\sigma_X$ is the density matrix of the interior of the block $X$, and $\rho_\Phi$ is that of $r$ spins $\frac12$ in the singlet $\Phi$ of the block spins. The logarithm of a product is a sum,
+\begin{equation}
+ -\ln\rho=\sum_X(-\ln\sigma_X)-\ln\rho_\Phi(\Jv_1,\dots,\Jv_r) . \label{eq:marginal}
+\end{equation}
+The second term is the modular Hamiltonian that $r$ single spins have in $\Phi$, with the total spins of the blocks in the place of the spins. The interaction of the blocks is thus the same as that of the spins, whatever the strength of the correlations is, and no interaction between the interiors is generated. The product form does not depend on the state of the block spins either. It remains when the unpaired spins find partners at the next level, and then the last term is the modular Hamiltonian of single spins with these correlations. In the language of the renormalization group the interaction is exactly marginal, and what changes from level to level is the length scale.
+
+\textit{Example.} For $r$ blocks of a state with $N'\gg r$ blocks of each species the last term is $2(\sum_X\Jv_X)^2/(N'-r)$ up to a constant (chapter \ch{time}), an exchange interaction with the coupling $4/(N'-r)$ between any two blocks, as for $r$ of $N'$ single spins. The couplings in this section are per unit of modular time. In the proper time of a patch of radius $R$ it costs the energy $2/R$ to break the singlet of two spins (chapter \ch{expansion}, Sec.~IV\,D).
+
+The same can be seen from the couplings of the original spins. In the states of total spin $\frac12$ of a block the Wigner-Eckart theorem gives
+\begin{equation}
+ \s_a\to w_a\Jv_X,\qquad w_a=\tfrac43\langle\s_a\cdot\Jv_X\rangle,\qquad\sum_{a\in X}w_a=1 , \label{eq:we}
+\end{equation}
+so that couplings $J_{ab}$ between the spins of two blocks become
+\begin{equation}
+ \sum_{a\in X,\,b\in Y}J_{ab}\,\s_a\cdot\s_b\to\Bigl(\sum_{ab}w_aJ_{ab}w_b\Bigr)\Jv_X\cdot\Jv_Y . \label{eq:J}
+\end{equation}
+In a block of singlets and one unpaired spin the unpaired spin has $w=1$ and all others have $w=0$, and the coupling of two blocks is that of their unpaired spins. The Heisenberg chain is different, because its coupling is given and does not follow from the state. The ground state of a block of three neighbors has $w=(\frac23,-\frac13,\frac23)$, the bond between the end spins of two blocks is multiplied by $w_aw_b=\frac49$, and the coupling decreases at each step \cite{rabin}.
+
+\subsection{Newton's constant}
+\label{sec:newton}
+
+Within a level the pairs find partners. Their density and the area of an entry then determine the size of the frames that form.
+
+At the beginning of a level with expansion rate $M=1/R$ let there be $\nu$ pairs per unit volume. Each spin is equally correlated with all others, and almost all of these are outside the patch. By Eq.~(\ref{eq:entries}) each of the $\frac43\pi R^3\nu$ pairs of the patch contributes 3 to $n^2$, which gives $4\pi R^3\nu$ entries on the area $4\pi R^2$, or $\nu R$ per unit area. One entry for each area $G$ gives $\nu=M/G$, as in chapter \ch{expansion} (Sec.~IV\,A).
+
+At the end each pair has a partner. The density $\nu$ is the same, because it is constant while space expands (chapter \ch{expansion}). The radius of a frame of coupled pairs is determined by the density in the same way as that of the patch of free pairs at the beginning,
+\begin{equation}
+ R_{\rm e}=\frac1{G\nu} . \label{eq:nuR}
+\end{equation}
+Therefore
+\begin{equation}
+ R_{\rm e}=R,\qquad\nu=\frac MG . \label{eq:radius}
+\end{equation}
+The space that has formed consists of frames of the size of the patch with which the level began. Newton's constant has the same value for the free pairs of this patch, for the couples at the end, and at all later levels. The unpaired spins do not change this. They are only one spin in $3\times10^{12}$ pairs at the end of level 4 (Sec.~\ref{sec:density}).
+
+The space of the patch at rest is a three-sphere (chapter \ch{spacetime}). With its volume $2\pi^2R^3$ it contains $\frac\pi2n^2$ pairs. The horizon is a great sphere of area $4\pi R^2$.
+
+\textit{Where the partners are.} Let the places of the pairs be known and nothing else. The state is then the product of the states $\ket{g_a}$ of the pairs, projected on total spin zero of each species. A rotation of all $A$ spins by the vector $\boldsymbol\theta$ and of all $B$ spins by $\boldsymbol\varphi$ rotates the pair $a$ by $\mathbf u_a=\boldsymbol\theta-O_a\boldsymbol\varphi$, where $O_a$ is the rotation by $g_a$. For many places that fill the section evenly the mean of the $O_a$ is zero, and the expectation value in the product is $\exp[-\frac18N(\boldsymbol\theta^2+\boldsymbol\varphi^2)]$. The projections are integrals over $\boldsymbol\theta$ and $\boldsymbol\varphi$, in which each component has the mean square $4/N$. Hence $\langle\s_a\cdot\s_b\rangle=-\frac1{16}\langle\mathbf u_a\cdot\mathbf u_b\rangle=-(3+{\rm tr}\,O_aO_b^{\rm T})/4N$. At the distance $R\chi$ the trace is $4\cos^2\!\chi-1$, so that the correlation of two spins of a species is
+\begin{equation}
+ c_{ab}=\frac{2+4\cos^2\!\chi}{3N} . \label{eq:law}
+\end{equation}
+A spin is most correlated with those at its own place and at the opposite one. The reason is that $\ket g$ and $\ket{-g}$ are the same state of a pair. A great sphere therefore divides exactly half of the couples, for any dependence on the distance, and the mean distance of two partners is $\frac\pi2R$.
+
+\textit{The entries of the great sphere.} The size $n=2J+1$ of one half of the section is not definite. Its square has the mean $1+3\sum c_{ab}$, with one spin on each side of the great sphere (chapter \ch{singlet}). For free pairs every correlation is $1/(N-1)$, and for couples one half of them is divided. In both cases, and for every share of coupled pairs between them, this is $\frac34N$ for many pairs. In the large-$N$ approximation the three components of $\Jv$ have a normal distribution, for which
+\begin{equation}
+ \langle n\rangle^2=\frac8{3\pi}\,\langle n^2\rangle=\frac{2N}\pi=4\pi R^3\nu . \label{eq:meansize}
+\end{equation}
+A half with the definite size $n$ would be a patch of the radius $nL$ at the temperature $1/2\pi nL$, with the energy $\frac14n^2T=nL/2G$. This energy is linear in the size. Einstein's equation contains the mean energy, and the radius that belongs to it is
+\begin{equation}
+ R=L\,\langle n\rangle . \label{eq:meanradius}
+\end{equation}
+The area $4\pi R^2$ of the horizon in units of $G$ is thus the square of the mean size and not the mean of its square. A larger size has more entries, but they are colder in the same proportion. With Eq.~(\ref{eq:meansize}) $R=1/G\nu$, for free pairs and for couples alike, and the radius does not change while the pairs find partners. In this manuscript $n^2$ stands for the area of a horizon in units of $G$, so that $n=\langle n\rangle$ on the section at rest.
+
+The energies of the pairs give the same number without the size. A free pair at the angle $\chi$ from the observer has the energy $\frac34T$ by its own clock, which runs slower by the factor $\cos\chi$ than that of the observer. The sum of $3\cos\chi$ over the pairs of one half is $4\pi R^3\nu$ as well. It is the number $3\nu$ times the volume $\frac43\pi R^3$ of a ball in flat space, and it is the same on every section of the expanding space, because energy is conserved. On the section at rest the factor $8/3\pi$ between the area and the number $\frac34N$ of the turns is thus an effect of the clocks. That the square of the mean size contains the same factor is a property of three dimensions.
+
+\textit{Couples.} This factor does not belong to couples. Three units of area belong to a couple on every surface that divides it, wide or not (chapter \ch{gravity}). On the section at rest the couples of the law (\ref{eq:law}) have the mean distance $\frac\pi2R$ of the partners. In the space that forms while they find each other it is $\frac43R$, and a frame of $K$ pairs has $3K$ units of area and the radius $1/G\nu$.
+
+\section{The number of unpaired spins}
+\label{sec:patch}
+
+Whether a spin is left without a partner depends on the horizon that divides the pairs. We now count these spins in the patch of an observer.
+
+\subsection{The loss of free pairs}
+\label{sec:one}
+
+Two numbers of entries have to be distinguished in a patch (chapter \ch{expansion}). The number that corresponds to its area is $n^2$, and it does not change, as shown in Sec.~\ref{sec:newton}. The number of entries whose energy is there in addition to that of the vacuum is denoted by $n_{\rm ex}^2$, and these entries are called excited. They belong to the free pairs inside. It begins with $n_{\rm ex}=n$ and decreases when free pairs find partners. The entries of the divided couples are not counted in $n_{\rm ex}^2$. They are those of a local horizon, on which an accelerated observer finds them at the Unruh temperature with the entropy $\frac14$ each. They add nothing to the energy density, because the energy-momentum tensor of the vacuum is zero (chapter \ch{expansion}). The energy of the patch is $\frac14n_{\rm ex}^2T$ and its entropy $\frac14n_{\rm ex}^2$, so that $n_{\rm ex}^2=4a$ in terms of the central charge. In chapter \ch{expansion} the same energy is that of $(1-\lambda)n^2$ entries at the lower temperature $(1-\lambda)T$, where $\lambda$ is the fraction of the pairs that are coupled. Here it is expressed at the temperature $T$ that belongs to the radius $R$, and $n_{\rm ex}=(1-\lambda)n$ as long as $n_{\rm ex}$ is large.
+
+The decrease continues by itself. If the energy density in a region has decreased by the factor $n_{\rm ex}^2/n^2$, the expansion rate is $n_{\rm ex}/nR$ by Einstein's equation, and the temperature of the surroundings of a patch is $Tn_{\rm ex}/n$. At this temperature the probability of a patch with $q$ excited entries is
+\begin{equation}
+ p\propto\exp\Bigl[\frac q4-\frac n{n_{\rm ex}}\,\frac q4\Bigr]=\exp\Bigl[-\Bigl(\frac n{n_{\rm ex}}-1\Bigr)\frac q4\Bigr] . \label{eq:decay}
+\end{equation}
+For $n_{\rm ex}=n$ all numbers are equally probable. Once some entries are lost the surroundings are colder than the patch, and it loses more. When the patch gives off the energy $\frac14T\,dq$, its entropy decreases by $\frac14dq$, and that of the surroundings increases by $\frac14(n/\sqrt q)\,dq$. The entropy gained between $n^2$ and $n_{\rm ex}^2$ is
+\begin{equation}
+ \int_{n_{\rm ex}^2}^{n^2}\Bigl(\frac n{\sqrt q}-1\Bigr)\,\frac{dq}4=\tfrac14\,(n-n_{\rm ex})^2 , \label{eq:gain}
+\end{equation}
+which is largest for the smallest $n_{\rm ex}$.
+
+The excited entries are transitions between the states of the total spin $J$ of the free spins, so the smallest $n_{\rm ex}$ belongs to the smallest $J$. This is also the state of lowest exchange energy. For $N$ equivalent spins
+\begin{equation}
+ \sum_{a<b}P_{ab}=J(J+1)+\frac{N(N-4)}4 . \label{eq:casimir}
+\end{equation}
+The smallest value is $J=0$ if $N$ is even and $J=\frac12$ if $N$ is odd. In the end the free spins of each species in a patch are all in singlets, or all but one.
+
+\subsection{Odd and even patches}
+\label{sec:parity}
+
+Let a patch contain $N_A$ free spins $A$ and $N_B$ free spins $B$. Three processes change these numbers. A singlet that forms removes two spins of one species. A whole pair that enters or leaves changes both numbers by one. An exchange of two spins changes neither. None of the three changes the parity of $N_A-N_B$. Only a quantum with one spin in excess that crosses the horizon does. If the difference is odd, one of the two numbers is odd at any time, and one spin remains unpaired. It is an $A$ spin or a $B$ spin with the same probability. If the difference is even, the two numbers are both even or both odd. Every pair that enters or leaves turns one case into the other, so the two are equally frequent. In the first case all spins of the patch can form singlets, and in the second an $A$ spin and a $B$ spin remain, which is a whole pair.
+
+A pair with both spins in the patch contributes nothing to $N_A-N_B$. The parity of the difference is that of the number of pairs that the horizon divides. A horizon does divide pairs. Each of its $n^2$ entries has four Weyl fermions (chapter \ch{gravity}), and a quantum of such a field has one spin in excess, which means that one spin of a pair is on one side and the other spin on the other side (chapter \ch{spacetime}). Every fermion that crosses the horizon therefore changes the parity. At the beginning of a level all states of an entry are massless and in equilibrium at the temperature $T$. In the waves with angular momentum $\frac12$ alone the number of fermions of one field that enter the patch in the time $R$ is
+\begin{equation}
+ 4R\int_0^\infty\!\frac{d\omega}{2\pi}\,\frac1{e^{2\pi\omega R}+1}=\frac{\ln2}{\pi^2}=0.070 , \label{eq:cross}
+\end{equation}
+with two directions of the spin for the particle and two for the antiparticle. This is 0.28 for an entry, 3.5 for the first horizon with $4\pi$ entries and 600 for that of level 2. If the crossings are independent of each other and $\kappa$ is their mean number, the probability of an odd number is
+\begin{equation}
+ p_{\rm odd}=\tfrac12\,\bigl(1-e^{-2\kappa}\bigr) . \label{eq:odd}
+\end{equation}
+It is $\frac12$ to within 0.3\% for $\kappa=3$, and all the more for the later levels. Half of all patches keep one unpaired spin. Of the others half have a whole pair at any moment and half have nothing.
+
+\textit{At one moment.} The parity does not need the time of a level. In every ball the vacuum of massless fields is in equilibrium at the temperature $1/2\pi R$ that belongs to its radius $R$, also in cold space at rest \cite{chm}. In units of $R$ a Weyl field has $(\omega^2+\frac14)\,d\omega/\pi^2$ modes in each unit of volume of the hyperbolic space that belongs to the ball (chapter \ch{gravity}), and the mean value of $(-1)^N$ in one mode is $\tanh\pi\omega$. Up to the distance $\ell\ll R$ from the surface this volume is $2\pi R^2/\ell^2$. The number $N$ of the quanta in the ball therefore has
+\begin{equation}
+ \langle(-1)^N\rangle=e^{-7R^2/96\ell^2} \label{eq:moment}
+\end{equation}
+for each field. With waves down to a tenth of the radius odd and even numbers are equally frequent to $10^{-3}$. This holds for every kind of fermion by itself, such as the quarks and leptons of chapter \ch{families}, and at every time. New space needs no heat to contain unpaired spins.
+
+\textit{The whole pairs.} The count of single spins is insensitive to the number of whole pairs remaining in the cold patch. Whole pairs can cross the horizon in either direction. Two whole pairs can become a couple, a part of empty space, as soon as they are within reach of each other. Two single $A$ spins cannot. For them $N_A-N_B$ is 2, for a couple it is zero, and the formation of singlets does not change it. The unpaired spins that are counted in the following are therefore the single ones. After the last level the whole pairs find each other first (chapter \ch{condensate}). At the end of an earlier level they form couples as the horizon grows, and those that are left join the free pairs with which the next level begins.
+
+An unpaired spin is left because its possible partners are beyond the horizon. When the horizon becomes larger they come within reach. The unpaired spins are thus few, but they are everywhere, and no process inside a patch can remove them.
+
+\subsection{The density of the unpaired spins}
+\label{sec:density}
+
+The free pairs of a patch share one rotation, so they are at rest relative to each other (chapter \ch{gravity}). Their number is counted on the section of space on which this is the case. It follows from the clock of the patch. A patch has one flow and one proper time for all clocks in it (chapter \ch{spacetime}), and what is in the patch at one time of this clock is what is on the section that is orthogonal to the flow. In de Sitter space this is one half of a three-sphere with the volume $\pi^2R^3$, for every observer and at every time of his clock. The flat section is not orthogonal to the flow, and the ball that it cuts out of the patch, with the volume $\frac{4\pi}3R^3$, is not the patch at one time. For a section on which nothing moves Einstein's equation determines the curvature by the energy density,
+\begin{equation}
+ \frac6{R^2}=16\pi G\,\rho , \label{eq:gauss}
+\end{equation}
+if $\rho$ is constant and the same for every observer. The section is a three-sphere of radius $(3/8\pi G\rho)^{1/2}$, which is the radius $R=1/M$ of the patch. This holds at every level, however space expands before and after. The space in which a level begins is flat on the section on which matter moves apart, because the level before has expanded it. The same space has closed sections on which the pairs are at rest.
+
+The patches of two observers at opposite points of such a section share one horizon, the great sphere between them, and together they fill the section [Fig.~\ref{fig:blocks}(b)]. The horizon divides the same pairs for both, so both patches are odd or both are even. A section thus has two single unpaired spins or none, with equal probabilities, and on the average one. The density of the unpaired spins is
+\begin{equation}
+ \nu_1=\frac1{2\pi^2R^3} , \label{eq:one}
+\end{equation}
+half of them $A$ and half of them $B$ spins. Like the densities of the free and the coupled pairs it stays constant while the region expands (chapter \ch{expansion}), since new space contains all of them in the same proportions. For the unpaired spins this holds until their energy is the largest in space, because the frames of those that find partners are larger than the horizon up to then (chapter \ch{darkenergy}). The section contains $\frac\pi2n^2$ pairs, so there is one unpaired spin for 3400 pairs at the end of level 2 and one for $3\times10^{12}$ at the end of level 4.
+
+The masses of chapter \ch{condensate} depend on the number and test it. If half a spin were counted in each volume $\frac{4\pi}3R^3$ of the flat section, the density would be larger by the factor $3\pi/4=2.4$. The mass of the $W$ would then be 123 GeV and not 80.4.
+
+\section{The fields of the unpaired spins}
+\label{sec:fields}
+
+The unpaired spins are the only source of energy when a level has ended. This section finds the fields that they exchange and the vacuum energy of these fields.
+
+\subsection{Massless fields}
+\label{sec:massless}
+
+Consider a block of couples with one unpaired spin. A massless quantum must pass two tests. Its occupied modes must leave the relative orientation of the two end spins unchanged, and its action on the block must preserve the internal exchange energy. The first test selects four states (Table~\ref{tab:light}). The second determines how many copies of these states occur. The result is independent of which couples belong to the block. Section~\ref{sec:small} gives the count for five spins.
+
+In the initial patch all pairs of spins are equivalent. All 16 states of a quantum exchanged between two spins $a$ and $b$ of the same species are massless. Once the spins have found partners, the exchange interaction distinguishes the singlet of $a$ and $b$ from the triplet. Under a common rotation of the two spins the singlet mode $\Theta_0$ is invariant and the three triplet modes transform as a vector.
+
+Count first the occupied triplet modes. With one mode filled there are three choices. With two filled there are again three, labeled by the empty mode. Both sets transform as vectors and change the relative orientation of the spins. The energy cost $m>0$ is the same for all three components by Schur's lemma. The singlet mode may be empty or filled, giving $2\cdot(3+3)=12$ massive states, three Weyl fermions and six scalars.
+
+With all three triplet modes empty the state is invariant. With all three filled it is again invariant, since the antisymmetric product of three vectors transforms by the determinant of the rotation. These two choices, each with the singlet mode empty or filled, give the four states of Table~\ref{tab:light}. Exchanging the species reverses the helicity and interchanges filled and empty modes (chapter \ch{gravity}). Thus the two states with filled triplet modes are the antiparticles of the other two. Together they form the vector multiplet of $\cN=1$ supersymmetry, one vector and one Weyl fermion.
+
+\begin{table}
+\caption{The states of a quantum of a block in which the triplet modes are all empty or all filled. Each filled mode raises the helicity by $\frac12$. The fourth column is the change of $N_A-N_B$ of the spins at which the quantum ends, to which a triplet mode contributes $-1$ and the singlet mode 3.}
+\label{tab:light}
+\begin{ruledtabular}
+\begin{tabular}{ccccc}
+Singlet & Triplet & Helicity & $\Delta(N_A-N_B)$ & Field \\
+\colrule
+empty & empty & $-1$ & 0 & vector \\
+filled & empty & $-\frac12$ & $+3$ & fermion \\
+empty & filled & $+\frac12$ & $-3$ & fermion \\
+filled & filled & $+1$ & 0 & vector \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Now consider the operator acting on the block at the end of the quantum. It costs no energy if it commutes with every exchange inside the block. By Schur--Weyl duality the exchanges generate the full operator algebra on each multiplicity space. At total spin $\frac12$ their commutant is therefore spanned by
+\begin{equation}
+ 1,\quad J_x,\quad J_y,\quad J_z . \label{eq:commutant}
+\end{equation}
+Three of these four operators give distinguishable exchanges. In the state (\ref{eq:divided}) the unpaired spin has density matrix $\frac12$ times the identity. For that one spin the normalized turns $\sigma^\alpha=2J_\alpha$ obey
+\[
+ \langle\sigma^\alpha\rangle=0,\qquad
+ \langle\sigma^\alpha\sigma^\beta\rangle=\delta_{\alpha\beta}.
+\]
+Thus the three turns take the joint state to three mutually orthogonal states, each orthogonal to the original. Each turn gives a label to a quantum.
+
+The identity generates a common phase conjugate to the number of unpaired spins. In the initial patch that number can vary. In the block it is exactly one, so the phase leaves the physical state unchanged (chapter \ch{spacetime}). As in chapter \ch{gravity}, the unit operator gives no field. Equation~(\ref{eq:entries}) counts $1+3$ for one unpaired spin. The 1 is present even in a patch with no correlation with the rest.
+
+The same density matrix explains why the three fields are gauge fields. The spin supplies no local choice of axes. Its axes have meaning only relative to the unpaired spins of other patches, so each block admits an independent change of axes. The three vectors transform under these changes and gauge the resulting SU(2) symmetry, as the vectors of chapter \ch{gravity} gauge U($n$). The symmetry keeps all three vectors massless.
+
+Of the four original supersymmetries the one generated by $\Theta_0$ survives. This mode is invariant under rotations and unaffected by the singlet--triplet splitting. It takes each vector of helicity $-1$ to a fermion of helicity $-\frac12$ at the same energy. The three Weyl fermions are therefore massless as well.
+
+\subsection{The sixteen states in terms of spins}
+\label{sec:sixteen}
+
+Each of the three triplet modes transfers one spin with one of the three directions. We begin with the vector of helicity $-1$, which has two $B$ spins in excess of the $A$ spins (chapter \ch{spacetime}). With $k$ modes filled the helicity is $-1+\frac k2$, and there are 1, 3, 3 and 1 states for $k=0$ to 3. The antiparticles are the same with $A$ spins. Together these are the 16 states, and the state with the singlet mode alone is the antiparticle of the one with $k=3$. This uses that no direction is filled twice, as for the fermionic modes in Proposition 1 of chapter \ch{gravity}. A state with $k=1$ has the label of the direction and its own spin $\frac12$, which are $3\cdot2=6$ states, a spin $\frac12$ and a spin $\frac32$ under rotations of all spins.
+
+A quantum has one spin $a$ of the block at its end. Let this spin be exchanged with three spins 1, 2, 3 of the quantum, one after the other. With $P_{ab}=\frac12(1+\boldsymbol\sigma^{(a)}\cdot\boldsymbol\sigma^{(b)})$ the product $P_{a1}P_{a2}P_{a3}$ contains $\s_1$ and $\s_1\times\s_2$ together with a component of $\boldsymbol\sigma^{(a)}$, and the triple product $\s_1\cdot(\s_2\times\s_3)$ together with a number. A number costs no energy, so the states with $k=0$ and $k=3$ are massless whatever the couplings are. In the state with $k=3$ the spins of the quantum have changed and those of the block have not. The triple product changes its sign if two of the three exchanges are interchanged, and so does the product of three anticommuting modes. The six orders of the exchanges therefore add up, and without the sign of the modes they would cancel. The unit operator in a single exchange is a different thing. It leaves the spins of both as they were, so that nothing is transferred, and it belongs to no quantum.
+
+The states with $k=1$ and $k=2$ act on $a$ with a component of $\boldsymbol\sigma^{(a)}$. In the mean over the three components $\sigma_i\,\s_a\,\sigma_i=-\frac13\,\s_a$, so with the exchange interaction $\sum J_{ac}\,\s_a\cdot\s_c$ of the spins of one species each of them costs, in a state that is invariant under rotations,
+\begin{equation}
+ m=-\tfrac43\sum_cJ_{ac}\,\langle\s_a\cdot\s_c\rangle . \label{eq:cost}
+\end{equation}
+This is the energy of a spin that is turned against the others in a patch. With the exchange interaction of chapter \ch{expansion} it is $2/R$ if the partner of $a$ is in the patch and zero if it is outside (Sec.~IV\,D there). The spins with partners outside belong to the couples that the horizon divides. Their entries are there in empty space as well and add no energy (chapter \ch{expansion}).
+
+\subsection{The states that are absent}
+\label{sec:absent}
+
+That the states with one or two filled triplet modes are absent has a stronger reason than their energy. At the end of a level the coupled spins are in a pure state of singlets. A quantum with $k=1$ or 2 takes the singlet of $a$ into its triplet with certainty, whereas with $k=0$ or 3 the state remains what it was. For two spins that are known to be partners, with the correlation $c$, the modular Hamiltonian gives the energy $T\ln[(1+3c)/(1-c)]$ of the triplet above the singlet (chapter \ch{time}). It has no limit for $c\to1$. The states with $k=1$ and 2 do not occur, and only those with $k=0$ and 3 remain.
+
+A quantum is specified at a block by its mode and by the operator $O$ of Eq.~(\ref{eq:commutant}) that belongs to its entry of the matrix. The operator on the block is $O$ times a number or a component of $\boldsymbol\sigma^{(a)}$, which we write as $\sigma_I^{(a)}O$ with $\sigma_0=1$. A quantum has no other labels at a block. Each entry is one field, and the states of this field are the 16 of the four modes (chapter \ch{gravity}). A further label, such as the couple of the block at which the quantum ends, would give an entry more than one vector. If $a$ is in a singlet, these are $4\cdot4=16$ independent operators. Four of them, with $I=0$, leave the singlet as it is, and twelve break it. If $a$ is the unpaired spin itself, $\s_a=\Jv$, and the products are only the four operators (\ref{eq:commutant}) again. A mode that acts on the unpaired spin is thus no state besides the entries, although it costs no energy. In general two operators with different $I$ are orthogonal for all $O$ if and only if $\langle\s_a\cdot\Jv\rangle=0$, because on the states of total spin $J$ a component of $\s_a$ acts as $\langle\s_a\cdot\Jv\rangle\,\Jv/J(J+1)$. This is the condition of chapter \ch{gravity} for four independent modes. It holds for a spin in a singlet, and in the initial patch, where $\s_a$ acts as $\Jv/N$, for a large number $N$ of spins.
+
+The species lead to the same result for these masses. If the unpaired spin of the block is an $A$ spin, all its $B$ spins are in singlets. The quanta of helicity $-\frac12$ with one mode filled are exchanged with $B$ spins (chapter \ch{spacetime}) and have the mass $m$. Their antiparticles have the same mass, so the unpaired spin does not make them light.
+
+\textit{Change of the numbers.} The change of $N_A-N_B$ decides whether a fermion can be exchanged (Secs.~\ref{sec:energy} and \ref{sec:rate}). Here $N_A$ and $N_B$ count the spins of the block on which the quantum acts. They are not those of the quantum itself, whose difference is twice its helicity. The change is a charge that is the sum of the charges of the filled modes. Two conditions determine it. The spins $a$ and $b$ are of one species, and a number does not change under their common rotation, so by Schur's lemma the three triplet modes have the same charge. The interactions have to conserve it. At every vertex of the $\cN=4$ theory each mode is filled in two of the three quanta (chapter \ch{forces}), so the four charges add up to zero. The two helicities of a vector, with no mode and with all four filled, then change no number. The charges are therefore proportional to $(1,1,1,-3)$. The unit is one spin. A quantum of helicity $-\frac12$ has one $B$ spin more than $A$ spins (chapter \ch{spacetime}). If one triplet mode is filled this spin is transferred, and the change is $-1$. That of the singlet mode is then 3. It is the number of spins that are transferred in the state with $k=3$, one for each direction. In terms of the R-symmetry SU(4) of the $\cN=4$ multiplet this is the decomposition $4\to3_{-1}+1_{3}$ under SU(3)$\,\times\,$U(1).
+
+\textit{The same result in field theory.} A mass $m$ of three of the four Weyl fermions of $\cN=4$ super-Yang-Mills theory, together with the scalars that supersymmetry relates to them, leaves $\cN=1$ supersymmetry. This is the $\cN=1^*$ theory \cite{vafawitten,donagiwitten,polchinskistrassler}. For the gauge group U($n$) its classical vacua are the solutions of
+\begin{equation}
+ [\phi_i,\phi_j]=i\,m\,\varepsilon_{ijk}\phi_k \label{eq:fuzzy}
+\end{equation}
+for three Hermitian $n\times n$ matrices, which are the representations of SU(2) of dimension $n$. In the vacuum
+\begin{equation}
+ \phi_i=m\,t_i\otimes1_2 , \label{eq:vacuum}
+\end{equation}
+where the $t_i$ are the generators of SU(2) in the irreducible representation of dimension $n/2$, the $n$ states of the horizon are those of an unpaired spin $\frac12$ times $n/2$ states on which the $\phi_i$ act. These are the values of the index of the matrix. They are not the $2J+1$ states of one total spin $J$, on which every rotation acts at once. The gauge group is broken to U(2). The vectors have the masses $m\sqrt{l(l+1)}$, with $l=0,\dots,\frac n2-1$ and four of them for each of the $2l+1$ components of $l$, so four vectors with their fermions are massless and all other fields have masses of at least $m$ \cite{dorey,naculich}. One of the four belongs to the common phase, and three form the multiplet of SU(2) found above. Spin by spin the count is the same. For $n=2$ the matrices $m\,t_i$ of a spin in a singlet leave nothing massless, and those of the unpaired spin vanish.
+
+\subsection{The energy of the fields}
+\label{sec:energy}
+
+The energy of a patch at the end of a level is that of the massless fields. With Eq.~(\ref{eq:EaT}),
+\begin{equation}
+ E=a\,T,\qquad a=3\cdot\frac{62+\frac{11}2}{360}=\frac9{16} . \label{eq:nine}
+\end{equation}
+Here $T=1/2\pi R$ is the temperature at the radius $R$, which by Eq.~(\ref{eq:radius}) has not changed. The two parts are $\frac{31}{60}T$ for the vectors and $\frac{11}{240}T$ for the fermions. The energy is that of $n_{\rm ex}^2=\frac94$ entries, or $n_{\rm ex}=\frac32$. The coefficient $a$ has decreased from $\frac14n^2$ to $\frac9{16}$. It has to decrease along every renormalization-group flow between unitary conformal theories in four dimensions \cite{komargodski}.
+
+\textit{The fermions.} A vector leaves the numbers of the spins in a block unchanged. A fermion takes three spins out of the block or adds three (Table~\ref{tab:light}), and as long as it is on its way three spins have no partner. By Eq.~(\ref{eq:omega}) each of them costs $1/2R$. The fermion can be exchanged only if its wave supplies this energy. The waves of a patch are those of the section on which its spins are at rest, a three-sphere of radius $R$ (Sec.~\ref{sec:density}). By the same equation, with one spin, the longest of them has the energy
+\begin{equation}
+ \frac3{2R}=3\cdot\frac1{2R} . \label{eq:three}
+\end{equation}
+This is just what the three spins cost, and every shorter wave has more energy. The energy test therefore excludes no mode. The reason for counting the whole field is the symmetry of the exchange. A nonzero partner in a given helicity representation generates the full representation under the conformal transformations of chapter \ch{spacetime}. A projection that keeps the conformal symmetry must keep the entire representation or remove it altogether. Thus once the partner couples in the conformal vacuum, the contribution in Eq.~(\ref{eq:nine}) is complete. The same count applies at the end of every level, since no other length than $R$ enters.
+
+The two sides of Eq.~(\ref{eq:three}) agree for a reason. The fermion transfers one spin for each of the three rotations of a spin, and space has three dimensions because it consists of these rotations (chapter \ch{spacetime}). On a sphere of $d$ dimensions the lowest energy of a Weyl fermion is $d/2R$, which is $1/2R$ for each dimension.
+
+\textit{One field and two clocks.} A wave on the closed section has a lowest energy, whereas the thermal integral of a patch runs down to zero. The same fermion has both spectra, because they belong to different clocks. At the instant of rest the two clocks agree at the pole. Away from the pole the clock of the patch has lapse $\cos\chi$ relative to the clock of the closed section. They advance an extended wave differently.
+
+In the notation of chapter \ch{spacetime} the generator on the closed section is $K_0/R$ and that of the observer at the pole is $K_1/R$. Write $K_1=(K_++K_-)/2$, where $K_+$ adds a pair and $K_-$ removes one. Let $\ket w$ be a normalized lowest state, $K_0\ket w=w\ket w$ and $K_-\ket w=0$. For dimensionless observer time $s=t/R$ put
+\[
+ e^{-isK_1}\ket w=A(s)e^{z(s)K_+}\ket w .
+\]
+Using $[K_0,K_\pm]=\pm K_\pm$ and $[K_-,K_+]=2K_0$ gives
+\[
+ z'=-\tfrac i2(1+z^2),\qquad A'/A=-iwz .
+\]
+With $z(0)=0$ and $A(0)=1$ this gives $z=-i\tanh(s/2)$ and
+\[
+ \langle w|e^{-isK_1}|w\rangle=A(s)=\cosh^{-2w}(s/2).
+\]
+In the Fourier integral the substitution $y=e^s$ gives the beta integral. The probability density for the signed eigenvalue $x$ of $K_1$ is
+\begin{align*}
+ p_w(x)&=\frac{2^{2w-1}}{\pi\Gamma(2w)}
+              |\Gamma(w+ix)|^2,\\
+ p_{3/2}(x)&=\frac{2(x^2+1/4)}{\cosh(\pi x)} .
+\end{align*}
+The lowest fermion wave has $91.63\%$ of its norm in $|x|<3/2$. Its variance is $3/4$, in agreement with Eq.~(\ref{eq:spread}). The lower bound in Eq.~(\ref{eq:three}) is thus a statement about $K_0$ alone.
+
+For the energy measured in the patch we instead restrict the conformal vacuum of the whole field to the observer's region. This gives a thermal state. Its positive frequencies have the fermion energy weight $x(x^2+1/4)/(e^{2\pi x}+1)$ of chapter \ch{gravity}. Cutting this integral at $3/2$ would keep only $0.74\%$ of the thermal energy. The signed distribution above explains why such a cut would be wrong. The full set of waves enters the vacuum before we restrict it to the patch.
+
+\textit{A ball in a larger space.} The same fields have the energy $\frac7{16}T$ in this volume if the space of the patch is closed and at rest at all times, and $\frac9{16}T$ if the patch is a ball in the vacuum of a larger space, with fields that are correlated across its surface. The waves on the section at rest are the same in both cases. The energies differ by a term of the trace anomaly, because the larger space is at rest only for a moment (chapter \ch{gravity}). The couples decide between the two. The horizon divides many of them, so the space of the patch continues beyond the horizon, and the patch is a ball. The radius $R$ is then the only length on which the energy can depend. For conformal fields the reduced density matrix of a ball of radius $R$ in the vacuum of a conformally flat space is unitarily equivalent to the thermal state of a static patch of radius $R$ at $T=1/2\pi R$, and the coefficient $-4a$ of $\ln R$ in $\ln Z$, from which $E/T=-\frac14\,d\ln Z/d\ln R$ follows, is the same \cite{chm}.
+
+\textit{The quanta that are counted.} The energy is that of the entries, and an entry is a transition between two states of the total spin of the patch. This is the spin of its unpaired spin, so both states of an entry belong to the same spin. The quanta that go to other unpaired spins, which are in other patches, are not an addition to them. The unpaired spin has the correlation $1/(N-1)$ with each of the $N-1$ others of its species. Together these give $n^2=1+3\sum_b c_{ab}=4$ for every $N$, which is the number of its entries. An exchange with one of the others is a transition of the spin of this patch and one of the spin of the other patch, and it is counted in both already. The fields of the internal states that chapter \ch{forces} finds at a couple with an unpaired spin are no entries. They act at a fixed total spin. The number of the entries, which is the area, consists of the spins with partners outside and does not contain them, and an entry has its area and its energy together (Sec.~\ref{sec:first}). The generator of a patch contains nothing of them either, because the internal state of each block of the vacuum is a pure state by itself (Proposition~\ref{prop:blocks}). As long as no quanta of these fields are there, they add no energy to a patch.
+
+\textit{The energy of the spin itself.} An unpaired spin costs $1/2R=\pi T$ if it is added to a patch, 5.6 times the energy (\ref{eq:nine}). This is not a second contribution to the energy that curves space. The unpaired spins are free pairs, and the energy of free pairs is that of their entries (chapter \ch{gravity}). At the beginning of a level the $\frac13n^2$ free pairs of a patch have the energy $\frac14n^2T$, from which the Hubble rate follows (chapter \ch{expansion}). If each of their spins had the energy $\pi T$ in addition, this would be $8\pi/3$ times as much. The same rule holds for the one spin that is left. The energy $1/2R$ is the difference between a state with the spin and one without it. It decides whether a patch can contain the spin (Sec.~\ref{sec:first}) and whether a quantum that takes spins along can be exchanged.
+
+\textit{Whole pairs and single spins.} In chapter \ch{expansion} the energy of free pairs is quadratic in their share $u$ of all pairs, $\frac34Ku^2T$ in a patch with $K$ pairs. The energy (\ref{eq:nine}) is linear, since every patch adds its own. The state distinguishes the two cases. The free pairs of chapter \ch{expansion} are whole. The $A$ spin and the $B$ spin of a pair are at one place, and all of them are turned by the same $g$ [chapter \ch{singlet}, $\rho_k=\int dg\,(|g\rangle\langle g|)^{\otimes k}$]. This state is not a product over the patches. It has one generator and one clock, that of the horizon within which the rotation is common, at the temperature $uT$. An unpaired spin at the end of a level is the end of a chain, and the pair to which it belongs has its other spin at the other end, in another patch. A region with $k$ whole free pairs and $r$ such spins has the state
+\begin{equation}
+ \int\!dg\,\bigl(|g\rangle\langle g|\bigr)^{\otimes k}\otimes\bigl(\text{tr}_B|g\rangle\langle g|\bigr)^{\otimes r}=\rho_k\otimes\bigl(\tfrac12\bigr)^{\otimes r} , \label{eq:ends}
+\end{equation}
+because a single spin has the density matrix $\frac12$ for every $g$. Each patch with an unpaired spin thus has a generator of its own, with the clock of its own horizon and the temperature $T=1/2\pi R$. The generators of the single spins and of the whole pairs add up, and so do their energies. This also holds if the number $k$ is not definite, as during the oscillation of the free fraction. If a region is so large that it contains both ends of some chains, the record does not say which ends belong together. The state is then a product up to one condition for the region as a whole, that its $A$ spins and its $B$ spins have the same total spin. Whole pairs do not contribute to the energy that is left. Nothing keeps them from crossing the horizon, and two of them become a couple as soon as they are within reach of each other (Sec.~\ref{sec:parity}). Those that stay free belong to the free fraction $1-\lambda$, whose energy dilutes to zero in expanding space (chapter \ch{expansion}), while that of the fields of the unpaired spins stays.
+
+\textit{Every patch.} Only half of the patches contain a single unpaired spin, but the energy (\ref{eq:nine}) belongs to each of them.
+
+\textit{Lemma on the content of the vacuum.} Let the space at the end of a level be homogeneous and consist of $N\to\infty$ patches. (a) Its massless fields are the same at every place, and its energy density is that of Eq.~(\ref{eq:rho}) with one coefficient $a$, whatever is found in a single patch. (b) The fields are those that belong to one unpaired spin.
+
+\textit{Proof.} (a) A place $x$ is in many balls of the radius $R$. A ball that is shifted by a small distance divides other pairs, so that one of them can contain no unpaired spin, another one a single spin, and a third one three. Which fields exist at $x$ and how much energy there is cannot depend on the ball that is considered. In a homogeneous vacuum they are the same everywhere. The coefficient $a$ of the trace anomaly counts the massless fields. It is a sum over whole multiplets, $a=\frac3{16}$ for each vector with its fermion, and not a mean over patches. (b) The other content, 15 vectors with their fermions, requires three spins of one species with total spin $\frac32$ in every patch. If this has the weight $w<1$ in one patch relative to a single spin, it has $w^N\to0$ in all of them. The same holds for a space without an unpaired spin in any patch, with $w=\frac12$. What remains is the space in which half of the patches have a single one. $\square$
+
+A patch in which three spins are found unpaired is thus a part of the same vacuum. Two of the three have their partners in neighboring patches, and they add no fields. The two contents and the energy can be calculated separately for odd and even numbers of quanta.
+ The fields are the gauge fields that belong to the choice of the axes, together with their fermions. Two unpaired spins can only be compared along a path, through the space between them, and a gauge field exists at every place of this space or not at all. The patches that contain no unpaired spin are thus filled with the same fields in the same vacuum. The energy (\ref{eq:nine}) is that of a ball in this vacuum. It follows from the trace anomaly of the fields and does not depend on what the ball contains. A patch is also not a body with a surface of its own. For another observer a short distance away the horizon runs on the other side of some pair, and a patch without an unpaired spin becomes one with a spin. That a patch has an unpaired spin thus says that its horizon divides an odd number of pairs, and not that it contains a particle (chapter \ch{darkmatter}). 
+
+\textit{The massive multiplets.} They do not contribute to Eq.~(\ref{eq:nine}), because the coupled spins are in a pure state of singlets and none of them is broken. Their mass in this sense is the energy $T\ln[(1+3c)/(1-c)]$, which increases without limit for $c\to1$. The energy (\ref{eq:cost}) of a spin that is turned in a patch would not be sufficient. With a mass of $2/R$ the nine chiral multiplets would lower the energy (\ref{eq:nine}) by 2.1\%. The massless and the massive fields together are still complete $\cN=4$ multiplets, so the terms in the energy that depend on a power of the cutoff remain absent (chapter \ch{gravity}). On the four-sphere, the Euclidean form of the patch, the masses change $\ln Z$ by the integrals of a constant and of the Ricci scalar $\cR$, up to terms that vanish for large $mR$. The constant is zero by supersymmetry. The second term is part of $1/G$, whose value is fixed by the area of an entry. The coefficient of $\ln R$ cannot be changed by local terms, and it is that of the massless fields.
+
+\textit{Interactions.} The energy of the entries of a horizon is exact, because the central charge of the $\cN=4$ theory has no quantum corrections for any $n$ and any coupling (chapter \ch{gravity}). The three massless multiplets are not conformal by themselves. The axes of a patch are common to the $\frac13n^2$ spins whose partners are outside, each of which has the strength $\frac12$. The fine-structure constant of the vectors is therefore $3/2n^2$, which is $1/n'$ for the size $n'$ of the next level (chapter \ch{forces}). As long as this coupling does not run, their central charge $\frac9{16}$ is fixed by the anomaly of the R-symmetry and does not depend on it \cite{anselmi}. Only a coupling that runs could change the energy. In the partition function each generator contributes a factor $g/\ell$ for a sphere of radius $\ell$ (chapter \ch{gravity}). With the beta function of field theory the energy would be lower by $(27/16\pi n^2)\,T$, which is 7.6\% for the first horizon with $4\pi$ entries and 1.4\% for the second with 70.
+
+We take the strength of the exchange to stay the same from one horizon to the next (Sec.~\ref{sec:step}), so that this correction is absent.
+
+The mass of the $W$ (chapter \ch{condensate}) tests the recursion. If the energy determined all steps, the mass would be proportional to the 23rd power of the coefficient $a$, and the measured mass gives $a=0.562500(2)$. With the smaller energies of the running coupling it would be 29 GeV and not 80.4.
+
+\textit{Larger spins.} A patch could also keep three unpaired spins of one species with total spin $\frac32$. By the argument of Eq.~(\ref{eq:commutant}) all 15 generators of SU(4) then have massless multiplets, and the energy is $\frac{45}{16}T$. By Eq.~(\ref{eq:decay}) with $\frac14q=a$ the probability relative to spin $\frac12$ is $\exp[-\frac94(n/n_{\rm ex}-1)]$. At the end of the first three levels, where $n/n_{\rm ex}=\frac23n$, this is $0.05$, $3\times10^{-5}$ and $3\times10^{-30}$. By the Lemma on the content of the vacuum these patches do not change the next scale. They belong to the vacuum with three vectors, whose energy density is the same in every patch. The mass of the $W$ tests this at level 0. With the mean over the two energies the coefficient $a$ would be larger by the factor 1.18 there, which is no number of fields, and the $W$ would be seven times as heavy.
+
+\section{The step from one scale to the next}
+\label{sec:step}
+
+The energy that is left at the end of a level makes space expand again. Einstein's equation then gives the radius of the next horizon.
+
+\subsection{The next patch}
+
+At the end of a level the pairs of the region are coupled, and the only energy left is that of the fields of the unpaired spins, $aT$ in the volume $\frac43\pi R^3$ of each patch. By the trace anomaly the massless fields have the energy-momentum tensor $\langle T_{\mu\nu}\rangle=-\rho\,g_{\mu\nu}$ with
+\begin{equation}
+ \rho=\frac{3a}{8\pi^2R^4} , \label{eq:rho}
+\end{equation}
+which is the energy $aT$ in this volume. The next level begins at rest, on the section whose radius follows from this density by Eq.~(\ref{eq:gauss}), $1/R'^2=\frac{8\pi}3G\rho$. Its scale $M'=1/R'$ is
+\begin{equation}
+ M'=\sqrt{\frac a\pi}\;\frac{M^2}{\MP}=\frac{2\sqrt a}n\,M , \label{eq:recursion}
+\end{equation}
+where $n^2=4\pi/GM^2$. The energy in the volume of a patch has decreased from $\frac14n^2T$ to $aT$, and the square of the scale by the same factor. For $a=\frac9{16}$ the scale is $\frac32M/n$. The radius and the dimension of the next horizon are
+\begin{equation}
+ R'=\frac n{3/2}\,R,\qquad\tfrac32:n=n:n' . \label{eq:proportion}
+\end{equation}
+Both the energy left in a patch, expressed by $n_{\rm ex}=\frac32$, and the next horizon follow from the first by the same proportion.
+
+\textit{Lemma on the next horizon.} Let the horizon of a patch have the size $n$, with $K=\frac13n^2$ divided couples. Suppose the inverse strengths add for the common field, the exchange preserves its strength up to the next horizon, and its inverse strength measures the mean size there. The horizon of the next level has the size
+\begin{equation}
+ n'=2K=\tfrac23\,n^2 \label{eq:nexthorizon}
+\end{equation}
+for every $n$, also for a few pairs.
+
+\textit{Proof.} (a) A spin that is added to spins with the total spin $J$ is exchanged with them with the strength $1/(2J+1)$, because $4\,\s\cdot\Jv+1=\pm(2J+1)$ in the two states $J\pm\frac12$. For a single spin the strength is $\frac12$. (b) A turn of the axes of the patch turns the inner spins of its $K$ divided couples and does not change a closed couple. The field of the axes is common to the $K$ spins. Its action is the sum of theirs, and an action is linear in the inverse strength (chapter \ch{forces}). The inverse strengths add to $2K$. (c) The unpaired spins of different patches exchange this field. In the state $\Phi$ they are equivalent, and by Eq.~(\ref{eq:marginal}) each two of them have the same coupling, whatever is in their blocks. A coupling that changes with the distance would be different for a near pair and for a distant one. We take this exchange to carry the same strength $1/2K$ from the radius $R$ up to the next horizon. (d) The unpaired spins are the free spins of the next level. By (a) and the mean of chapter \ch{forces}, their strength is one over the mean size $n'$ of its patch. $\square$
+
+The proof uses neither the energy (\ref{eq:nine}) nor the entropy of a horizon nor Einstein's equation. The first horizons divide about 4 and 23 couples. With $R=nL$ for frames of every size (chapter \ch{gravity}) it is the recursion (\ref{eq:proportion}).
+
+\textit{A redshift.} The patch has given off the energy $E=(\frac14n^2-a)\,T$. A body of this energy in a ball of the radius $R$ would have
+\begin{equation}
+ 1-\frac{2GE}R=\frac{4a}{n^2}=\Bigl(\frac{M'}M\Bigr)^2 \label{eq:redshift}
+\end{equation}
+at its surface. It is just short of a black hole, and a clock at its surface is slower than a distant one by the factor $M'/M$. The frequency $M$ of a patch, seen through what the patch has lost, is the frequency $M'$ of the next level. In this sense every scale is the one before it, redshifted.
+
+\textit{The scales are sharp.} The total spin of a patch has a distribution, and only the mean of the size enters the radius [Eq.~(\ref{eq:meanradius})]. For free pairs $n$ has a relative spread of 0.42. If this spread were passed on, it would double in $\ln n$ with each squaring, and after four steps the scales would extend over many powers of ten. It is not passed on. The density (\ref{eq:rho}) contains the radius $R=1/G\nu$, which follows from the density of the pairs and is the same everywhere, and the energy $aT$, which belongs to every patch whatever its total spin was. All parts of the state go on with the same scale $M'$.
+
+\subsection{The expansion rate of the next level}
+\label{sec:rate}
+
+On the section with the radius $R'$ no space has been added yet, and all of the energy (\ref{eq:rho}) is there. When space begins to expand, the vectors and the fermions part. Expansion stretches a wave. It does not change a block. The interior of a block has no correlations with the rest of the state, and what happens elsewhere therefore has no influence on it (chapter \ch{time}). The energy of an unpaired spin is $1/2R$ with the radius $R$ of the frame to which it belongs. This radius is $1/G\nu$, and the density $\nu$ of the pairs is constant while space expands (chapter \ch{expansion}). The energy $3/2R$ that a fermion has to supply therefore stays what it was. The longest fermion wave of a patch had just this energy. Longer ones, for which the section with the radius $R'$ has room, cost less than three spins and are not exchanged at any time. After an expansion by the factor $\alpha/R'$ the longest wave of a patch has $R'/\alpha$ times as much energy as before. It can no longer be exchanged. The shorter waves follow one after the other [Fig.~\ref{fig:rate}(a)]. New space extends over the length $R'$, and in units of $1/R'$ the energy to be supplied is
+\begin{equation}
+ \frac{3}{2R}\,R'=n . \label{eq:costn}
+\end{equation}
+At the end of level 3 this is 1459. For the growing patch we estimate the energy available for exchange by the high frequency tail measured by the patch clock. The threshold is now the cost of removing spins from the older block, in units of $1/R'$. With the thermal weight of chapter \ch{gravity} the fraction above this threshold is
+\[
+ \frac{1920}{17}\int_n^\infty
+        \frac{x(x^2+1/4)}{e^{2\pi x}+1}\,dx .
+\]
+The denominator of this fraction before normalization is the integral from zero to infinity, $17/1920$. The fraction is $2\times10^{-7}$ at level 1 and less than $10^{-18}$ at the later levels. No block can supply a partner for the remaining fermion waves at this stage. The energy that curves space is the mean value of the generator $-\ln\rho$ of a patch, and it comes from what is correlated with the outside (chapter \ch{expansion}). A wave that no spin can exchange has no such correlation. Its state is pure, and it contributes zero, as a couple in the interior of a patch does. The vectors cost nothing, however long they are.
+
+\textit{Later in the same level.} The blocks of the level before thin out as space grows, and three spins of new pairs cost almost nothing. Fermion waves could then be exchanged again. By that time their energy has been diluted with the fourth power of the length. At level 4 only $10^{-4}$ of it is left when half of the pairs of a patch are new, and in $\dot H=-4\pi G(\rho+p)$ the rate never rises as long as $\rho+p$ is not negative. The rate therefore stays that of the beginning within 3 parts in a million.
+
+\textit{One fermion stays.} An exchange does not distinguish a vector from its partner, because the two differ by the mode of the singlet, on which every exchange acts as a number. The interaction thus has a symmetry $Q$ between bosons and fermions, which replaces a vector by its partner with the same axis and the same energy. In expanding space the vectors are there and their partners are not, so that the state does not have this symmetry. The waves of $Q$ are the fermions that remain. A wave that takes one of the three axes away at one place and puts one of them back at another can be formed in 36 ways for two places and in 81 for three. The exchanges between the places give all of them an energy but one, for every strength. This is the sum over the three axes with the same phase at every place. It has no axis and no charge, and it is a two-component fermion of one handedness. Waves that have an axis are not states of their own, because the axes at each place are a choice (Sec.~\ref{sec:energy}). In a state with the pressure $-\rho$ this fermion moves with the velocity of light \cite{hoyos}.
+
+Its weight is the mean value of $\{Q,Q^\dagger\}$, the energy of the vectors that have lost their partners. In expanding space this is their whole energy, and there is one light fermion. In a closed section, and in space that no longer expands, every vector has its partner and the weight is zero, so that there is none beside the three partners. It is a spin that had no partner to lose. The count for two places holds for any number. A wave that costs nothing for every strength costs nothing for the exchange of each two places by itself. Any two axes lie in two places, and for two places only the sum over all axes is left.
+
+The vacuum of expanding space therefore has the energy of three vectors and one fermion,
+\begin{equation}
+ a_v=3\cdot\frac{62}{360}+\frac{11}{720}=\frac{383}{720} , \label{eq:a31}
+\end{equation}
+and only the fraction $f=\frac{383}{720}/\frac9{16}=0.946$ of the density $\rho$ stays constant. The rest, $\frac{11}{360}T$ of each patch, is the energy of waves that are stretched, and it is diluted like radiation.
+
+With the scale factor $\alpha$ the Friedmann equation of the closed section is
+\begin{equation}
+ H^2=\frac1{R'^2}\left[f+(1-f)\Bigl(\frac{R'}\alpha\Bigr)^4\right]-\frac1{\alpha^2} . \label{eq:closed}
+\end{equation}
+At $\alpha=R'$ the rate $H$ is zero and the acceleration positive, so the region begins at rest and expands [Fig.~\ref{fig:rate}(b)]. After 3.2 $e$-folds the radiation and the curvature have been diluted, and the rate is within $10^{-3}$ of its limit
+\begin{equation}
+ H=\frac{\sqrt f}{R'}=0.972\,M' . \label{eq:rate}
+\end{equation}
+This holds for every level that follows another one. The factor (\ref{eq:costn}) is 3.5, 8.4, 47 and 1459 for the levels 1 to 4. It is large enough at every level.
+
+\begin{figure*}
+\includegraphics[width=.82\textwidth]{fig_rate}
+\caption{Fermions leave the vacuum when space expands. (a) Energies of the waves of the fermions that take three spins out of a block, in units of $1/R$, as a function of the $e$-folds of expansion. A wave is exchanged as long as its energy covers the $3/2R$ that three spins of a block cost (dashed). At the beginning this is so for all waves, with nothing to spare for the longest. (b) Expansion rate from rest, Eq.~(\ref{eq:closed}), which approaches 0.972 of the scale $1/R'$ of the level (dashed). Without the loss of the partners it would approach $1/R'$ (thin line).}
+\label{fig:rate}
+\end{figure*}
+
+The region is now a de Sitter space. A horizon with $n'^2$ entries has exactly the energy density that belongs to its radius, for every $n'$ (chapter \ch{gravity}), so the expansion at a constant rate is a solution. The unpaired spins are in the state $\Phi$, their correlations do not depend on distance, and by Eq.~(\ref{eq:marginal}) they interact as the spins did before. They are free pairs, and the next level begins with them. In its first patch they are only the fraction $2/3\pi n$ of the $\frac13n'^2$ free pairs that the patch will have. The others enter with the expansion. Between free pairs all sixteen states are exchanged, as at the beginning of every level. The blocks of the level before determine only the energy density, and the entries of the new horizon adjust to it. At first the entries of a surface come from the couples of the level before. Their space keeps its size between the new parts, so that the expansion dilutes these entries by $e^{-3\tau}$ after $\tau$ $e$-folds. The area of an entry stays $G$ if the pairs that enter replace what is diluted. By the counting of Sec.~\ref{sec:newton} their density is then $(H/G)(1-e^{-3\tau})$. This is the density $H/G$ of chapter \ch{expansion}, reached up to 5\% after one $e$-fold. The region is then in the state in which the level before began, and the step can be repeated.
+
+\textit{Which radius.} The scale $M_k$ and the rate $0.972\,M_k$ of a level are both used in later chapters. The rate determines the radius of the frames that the pairs form, which is 3\% larger than $R_k$. The next level follows from $R_k$. The energy $aT$ is that of a patch, which is one half of the closed section on which the unpaired spins are at rest, and one unpaired spin belongs to each section. At the beginning of a level space is at rest, all fermions are exchanged, and by Eq.~(\ref{eq:gauss}) this section has the radius $R_k$. New space contains the unpaired spins with the same density (chapter \ch{expansion}). The section with one unpaired spin therefore has the volume $2\pi^2R_k^3$ at every later time, however fast space expands. This determines the volume of the patch and its temperature $1/2\pi R_k$ at the end of the level. The spins are at rest on it, the fermions are exchanged, and $a=\frac9{16}$. The length $1/H_k$ belongs to the frames of the pairs while the level expands.
+
+\textit{After the end of a level.} A level has two vacua, one at rest and one that grows. In the one at rest the three partners of the vectors are exchanged again when the pairs of the level have found partners. During the expansion the three spins of a partner come out of a block of the level before and cost $3/2R_{k-1}$, and the waves of the new patches have $n_{k-1}$ times less energy. Afterwards the old blocks are diluted, and the spins come out of couples of the new level. A spin that leaves its couple costs at most $1/2r$ in frames of the radius $r$ to which the couples belong, and the longest wave of a frame has the energy $3/2r$. A patch at rest then has the energy $\frac9{16}T$, $n_k^2$ entries, and the radius $R_k$ [Eq.~(\ref{eq:recursion})].
+
+\textit{The density of the pairs.} The pairs that join space after the end of the level belong to the growing vacuum. By chapter \ch{expansion} (Lemma on the density) the density of all pairs is the same at every coupled fraction, from the beginning of the expansion through its end, because pairs join only as space grows and find partners also where it does not. The density is that of the expansion,
+\begin{equation}
+ \nu=\frac{0.972}{GR_k} , \label{eq:enddensity}
+\end{equation}
+and nothing changes it at the end. The return of the partners changes the energy of free pairs, and there are none left. After inflation space grows by a factor of $10^{23}$ in volume before the inflaton has decayed, so that practically all pairs have entered with this density. By the same Lemma the pairs that join have the density of those that are there.
+
+\textit{Two measurements of the radius.} The number of spins left by a level is counted on the section at rest, where every pair of spins can exchange. Subsequent exchanges preserve this count. The gauge couplings, the masses of the charged leptons and the $W$ mass depend on it. The charged leptons and the $W$ determine the corresponding radii $R_k$ to $10^{-4}$.
+
+A frequency probes the vacuum as it grows (chapter \ch{condensate}). The expansion rate during inflation and the mass of the inflaton both measure the frequency of the lowest mode of a frame, $\mu=0.972/R_4=2.96\times10^{13}$ GeV. This mode retains its frequency after inflation. Using $1/R_4$ instead raises the predicted baryon abundance from 1.02 to 1.16 times the measured value (chapter \ch{matter}).
+
+\textit{The three partners of a fermion.} The spins of a block are joined to the neighboring frames by couples, and nothing records which spin has which partner. The three spins that a fermion takes away can nevertheless be brought together with their three partners. Let $P$ be the three spins, $D$ three spins of the old frame, and $\tau_D$ the part of the state in which $P$ has its partners in $D$, for one species. The sum over $D$ is the state $\rho$ of $P$ and the frame. The operators
+\begin{equation}
+ G_D=\bigl(\rho^{-1/2}\,\tau_D\,\rho^{-1/2}\bigr)^{\sf T} \label{eq:threepartners}
+\end{equation}
+on the \emph{other} species add up to one. They are the only ones, invariant under rotations, whose outcome $D$ leaves the first species in the state $\tau_D$. The three partners are thus found together and with certainty, and it stays open which of them belongs to which spin. If the three spins have the total spin $\frac12$, their direction and that of the three partners form a singlet, and all three turns can be passed on with one and the same remainder. One species alone cannot do this. If one of the unused spins of the block is out of reach, all three turns are passed on with a probability of at most $\frac14$, and with two or more it is zero. The three partners come back as a whole, and all three turns with them.
+
+\textit{Counting the fermions.} During expansion the free spin gives one light fermion. At the end of the level each of the three vectors has a fermionic partner. To see where the free spin occurs in this count, apply $Q$ to a state of the vectors of a patch. Each term in the result replaces one vector by its partner. The wave of the free spin is the common superposition of these replacements. For one to three places the resulting states lie exactly in the space spanned by the three partners. During expansion only this common wave remains light. At the end of the level all three waves are available, the common wave among them. Counting it separately would count it twice.
+
+\textit{The energy per patch.} In a closed section every exchange has the same strength $s$. For a spin added to a patch of total spin $J$ the mean energy in units of $s$ is $\frac34$ and the mean square is $\frac9{16}+J(J+1)$. In both cases considered here the mean square gives the energy of the patch in units of $T$, namely $\frac14n^2$ for free pairs and $\frac9{16}$ at the end of a level, where $J=0$. Three vectors and $k$ light fermions must therefore satisfy
+\[
+ 3\cdot\frac{62}{360}+k\cdot\frac{11}{720}=\frac9{16}.
+\]
+In units of $1/720$ the three vectors supply 372 of the required 405. The remaining 33 give exactly three fermions.
+
+The mass of the $W$ tests this count at the end of level 4. The energy $aT$ per patch sets the scale of the next level, with $M_W$ proportional to $a^{3/4}$ (chapter \ch{condensate}). A fourth light fermion would raise $a$ from $405/720$ to $416/720$ and the mass to $82.0$~GeV, a shift of about 200 experimental standard deviations. Conversely the measured mass of 80.36~GeV gives $k=3.001(5)$. The sum of the charged lepton masses probes the end of level 3 (chapter \ch{leptons}) and gives $k=2.999(1)$.
+
+The difference between $R_k$ and $1/H_k$ is large, because every step squares the scale. With the radius $1/H_k$ in the place of $R_k$, $M_3$ would be $2.51\times10^{16}$ GeV and $M_4$ $2.06\times10^{13}$ GeV. The unit of the masses of the charged leptons is proportional to $M_4^3$ (chapters \ch{condensate} and \ch{leptons}) and would be 389 MeV. The radius $R_k$ gives 1255.43 MeV, and 1255.40(6) MeV is measured.
+
+\subsection{Frames and unpaired spins}
+\label{sec:inside}
+
+All levels take place in the same space. At the end of a level it consists of frames of the radius $R$, which are connected by couples. During the next level the horizon has the radius $R'$, up to the 3\% of Eq.~(\ref{eq:rate}). The old frames move apart and the entering pairs fill the space between them. When these have found partners, space consists of frames of radius $R'$. At every time each piece of space belongs to a frame, and each surface has one entry for each area $G$.
+
+The unpaired spins are not a part of this structure. They are contained in space, as few as Sec.~\ref{sec:density} gives, and space would exist without them. Up to the constant of chapter \ch{darkenergy} it would be flat and at rest, because couples carry no energy. The unpaired spins are the reason why it expands again.
+
+They have their energy as long as they are free, and by themselves they find partners slowly, because their correlations do not depend on distance (chapter \ch{expansion}). The gauge forces are faster if the spins meet often enough. Chapter \ch{condensate} counts how often an unpaired spin meets a partner through them before the energy (\ref{eq:rho}) has become the largest in space. The number is proportional to $\alpha^2n_k$. The spins of the levels 0 and 1 have no charges, after level 2 the number is 0.01, and after level 3 it is 0.1 to 0.4. The spins are then still free, and their energy sets the expansion rate. After level 4 the number is 130 to 400. The unpaired spins find partners and release their energy long before space could expand on account of it, all pairs are coupled, and the vacuum has no energy left. The space of today is the space that level 4 has left.
+
+\subsection{Intermediate scales}
+
+A ball that contains $b^3$ of the volumes $\frac43\pi R^3$ has the radius $bR$ and the energy $b^3aT$. A horizon of this radius has the dimension $bn$ and the temperature $T/b$, and requires the energy $\frac14b\,n^2T$. The two are equal for
+\begin{equation}
+ b=\frac n{2\sqrt a}=\frac{R'}R . \label{eq:between}
+\end{equation}
+For smaller $b$ the ball has too little energy for a horizon, so there is no scale between $R$ and $R'$. This is another way to Eq.~(\ref{eq:recursion}). It uses the energy $\frac14T$ of an entry and the sum of the energies of the patches. Einstein's equation, which holds for horizons with many entries, is not needed.
+
+\subsection{The flow of the gravitational coupling}
+
+The dimensionless gravitational coupling at the scale $M$ is
+\begin{equation}
+ g=GM^2=\frac{4\pi}{n^2}=\frac\pi S , \label{eq:g}
+\end{equation}
+and the recursion (\ref{eq:recursion}) is
+\begin{equation}
+ g'=\frac a\pi\,g^2,\qquad\text{or}\qquad S'=\frac{S^2}a . \label{eq:flow}
+\end{equation}
+With the ratio $x=R'/R$ of the radii this is $g'=g/x^2$, the scaling of an irrelevant coupling of mass dimension $-2$. Newton's constant itself does not change (Sec.~\ref{sec:newton}). In the usual renormalization group the ratio $x$ is chosen freely. Here the level fixes it, $x=(\pi/ag)^{1/2}$, and the next patch is larger when gravity is weaker. In the variable $\ln(\pi/ag)$ the step is a multiplication by 2. The fixed point $g=\pi/a$ is unstable. It corresponds to $n=\frac32$, a patch that consists of an unpaired spin alone. The fixed point $g=0$ is stable.
+
+\section{The first level}
+\label{sec:first}
+
+The step relates one horizon to the next. The sequence also needs a first one, and the energy of a single unpaired spin determines the smallest that is possible.
+
+Followed backwards, the recursion leads to smaller and smaller horizons, $n\to(\frac32n)^{1/2}$, which approach $n=\frac32$ and never reach it. There is a first level because a patch must be able to contain an unpaired spin. By Eq.~(\ref{eq:omega}) adding this spin to the patch costs
+\begin{equation}
+ \frac1{2R}=\pi T , \label{eq:price}
+\end{equation}
+which is also the lowest Matsubara frequency of a fermion at the temperature $T$. All entries of the horizon together have the energy $\frac14n^2T=R/2G$. A patch can contain an unpaired spin only if this is at least $1/2R$, that is if
+\begin{equation}
+ R^2\ge G,\qquad n^2\ge4\pi,\qquad S\ge\pi . \label{eq:smallest}
+\end{equation}
+The last form is $S\ge2\pi ER$ for the energy $E=1/2R$. The quantity $2\pi ER$ of Bekenstein's bound \cite{bekenstein} is the entropy that the horizon loses to a body of energy $E$, and it cannot exceed $S$. General relativity gives the same number. The horizon of a black hole with angular momentum $J$ has at least the area $8\pi GJ$ \cite{dain,jaramillo}, and for $J=\frac12$ this is $4\pi G$.
+
+A smaller patch has too little energy for the first unpaired spin. The exchange that would make its surface a horizon is closed.
+
+\textit{Which spin is added.} The free pairs share one rotation. A spin added to this subsystem in the branch in which it stays unpaired changes $\omega$ in Eq.~(\ref{eq:omega}) by $\tfrac12$. The two states have the same term $1$ in $\omega$. Creating a separate particle with one spin would cost $3/2R$ (chapter \ch{expansion}). The distinction changes the minimum area by a factor of three.
+
+\textit{The opening of the exchange.} There are two times one can ask for. When can a spin pass across the surface? When does a given observer first record one? We take the free pairs of homogeneous space to form one expanding frame wherever the common energy admits the spin and the exchange has positive weight. We can test both conditions on a trial surface.
+
+Measure the area of the trial surface in groups of three entries, $3k=4\pi R^2/G$, and $k_*=4\pi/3$. The energy in units of Eq.~(\ref{eq:price}) is $k/k_*$. Using this energy for the common frame matters. For example, at a common temperature let an entry counter give $3K$ with $K=4$ or $5$ and probability $p=k_*-4$ for five. Then
+\begin{equation}
+ \langle K\rangle=k_*,\qquad
+ \Pr(K\ge k_*)=p=0.18879\ldots
+ \label{eq:firsttest}
+\end{equation}
+Reading the integer $K$ first and imposing the energy test separately in each outcome selects only this fraction.
+
+For the second condition use the incoming modes of Sec.~\ref{sec:parity} on every energetically allowed trial surface. The common frame supplies the spin cost. We count the full thermal flux, with no second energy cut on each wave. Let $s$ count time in units of the instantaneous radius, $ds=dt/R$. For the waves of angular momentum $\tfrac12$ alone Eq.~(\ref{eq:cross}) gives the mean number of inward crossings per unit $s$,
+\begin{equation}
+ j(k)=3k\cdot4\,\frac{\ln2}{\pi^2},\qquad
+ j(k_*)=\frac{16\ln2}{\pi}=3.53\ldots .
+ \label{eq:firstflux}
+\end{equation}
+The inward and outward currents can cancel in the net flux. Either current by itself counts transfers. A positive mean count on any interval implies a positive probability of a transfer on it, even for correlated crossings. For this inference one transmitting mode with nonzero occupation is enough.
+
+\textit{The density at the opening.} Let $k$ rise continuously from below $k_*$ to the opening. Initially the pairs are free. Those that enter during expansion have the density $\nu$ of those already there (chapter \ch{expansion}). For a growing volume $V$, $d(\nu V)=\nu\,dV$, so $\nu$ and the frame radius $1/G\nu$ for free pairs stay constant. Here $k$ refers to the scale fixed by the initial density. Once some pairs find partners, the radius of the remaining free pairs can grow. At the free beginning the density law excludes an overshoot. If $k>k_*$ at some time, follow the interval on which it stays above $k_*$ back to its left endpoint. The current is positive throughout and the frame law makes $k$ constant on this interval. At the endpoint continuity gives this constant the value $k_*$, a contradiction. Thus the first radius is fixed even if the transfer takes a finite time.
+
+\textit{A moving cut.} The mean can pass through the required value with very few spins. In one species start at a clock reading with $d=s_{12}s_{34}$, a product of two singlets. Let spins 2 and 3 have the contact of chapter \ch{gravity}, with stationary marginal $\rho_{23}=Q_{23}/3+\mathbf 1/6$ for the singlet projector $Q_{23}$. Take 1 and 4 as spectators in the generator. As in the three-spin oscillation of chapter \ch{time}, the initial state is conditional on the clock. The two eigenvalues $1/2$ and $1/6$ give, up to a phase,
+\[
+ U(u)d=\cos\theta\,d-i\sin\theta\,P_{23}d,\qquad
+ \theta=\tfrac12 u\ln3
+\]
+in modular time $u$. For the cut at 12 the operator $4\Jv_{12}^2$ kills $d$ and has mean 6 in $P_{23}d$. Three other divided singlets give nine more entries. The count of divided couples gives
+\[
+ k_{\rm cut}(u)=3+2\sin^2\theta,\qquad
+ u_*=\frac{2}{\ln3}\arcsin\sqrt{\frac{k_*-3}{2}}\simeq1.603 .
+\]
+This is the spin reading $4\langle\Jv_{\rm cut}^2\rangle/3$. The exchange preserves the numbers of spins on either side. The fermion crossing of Eq.~(\ref{eq:firstflux}) changes their parity.
+
+We can read the same state by the clock of Eq.~(\ref{eq:meanradius}). Write $n=2J_{\rm cut}+1$. At the beginning the singlet 12 adds no spin to three independent spins. They give $n=2,4$ with equal probability. After the interchange there are five independent spins. Their dimensions $2,4,6$ have weights $10,16,6$ out of 32. The two means are $3$ and $15/4$. The cross term vanishes since the spin projectors are real and the two amplitudes are in quadrature. Thus
+\[
+ 3k_{\rm clock}(u)=\langle n\rangle^2
+   =\left(3+\tfrac34\sin^2\theta\right)^2 .
+\]
+This reading reaches $k_*$ at $u=1.858$ and has a maximum of $75/16$. The distinction is between the energy at one common temperature per entry and the mean of the energies at radii $nL$.
+
+\textit{How a mean can set a threshold.}
+A counter on one cut faces a simple restriction. Apply the same counter to the states prepared at different angles, without supplying it a separate record of the angle. Any fixed
+test on the spins, including the use of further spins in a
+fixed initial state, has an effect $0\le F\le I$. For zero
+probability of a signal, $F^{1/2}$ must kill the incident state.
+Two different angles before the opening already span $d$ and
+$P_{23}d$. Thus a counter silent for every such angle would
+stay silent afterwards. On any fixed finite number of copies
+the same conclusion follows because the probability is a
+trigonometric polynomial. A sharp response to a mean asks for
+a different measurement.
+
+Consider the homogeneous change of many equivalent regions.
+Use one clock for the change. The energy of a region of size
+$n_i$ is $n_i L/(2G)$, by Eq.~(\ref{eq:meanradius}). Let
+$\bar n_B=B^{-1}\sum_{i=1}^B n_i$ for $B$ disjoint cuts.
+The energy per region for the common change is
+$\bar n_B L/(2G)$. Adding one spin per region at the common
+radius costs $1/(2L\bar n_B)$ per region. Consequently the
+projector that admits the change is
+\begin{equation}
+ P_B={\bf1}_{[2\sqrt\pi,\infty)}(\bar n_B).
+ \label{eq:firstsector}
+\end{equation}
+This is an ordinary spin measurement. Each $n_i$ is the
+positive square root of $1+4\Jv_i^2$. On a finite spectrum both the square root and the step are polynomials by interpolation. The squared spins are sums of exchanges and constants. Thus the projector belongs to the spin algebra. The initial response belongs to this homogeneous
+degree of freedom, with one energy balance for the common
+change.
+
+\textit{How sharp the opening is.} Appendix~\ref{app:opening} follows the change for $B$ regions. The mean size at which the exchange opens has the width $1.339/\sqrt B$, also if all spectators come from one singlet supply, so that it is sharp for a large frame. Exchanges at disjoint places that do not disable each other need the energy for one spin in every region, and this is the balance of Eq.~(\ref{eq:firstsector}). The result is different if the regions are compared at separate prices, where the exchange stays closed, or if a record of the spectators is shared by all regions, where the sizes do not approach their mean.
+
+\textit{The starting value.} With the common frame at the opening of the exchange, Eq.~(\ref{eq:smallest}) gives
+\begin{equation}
+ R_0=2\sqrt\pi\,L=\sqrt G,\qquad M_0=\MP . \label{eq:planck}
+\end{equation}
+The energy $\frac14T$ of an entry holds for every number of couples, also when the mean count of divided couples is $4\pi/3$ (chapter \ch{gravity}, Lemma on frames of few pairs), and the energy $1/2R$ of the spin is exact. At this radius the energy of the entries just suffices for the change in Eq.~(\ref{eq:price}). There is no earlier level supplying energy. The next smaller horizon in the recursion would have $n=2.31$ and 0.42 of the necessary energy.
+
+\textit{What counts as an entry.} The spins with partners outside give $n^2-1$ entries, and the unit operator, which turns nothing, would be one more (chapter \ch{gravity}). In the first patch this is not a small difference, but the scales do not depend on it. An entry has the area $G$ and the energy $\frac14T$ together. A horizon of the radius $R$ thus has $4\pi R^2/G$ entries and the energy $R/2G$, whichever operators are counted. Here $n^2$ stands for this number. Equation (\ref{eq:smallest}) is the condition $R^2\ge G$, and the later levels follow from the radius and from the energy $\frac9{16}T$ of Eq.~(\ref{eq:nine}). The count remains in the coupling of chapter \ch{forces}, which is $1/46.79$ or $1/46.80$.
+
+\textit{What the mass of the $W$ measures.} Write $q=S_0/\pi=R_0^2/G\geq1$. Keep the energy $aT$ at the end of each level, with $a=9/16$. An increase of the first radius by $\sqrt q$ increases the next by $q$, the third by $q^2$ and the radius of level 4 by $q^8$. Increasing the starting entropy by $1\%$ lowers $M_3$ by $3.90\%$ and $M_4$ by $7.65\%$. The mass of the $W$ goes as $M_4^3$ (chapter \ch{condensate}). This gives $M_W\propto S_0^{-24}$. With the same energy at every step the measured mass corresponds to $S_0=3.14159(1)$.
+
+We can vary the first two energies as well. Let them be $a_0T_0$ and $a_1T_1$, and keep $a=9/16$ from level 2 on. By Eq.~(\ref{eq:recursion}) the ratio of the first new radius to its tabulated value is $q\sqrt{a/a_0}$. For the second it is the square of this ratio times $\sqrt{a/a_1}$. Thus the combination that enters all the later levels is
+\begin{equation}
+ q_{\rm eff}=q\left(\frac{a}{a_0}\right)^{1/2}
+                  \left(\frac{a}{a_1}\right)^{1/4}.
+ \label{eq:firstproduct}
+\end{equation}
+In terms of $\varsigma=4\sqrt\pi/3$ the scales are
+\begin{align}
+ M_k&=\MP\varsigma^{1-2^k}q_{\rm eff}^{-2^{k-1}}
+                 \quad(k\geq2),\nonumber\\
+ M_W&=\MP\varsigma^{-46}q_{\rm eff}^{-24}
+     =\frac{M_4^3}{\varsigma\MP^2}.
+ \label{eq:firstindependent}
+\end{align}
+The last equality eliminates the beginning altogether. It compares a mass in the laboratory with the scale of inflation.
+
+At $\MP=1.22089\times10^{19}$~GeV the mass $80.3625(77)$~GeV places $q_{\rm eff}$ between $0.9999954$ and $1.0000034$ within the quoted error. For example, an increase of $q$ by one percent can be compensated exactly by multiplying $a_0$ by $1.01^2$. The budget of the first patch bounds $q$ itself. The mass tests the combination in Eq.~(\ref{eq:firstproduct}).
+
+ 
+
+\section{The scales of unification and of inflation}
+\label{sec:scales}
+
+With Eqs.~(\ref{eq:proportion}) and (\ref{eq:planck}) all levels are determined by the number
+\begin{equation}
+ \varsigma=\frac{n_0}{3/2}=\frac{4\sqrt\pi}3=2.3633,\qquad\varsigma^2=\frac\pi{9/16} , \label{eq:u}
+\end{equation}
+the square of which is the ratio of the energy $\pi T$ of an unpaired spin in the first patch to the energy $\frac9{16}T$ that is left in it. They are
+\begin{align}
+ n_k&=\tfrac32\,\varsigma^{2^k},\qquad S_k=\tfrac9{16}\,\varsigma^{2^{k+1}} , \nonumber\\
+ \frac1{R_k}&=\MP\,\varsigma^{1-2^k} . \label{eq:levels}
+\end{align}
+Table~\ref{tab:levels} and Fig.~\ref{fig:scales} list the scales $M_k=1/R_k$. The third, $M_3=2.97\times10^{16}$ GeV, is the scale of gauge unification (chapter \ch{forces}), and $M_4$ is that of inflation (chapter \ch{inflation}). Section~\ref{sec:onelevel} follows one step with all its numbers.
+
+\begin{table*}
+\caption{The levels. $n_k$ is the dimension of the horizon, $S_k=\frac14n_k^2$ its entropy, $R_k=n_kL$ its radius and $M_k=1/R_k$ its scale. Levels 1 to 4 expand at the rate $0.972\,M_k$. The last columns are the gravitational coupling $g_k=G/R_k^2$ and the ratio $(R_k/R_{k-1})^3$ of the volume of a patch to that of a patch of the level before.}
+\label{tab:levels}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+$k$ & $n_k$ & $S_k$ & $R_k$ (m) & $M_k$ (GeV) & $g_k$ & Ratio of volumes \\
+\colrule
+0 & 3.545 & 3.142 & $1.62\times10^{-35}$ & $1.221\times10^{19}$ & 1 & -- \\
+1 & 8.378 & 17.55 & $3.82\times10^{-35}$ & $5.17\times10^{18}$ & 0.179 & 13.2 \\
+2 & 46.79 & 547.3 & $2.13\times10^{-34}$ & $9.25\times10^{17}$ & $5.74\times10^{-3}$ & 174 \\
+3 & 1459 & $5.33\times10^5$ & $6.65\times10^{-33}$ & $2.97\times10^{16}$ & $5.90\times10^{-6}$ & $3.04\times10^4$ \\
+4 & $1.420\times10^6$ & $5.04\times10^{11}$ & $6.47\times10^{-30}$ & $3.05\times10^{13}$ & $6.23\times10^{-12}$ & $9.21\times10^8$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_scales}
+\caption{The scales $M_k$ of the levels, Eq.~(\ref{eq:levels}). The numbers at the top are the entropies $S_k$ of the horizons. In each step the entropy is squared and divided by the central charge $a=\frac9{16}$ of the massless fields.}
+\label{fig:scales}
+\end{figure}
+
+The large ratios come from repeated squaring. The entropy of the first horizon is $\pi$, and after four steps it is $5\times10^{11}$. The scales are sensitive to the content of massless fields, since $M_k\propto a^{(2^k-1)/2}$ if $a$ is the same in all steps. For SU(2) vectors alone, $a=\frac{31}{60}$, the third and fourth scales would be $2.2\times10^{16}$ and $1.6\times10^{13}$ GeV, and for the multiplet of U(2), $a=\frac34$, they would be $8.1\times10^{16}$ and $2.6\times10^{14}$ GeV.
+
+\textit{Inflation.} Level 4 expands at the rate
+\begin{equation}
+ \mu=0.972\,M_4=\sqrt{\frac{383}{720\pi}}\,\frac{M_3^2}{\MP}=2.96\times10^{13}\ {\rm GeV} . \label{eq:M4}
+\end{equation}
+This is the rate at which inflation begins. Its horizon has the dimension $1/\mu L=1.46\times10^6$ and the entropy $\pi/G\mu^2=5.3\times10^{11}$. The amplitude of the scalar perturbations measures the rate. It gives $0.967(7)\,M_4$ (chapter \ch{inflation}). With the fermions in the vacuum the rate would be $M_4$ and the amplitude 4.8 standard deviations too large.
+
+\textit{A test independent of the first horizon.} Let $\alpha_U$ be the common gauge coupling at $M_3$, in the normalization of chapter \ch{forces}. With its matching $\alpha_U=1/n_2$, the last two steps alone give $n_3=2/(3\alpha_U^2)$ and $n_4=8/(27\alpha_U^4)$. Using $M_k=2\sqrt\pi\,\MP/n_k$ and Eq.~(\ref{eq:rate}) gives
+\begin{align}
+ \frac{M_3}{\MP}&=3\sqrt\pi\,\alpha_U^2,\nonumber\\
+ \frac{\mu}{\MP}&=\frac{27\sqrt\pi}{4}\sqrt{\frac{383}{405}}\,\alpha_U^4 .
+ \label{eq:lateforce}
+\end{align}
+These relations test the later recursion and the matching of the exchange to the force.
+
+\textit{After level 4.} Every patch has the energy $\frac9{16}T_4$ with $T_4=1/2\pi R_4$, and the next radius is $R_5=\frac23n_4R_4$, or $1/R_5=3.2\times10^7$ GeV. Chapter \ch{condensate} uses it for the unpaired spins that level 4 leaves, and the mass of the $W$ measures it. This mass is 80.4 GeV with the energy $\frac9{16}T$ of a patch at the ends of levels 3 and 4. It would be 75 GeV if the patches of level 4 had no fermions, and 71 GeV if those of level 3 had none. The two measurements thus find the fermions where Eq.~(\ref{eq:three}) admits them, and find them absent where it does not. The scale $1/R_5$ does not become the rate of another inflation (Sec.~\ref{sec:inside}).
+
+\section{Worked examples}
+\label{sec:examples}
+
+\subsection{A block of five spins}
+\label{sec:small}
+
+Let a block consist of one couple and one unpaired spin. Its $A$ spins are 1, 2 and 3, and its $B$ spins $1'$ and $2'$ belong to the pairs of 1 and 2. The $B$ spin that belongs to 3 is in another patch. In the couple 1 and 2 form a singlet, and so do $1'$ and $2'$. The spin 3 is unpaired, and the $A$ spins of the block have total spin $\frac12$.
+
+Three spins $\frac12$ have total spin $\frac12$ in two ways, which are the two states of ${\cal M}_{1/2}(3)$. With the two directions of the total spin these are four states, and there are 16 operators on them. The exchanges $P_{12}$ and $P_{23}$ generate the four operators on ${\cal M}_{1/2}(3)$. Only the operators $1$, $J_x$, $J_y$ and $J_z$ commute with them. The last three rotate the spin 3, and the singlet of 1 and 2 stays as it is.
+
+A quantum that ends at the spin 1 acts on it with 1 or with a component of $\boldsymbol\sigma^{(1)}$. A component $\sigma_i^{(1)}$ takes the singlet of 1 and 2 into the triplet, in which $\s_1\cdot\s_2$ is $\frac14$ and no longer $-\frac34$. With the exchange $2\,\s_1\cdot\s_2/R$ this costs $2/R=4\pi T$. The number 1 costs nothing. Together with the four operators above there are $4\cdot4$ operators $\sigma_I^{(1)}O$, of which the four with $I=0$ cost nothing.
+
+The horizon of the block has $n=2$ states, those of its unpaired spin, and four entries with 16 states each. Of these 64 states 16 are massless, and without the common phase 12, which are three vectors and three Weyl fermions. Their energy is $\frac9{16}T$. The energy of the turned spin is 22 times as large.
+
+\subsection{Level 1 in numbers}
+\label{sec:onelevel}
+
+The horizon of level 1 has $n_1=8\pi/3=8.378$. Its initial energy is $\frac14n_1^2T_1=17.5\,T_1$, and that of the patch at the end of the level is $0.5625\,T_1$, a fraction of 0.0321. The scale decreases by the square root, $0.179=\frac32/n_1$, from $5.17\times10^{18}$ to $9.25\times10^{17}$ GeV. The next patch has a radius 5.585 times larger and a volume of 174 patches of level 1, with 37 unpaired spins on the average. At the end of the next level it contains $\frac13n_2^2=730$ pairs, and most of them have entered with the expansion. Their energy is $174\cdot\frac9{16}T_1=98\,T_1$. With $n_2=46.79$ and $T_2=T_1/5.585$ the energy of the new horizon is $\frac14n_2^2T_2=547\,T_2=98\,T_1$.
+
+\section{Comparison with other work}
+\label{sec:compare}
+
+\textit{Hierarchies in field theory.} In a grand unified theory the masses of the gauge bosons at the unification scale and at the weak scale are free parameters, and the loops of the heavy fields change the small one by an amount of the size of the large one. A large ratio requires a cancellation in every order \cite{gildener,susskind79}. Several mechanisms avoid this. With dimensional transmutation \cite{colemanweinberg} a scale arises where a coupling $\alpha$ that runs logarithmically becomes strong, and the ratio of the scales is an exponential function of $1/\alpha$. In a space with a curved fifth dimension \cite{rs} the ratio is an exponential function of the size of this dimension. In both cases a number of the order of 10 to 100 replaces a ratio of many orders of magnitude.
+
+The scales of this chapter also come from the flow of a dimensionless coupling. It is the gravitational coupling $g=GM^2$, which is irrelevant and changes with a power of the scale. It runs only down to the scale at which the next horizon forms. The flow determines this scale, and it begins with $g=1$. Each step squares $g$, so the logarithm of the scale doubles, and $\ln(\MP/M_k)$ grows as $2^k$. The opening of the exchange fixes the starting value, and the strength of the exchange at each step fixes the next. There is no adjustable ratio of scales. A sensitivity to heavy fields does not arise in these steps, because the scales are expansion rates and follow from energy densities. The energy of a patch has no part that depends on a cutoff as long as its massless and massive fields form complete multiplets of the $\cN=4$ theory (Sec.~\ref{sec:energy}). The mass term of the light scalar field is the subject of chapters \ch{condensate} and \ch{couplings}. It remains small because the number of the last unpaired spins is fixed.
+
+\textit{Block spins.} Kadanoff \cite{kadanoff} introduced block spins for a lattice with a given interaction, and Wilson \cite{wilson} made the transformation the basis of the renormalization group. In general a block spin is an approximate variable. For the singlet $\Phi$ the total spins of the blocks are exact variables, because permutations and rotations determine the state completely. The transformation has no free scale factor here. The condition that the energy that is left is that of a horizon fixes the size of the next patch.
+
+\textit{Defects.} The unpaired spins are left for the same reason as the defects in a phase transition in an expanding universe \cite{kibble}. A field cannot choose the same direction beyond the horizon, and about one defect for each horizon volume is left. A spin cannot find a partner beyond the horizon, and one unpaired spin for each closed section is left. In both cases a parity or a winding number prevents the removal within a horizon, and defects disappear when they meet later. The difference is what follows. Defects are a disturbance of the universe that contains them, whereas the unpaired spins determine its next expansion rate.
+
+\section{Summary}
+\label{sec:summary}
+
+The mass scales between the Planck mass and inflation follow from Eqs.~(\ref{eq:flow}) and (\ref{eq:planck}). When the pairs of a level have found partners, space consists of frames that are connected by couples. The unpaired spins that remain are in the state in which all spins began and have the same interaction, so the same step occurs at every level, with $S'=S^2/a$. The spin sets the lower bound $S_0\ge\pi$. Its free fields give $a=\frac9{16}$. Table~\ref{tab:steps} shows how the results follow from each other. Equation~(\ref{eq:lateforce}) tests the later ones independently. The rate of inflation follows from the condition that a fermion wave has to supply the energy of three spins. The waves of a patch just do, which gives all of the energy $\frac9{16}T$, and those of expanding space do not. Only a spin that had no partner before moves at no cost, and it is the one light fermion of expanding space.
+
+\begin{table*}
+\caption{From residual spins to the sequence of horizon radii. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{p{.30\textwidth}p{.64\textwidth}}
+Result & Rests on \\
+\colrule
+State and interaction of the unpaired spins, Eqs.~(\ref{eq:divided}), (\ref{eq:marginal}) & the singlet $\Phi$ (\ch{singlet}); the evolution with $-\ln\rho$ (\ch{time}) \\
+One unpaired spin for each section, Eqs.~(\ref{eq:odd}), (\ref{eq:one}) & parity of $N_A-N_B$ (\ch{spacetime}); Einstein's equation (\ch{gravity}) \\
+Energy $\frac9{16}T$ left in a patch, Eq.~(\ref{eq:nine}) & fields of one spin; trace anomaly (\ch{gravity}) \\
+The next scale, Eq.~(\ref{eq:recursion}) & this energy and Einstein's equation, or the strength of the exchange \\
+The first scale, Eq.~(\ref{eq:smallest}) & energy of a spin (\ch{spacetime}) and of a horizon (\ch{gravity}); one common frame \\
+Rate of expansion, Eq.~(\ref{eq:rate}) & energies of waves in expanding space (\ch{expansion}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Chapter \ch{forces} uses the energy and the horizon of a patch at the end of level 2, and chapter \ch{families} the change of $N_A-N_B$ by the quanta that are exchanged between them. Chapter \ch{condensate} uses the unpaired spins that level 4 leaves, with their density and the radius $R_5$, and chapters \ch{expansion} and \ch{inflation} the rate $\mu$.
+
+\appendix
+
+\section{Newton's constant from one unpaired spin}
+\label{sec:onespin}
+
+The recursion (\ref{eq:recursion}) uses Einstein's equation with $G$ equal to the area of an entry, which chapter \ch{gravity} obtains from the fields of a horizon with many spins. The patch with one unpaired spin gives the same value from other numbers. This uses neither the entropy of a horizon, nor the heat that crosses it, nor the number of the fields of many spins. It is a second, independent argument. The first part of this appendix has it in a few lines. The rest obtains the size of the next horizon in another way, from the evolution of the spin and the mean energy of a horizon whose size is not definite. Let an entry have the area $\mathcal A_1=4\pi L^2$, with $R=nL$, and let $G$ be open.
+
+\textit{The energy.} It is $\frac9{16}T$, Eq.~(\ref{eq:nine}), with the density (\ref{eq:rho}). It belongs to the three turns of one spin and contains no $G$.
+
+\textit{The horizon that it opens.} A single spin is exchanged with the strength $\frac12$, and the $K=\frac13n^2$ spins of the patch with partners outside have their axes in common. The inverse strength for these axes is $2K$, and this is the size $n'$ of the next level (chapter \ch{forces}). Its horizon has the radius $R'=n'L$ and expands at the rate $1/R'$. By Einstein's equation, $R'^{-2}=\frac{8\pi}3G\rho$,
+\begin{equation}
+ G=\frac{\pi R^4}{aR'^2}=\frac{9\pi}{4a}\,L^2=4\pi L^2=\mathcal A_1 \label{eq:Gstrength}
+\end{equation}
+with $a=\frac9{16}$, for every $n$. The number $2K$ comes from an exchange and $a$ from the trace anomaly of three vectors and three fermions.
+
+\textit{A second way to the horizon} follows the unpaired spin in time.
+
+\textit{The unpaired part.} Let $D=\omega$ be the weight (\ref{eq:omega}) of what is unpaired, $\frac32$ for one spin and $n$ for a horizon at which all spins are. Under the time translation of an observer at rest $D(t)=D\cosh(t/R)+C\sinh(t/R)$ holds for the operators, by the algebra SU(1,1) of chapter \ch{spacetime}. The generator adds a whole pair or removes one. In a state at rest the mean of $C$ is zero and that of its square is
+\begin{equation}
+ \langle C^2\rangle=\tfrac12\,[D^2-w(w-1)] , \label{eq:spread}
+\end{equation}
+where $w=j+1$ is the smallest weight with the angular momentum $j$ of the state about the observer. For one unpaired spin $w=\frac32$ and $\langle C^2\rangle=\frac34$.
+
+\textit{The paired part.} The singlets that the horizon divides are not changed by this evolution. Counted for each species, their entries and those of the unpaired part add up exactly, because the mean square of a total spin is linear in the correlations. The product $n_An_B$ would contain only $\frac23$ of the unpaired part.
+
+\textit{The increase at a horizon.} With a definite size $n$ it has $n^2$ entries at a temperature that is proportional to $1/n$, and its energy is linear in $n$. Einstein's equation contains the mean energy, and the radius that belongs to it is that of the mean size [Eq.~(\ref{eq:meanradius})]. The number of the entries is therefore the square of the mean size, whatever the spread is, and a mean over the entries themselves or over the temperature would give another radius. This uses that the energy and the radius are both proportional to $n$, and not the value of $G$. For the section at rest the clocks of the pairs give the same number without the size [Eq.~(\ref{eq:meansize})]. \textit{Taken over} to the unpaired part of a patch is that it obeys the same relation if it has one clock. At rest a single unpaired spin then has $D^2=\frac94$ entries, and its energy $\frac9{16}T$ is that of $4a=\frac94$ entries.
+
+\textit{A second reason} uses neither the energy nor Einstein's equation. Let there be one rule for the entries $N$ of what is unpaired, on a horizon at which all spins are unpaired and on one with a single unpaired spin. Let it hold at every moment and be of second degree in the size,
+\begin{equation}
+ N=\alpha\,\langle D\rangle^2+\beta\,\langle D^2\rangle+\gamma . \label{eq:rule}
+\end{equation}
+A horizon of the first kind belongs to de Sitter space, whose section at rest grows as $R\cosh(t/R)$. If it is wide its entries grow as the square of this. The $n^2$ states of its size have the angular momenta $l=0,\dots,n-1$, each with $2l+1$ states and $w=l+1$, and the mean of Eq.~(\ref{eq:spread}) over them is $\frac14(n^2+1)$. With $\langle D\rangle=n\cosh(t/R)$ and $\langle D^2\rangle=\langle D\rangle^2+\frac14(n^2+1)\sinh^2(t/R)$ the entries grow in this way only if
+\begin{equation}
+ \tfrac14\,\beta\,(n^2+1)=\gamma \label{eq:alln}
+\end{equation}
+up to terms that do not increase with $n$. For large $n$ this requires $\beta=0$, and with $\mathcal A_1$ as the area of an entry $\alpha=1$.
+
+\begin{theorem}
+Let one rule of second degree in the size give the entries of all horizons, and let them grow as the area on wide horizons of de Sitter space. The number of the entries is then the square of the mean size, up to a constant.
+\end{theorem}
+
+The spread of the size does not count. The constant is $-1$ if the size is the dimension of the total spin, because the entries are the turns of the spins, and the unit operator turns nothing (chapter \ch{gravity}). It does not change with time. The unpaired part gains $\kappa\,t^2/R^2$ entries in a short time $t$ from rest, with $\kappa=D^2=\frac94$ for one unpaired spin.
+
+\textit{The result.} The radius of the horizon obeys $\ddot R/R=\kappa/n^2R^2$ at rest, and by Einstein's equation this is $\frac{8\pi}3G\rho$. With $\rho=3a/8\pi^2R^4$
+\begin{equation}
+ G=\frac{\pi\kappa}{a}\,L^2=\frac{\kappa}{4a}\,\mathcal A_1=\mathcal A_1 , \label{eq:Gone}
+\end{equation}
+since $\kappa=4a=\frac94$. The two numbers are independent. The first is the square of a weight, and the second is a trace anomaly. The constant of integration in Einstein's equation is taken to be zero, so that space does not accelerate if no spin is unpaired. This is what the rule says as well, since $D=0$ gives $\kappa=0$.
+
+The sum contains the massless partners of the three vectors. The inverse coupling of chapter \ch{forces} grows as $\sqrt\kappa$ if the scales follow from the rate $\sqrt\kappa/nR$. With $\kappa=\frac94$ it is 46.79, and the measured forces give 46.8(3), which is $\kappa=2.25(3)$.
+
+\textit{Its limit.} If a patch kept the total spin $J$ in one species, its weight would be $J+1$ and the rule would give $\kappa=(J+1)^2$. The $4J(J+1)$ turns, each with the energy $\frac3{16}T$ of a vector and its partner, would have $4a=3J(J+1)$. The two agree for $J=\frac12$ and for no other spin. For $J=1$ they are 4 and 6, and $G$ would be $\frac23\mathcal A_1$. At least one of the two counts therefore does not extend to larger spins. No patch keeps such a spin, since the free spins of a species end in singlets, all or all but one [Eq.~(\ref{eq:casimir})]. If the area of an entry is taken from a horizon as in chapter \ch{gravity}, the statement can be reversed. The one spin that is left over is the only one for which both counts give the same strength of gravity.
+
+\section{The sharpness of the first opening}
+\label{app:opening}
+
+Prepare the moving cuts independently, with the same clock
+reading. The contact generators add by Eq.~(\ref{eq:marginal}).
+Write $y=\sin^2\theta$ and $m=3+3y/4$. The probabilities for
+$n_i=2,4,6$ are
+\[
+ \left(\tfrac12-\tfrac3{16}y,\quad\tfrac12,\quad
+                       \tfrac3{16}y\right).
+\]
+Thus $\langle\bar n_B\rangle=m$ and
+$\operatorname{var}(\bar n_B)=(10+6y-m^2)/B$.
+For any state in which the sum of the covariances of the $n_i$
+is $o(B^2)$, the variance tends to zero. At a fixed distance
+$\delta=|m-2\sqrt\pi|>0$ the probability of reading the
+opposite side is at most
+$\operatorname{var}(\bar n_B)/\delta^2$. The isolated spins
+of one species in the free state have the needed independence
+on every fixed finite list in the limit of an infinite supply
+(chapter \ch{singlet}). It is the correlations after preparing
+the cuts that enter the test.
+
+\textit{One finite singlet supply.} We can calculate this variance with the constraint of total spin zero still in place. Take the three spectators of every cut from disjoint triples of the same $2l$ spins of one species in $\Phi$, with $3B\le2l$. Keep the four moving spins of each cut as prepared in Sec.~\ref{sec:first}. The spectators are at rest during the contact. In this species the state of the supply is the normalized projector on total spin zero. Let $J_i$ be the indicator of spin $3/2$ on triple $i$. With $f_j(N)$ the multiplicity of spin $j$ in $N$ spins, for $i\ne k$ we have
+\begin{align}
+ p_l=\langle J_i\rangle
+ &=\frac{f_{3/2}(2l-3)}{f_0(2l)}=\frac{l-2}{2l-1},\nonumber\\
+ \langle J_i J_k\rangle
+ &=\frac{\sum_{j=0}^3 f_j(2l-6)}{f_0(2l)}
+   =\frac{l^2-5l+9}{(2l-3)(2l-1)} .
+ \label{eq:firstsupply}
+\end{align}
+Indeed spin $3/2$ occurs once in three spins. Two such triples give each spin from zero to three once. Every matching spin of the remainder supplies one singlet. Substitution of the binomial multiplicities gives the fractions.
+
+Averaging the moving spins at a cut leaves a scalar on each spectator spin sector, since the size is invariant under rotations and permutations of the three spectators. The two values are $2+y$ and $4+y/2$, obtained by adding two spins in the exchanged part. Hence the mean is $2+y+(2-y/2)p_l$, approaching $m$, and
+\[
+ {\rm Cov}(n_i,n_k)=(2-y/2)^2
+ \frac{3(l+1)}{(2l-3)(2l-1)^2}.
+\]
+Thus $\operatorname{var}(\bar n_B)=O(B^{-1})$ even when the triples occupy the whole supply. The global singlet constraint in this preparation leaves the opening sharp.
+
+\textit{Which clock supplies the energy?} On a specified list of sizes let a spin in region $i$ complete the same angle in the same time as each of the others. If the common rotation has radius $R$, this costs $1/(2R)$ in each region. Conservation of the total energy of the frames gives $BR/(2G)=L\sum_i n_i/(2G)$ by Eq.~(\ref{eq:meanradius}). Thus the radius and the price in Eq.~(\ref{eq:firstsector}) follow together from reading one frame with the energy of the whole list.
+
+There is a different experiment even if we allow the regions to share all their energy. Keep their clocks separate and add one spin in each at its own price $1/(2Ln_i)$. The condition becomes $\bar n_B\ge4\pi\,\overline{(1/n)}_B$. For the moving cuts the two sides tend to
+\[
+ 3+3y/4\quad\hbox{and}\quad 4\pi(3/8-y/16).
+\]
+Even at $y=1$ the first is $15/4$ and the second $5\pi/4$. The exchange stays closed throughout the rise in this limit. What opens the channel is the common rotation of the free pairs, in addition to the sharing of energy.
+
+\textit{Why allow for one spin in every region?} We can test the energy requirement by asking whether two open channels on disjoint cuts can prevent each other from working. Give each region one place for an arriving spin. Test the places over the same short interval, before the price changes. An open set of places is to admit one transfer in each occupied region, with no exclusion between regions. Within one region further arrivals can wait. The incident waves test this capacity. As in Eq.~(\ref{eq:firstflux}), the frames pay the spin cost.
+
+One might think that correlations of the incoming waves could make a smaller capacity sufficient even for this test. Let $C$ be the one-particle correlation of the number conserving Gaussian field on the interval and all the entries. Keep just one stream at each entry with the local correlation $C_s$ above Eq.~(\ref{eq:firstfermion}). Choose one normalized wave $f_i$ in the interval at each of the $B$ different entries. We can choose them so that
+\begin{equation}
+ \langle f_i|C|f_j\rangle=\lambda_i\delta_{ij},
+ \qquad \lambda_i>0 .
+ \label{eq:firstcapacity}
+\end{equation}
+In fact the diagonal block has positive expectation on every nonzero wave of that entry. Its expectation is the integral of the squared Fourier amplitude with the positive thermal weight over positive frequencies. A wave confined to the interval has an entire Fourier amplitude, which cannot vanish there unless the wave is zero. At step $i$ there are only $i-1$ orthogonality conditions on the new wave in an infinite dimensional space. The different entries already make the waves orthogonal in the ordinary scalar product.
+
+On these modes the occupations are independent, even when the entries are correlated. Equivalently Wick's rule gives
+\[
+ \left\langle\prod_i a^\dagger(f_i)a(f_i)\right\rangle
+ =\det[\langle f_i|C|f_j\rangle]=\prod_i\lambda_i>0 .
+\]
+Thus every finite set of places can be called upon at once on an interval of any positive length. For this inference it suffices that each diagonal block have rank at least $B$. The probability can be extremely small. The test asks what can be transmitted, before waiting for a particular arrival. When conditioning on a size list we use the stated field on that list, as for independent incident waves and moving cuts.
+
+Consequently, opening disjoint places without mutual exclusion requires enough energy for all $B$ spins. A reversible exchange attains the bound. At common price $\Omega$ and total frame energy $E$ use a record of the remaining frame energy $E-k\Omega$, where $k$ is the number of filled places. On the incident occupations and the places, with this record attached, interchange the two occupations at each site. A spin moves with its occupation. The remaining energy changes by the opposite of the cost of the move. The interchanges commute on this space since the value of the record is fixed by the final occupations. All the intermediate states have nonnegative remaining energy exactly when $E\ge B\Omega$. This realizes the count for a fixed trial geometry. The record carries no extra source of energy. With the common clock the allowed lists are exactly Eq.~(\ref{eq:firstsector}).
+
+Below the bound an operation admitting only the first few arrivals could still give a current. Some other occupied places would then have to wait. Thus the physical distinction is whether an open place can be disabled by an arrival in a different region. No simultaneous coincidence has to be observed to signal the opening.
+
+\textit{Exchanges at disjoint places.} We can decide the capacity question on the generators. Select the component of Eq.~(\ref{eq:firstcapacity}) in which every wave is occupied. Let $X_i$ be a Hermitian transfer at $i$, flipping just its binary occupation and the corresponding incoming one. The remaining energy follows the count. Allow arbitrary further spins in each occupation sector. Suppose the transfers at disjoint places commute, as for independent contacts of chapter \ch{blackholes}. Each transfer preserves total fermion parity.
+
+Start in a unit vector $v$ with all receiving places empty. In the case of one state with these occupations, $X_i^2v=\|X_i v\|^2v$. Thus
+\begin{equation}
+ \|X_1\cdots X_Bv\|^2
+   =\langle v|X_1^2\cdots X_B^2|v\rangle
+   =\prod_i\|X_i v\|^2 .
+ \label{eq:firstcommute}
+\end{equation}
+Positive weight for each individual transfer suffices. The resulting vector has every place filled. The product also gives the first term, times $(-it)^B$, of the amplitude there under $\sum_i X_i$, since all $B!$ orders contribute equally.
+
+For more states in the empty sector the first equality still holds. In finite dimension let $D_i$ project on the kernel of $X_i^2$. These projections preserve the occupations and commute with all the transfers. If energy forbids filling every place the product vanishes. In a joint eigenbasis of the squares, every component of $v$ then has $D_i=1$ for at least one $i$. Thus either disjoint transfers fail to commute or the state has a conserved reading of which places are disabled, even before any transfer. A common reduction of all positive rates cannot impose a lower quota.
+
+For example, truncate the ordinary flips to a maximum of $q$ filled places, $0<q<B$. On a state at the maximum with $i$ filled and $j$ empty, emptying $i$ and then filling $j$ works. The opposite order gives zero. The change in the commutator is detectable already on two places.
+
+\textit{The width of the opening.} We can keep the whole singlet constraint and calculate how the first step sharpens. For a specified list of the $B$ triple spins let $K$ of them have spin $3/2$. Relative to the probability $2^{-B}$ for independent triples the probability of this list is
+\[
+ r_K=\frac{\int_0^\pi \sin^2 x\,\cos^{2l-2B}x\,
+                           (\cos 2x)^K\,dx}
+ {\int_0^\pi \sin^2 x\,\cos^{2l}x\,dx}.
+\]
+Indeed averaging the rotation over the group projects on total spin zero. A spin $1/2$ has normalized trace $\cos x$ and a spin $3/2$ has $\cos x\cos 2x$. The two sectors of a triple each contain four states. This gives the ratio including the $2l-3B$ remaining spins.
+
+Since $l-B\ge l/3$, only the two ends of the interval contribute to leading order, uniformly in $K$. Near zero the product of cosines is $\exp[-(l-B+2K)x^2+O(lx^4)]$, and the other end gives the same integral. Scaling $x$ by $1/\sqrt{l-B+2K}$ gives a relative error $O(1/l)$ on integration, the part away from the ends being exponentially small. Thus
+\[
+ r_K=\left(\frac l{l-B+2K}\right)^{3/2}
+          [1+O(1/l)] .
+\]
+For the independent triples $\langle|2K-B|\rangle\le\sqrt B$. The probability of any set of lists therefore changes by at most $O(\sqrt B/l)$. The same bound holds for every set of size readings at one time. Given the list, the size probabilities factor, since averaging each size projector over its four moving spins leaves a scalar on the specified sector of its triple.
+
+Write $n_*=2\sqrt\pi$, $y_*=(n_*-3)/(3/4)$ and $\sigma_*^2=10+6y_*-4\pi$. At a time chosen so that $m=n_*+z/\sqrt B$ with fixed $z$, the central limit theorem for the bounded independent readings now gives, even from the one supply,
+\begin{equation}
+ \Pr(\bar n_B\ge n_*)\ \longrightarrow\ 
+ \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{z/\sigma_*} e^{-t^2/2}\,dt .
+ \label{eq:firstwidth}
+\end{equation}
+The width in mean size is $1.339/\sqrt B$. Close to the opening any single value of $\bar n_B$ has probability $O(B^{-1/2})$. For independent readings this follows by Fourier inversion. The modulus of the characteristic function of $(n_i-2)/2$ is at most $\exp(-c t^2)$ on $[-\pi,\pi]$ for some $c>0$, since the three successive values all have positive probabilities bounded away from zero. The bound on the change of probabilities then applies.
+
+\textit{A test on the very same cuts.}
+The three spectator spins inside each cut have spin
+$\tfrac12$ or $\tfrac32$, each on four of their eight states.
+In place of independent maximally mixed triples let one common record choose this spin for all the cuts with
+equal probabilities, using the normalized identity within the
+chosen sector independently at each cut. The exterior can
+purify each sector by singlets of the total spins. Every
+individual cut still has exactly the same state and motion.
+In the two sectors, however, the mean sizes are respectively
+$2+y$ and $4+y/2$. Indeed, at the end of the interchange the
+two additional spins are maximally mixed. Adding them gives
+weights $(1/2,1/2,0)$ and $(1/8,1/2,3/8)$ for $n_i=2,4,6$.
+The two means stay on opposite sides of $2\sqrt\pi$ throughout.
+Here the covariance of any two different readings at the same
+time is $(1-y/4)^2$. A record shared by all regions therefore
+changes the onset although the moving spins and the three spectators inside any one cut give exactly the same readings as for independent triples.
+
+\textit{The probability during a finite interval.} In the free thermal state we can also calculate the chance of an inward crossing. Take one entry and place an ideal counter in the incoming modes during an interval of length $s$ at fixed $R$. Write $\xi=\omega R$. For one of the spin and charge states the one-particle correlation on $0<v,v'<s$ is
+\[
+ C_s(v,v')=\int_0^\infty
+ \frac{e^{-i\xi(v-v')}}{1+e^{2\pi\xi}}\frac{d\xi}{2\pi}.
+\]
+It is the restriction of the occupied incoming waves to the counting interval. In the basis diagonalizing this correlation each mode of the free, number conserving Gaussian state is occupied independently with probability its eigenvalue $\lambda_i$. The four fields give sixteen such streams per entry. Thus
+\begin{align}
+ P_{\rm in}(s)&=1-\prod_i(1-\lambda_i)^{16},\nonumber\\
+ \sum_i\lambda_i&=s\ln2/(4\pi^2).
+ \label{eq:firstfermion}
+\end{align}
+For $s=1$ the probability is $0.2468$. The Poisson estimate from the same mean is $0.2449$. Since $1-\lambda_i\le e^{-\lambda_i}$, the probability is positive for every $s>0$ and tends to zero with $s$. There is no interval of zero response and no certainty of an immediate count. This test needs only one entry. It avoids raising a probability to a nonintegral mean number of entries.
+
+\begin{thebibliography}{99}
+\bibitem{kadanoff} L. P. Kadanoff, Scaling laws for Ising models near $T_c$, Physics \textbf{2}, 263 (1966).
+\bibitem{wilson} K. G. Wilson, Renormalization group and critical phenomena. I. Renormalization group and the Kadanoff scaling picture, Phys. Rev. B \textbf{4}, 3174 (1971).
+\bibitem{rabin} J. M. Rabin, Renormalization-group studies of antiferromagnetic chains. I. Nearest-neighbor interactions, Phys. Rev. B \textbf{21}, 2027 (1980).
+\bibitem{vafawitten} C. Vafa and E. Witten, A strong coupling test of $S$-duality, Nucl. Phys. \textbf{B431}, 3 (1994), \arx{hep-th/9408074}.
+\bibitem{donagiwitten} R. Donagi and E. Witten, Supersymmetric Yang-Mills systems and integrable systems, Nucl. Phys. \textbf{B460}, 299 (1996), \arx{hep-th/9510101}.
+\bibitem{polchinskistrassler} J. Polchinski and M. J. Strassler, The string dual of a confining four-dimensional gauge theory, \arx{hep-th/0003136}.
+\bibitem{dorey} N. Dorey and A. Sinkovics, $\cN=1^*$ vacua, fuzzy spheres and integrable systems, J. High Energy Phys. \textbf{07} (2002) 032, \arx{hep-th/0205151}.
+\bibitem{naculich} S. G. Naculich, H. J. Schnitzer, and N. Wyllard, Vacuum states of $\cN=1^*$ mass deformations of $\cN=4$ and $\cN=2$ conformal gauge theories and their brane interpretations, Nucl. Phys. \textbf{B609}, 283 (2001), \arx{hep-th/0103047}.
+\bibitem{anselmi} D. Anselmi, D. Z. Freedman, M. T. Grisaru, and A. A. Johansen, Nonperturbative formulas for central functions of supersymmetric gauge theories, Nucl. Phys. B \textbf{526}, 543 (1998), \arx{hep-th/9708042}.
+\bibitem{komargodski} Z. Komargodski and A. Schwimmer, On renormalization group flows in four dimensions, J. High Energy Phys. \textbf{12} (2011) 099, \arx{1107.3987}.
+\bibitem{chm} H. Casini, M. Huerta, and R. C. Myers, Towards a derivation of holographic entanglement entropy, J. High Energy Phys. \textbf{05} (2011) 036, \arx{1102.0440}.
+\bibitem{bekenstein} J. D. Bekenstein, Universal upper bound on the entropy-to-energy ratio for bounded systems, Phys. Rev. D \textbf{23}, 287 (1981).
+\bibitem{dain} S. Dain and M. Reiris, Area--angular-momentum inequality for axisymmetric black holes, Phys. Rev. Lett. \textbf{107}, 051101 (2011), \arx{1102.5215}.
+\bibitem{jaramillo} J. L. Jaramillo, M. Reiris, and S. Dain, Black hole area--angular-momentum inequality in nonvacuum spacetimes, Phys. Rev. D \textbf{84}, 121503(R) (2011), \arx{1106.3743}.
+\bibitem{hoyos} C. Hoyos, B. Keren-Zur, and Y. Oz, Supersymmetric sound in fluids, J. High Energy Phys. \textbf{11} (2012) 152, \arx{1206.2958}.
+\bibitem{gildener} E. Gildener, Gauge-symmetry hierarchies, Phys. Rev. D \textbf{14}, 1667 (1976).
+\bibitem{susskind79} L. Susskind, Dynamics of spontaneous symmetry breaking in the Weinberg-Salam theory, Phys. Rev. D \textbf{20}, 2619 (1979).
+\bibitem{colemanweinberg} S. Coleman and E. Weinberg, Radiative corrections as the origin of spontaneous symmetry breaking, Phys. Rev. D \textbf{7}, 1888 (1973).
+\bibitem{rs} L. Randall and R. Sundrum, Large mass hierarchy from a small extra dimension, Phys. Rev. Lett. \textbf{83}, 3370 (1999), \arx{hep-ph/9905221}.
+\bibitem{kibble} T. W. B. Kibble, Topology of cosmic domains and strings, J. Phys. A \textbf{9}, 1387 (1976).
+\end{thebibliography}
+\end{document}

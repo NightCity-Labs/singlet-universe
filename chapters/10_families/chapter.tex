@@ -1,0 +1,549 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\QG}{Q_G}
+\newcommand{\QR}{Q_{\cal R}}
+\newcommand{\BL}{B\!-\!L}
+\newcommand{\cN}{{\cal N}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\MZ}{M_Z}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{proposition}{Proposition}
+\definecolor{cv}{RGB}{214,222,235}
+\definecolor{cf}{RGB}{244,203,168}
+\definecolor{cs}{RGB}{200,226,200}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{The three families}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+Chapter \ch{forces} described quarks, leptons and their forces by the states of a few spins. This chapter gives the quantum field theory of the same particles. Conservation of the number of spins of each species at a site projects the U(8) theory of chapter \ch{forces} onto the gauge bosons of Pati and Salam, three families $(4,2,1)+(\bar4,1,2)$ of massless left-handed fermions and three heavy scalar bidoublets. The projection removes the superpartners. Among U(1) projections of the $\cN=4$ theory, U(8) is the smallest parent group that gives three families with no non-Abelian anomalies or allowed fermion mass terms. No projection has more than three. The two spin counts imply separate conservation of baryon and lepton number in the gauge interactions, so the proton is stable even though quarks and leptons share a multiplet. A condensate of right-handed neutrinos leaves the Standard Model gauge group with the observed hypercharges. Unification gives $\sin^2\theta_W=\frac38$ at $2.97\times10^{16}$ GeV.
+\end{abstract}
+
+\maketitle
+
+\section{Quarks and leptons as a field theory}
+\label{sec:used}
+
+Chapter \ch{forces} found the gauge symmetry of particle physics in the internal states of a few spins, and quarks and leptons as spins that move from one couple to another. To compare this description with experiment it has to be expressed in the language of particle physics, as a quantum field theory with a Lagrangian. This chapter finds that theory.
+
+The matter of the Standard Model has a structure that the model itself does not explain. The electric charges of quarks and leptons are such that atoms are neutral. All matter particles occur in three families, which have the same charges and differ only in their masses. Unification relates the charges of quarks and leptons and so accounts for the neutrality of atoms. In familiar SU(5) and SO(10) models, however, the multiplet containing the quarks and leptons can be repeated any number of times, and in most of these models the proton decays, which has not been observed.
+
+Here quarks and leptons are unified as well. They occupy different states of the same site, and the gauge field can turn one into the other. The proton is nevertheless stable, because of what an exchanged quantum carries away from the first site and delivers to the second. The same restrictions on the exchanged quantum constrain both the charges and the number of families.
+
+The transitions between the eight internal states of a site form a matrix. Before imposing the two spin counts, its fields form the $\cN=4$ super-Yang-Mills theory with gauge group U(8). Fixing the counts restricts the allowed entries and the modes each entry can carry. The resulting multiplets have a convenient description in terms of $\text{SU(4)}\times\text{SU(2)}_L\times\text{SU(2)}_R$. The three families each include a right-handed neutrino. The vacuum of chapter \ch{forces} splits the SU(4) multiplets at $M_3$, so the light gauge fields below that scale distinguish a lepton from the three colors.
+
+A second count starts directly from the field theory. Among the U(1) projections of the $\cN=4$ theory considered below, the trace condition on the generators bounds the number of families by three. Cancellation of the non-Abelian anomalies and the absence of fermion mass terms then fix the smallest parent group that attains the bound.
+
+To follow baryon and lepton number through a vertex we express both in terms of spin counts and gauge charges. The interaction can move a spin between sites, but it conserves the total number of each species.
+
+Section~\ref{sec:fields} finds the fields that remain at low energies, and Sec.~\ref{sec:three} compares them with all theories of the same kind. Section~\ref{sec:interactions} contains the Lagrangian. Section~\ref{sec:u1} shows that baryon and lepton number are conserved, and Sec.~\ref{sec:sm} obtains the charges of the Standard Model.
+
+\subsection*{The argument in brief}
+
+\textit{The quanta between two sites.} The difference $q=N_A-N_B$ of the spins of a site is 0 for a full site, 1 for one of type $L$ and $-1$ for one of type $R$. These have 4, 2 and 2 internal states (chapter \ch{forces}). A quantum with $k$ of the three triplet modes filled changes $q$ by $-k$, and by $3-k$ if the singlet mode is filled as well. A quantum can pass between two sites only if this is the difference between them (Sec.~\ref{sec:fields}).
+
+\textit{The charge transferred between sites.} Between sites of the same type the change is zero, and all modes are empty or all are filled. These are the two helicities of the gauge bosons of $\text{SU(4)}\times\text{SU(2)}_L\times\text{SU(2)}_R$. Between a full site and one of type $L$ or $R$ the change is one. One of the three triplet modes is filled, so there are three copies, and the helicity is $-\frac12$. These are the quarks and leptons,
+\[
+ 3\times\bigl[(4,2,1)+(\bar4,1,2)\bigr] .
+\]
+Between the types $L$ and $R$ the change is two, and the quanta are three heavy scalars. Nothing else passes, and in particular no superpartner.
+
+\textit{The number of families.} The charges of the four modes add up to zero in every projection of this kind. If all four were equal they would vanish. So at most three can be equal, and there are at most three families. The smallest consistent group with three is the one of the sites (Sec.~\ref{sec:three}).
+
+\textit{The proton.} An interaction moves spins and does not create them. A quark and a lepton both bring one spin to a site, so the number of quarks and leptons together, $3B+L$, is conserved. The difference $B-L$ is conserved as well, since it belongs to SU(4). Then $B$ and $L$ are conserved separately, and the proton is stable (Sec.~\ref{sec:u1}).
+
+\textit{The charges.} The four states of a full site are one lepton and three colors. The generator that distinguishes them has no trace, so $B-L$ is $-1$ for the lepton and $\frac13$ for a quark. With $\pm\frac12$ from the weak doublet the charges are $0$ and $-1$ for leptons and $\frac23$ and $-\frac13$ for quarks (Sec.~\ref{sec:sm}).
+
+\subsection*{The chiral spectrum and proton stability}
+
+The surviving fermions fill three families, each including a right-handed neutrino. Their hypercharges follow from the generator that annihilates the condensate. Its normalization in the unified group gives $\sin^2\theta_W=\frac38$ at $M_3$. The vectors connecting quarks to leptons carry the change in baryon and lepton number between the two vertices of an exchange.
+
+This distinguishes the spectrum from models of SU(5) and SO(10) in which vector exchange mediates proton decay \cite{superk}. Finite-group projections of the same $\cN=4$ theory also give three-family models \cite{gmn,csz}. Those examples retain supersymmetry. Fixing both spin counts here removes the superpartners along with the interactions that would destabilize the proton.
+
+\subsection*{Results from the preceding chapters}
+
+The following results are used, with $\hbar=c=1$. The theory holds at distances that are large against $R_3=1/M_3$, the length below which the numbers of spins of a site are not definite. Fermions are written as left-handed Weyl fields, and generators are normalized to $\tr T^aT^b=\frac12\delta^{ab}$.
+
+\textit{Chapter \ch{spacetime}.} A quantum with one $B$ spin in excess has helicity $-\frac12$ and is left-handed, and one with one $A$ spin in excess is right-handed.
+
+\textit{Chapter \ch{gravity}.} The most general interaction of a subsystem that has $n$ states with its exterior is an $n\times n$ matrix. For the internal states of a site each entry is a field of its own (chapter \ch{forces}). The fields are massless and have the 16 states of an $\cN=4$ vector multiplet, and the theory is $\cN=4$ super-Yang-Mills theory with gauge group U($n$).
+
+\textit{Chapters \ch{gravity} and \ch{scales}.} The 16 states are generated by four fermionic modes $\Theta_I^\dagger$ (Proposition 1 of chapter \ch{gravity}), each of which raises the helicity by $\frac12$, beginning at $-1$. The three triplet modes $I=1,2,3$ change $N_A-N_B$ of the site that absorbs the quantum by $-1$ each and the singlet mode $I=4$ by 3.
+
+\textit{Chapter \ch{forces}.} A site is full, with three $A$ and three $B$ spins, of type $L$, with one $B$ spin fewer, or of type $R$, with one $A$ spin fewer. These have 4, 2 and 2 internal states with the charges
+\begin{equation}
+ \QG=\mathrm{diag}(0,0,0,0,1,1,-1,-1) , \label{eq:QG}
+\end{equation}
+which are the values of $q=N_A-N_B$. In the vacuum the full sites are in one of their four states, the lepton state $\ket\Omega$, and the three orthogonal states are the colors of the quarks. Below $M_3=2.97\times10^{16}$ GeV a quantum is absorbed only if it supplies the change of $q$, and the quanta between the sites are those of the $\cN=4$ theory with gauge group U(8) that are invariant under the U(1) with the generator
+\begin{equation}
+ Q=\QG+\QR,\qquad\QR=\mathrm{diag}(1,1,1,-3) , \label{eq:Q}
+\end{equation}
+where $\QG$ acts on the matrices by the commutator and $\QR$ on the four modes. The coupling at $M_3$ is $\alpha=g^2/4\pi=1/46.79$, so that $g=0.518$. The three triplet modes give three copies of every fermion, the families. The states by which the copies differ are the three ways in which the four spins of the two couples at its ends, which the quantum takes with it, have total spin 1. If they have total spin zero nothing is transferred, and there is no fourth family. The scalars between sites $L$ and $R$ have the mass $m=2M_3$.
+
+\section{The fields between the sites}
+\label{sec:fields}
+
+Of the fields of the U(8) theory only those remain at low energies that respect the numbers of spins at the sites. This section finds them.
+
+\subsection{Matrices and charges}
+
+The fields of $\cN=4$ super-Yang-Mills theory with gauge group U(8) are $8\times8$ matrices, with the internal states of a site as row and column index. They are the gauge field $A_\mu$, four left-handed Weyl fermions $\lambda^I$ in the representation 4 of SU(4)$_{\cal R}$ and six real scalars $\phi^{IJ}=-\phi^{JI}$ in the representation 6, with $(\phi^{IJ})^\dagger=\frac12\epsilon_{IJKL}\,\phi^{KL}$. The index $I$ is that of the modes. A quantum with no mode filled or all four is a gauge boson, one with a single mode $I$ belongs to $\lambda^I$, and one with two modes to $\phi^{IJ}$. The matrix entry $ab$ takes a site from the state $b$ to the state $a$. With $q_a$ for the entries of Eq.~(\ref{eq:QG}) and $r_I$ for those of $\QR$ the entries have the charges
+\begin{align}
+ (A_\mu)_{ab}&:\;q_a-q_b , \nonumber\\
+ (\lambda^I)_{ab}&:\;q_a-q_b+r_I , \label{eq:charges}\\
+ (\phi^{IJ})_{ab}&:\;q_a-q_b+r_I+r_J . \nonumber
+\end{align}
+The sites are arranged in the order full, $L$, $R$, and we denote the submatrices by the pairs of these types, for example $(\lambda^i)_{4L}$ for the entries that take a site of type $L$ to a full one. The index 4 of a submatrix is that of the full sites. The charges are
+\begin{align}
+ A_\mu&:\begin{pmatrix}\mathbf0&-1&1\\1&\mathbf0&2\\-1&-2&\mathbf0\end{pmatrix}, &
+ \lambda^{1,2,3}&:\begin{pmatrix}1&\mathbf0&2\\2&1&3\\\mathbf0&-1&1\end{pmatrix}, \nonumber\\
+ \lambda^4&:\begin{pmatrix}-3&-4&-2\\-2&-3&-1\\-4&-5&-3\end{pmatrix}, &
+ \phi^{i4}&:\begin{pmatrix}-2&-3&-1\\-1&-2&\mathbf0\\-3&-4&-2\end{pmatrix}, \label{eq:blockcharges}
+\end{align}
+and the entries with charge zero (boldface) are the quanta that balance the numbers of the spins.
+
+Consider a site of type $L$ that absorbs a $B$ spin and becomes a full site. The change in $q$ is $0-1=-1$. In $(\lambda^1)_{4L}$ the mode contributes $r_1=1$, so $Q=-1+1=0$. For a final lepton state the entries $(\lambda^1)_{\Omega,1}$ and $(\lambda^1)_{\Omega,2}$ describe the left-handed neutrino and charged lepton of the first family. The weak isospin of the quantum is the final isospin of the site minus its initial isospin. Thus state 1, which absorbs the neutrino, has weak isospin $-\frac12$. For a final state $c$ of one of the three colors orthogonal to $\ket\Omega$, the entries $(\lambda^1)_{c,1}$ and $(\lambda^1)_{c,2}$ give the upper and lower quark of that color.
+
+\subsection{The projection as a field theory}
+
+For a one-particle state projection onto $Q=0$ amounts to averaging over a phase,
+\[
+ P_0=\int_0^{2\pi}\frac{d\theta}{2\pi}\,e^{i\theta Q}.
+\]
+We use $M_3$ as the cutoff. Below this scale the Lagrangian consists of the neutral entries of the parent $\cN=4$ theory and the mass term of Sec.~\ref{sec:interactions}. We omit the three vectors of Sec.~\ref{sec:u1} that change only phases.
+
+The neutral fields form a closed system of classical field equations. A source for a charged field would require a term containing that field once and otherwise only neutral fields. Such a term has nonzero $Q$, whereas every vertex of the parent $\cN=4$ theory and the scalar mass term have $Q=0$. Thus setting all charged fields to zero solves their equations of motion.
+
+The mass deformation of chapter \ch{forces} also contains a fermion mass term and a cubic scalar interaction. Each changes $Q$ by two units and contains products with just one charged field. In particular the mass term couples each neutral fermion to a charged one. Below $M_3$ the charged field can occur only together with the unpaired spins it leaves behind (chapter \ch{forces}). No single particle then carries the charges needed for a mass term of the surviving fermions. Gauge symmetry keeps them massless to every order.
+
+The chirality of the spectrum is visible in the two directions of the same transition. From $L$ to a full site the three triplet modes have $Q=-1+1=0$ and the singlet has $Q=-1-3=-4$. In the reverse direction the corresponding charges are $1+1=2$ and $1-3=-2$. The parent theory contains four families and four conjugate families in these blocks. The projection removes one family and all four conjugates. A gauge-invariant mass could pair the discarded family with one conjugate, leaving three conjugates unpaired. The chiral selection follows from the definite spin numbers of the sites.
+
+\subsection{Spectrum}
+
+\begin{figure*}
+\centering
+\begin{tikzpicture}[x=0.60cm,y=0.60cm,font=\small,every node/.style={inner sep=1pt}]
+\begin{scope}
+\fill[cv] (0,4) rectangle (4,8);
+\fill[cv] (4,2) rectangle (6,4);
+\fill[cv] (6,0) rectangle (8,2);
+\fill[cf] (4,4) rectangle (6,8);
+\fill[cf] (0,0) rectangle (4,2);
+\fill[cs] (6,2) rectangle (8,4);
+\fill[cs!45] (4,0) rectangle (6,2);
+\draw[gray!70] (0,2)--(8,2) (0,4)--(8,4) (4,0)--(4,8) (6,0)--(6,8);
+\draw (0,0) rectangle (8,8);
+\node at (2,6) {$G_\mu$};
+\node at (5,3) {$W_{L\mu}$};
+\node at (7,1) {$W_{R\mu}$};
+\node at (5,6) {$\Psi_i$};
+\node at (2,1) {$\Psi^c_i$};
+\node at (7,3) {$\Xi_i$};
+\node at (5,1) {$\Xi_i^\dagger$};
+\node at (2,8.45) {full}; \node at (5,8.45) {$L$}; \node at (7,8.45) {$R$};
+\node[rotate=90] at (-0.5,6) {full}; \node at (-0.5,3) {$L$}; \node at (-0.5,1) {$R$};
+\node at (-1.5,8.45) {(a)};
+\end{scope}
+\begin{scope}[xshift=7.6cm,yshift=1.6cm]
+\node at (-1.0,5.87) {(b)};
+\node[circle,draw,fill=cv,minimum size=1.05cm] (R) at (0.8,0) {$2_R$};
+\node[circle,draw,fill=cv,minimum size=1.35cm] (C) at (5.3,3.4) {$4$};
+\node[circle,draw,fill=cv,minimum size=1.05cm] (L) at (9.8,0) {$2_L$};
+\foreach \d in {-3.6,0,3.6}{
+ \draw[{Stealth[length=5pt]}-,orange!70!black,thick] ([shift={(127:\d pt)}]R.37) -- ([shift={(127:\d pt)}]C.217);
+ \draw[{Stealth[length=5pt]}-,orange!70!black,thick] ([shift={(53:\d pt)}]C.323) -- ([shift={(53:\d pt)}]L.143);
+ \draw[dashed,green!45!black,thick] ([yshift=\d pt]R.east) -- ([yshift=\d pt]L.west);}
+\node at (1.7,2.65) {$\Psi^c_i\;(\bar4,1,2)$};
+\node at (8.95,2.65) {$\Psi_i\;(4,2,1)$};
+\node at (5.3,-0.75) {$\Xi_i\;(1,2,2)$};
+\node at (0.8,-1.35) {$q=-1$}; \node at (5.3,5.0) {$q=0$}; \node at (9.8,-1.35) {$q=1$};
+\end{scope}
+\end{tikzpicture}
+\caption{The projected theory. (a) Entries of the $8\times8$ matrices that balance the numbers of the spins, with $i=1,2,3$. The columns are the site before and the rows the site after the absorption. Gauge fields (blue) do not change the type of a site. Left-handed fermions (orange) lead from $L$ to full and from full to $R$, and the scalars $\Xi_i$ (green) from $R$ to $L$. The white entries are removed. (b) The same fields as a quiver diagram, with a circle for each gauge factor, an arrow for each multiplet of left-handed fermions, from the site before to the site after the absorption, and a dashed line for each multiplet of complex scalars. The triangle of two arrows and a dashed line is the Yukawa coupling of Eq.~(\ref{eq:lagrangian}).}
+\label{fig:blocks}
+\end{figure*}
+
+\begin{table}
+\caption{Fields of the projected theory. The columns give the representation under SU(4)$\,\times\,$SU(2)$_L\,\times\,$SU(2)$_R$, that of the SU(3) that acts on the family index, the change of the numbers $(N_A,N_B)$ of the site that absorbs the quantum, and the charges $F$ and $X$ of Sec.~\ref{sec:u1}. The phases of the three types of sites have no gauge fields (Sec.~\ref{sec:u1}).}
+\label{tab:fields}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Field & Representation & SU(3) & $(N_A,N_B)$ & $F$ & $X$ \\
+\colrule
+$G_\mu$ & $(15,1,1)$ & 1 & 0 & 0 & 0\\
+$W_{L\mu}$ & $(1,3,1)$ & 1 & 0 & 0 & 0\\
+$W_{R\mu}$ & $(1,1,3)$ & 1 & 0 & 0 & 0\\
+$\Psi_i$ & $(4,2,1)$ & 3 & $(0,+1)$ & $1$ & $1$ \\
+$\Psi^c_i$ & $(\bar4,1,2)$ & 3 & $(-1,0)$ & $-1$ & $1$ \\
+$\Xi_i$ & $(1,2,2)$ & 3 & $(+1,-1)$ & $0$ & $-2$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The invariant entries are shown in Fig.~\ref{fig:blocks} and listed in Table~\ref{tab:fields}. The gauge fields are those of U(4)$\,\times\,$U(2)$_L\,\times\,$U(2)$_R$ without the three phases, that is of SU(4)$\,\times\,$SU(2)$_L\,\times\,$SU(2)$_R$. The fermions are three families
+\begin{equation}
+ \Psi_i=(\lambda^i)_{4L}\sim(4,2,1),\quad \Psi^c_i=(\lambda^i)_{R4}\sim(\bar4,1,2) , \label{eq:families}
+\end{equation}
+each with 16 Weyl fermions, the quarks and leptons of the Standard Model and a right-handed neutrino. The scalars are three complex bidoublets $\Xi_i\propto(\phi^{i4})_{LR}\sim(1,2,2)$. Of the $64\cdot16=1024$ states at a given momentum 168 balance the numbers of the spins. Without the vectors of the three phases 162 remain, namely 42 of gauge bosons, 96 of fermions and 24 of scalars. There are no superpartners. The gauginos $\lambda^4$ have no invariant entries, no scalar shares a representation with the quarks and leptons, and no fermion with the $\Xi_i$. The supercharges are gauge singlets with the charges $\pm r_I$, and as none of these is zero no supersymmetry remains.
+
+\section{The number of families and the gauge group}
+\label{sec:three}
+
+In chapter \ch{forces} the charges (\ref{eq:QG}) and (\ref{eq:Q}) follow from the numbers of spins of the sites. This section compares the result with all other theories of the same kind. It considers the $\cN=4$ theory with gauge group U($N$), projected on the invariants of a U(1) whose generator $Q=\QG+\QR$ has arbitrary integer charges $q_a$ and $r_I$.
+
+\subsection{The largest number of families}
+
+The generators of SU(4)$_{\cal R}$ are traceless, so that
+\begin{equation}
+ \sum_{I=1}^4r_I=0 . \label{eq:trace}
+\end{equation}
+The rows and columns with equal $q$ form a diagonal submatrix. Their number $n_q$ is called the rank of the charge $q$, and the gauge group is $\prod_q{\rm U}(n_q)$. The entry $(\lambda^I)_{ab}$ is invariant if $q_b=q_a+r_I$, so for each $I$ the fermions are in the representations
+\begin{equation}
+ \bigoplus_q\,(n_q,\bar n_{q+r_I}) . \label{eq:bifund}
+\end{equation}
+
+\begin{proposition}
+\label{prop:bound}
+In a projection by a \textup{U(1)} a chiral representation of the group $\prod_q$\textup{U($n_q$)} occurs at most three times, and three times only for
+\begin{equation}
+ \QR=\mathrm{diag}(1,1,1,-3) , \label{eq:QR}
+\end{equation}
+up to normalization and permutations.
+\end{proposition}
+
+\begin{proof}
+By Eq.~(\ref{eq:bifund}) the representation $(n_q,\bar n_{q+r})$ occurs once for each $r_I$ that is equal to $r$. If all four $r_I$ were equal they would vanish by Eq.~(\ref{eq:trace}), and the fermions would be in the adjoint representation of the unbroken group, which is not chiral. A nonzero charge therefore occurs at most three times, and then the fourth is $-3$ times the others.
+\end{proof}
+
+The quarks of a family are in a bifundamental representation of two non-Abelian factors. These factors specify the two charges and hence $r$, so the bound also holds if the U(1) charges of the fermions are disregarded. With a remaining supersymmetry one of the $r_I$ is zero, and at most two of the others are equal. In chapter \ch{scales} the three equal charges are those of the triplet modes, which rotations of the spins take into each other, and the fourth is the opposite of their sum. Chapter \ch{forces} gives the states by which the three copies differ.
+
+\subsection{The smallest gauge group}
+
+With the charges (\ref{eq:QR}) two submatrices are connected by three copies of a bifundamental fermion if their charges differ by one, and by one copy if they differ by three. The fundamental representation of SU($n_q$) then occurs $3n_{q+1}+n_{q-3}$ times and its conjugate $3n_{q-1}+n_{q+3}$ times. For $n_q\ge3$ the cubic anomaly cancels if
+\begin{equation}
+ 3\,n_{q+1}+n_{q-3}=3\,n_{q-1}+n_{q+3} , \label{eq:cubic}
+\end{equation}
+and for $n_q=2$ the number of doublets has to be even \cite{witten}. The U(1) factors do not restrict the $n_q$, because no gauge fields belong to them (Sec.~\ref{sec:u1}). A fermion stays massless at low energies if the unbroken gauge symmetry forbids its mass term \cite{georgi}. A projected theory is called chiral if it contains fermions and its non-Abelian gauge symmetry allows no mass term for any of them.
+
+\begin{proposition}
+\label{prop:group}
+A projection with the charges \textup{(\ref{eq:QR})} that is chiral and free of non-Abelian anomalies has $N\ge8$. For $N=8$ the gauge group is \textup{U(4)$\,\times\,$U(2)$\,\times\,$U(2)} and the fermions are copies of $(4,2,1)+(\bar4,1,2)$. There are three copies if the charges of connected submatrices differ by one, in which case $\QG$ is Eq.~\textup{(\ref{eq:QG})} up to a common shift, and one copy if they differ by three.
+\end{proposition}
+
+Appendix~\ref{app:proof} gives the proof. If no two charges differ by three the argument is short. Bifundamentals of two factors of rank at most two are in real or pseudoreal representations. They allow mass terms unless there is only a single doublet, which is anomalous. A chiral theory therefore needs a submatrix of rank $n\ge3$. By Eq.~(\ref{eq:cubic}) it is connected to two submatrices of equal rank $n'$, one with higher and one with lower charge. If $n'=1$ the fermions are fundamentals and antifundamentals of SU($n$) in equal number, and a mass term is allowed. For $n'=2$ they are $(n,2,1)$ and $(\bar n,1,2)$, and no mass term is invariant. Each SU(2) has $3n$ doublets, so $n$ is even, and the smallest value is 4.
+
+The condition that no fermion can have a mass term is needed. Without it the ranks 2, 3, 2, 1 for the charges 0, 1, 2, 3 are also free of anomalies for $N=8$. They have three families of quarks, $(3,2,1)+(\bar3,1,2)$, but three doublets of one SU(2) and one of the other. Two of the three can acquire a mass, which leaves the leptons of a single family.
+
+The spins give the group (\ref{eq:QG}) and its charges without this condition. Anomalies enter chapter \ch{forces} only to limit the number of spins at a site. In chapter \ch{forces} the ranks 4, 2 and 2 are the numbers of ways in which three or two spins of each species have their lowest total spin, and the difference of the charges is one because one spin is transferred. That the smallest consistent solution is the one that the sites have is a check of the numbers of spins found there. It also shows that sites with fewer internal states could not have chiral fermions with these charges and without anomalies.
+
+\textit{Color and families.} An SU($n$) factor connected to two SU(2) factors has chiral fermions for $n\ge3$. With two families $n=3$ is allowed, whereas with three families and no other doublets Witten's anomaly requires $n$ to be even. Three families of quarks alone would be anomalous, and the leptons provide the fourth color that is needed.
+
+\textit{Example.} For $N=10$ the ranks 2, 6, 2 are a further solution, with three copies of $(6,2,1)+(\bar6,1,2)$ and 18 doublets of each SU(2). Other $R$ charges allow smaller groups, but with fewer copies. With $\QR=\mathrm{diag}(1,1,3,-5)$ the group U(7) has a solution with the ranks 2, 3, 2 and two copies of $(3,2,1)+(\bar3,1,2)$. In terms of spins neither of them belongs to sites whose species have at most three spins each.
+
+\subsection{Projection modulo an integer}
+\label{sec:modk}
+
+\begin{table}
+\caption{Fermions and scalars if the projection is made with the charge $Q$ modulo $k$. A family is $(4,2,1)+(\bar4,1,2)$, and the scalars are complex. For $k=2$ there are four families with the conjugate charges as well.}
+\label{tab:zk}
+\begin{ruledtabular}
+\begin{tabular}{cccl}
+$k$ & Families & Scalars $(1,2,2)$ & Additional fields \\
+\colrule
+2 & $4+\bar4$ & 6 & Vectors, real scalars \\
+3 & 3 & 3 & Superpartners ($\cN=1$) \\
+4 & 4 & 6 & None \\
+5 & 3 & 3 & One Weyl multiplet $(1,2,2)$ \\
+$\ge6$ & 3 & 3 & None \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+If the numbers of the spins were defined only modulo $k$, the projection would be by the finite group $\mathbb Z_k$ generated by $e^{2\pi iQ/k}$. No charge in Eq.~(\ref{eq:blockcharges}) is larger than 5 in magnitude, so for $k\ge6$ the invariant fields are the same as for the U(1). Table~\ref{tab:zk} lists the others. The case $k=3$ is the supersymmetric model of Refs.~\cite{gmn,csz}. For $k=4$ the singlet mode has the same charge as the triplet modes, since $-3$ and 1 are equal modulo 4, and there would be a fourth family. For $k=2$ every fermion has a partner with the conjugate charges, and all of them could have a mass.
+
+The case $k=2$ is that of the symmetry. The mass $m$ of the triplet modes changes $Q$ by two units, and only the parity $(-1)^Q$ is conserved exactly (chapter \ch{forces}). The projection is made with the full charge all the same, because it does not follow from a symmetry. A quantum with $Q\ne0$ leaves unpaired spins, which require the energy $|Q|/2R_3$ at a site. For the fourth family, with $Q=-4$, this reason is not sufficient. Its quantum leaves two $A$ and two $B$ spins, which can form singlets without a cost. What is left is one spin in the singlet mode, and by chapter \ch{forces} this mode transfers nothing between two sites. The row $k=4$ of the table therefore does not apply to the spins, and there are three families also if $Q$ is conserved only modulo 4.
+
+\section{Interactions of the fields}
+\label{sec:interactions}
+
+The interactions of the remaining fields are also those of the U(8) theory. They contain one coupling, and the same coupling enters the forces and the interactions with the heavy scalars.
+
+\subsection{Lagrangian}
+
+The interactions follow from those of the parent theory by restriction to the invariant fields (Appendix~\ref{app:lagrangian}). In terms of the canonically normalized submatrices $\Psi_i$, $\Psi^c_i$ and $\Xi_i$, and with repeated family indices summed, the Lagrangian is
+\begin{align}
+ {\cal L}=&-\tfrac12\tr F_{\mu\nu}F^{\mu\nu}+i\tr\bar\Psi_i\bar\sigma^\mu D_\mu\Psi_i+i\tr\bar\Psi^c_i\bar\sigma^\mu D_\mu\Psi^c_i \nonumber\\
+ &+\tr(D_\mu\Xi_i)^\dagger D^\mu\Xi_i-g\,\bigl[\epsilon_{ijk}\tr\Xi_i\Psi^c_j\Psi_k+{\rm H.c.}\bigr]-V , \label{eq:lagrangian}\\
+ V=&\;m^2\tr\Xi_i^\dagger\Xi_i+\frac{g^2}4\tr\Bigl[\Bigl(\sum_i\Xi_i\Xi_i^\dagger\Bigr)^2+\Bigl(\sum_i\Xi_i^\dagger\Xi_i\Bigr)^2\Bigr] , \label{eq:potential}
+\end{align}
+with $D_\mu=\partial_\mu+ig[A_\mu,\,\cdot\,]$ in terms of the $8\times8$ matrices. At $M_3$ the gauge couplings of SU(4), SU(2)$_L$ and SU(2)$_R$ and the Yukawa coupling have the common value $g$. Below $M_3$ they run separately (chapter \ch{couplings}).
+
+The Lagrangian is invariant under the SU(3) that acts on the index $i$. Together with the U(1) of $\QR$ it is the subgroup of SU(4)$_{\cal R}$ that commutes with $\QR$. The families are three states of the five spins of a quantum (chapter \ch{forces}). The gauge interactions do not act on these states, so they treat the families alike. The interactions that give masses to quarks and leptons distinguish them (chapters \ch{couplings} to \ch{quarks}).
+
+\subsection{Amplitudes}
+
+For the complete set of invariant fields the tree amplitudes follow by restriction, as for projections by finite groups \cite{kachru,lnv,bershadsky}. Every internal line of a tree diagram divides the external states into two sets and carries the total charge of one of them. If all external states are invariant, so are the internal lines, and at energies far above the masses in the theory the tree amplitudes are those of the parent theory. There is a second operation in obtaining the 21 vectors of this chapter. The invariant phase generators of Sec.~\ref{sec:u1} are removed. A line carrying one of them has zero projection charge, so the preceding argument would keep it. For instance, a matrix $X_{ab}$ between blocks $a$ and $b$ couples to a diagonal generator $D$ by $[D,X_{ab}]=(D_a-D_b)X_{ab}$. The common phase decouples. Two currents with nonzero differences can exchange a relative phase vector in the invariant theory. Its pole is absent after that vector is removed. One must therefore restrict the intermediate sum as well as the external states. The three-point couplings of retained fields survive this operation.
+
+In the parent theory, up to complex conjugation the maximally helicity-violating amplitudes for all external states are the components of a single expression \cite{nair,parke},
+\begin{equation}
+ {\cal A}_n=g^{n-2}\!\!\sum_{\sigma\in S_n/\mathbb Z_n}\!\!\frac{\prod_{I=1}^4\sum_{x<y}[xy]\,\eta_x^I\eta_y^I}{[\sigma_1\sigma_2]\cdots[\sigma_n\sigma_1]}\;\tr T_{\sigma_1}\!\cdots T_{\sigma_n} , \label{eq:nair}
+\end{equation}
+up to a phase and the delta function of the momenta. Here $T_x$ is the U(8) matrix of the external state $x$, normalized to $\tr T_xT_x^\dagger=1$, $[xy]$ are the spinor products of the momenta, and the Grassmann variable $\eta_x^I$ stands for a filled mode. The case $n=3$ is the amplitude of chapter \ch{forces}. The projection keeps in each entry of $T_x$ the monomials whose charge cancels that of the entry.
+
+\textit{Example.} The Yukawa coupling of $\Psi^c_j$ and $\Psi_k$ has one filled mode in each fermion and two in the scalar, four in all. It belongs to the conjugate of ${\cal A}_3$, in which every mode is filled in exactly one of the three quanta. (In ${\cal A}_3$ every mode is filled in two of them, and the same coupling appears for the antiparticles, with three filled modes in each fermion.) The scalar $\phi^{i4}$ has the two modes that are left, $i$ and 4, so that $i$, $j$ and $k$ are all different. This is the factor $\epsilon_{ijk}$ in Eq.~(\ref{eq:lagrangian}). A fermion of the family $j$ that emits $\Xi_i$ changes into the third family. No such elementary coupling connects a family with itself. For any direction $v_i$ of this scalar, the matrix $\epsilon_{ijk}v_i$ is antisymmetric and has rank two for $v\ne0$. The one-family coupling of the light field in chapter \ch{couplings} instead has rank one. It comes from replacing the unpaired spin of a block in the vacuum. A rotation among the three elementary scalars cannot give this vertex.
+
+\subsection{The scalars}
+
+In the potential the products $\phi^{i4}\phi^{j4}$ of the $8\times8$ matrices vanish, because only the entries $LR$ of $\phi^{i4}$ are nonzero. The $F$-term potential of the parent theory is therefore absent, and the $D$-term potential is positive for every $\Xi_i\ne0$. By chapter \ch{forces} the triplet of two spins at two sites, identified with a particle of its own, lies above their singlet by $2/R_3$, which gives the mass
+\begin{equation}
+ m=2M_3 . \label{eq:m}
+\end{equation}
+This is above $M_3$, so the $\Xi_i$ do not occur as particles in the projected theory. They have no expectation value either, and they do not break the Pati-Salam group. A quantum of $\Xi_i$ breaks a singlet, and in the vacuum all singlets are whole (chapter \ch{scales}). The potential (\ref{eq:potential}) says the same, since it is positive for every $\Xi_i\ne0$. In the loops of chapter \ch{couplings} they have the same threshold as the other states that are missing below $M_3$. Below $M_3$ their exchange leaves an interaction of four fermions with the strength $g^2/m^2=0.07/M_3^2$, which conserves $F$ and $X$.
+
+\textit{Loops.} The superpartners that would cancel the quadratically divergent corrections to $m^2$ are absent below $M_3$. In a background $\Xi_i$, and without the term $m^2$, the mass matrices ${\cal M}_1$ and ${\cal M}_0$ of the real vector and scalar fields and ${\cal M}_{1/2}$ of the Weyl fermions satisfy
+\begin{equation}
+ 3\tr{\cal M}_1^2+\tr{\cal M}_0^2-2\tr{\cal M}_{1/2}^\dagger{\cal M}_{1/2}=-7g^2\tr\Xi_i^\dagger\Xi_i , \label{eq:str}
+\end{equation}
+where the right-hand side would be zero in the parent theory. Loops with momenta up to $\Lambda$ contribute $-7g^2\Lambda^2/32\pi^2$ to $m^2$. For $\Lambda=M_3$ and $g=0.518$ this is $-0.006\,M_3^2$, or 0.15\% of $m^2$. The sum would be positive for every $\Lambda$ below $25\,M_3$.
+
+Below $M_3$ the theory consists of the gauge bosons, the light field of chapter \ch{condensate} and three families of massless fermions, whose mass terms are forbidden by gauge invariance to all orders. If the $\Xi_i$ were the electroweak Higgs fields, their expectation values would give the mass matrix $g\,\epsilon_{ijk}\langle\Xi_i\rangle$, which has one massless and two degenerate families \cite{gmn}. The masses of quarks and leptons have a different origin (chapters \ch{couplings} to \ch{quarks}).
+
+\section{Fermion number and baryon number}
+\label{sec:u1}
+
+The exchange of spins conserves the number of spins of each species. In terms of particles these two numbers become the baryon number and the lepton number.
+
+\subsection{Two charges that count spins}
+
+The projection keeps three vectors that act on the sites as phases, one for each type. They are not among the quanta. What changes the internal states of a site is an exchange of spins, and exchanges generate the 21 generators of SU(4)$\,\times\,$SU(2)$_L\,\times\,$SU(2)$_R$ and none of the phases (chapter \ch{forces}). A phase is conjugate to numbers of spins, and where these are definite it is not observable. Chapter \ch{scales} counts no vector for it.
+
+The phases leave two conserved charges. All fields are neutral under the common phase of the eight states. For the other two phases we choose the generators
+\begin{align}
+ F&=\mathrm{diag}(1,1,1,1,0,0,0,0) , \nonumber\\
+ X&=\mathrm{diag}(0,0,0,0,-1,-1,1,1) . \label{eq:FX}
+\end{align}
+The charge $F$ is fermion number, with $+1$ for quarks and leptons and $-1$ for their antiparticles, and $X=-\QG$ is an axial charge that is equal to $\QR$ on the invariant fields.
+
+Both have a simple meaning in terms of the spins. A full site has six spins and the others have five, so that on the internal states of a site
+\begin{equation}
+ F=N_A+N_B-5,\qquad X=-(N_A-N_B) . \label{eq:count}
+\end{equation}
+The fermion number of a quantum is the change of the total number of spins of the site that absorbs it, and $X$ is the opposite of the change of the difference. A constant can be added to $X$, since the charges of the fields are differences. Chapter \ch{condensate} uses $X=1-(N_A-N_B)$, so that a full site together with one of type $L$ has the charge $X=1$ of the left-handed neutrino. Table~\ref{tab:fields} shows this for all fields. The quantum $\Psi_i$ supplies a $B$ spin and $\Psi^c_i$ takes an $A$ spin away. The scalar $\Xi_i$ supplies an $A$ spin and takes a $B$ spin away, so that it has $F=0$. The conservation of $F$ and $X$ at every vertex of the Lagrangian (\ref{eq:lagrangian}) is the conservation of the numbers of $A$ and of $B$ spins by the exchange interaction.
+
+\subsection{Anomalies}
+
+With $\tilde F^{\mu\nu}=\frac12\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}$ the mixed anomalies of the two currents with the non-Abelian gauge fields are, up to a common sign,
+\begin{align}
+ \partial_\mu J_F^\mu&=\frac{6g^2}{16\pi^2}\Bigl(W_L\tilde W_L-W_R\tilde W_R\Bigr) , \nonumber\\
+ \partial_\mu J_X^\mu&=\frac{6g^2}{16\pi^2}\Bigl(G\tilde G+W_L\tilde W_L+W_R\tilde W_R\Bigr) , \label{eq:anomalies}
+\end{align}
+where $G\tilde G$ stands for $G^a_{\mu\nu}\tilde G^{a\mu\nu}$, and similarly for $W_L$ and $W_R$. No combination of $F$ and $X$ is free of these anomalies (Appendix~\ref{app:anomaly}). In the parent theory all of them are canceled by the fermions that the projection removes. The generator $Q$ of the projection vanishes on all fields of the projected theory and is not affected.
+
+An anomaly makes a theory inconsistent only if a gauge field couples to the current. No field couples to $F$ or $X$, so these are global symmetries, and the anomalies say how instantons violate them, as in the Standard Model. The two statements support each other. A massless vector of $F$ or $X$ would be inconsistent with the three families, and the spins do not provide one. Above $M_3$, where the numbers of spins of a site are not definite, the parent theory contains both vectors together with the fermions that cancel the anomalies. All of them are absent below $M_3$. In terms of a field theory below a cutoff the vectors are heavy there and their longitudinal components cancel the anomalies \cite{preskill,craig,gs,dsw}.
+
+The vacuum of chapter \ch{condensate} violates $X$ by four units, by the replacement of two $A$ by two $B$ spins, and conserves $F$. The number $N_A-N_B$ is then definite only modulo 4. The long-range order that belongs to this violation fixes the phase of $X$ at the scale $M_3$, so no light field is connected with it. The order parameter is a product of fields with $Q=0$ and does not change $Q$ (chapter \ch{forces}).
+
+\subsection{Stability of the proton}
+
+Together with the generator $\BL=\mathrm{diag}(\frac13,\frac13,\frac13,-1)$ of SU(4), $F$ determines baryon and lepton number,
+\begin{equation}
+ F=3B+L,\quad B=\frac{F+(\BL)}4,\quad L=\frac{F-3(\BL)}4 . \label{eq:BL}
+\end{equation}
+Both are therefore conserved separately in all interactions of the projected theory, including the exchange of the SU(4) gauge bosons that convert quarks into leptons. The states that the projection removes do not change this. $F$ is a generator of U(8), so every vertex of the parent theory conserves it, and their virtual exchange cannot violate $B$ or $L$ either. The reason is the conservation of the spins. A quark and a lepton both contribute one spin to a site. A process that turns three quarks into an antilepton would change the total number of spins of the sites by $3-(-1)=4$, and an exchange interaction does not change it at all.
+
+Instantons of SU(2)$_L$ and SU(2)$_R$ change $F$ by 12 at fixed $\BL$, which is a change of $B$ and of $L$ by three units each, as in the Standard Model \cite{thooft}. Since $B$ changes only in units of three, a single proton is also stable beyond perturbation theory. The difference of the numbers of spins, $X$, also changes by 12. By Table~\ref{tab:zk} the spectrum is the same if the numbers hold only modulo 6 or any multiple of it, so instantons do not affect it. In the closed system the numbers of spins are conserved exactly. The 12 spins that an instanton transfers to the sites come from waves shorter than $R_3$, which the projected theory does not contain.
+
+\textit{Examples.} (1) The operators $qqq\ell$ that mediate proton decay in SU(5) and SO(10) have $F=4$ and are not generated. (2) The operator $(udd)^2$ of the oscillation of neutrons into antineutrons has $B=2$ and $F=6$ and is absent as well. In the usual Pati-Salam model it is generated by a scalar $\Delta\sim(\overline{10},1,3)$ with a quartic coupling $\Delta^4$ \cite{marshak}, which would have $F=-8$ here. (3) Neutrinoless double beta decay has $L=2$ and $B=0$, so that $F=2$. It is possible only through a condensate that carries $F$, which is the subject of the next section.
+
+\section{The Standard Model}
+\label{sec:sm}
+
+The group of Pati and Salam is larger than that of the Standard Model. Two changes of the vacuum reduce it, and the charges of the known particles follow.
+
+\subsection{The lepton state and the condensate}
+
+Below $M_3$ the full sites of the vacuum are in the lepton state, and SU(4) is broken to SU(3)$_c\,\times\,$U(1)$_{\BL}$ (chapter \ch{forces}). The six gauge bosons that connect quarks with leptons are heavy, and a family splits into
+\begin{equation}
+ \Psi=\begin{pmatrix}q\\ \ell\end{pmatrix},\qquad \Psi^c=\begin{pmatrix}u^c&\nu^c\\ d^c&e^c\end{pmatrix} , \label{eq:family}
+\end{equation}
+where the columns of $\Psi^c$ have $\BL=-\frac13$ and 1, and its rows have $T_{3R}=-\frac12$ and $\frac12$. Here $T_{3L}$ and $T_{3R}$ are the third generators of SU(2)$_L$ and SU(2)$_R$. The remaining step to the Standard Model is the breaking of SU(2)$_R\,\times\,$U(1)$_{\BL}$. The projected theory has no scalar for it. If it is broken by a condensate of fermions, the quantum numbers of the condensate are fixed. The pairs have to be singlets of rotations, of SU(3)$_c$ and of SU(2)$_L$ and neutral under
+\begin{equation}
+ Q_{\rm em}=T_{3L}+T_{3R}+\tfrac12(\BL) . \label{eq:charge}
+\end{equation}
+Among all pairs of the fields in Eq.~(\ref{eq:family}) only that of two right-handed neutrinos satisfies this,
+\begin{equation}
+ \langle\nu^c\nu^c\rangle\in(\overline{10},1,3),\quad T_{3R}=-1,\quad \BL=2 . \label{eq:pair}
+\end{equation}
+The pairs in this condensate form from the unpaired spins left by inflation. Chapter \ch{scales} fixes their density and chapter \ch{condensate} gives the binding mechanism.
+
+\subsection{Electric charge and hypercharge}
+
+The condensate leaves SU(3)$_c$ and SU(2)$_L$ unbroken, together with
+\begin{equation}
+ Y=T_{3R}+\tfrac12(\BL) , \label{eq:Y}
+\end{equation}
+which is the hypercharge of the fields in Eq.~(\ref{eq:family}) (Table~\ref{tab:sm}). Of the 21 gauge bosons of the Pati-Salam group the 12 of the Standard Model stay massless. The others are the six that are heavy already at $M_3$, the $W_R^\pm$, and a neutral one, as in left-right symmetric models \cite{mohapatrapati,seesaw}.
+
+\begin{table}
+\caption{One family under the gauge group of the Standard Model, with the charges of Eqs.~(\ref{eq:FX}), (\ref{eq:BL}), and (\ref{eq:Y}). All fields are left-handed.}
+\label{tab:sm}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+Field & SU(3)$_c\,\times\,$SU(2)$_L$ & $Y$ & $\BL$ & $F$ & $B$ & $L$\\ \colrule
+$q$ & $(3,2)$ & $\frac16$ & $\frac13$ & $1$ & $\frac13$ & $0$\\[2pt]
+$\ell$ & $(1,2)$ & $-\frac12$ & $-1$ & $1$ & $0$ & $1$\\[2pt]
+$u^c$ & $(\bar3,1)$ & $-\frac23$ & $-\frac13$ & $-1$ & $-\frac13$ & $0$\\[2pt]
+$d^c$ & $(\bar3,1)$ & $\frac13$ & $-\frac13$ & $-1$ & $-\frac13$ & $0$\\[2pt]
+$\nu^c$ & $(1,1)$ & $0$ & $1$ & $-1$ & $0$ & $-1$\\[2pt]
+$e^c$ & $(1,1)$ & $1$ & $1$ & $-1$ & $0$ & $-1$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{Example.} The electric charges can be read from the sites. The left-handed electron takes a site of type $L$ in the internal state with $T_{3L}=\frac12$, and thus $Q_{\rm em}=\frac12$, to a full site in the lepton state, with $\BL=-1$ and $Q_{\rm em}=-\frac12$. The difference is $-1$. If the full site is in one of the other three states, with $\BL=\frac13$ and $Q_{\rm em}=\frac16$, the quantum is a quark with the charge $\frac16-\frac12=-\frac13$. The charge of a quark is a third of an integer because $\BL$ is a traceless generator on four states, of which one is the lepton.
+
+\textit{Why atoms are neutral.} The proton consists of two upper quarks and a lower one, with the charge $\frac23+\frac23-\frac13=1$, exactly opposite to that of the electron. The anomalies allow no other generator. Suppose that a phase has the value $\ell$ on the lepton state of a full site, $c$ on the three colors, and $a$ and $b$ on the types $L$ and $R$. A left-handed lepton then has the charge $\ell-a$ and a left-handed quark $c-a$, and for the right-handed ones $b$ takes the place of $a$. A gauge field can couple to this phase only if its anomalies with the non-Abelian fields cancel. For SU(3)$_c$ this requires $a=b$, and for each SU(2)
+\begin{equation}
+ (\ell-a)+3(c-a)=0 . \label{eq:onephase}
+\end{equation}
+Up to a phase that is common to all eight states and acts on nothing, one solution is left, $\ell=-3c$ with $a=b=0$. This is $\BL$. The electric charge is the combination of $\BL$, $T_{3L}$ and $T_{3R}$ under which the condensate (\ref{eq:pair}) and the Higgs field, a doublet of both SU(2) groups, are neutral. This is Eq.~(\ref{eq:charge}), up to the unit.
+
+The condensate carries $F=L=-2$ and $B=0$. It gives a Majorana mass to the right-handed neutrinos, and after electroweak breaking the light neutrinos have Majorana masses from the seesaw mechanism \cite{minkowski,seesaw}. Lepton number is then violated and baryon number is not. The phase of the condensate is absorbed by the neutral massive gauge boson, since $F+(\BL)=4B$ and $X+F$ stay unbroken.
+
+\subsection{Weak mixing angle}
+\label{sec:angle}
+
+The normalized generator of U(1)$_{\BL}$ in SU(4) is $\sqrt{3/8}\,(\BL)$, so that $1/g_Y^2=1/g_R^2+2/(3g_4^2)$, where $g_4$ and $g_R$ are the couplings of SU(4) and SU(2)$_R$. At $M_3$ the couplings are equal, and
+\begin{equation}
+ \sin^2\theta_W=\tfrac38 , \label{eq:weinberg}
+\end{equation}
+as in SU(5) \cite{gqw}. The same value follows from one family, in which the squares of $T_{3L}$ add up to 2 and those of the electric charge to $\frac{16}3$. In SU(5) one simple group is necessary for a common coupling. Here all forces are parts of one matrix, and no larger group is unbroken at any scale below $M_3$. The measured value at the $Z$ mass is smaller because the couplings run. Chapter \ch{couplings} calculates the running and compares the common coupling and the scale $M_3$ with the measured couplings.
+
+\subsection{The interaction that binds the condensate}
+
+The exchange of one gauge boson does not bind the pairs (\ref{eq:pair}). It is repulsive in this channel (chapter \ch{condensate}), and another interaction has to bind them.
+
+The charge $X$ forbids Dirac masses of quarks and leptons, since $\Psi$ and $\Psi^c$ both have $X=1$. The same is true of $X+F$, which stays unbroken when right-handed neutrinos acquire a Majorana mass. It acts on the quarks as a Peccei-Quinn symmetry \cite{pq}. If $X+F$ were broken only by the electroweak Higgs fields there would be an axion at the weak scale, which is excluded experimentally. The interactions that generate the Dirac masses therefore have to violate $X+F$ at a higher scale. The replacement of one $A$ by one $B$ spin changes $X$ by two units, but it is a doublet of both SU(2) groups. The smallest change that is a singlet of the gauge group replaces two $A$ spins by two $B$ spins and changes $X+F$ by four units.
+
+\begin{table*}
+\caption{The projected spectrum and the conservation laws at a gauge vertex. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.255\textwidth}>{\raggedright\arraybackslash}p{.685\textwidth}}
+Result & Rests on \\
+\colrule
+Fields and charges, Eqs.~(\ref{eq:charges}), (\ref{eq:families}) & the projected theory of the sites (\ch{forces}) \\
+At most three families, Proposition~\ref{prop:bound} & traces of the generators of SU(4)$_{\cal R}$; full charge $Q$ \\
+Smallest group, Proposition~\ref{prop:group} & absence of anomalies and of mass terms \\
+Conservation of $B$ and $L$, Eq.~(\ref{eq:BL}) & conservation of the numbers of $A$ and $B$ spins (\ch{forces}) \\
+Standard Model and weak mixing angle, Eqs.~(\ref{eq:Y}), (\ref{eq:weinberg}) & the lepton state of the vacuum; equal couplings at $M_3$ (\ch{forces}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Comparison with other work and with experiment}
+\label{sec:comparison}
+
+Projections of the $\cN=4$ theory by finite groups describe D3-branes at orbifold singularities \cite{douglas,kachru,lnv,bershadsky} and have been used to construct extensions of the Standard Model \cite{frampton,aiqu,berenstein,verlinde}. In the case of $\mathbb Z_3$ they lead to three families of the Pati-Salam group with $\cN=1$ supersymmetry \cite{gmn,csz}. Here the projection is by the U(1) of the numbers of spins of a site, which leaves no supersymmetry, and the ranks 4, 2 and 2 follow from the spins. That anomalous U(1) factors can protect the proton is known from models with D-branes \cite{ibanezquevedo,akt,berenstein}, among them one with the gauge group U(4)$\,\times\,$U(2)$\,\times\,$U(2) \cite{leontaris}. Here the conserved charge counts the spins of the sites.
+
+The bound of three families agrees with the number of light neutrino species measured at the $Z$ resonance, $2.9963\pm0.0074$ \cite{janot}. In SU(5) and SO(10) the exchange of gauge bosons leads to proton decay, and the limit of $2.4\times10^{34}$ years for $p\to e^+\pi^0$ \cite{superk} requires their masses to exceed about $5\times10^{15}$ GeV. Here no decay of the proton is expected at any rate, and no oscillation of neutrons into antineutrons, for which the present limit is $4.7\times10^8$ s \cite{nnbar}. An observed decay of the proton would exclude the theory. Neutrinoless double beta decay is allowed.
+
+\section{Summary}
+\label{sec:summary}
+
+The three copies of $(4,2,1)+(\bar4,1,2)$ have a common gauge coupling at $M_3$. Their multiplicity saturates the bound on U(1) projections. Fermion number and axial charge count spins at the site. Following those counts through the vertices of the projected theory gives the conservation law that protects the proton (Table~\ref{tab:steps}).
+
+The three heavy bidoublets $\Xi_i$ have an antisymmetric family coupling. Any nonzero linear combination couples two families. A mass for only one family at leading order requires another field. Chapter \ch{condensate} constructs the light bidoublet by replacing the unpaired spin of a block in the vacuum. Chapter \ch{couplings} follows the incoming and outgoing family states through this replacement and obtains a coupling of rank one. Chapters \ch{leptons} and \ch{quarks} determine the smaller masses and the mixing.
+
+\appendix
+
+\section{Uniqueness of the gauge group}
+\label{app:proof}
+
+This proves Proposition~\ref{prop:group}. The conditions of Sec.~\ref{sec:three} are used for submatrices that are connected by fermions. A chiral projection contains fermions, so at least two submatrices are connected. Between two submatrices of rank one the fermions are singlets of the non-Abelian group and allow a mass term. Between two submatrices of rank two they are $(2,2)$, a real representation, and also allow one. Between submatrices of rank two and one they are doublets, for which the invariant product is antisymmetric, so that two doublets of the same SU(2) allow a common mass term and a single one does not. In a chiral projection none of these cases occurs, except possibly that of a single doublet.
+
+\textit{A connected submatrix of rank three or more exists.} Suppose that all connected submatrices have rank one or two. Then only submatrices of rank two and rank one can be connected, and each connected SU(2) has exactly one doublet, which is excluded by Witten's anomaly.
+
+\textit{The ranks.} Let the submatrix with $q=0$ have the rank $n\ge3$ and be connected to others, and write $a=n_1$, $b=n_{-1}$, $c=n_{-3}$ and $d=n_3$. By Eq.~(\ref{eq:cubic})
+\begin{equation}
+ 3a+c=3b+d , \label{eq:abcd}
+\end{equation}
+and $a+b+c+d\le N-n\le5$ for $N\le8$.
+
+(i) $a=b$ and $c=d$. If $a=1$ or $c=1$, SU($n$) has fundamentals and antifundamentals that are singlets of all other non-Abelian groups, and they allow a mass term. This leaves $(a,c)=(2,0)$ or $(0,2)$, and therefore $n\le4$. For $n=4$ the ranks add up to eight. Each SU(2) has 12 doublets in the first case and 4 in the second, the fermions are copies of $(4,2,1)$ and $(\bar4,1,2)$, and all conditions are satisfied. For $n=3$ each SU(2) has 9 or 3 doublets from this submatrix, and one further submatrix of rank one can be present. It would have to supply an odd number of doublets to both. For $a=0$, $c=2$ no charge other than $q=0$ is connected to both submatrices of rank two. For $a=2$, $c=0$ a submatrix with charge $2$ or $-2$ is connected to both, to one with three copies and to the other with one, but two of the three identical doublets allow a mass term.
+
+(ii) $a\ne b$. Since the reflection $q\to-q$ amounts to complex conjugation, one can take $a>b$. Then $d=c+3(a-b)$, and $a+b+c+d\le5$ leaves only $a=1$, $b=c=0$, $d=3$. For the submatrix with $q=3$, which has rank three, Eq.~(\ref{eq:cubic}) becomes $3n_4+n=3n_2+n_6$, with at most $4-n$ units of rank left for other submatrices. The only solution is $n=3$, $n_2=1$. The submatrices with $q=1$ and $q=2$ then have rank one and are connected, and their three fermions allow mass terms.
+
+\section{Lagrangian and scalar mass}
+\label{app:lagrangian}
+
+In terms of $\cN=1$ superfields the $\cN=4$ theory has a vector multiplet with the gaugino $\lambda^4$ and three chiral multiplets ${\cal Z}_i={\cal Z}_i^aT^a$ with the fermions $\lambda^i$ and the superpotential $W=-2\sqrt2\,ig\tr{\cal Z}_1[{\cal Z}_2,{\cal Z}_3]$. The scalar in ${\cal Z}_i$ is $\phi^{i4}$, with the charge $1-3=-2$. The canonically normalized matrix entries are $\sqrt2$ times those of ${\cal Z}_i^aT^a$. In terms of these rescaled matrices, for which We keep the symbols ${\cal Z}_i$ and $\lambda^I$, the potential and the Yukawa couplings are
+\begin{align}
+ V_4&=\frac{g^2}4\tr\Bigl(\sum_i[{\cal Z}_i,{\cal Z}_i^\dagger]\Bigr)^2+g^2\sum_{i<j}\tr\,[{\cal Z}_i,{\cal Z}_j]^\dagger[{\cal Z}_i,{\cal Z}_j] , \label{eq:V4}\\
+ {\cal L}_Y&=\frac{ig}2\,\epsilon_{ijk}\tr{\cal Z}_i[\lambda^j,\lambda^k]-g\tr{\cal Z}_i^\dagger[\lambda^4,\lambda^i]+{\rm H.c.} \label{eq:Y4}
+\end{align}
+The projection keeps $({\cal Z}_i)_{LR}=\Xi_i$, $(\lambda^i)_{4L}$ and $(\lambda^i)_{R4}$ and removes $\lambda^4$. All products ${\cal Z}_i{\cal Z}_j$ vanish, $\sum_i[{\cal Z}_i,{\cal Z}_i^\dagger]$ has the two submatrices $\sum_i\Xi_i\Xi_i^\dagger$ and $-\sum_i\Xi_i^\dagger\Xi_i$, and Eqs.~(\ref{eq:lagrangian}) and (\ref{eq:potential}) follow, with a phase absorbed in $\Xi_i$.
+
+The one-loop potential for a common cutoff $\Lambda$ contains $\Lambda^2/32\pi^2$ times the left-hand side of Eq.~(\ref{eq:str}). In a background $\Xi_i$ the traces are, in units of $g^2\tr\Xi_i^\dagger\Xi_i$,
+\begin{equation}
+ \tr{\cal M}_1^2=3,\qquad \tr{\cal M}_0^2=16,\qquad \tr{\cal M}_{1/2}^\dagger{\cal M}_{1/2}=16 . \label{eq:traces}
+\end{equation}
+The first is $2\sum_a\tr\Xi_i^\dagger T^aT^a\Xi_i$ for each SU(2), with $\sum_aT^aT^a=\frac34$. The second is twice the trace of $\partial^2V/\partial\Xi\,\partial\Xi^*$. The third follows from the mass matrix $g\,\epsilon_{ijk}\Xi_i$ between $\Psi^c_j$ and $\Psi_k$, for four colors, and counts both fields. This gives $9+16-32=-7$ and a contribution of $-7g^2\Lambda^2/32\pi^2$ to $m^2$. For the full $\cN=4$ theory the same calculation gives zero.
+
+\section{Anomalies}
+\label{app:anomaly}
+
+The coefficient of each term of Eq.~(\ref{eq:anomalies}) is the sum of $F\,T(R)$ or $X\,T(R)$ over the left-handed fermions, where $T(R)=\frac12$ for a fundamental. SU(4) acts on six fundamentals from $\Psi_i$ and six antifundamentals from $\Psi^c_i$, SU(2)$_L$ on 12 doublets in $\Psi_i$, and SU(2)$_R$ on 12 in $\Psi^c_i$. For SU(4), SU(2)$_L$ and SU(2)$_R$, in this order, the coefficients are $(0,6,-6)$ for $F$ and $(6,6,6)$ for $X$. A combination $xF+yX$ has the coefficients $(6y,6x+6y,-6x+6y)$, which vanish only for $x=y=0$. The remaining sums over the 48 left-handed fermions are $\sum F=\sum F^3=\sum FX^2=0$ and $\sum X=\sum X^3=\sum F^2X=48$. An instanton with topological charge one in any of the groups has 12 fermion zero modes, one for each fundamental or antifundamental, and changes the charges by twice the coefficient.
+
+\section{Numerical checks}
+\label{app:checks}
+
+Direct enumeration constructs the 1024 states with their charges and finds the 168 that are invariant, the spectra of Table~\ref{tab:zk}, and the numbers of spins of Table~\ref{tab:fields}. The uniqueness of Proposition~\ref{prop:group} is tested by the enumeration of all charges for $N\le8$, Eq.~(\ref{eq:str}) on random backgrounds with the explicit matrices of the parent and of the projected theory, and the number of massless gauge bosons with the explicit generators of SU(4)$\,\times\,$SU(2)$_R$.
+
+\begin{thebibliography}{99}
+\bibitem{witten} E. Witten, An SU(2) anomaly, Phys. Lett. B \textbf{117}, 324 (1982).
+\bibitem{georgi} H. Georgi, Towards a grand unified theory of flavor, Nucl. Phys. B \textbf{156}, 126 (1979).
+\bibitem{gmn} I. Gogoladze, Y. Mimura, and S. Nandi, Unification of gauge, Higgs and matter in extra dimensions, Phys. Lett. B \textbf{562}, 307 (2003), \arx{hep-ph/0302176}.
+\bibitem{csz} A. Chatzistavrakidis, H. Steinacker, and G. Zoupanos, Orbifolds, fuzzy spheres and chiral fermions, J. High Energy Phys. \textbf{05} (2010) 100, \arx{1002.2606}.
+\bibitem{kachru} S. Kachru and E. Silverstein, 4D conformal field theories and strings on orbifolds, Phys. Rev. Lett. \textbf{80}, 4855 (1998), \arx{hep-th/9802183}.
+\bibitem{lnv} A. Lawrence, N. Nekrasov, and C. Vafa, On conformal field theories in four dimensions, Nucl. Phys. B \textbf{533}, 199 (1998), \arx{hep-th/9803015}.
+\bibitem{bershadsky} M. Bershadsky and A. Johansen, Large $N$ limit of orbifold field theories, Nucl. Phys. B \textbf{536}, 141 (1998), \arx{hep-th/9803249}.
+\bibitem{nair} V. P. Nair, A current algebra for some gauge theory amplitudes, Phys. Lett. B \textbf{214}, 215 (1988).
+\bibitem{parke} S. J. Parke and T. R. Taylor, An amplitude for $n$ gluon scattering, Phys. Rev. Lett. \textbf{56}, 2459 (1986).
+\bibitem{preskill} J. Preskill, Gauge anomalies in an effective field theory, Ann. Phys. (N.Y.) \textbf{210}, 323 (1991).
+\bibitem{craig} N. Craig, I. Garcia Garcia, and G. D. Kribs, The UV fate of anomalous U(1)s and the swampland, J. High Energy Phys. \textbf{11} (2020) 063, \arx{1912.10054}.
+\bibitem{gs} M. B. Green and J. H. Schwarz, Anomaly cancellation in supersymmetric $D=10$ gauge theory and superstring theory, Phys. Lett. B \textbf{149}, 117 (1984).
+\bibitem{dsw} M. Dine, N. Seiberg, and E. Witten, Fayet-Iliopoulos terms in string theory, Nucl. Phys. B \textbf{289}, 589 (1987).
+\bibitem{thooft} G. 't Hooft, Symmetry breaking through Bell-Jackiw anomalies, Phys. Rev. Lett. \textbf{37}, 8 (1976).
+\bibitem{marshak} R. N. Mohapatra and R. E. Marshak, Local $B-L$ symmetry of electroweak interactions, Majorana neutrinos, and neutron oscillations, Phys. Rev. Lett. \textbf{44}, 1316 (1980).
+\bibitem{mohapatrapati} R. N. Mohapatra and J. C. Pati, Left-right gauge symmetry and an ``isoconjugate'' model of $CP$ violation, Phys. Rev. D \textbf{11}, 566 (1975).
+\bibitem{seesaw} R. N. Mohapatra and G. Senjanovi\'c, Neutrino mass and spontaneous parity nonconservation, Phys. Rev. Lett. \textbf{44}, 912 (1980).
+\bibitem{minkowski} P. Minkowski, $\mu\to e\gamma$ at a rate of one out of $10^9$ muon decays?, Phys. Lett. B \textbf{67}, 421 (1977).
+\bibitem{gqw} H. Georgi, H. R. Quinn, and S. Weinberg, Hierarchy of interactions in unified gauge theories, Phys. Rev. Lett. \textbf{33}, 451 (1974).
+\bibitem{pq} R. D. Peccei and H. R. Quinn, $CP$ conservation in the presence of instantons, Phys. Rev. Lett. \textbf{38}, 1440 (1977).
+\bibitem{douglas} M. R. Douglas and G. W. Moore, D-branes, quivers, and ALE instantons, \arx{hep-th/9603167}.
+\bibitem{frampton} P. H. Frampton and C. Vafa, Conformal approach to particle phenomenology, \arx{hep-th/9903226}.
+\bibitem{aiqu} G. Aldazabal, L. E. Ib\'a\~nez, F. Quevedo, and A. M. Uranga, D-branes at singularities: A bottom-up approach to the string embedding of the standard model, J. High Energy Phys. \textbf{08} (2000) 002, \arx{hep-th/0005067}.
+\bibitem{berenstein} D. Berenstein, V. Jejjala, and R. G. Leigh, The standard model on a D-brane, Phys. Rev. Lett. \textbf{88}, 071602 (2002), \arx{hep-ph/0105042}.
+\bibitem{verlinde} H. Verlinde and M. Wijnholt, Building the standard model on a D3-brane, J. High Energy Phys. \textbf{01} (2007) 106, \arx{hep-th/0508089}.
+\bibitem{ibanezquevedo} L. E. Ib\'a\~nez and F. Quevedo, Anomalous U(1)'s and proton stability in brane models, J. High Energy Phys. \textbf{10} (1999) 001, \arx{hep-ph/9908305}.
+\bibitem{akt} I. Antoniadis, E. Kiritsis, and T. N. Tomaras, A D-brane alternative to unification, Phys. Lett. B \textbf{486}, 186 (2000), \arx{hep-ph/0004214}.
+\bibitem{leontaris} G. K. Leontaris and J. Rizos, A Pati-Salam model from branes, Phys. Lett. B \textbf{510}, 295 (2001), \arx{hep-ph/0012255}.
+\bibitem{janot} P. Janot and S. Jadach, Improved Bhabha cross section at LEP and the number of light neutrino species, Phys. Lett. B \textbf{803}, 135319 (2020), \arx{1912.02067}.
+\bibitem{superk} A. Takenaka \textit{et al.} (Super-Kamiokande Collaboration), Search for proton decay via $p\to e^+\pi^0$ and $p\to\mu^+\pi^0$ with an enlarged fiducial volume in Super-Kamiokande I--IV, Phys. Rev. D \textbf{102}, 112011 (2020), \arx{2010.16098}.
+\bibitem{nnbar} K. Abe \textit{et al.} (Super-Kamiokande Collaboration), Neutron-antineutron oscillation search using a 0.37 megaton-years exposure of Super-Kamiokande, Phys. Rev. D \textbf{103}, 012008 (2021), \arx{2012.02607}.
+\end{thebibliography}
+\end{document}

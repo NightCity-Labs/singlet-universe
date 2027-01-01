@@ -1,0 +1,25 @@
+% The numbers of the chapters, once for all of them. In a text \ch{gravity} gives the number of the chapter on gravity,
+% as in "chapter \ch{gravity}" or "chapters \ch{gravity} and \ch{scales}". If the order changes, it is changed here,
+% together with the folder names. An unknown name stops the run.
+\newcommand{\setchapter}[2]{\expandafter\gdef\csname chapter:#1\endcsname{#2}}
+\newcommand{\ch}[1]{\ifcsname chapter:#1\endcsname\csname chapter:#1\endcsname\else\UnknownChapter\fi}
+\setchapter{spin}{1}        % why spin 1/2
+\setchapter{singlet}{2}     % the singlet state and Born's rule
+\setchapter{time}{3}        % time and measurement
+\setchapter{spacetime}{4}   % spacetime and free fields
+\setchapter{gravity}{5}
+\setchapter{expansion}{6}   % the expansion of space
+\setchapter{blackholes}{7}
+\setchapter{scales}{8}      % renormalization and the hierarchy of scales
+\setchapter{forces}{9}      % gauge forces
+\setchapter{families}{10}   % the three families and their charges
+\setchapter{condensate}{11} % the vacuum condensate, the masses of the W bosons
+\setchapter{couplings}{12}  % the couplings, the top quark and the Higgs boson
+\setchapter{leptons}{13}
+\setchapter{quarks}{14}
+\setchapter{inflation}{15}
+\setchapter{matter}{16}     % reheating and the excess of matter
+\setchapter{darkmatter}{17}
+\setchapter{darkenergy}{18}
+\setchapter{balance}{19}    % the balance of spins, a method
+\setchapter{comparison}{20} % comparison with experiment

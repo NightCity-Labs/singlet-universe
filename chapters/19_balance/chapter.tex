@@ -1,0 +1,547 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\MP}{M_{\rm Pl}}
+\newcommand{\MN}{M_N}
+\newcommand{\BL}{B\!-\!L}
+\newcommand{\bal}[2]{(#1,#2)}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\up}{\rule{0pt}{2.7ex}}
+\newtheorem{proposition}{Proposition}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{Selection rules}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+This chapter shows how to decide which processes the theory allows, by counting the spins that the particles carry. A particle changes the numbers of $A$ and $B$ spins at the site that absorbs it. These two changes and the quantum numbers of the spins determine what the vacuum must supply in any transition. For example, each quark or lepton mass requires two units of $X$, while the deficit in proton decay has no source in the vacuum. The same count distinguishes particles produced during reheating from spins that become part of space. For an allowed process the amplitude depends on the overlap of the states left behind by alternative paths. Two propositions give the effect of recording the path and the time of a transition.
+\end{abstract}
+
+\maketitle
+
+\section{Conservation laws from two spin counts}
+\label{sec:question}
+
+The preceding chapters explained many processes one at a time, among them the masses of the particles, the decay of the inflaton and the stability of the proton. The arguments have a common form. This chapter turns it into a method that can be applied to any process, also to one that has not been considered so far.
+
+Conservation laws serve the same purpose in all of particle physics. In 1930 Pauli inferred the existence of the neutrino from the energy and angular momentum balances in nuclear beta decay \cite{brown}. In the Standard Model several of the conserved numbers have no known reason. Baryon number, for example, is conserved because no allowed term with few fields violates it. Here these numbers are counts of the two species of spins.
+
+Consider the mass of the electron. A left-handed electron transports a $B$ spin and a right-handed electron transports an $A$ spin. A mass term connects these two states, and the vacuum has to supply an $A$ spin and take up a $B$ spin. The light Higgs field makes precisely this replacement. A Majorana mass for a right-handed neutrino requires two $A$ spins instead. They come from the condensate.
+
+The two spin counts give a general way to identify the missing contribution in a particle reaction. For each quantum we record the change in the site that absorbs it. The difference between the totals for the initial and final states fixes the contribution required from the vacuum. The vacuum can supply only a small set of changes, each with definite quantum numbers.
+
+\subsection*{The steps of the method}
+
+Electric charge, baryon number, lepton number and matter parity all constrain a reaction. Some conservation laws of the Standard Model are accidental. For example, its gauge symmetries and renormalizable field content leave no perturbative interaction that violates baryon number. The spin count lets us follow this restriction through the larger set of states at high energies.
+
+For processes that balance, we also need the energy of the intermediate states, the time available and the fate of the products as space expands. Even two paths with the same initial and final particles can have distinguishable histories. The overlap of the records left in the surroundings determines how their amplitudes combine. Section~\ref{sec:method} collects the rules and Sec.~\ref{sec:cases} applies them to masses and decays.
+
+\section{States of the sites and of the vacuum}
+\label{sec:used}
+
+The chapter uses the following results. We set $\hbar=c=k_B=1$ and use the Planck mass $\MP=1.2209\times10^{19}$ GeV and $G=\MP^{-2}$.
+
+\textit{Chapter \ch{spacetime}.} A fermion that carries one $A$ spin has the helicity $+\frac12$, and one that carries one $B$ spin has $-\frac12$. A region of the radius $R$ at rest has the energy $1/2R$ for each unpaired spin.
+
+\textit{Chapters \ch{expansion} and \ch{scales}.} Space consists of couples, two pairs whose $A$ spins and whose $B$ spins form singlets. A couple has no energy. Three things change the free spins of a region. Two spins of one species form a singlet, two spins are exchanged, or a whole pair enters or leaves. None of them changes the parity of $N_A-N_B$, and spins in singlets are not counted (chapter \ch{spacetime}).
+
+\textit{Chapter \ch{scales}.} At the end of a level every patch has the energy $\frac9{16}T$, which belongs to its vectors and light fermions. The energy $1/2R$ of an unpaired spin decides whether the spin can be there, and it is not a second contribution to what curves space.
+
+\textit{Chapters \ch{forces} and \ch{families}.} A site is a couple with the unpaired spins beside it. Below $M_3=2.97\times10^{16}$ GeV its numbers $N_A$ and $N_B$ are definite, and a quantum is absorbed only if it supplies the change of these numbers. With the changes $a$ of $N_A$ and $b$ of $N_B$ the charges
+\begin{equation}
+ F=a+b,\qquad X=b-a \label{eq:FX}
+\end{equation}
+are generators of U(8). Every vertex conserves them, also if heavy states are exchanged for a short time, and their anomalies are the only exception. The baryon number is $B=\frac14[F+(\BL)]$.
+
+\textit{Chapter \ch{condensate}.} The vacuum contains a condensate of pairs of right-handed neutrinos with $F=\mp2$ and $\BL=\pm2$, and the light scalar field $h$, one real bidoublet of SU(2)$_L\,\times\,$SU(2)$_R$. The charge $X$ is conserved modulo 4. Two spins whose exchange has the splitting $\Delta$ have changed places after the time $\pi/\Delta$. In space that expands at the constant rate $H$ this happens only for $\Delta\ge\pi H$.
+
+\textit{Chapter \ch{darkmatter}.} The odd spin belongs to no site and has no gauge charge. It is odd under the matter parity, which is exact. In chapter \ch{forces} a quantum has a charge $Q$ that counts the spins it has to leave at its sites or take from them. All quanta below $M_3$ have $Q=0$, and what is conserved exactly is $(-1)^Q$.
+
+\textit{Chapter \ch{darkenergy}.} An energy density that is the same in every state has no effect. In the vacuum that is reached last no energy of the pairs is left. The dark energy is the constant of Einstein's equation.
+
+\section{Spin content of a particle}
+\label{sec:write}
+
+A quantum is described by what it does to the site that absorbs it, by the pair of numbers $\bal ab$. Table~\ref{tab:formulas} lists them. An antiparticle has the opposite numbers. A left-handed quark or lepton is a $B$ spin on its way, $\bal01$, and a right-handed one is an $A$ spin on its way, $\bal10$. The quanta of the forces turn the state of a site and leave its spins as they are, $\bal00$. A quantum of the light field replaces one species by the other.
+
+\begin{table}
+\caption{The numbers $(a,b)$ are the changes of $N_A$ and $N_B$ of the site that absorbs the quantum. An antiparticle has the opposite numbers and labels. The third column is the number of lone spins, which are counted modulo two.}
+\label{tab:formulas}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.36\columnwidth}>{\centering}p{.21\columnwidth}>{\centering}p{.09\columnwidth}>{\raggedright\arraybackslash}p{.22\columnwidth}}
+Quantum & $(a,b)$ & Lone & Labels \\
+\colrule
+\up photon, gluons, $W$, $Z$, right-handed $W$ & $\bal00$ & 0 & \\
+left-handed quark, lepton & $\bal01$ & 0 & $T_L=\frac12$, $\BL$ \\
+right-handed quark, lepton & $\bal10$ & 0 & $T_R=\frac12$, $\BL$ \\
+light field $h$ & $\bal1{-1}$, $\bal{-1}1$ & 0 & $T_L=T_R=\frac12$ \\
+inflaton, graviton & $\bal00$ & 0 & none \\
+odd spin & $\bal00$ & 1 & none \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Besides the spins there are the labels of the gauge groups: color, the weak isospins $T_L$ and $T_R$, and $\BL$, which is $\frac13$ for a quark and $-1$ for a lepton. They are balanced in the same way.
+
+A spin can also belong to no site. This is the odd spin of chapter \ch{darkmatter}, and it is called a lone spin. It changes no site that it passes, so that its numbers are $\bal00$. It has two states, an $A$ spin with the helicity $+\frac12$ and a $B$ spin with $-\frac12$, and it is its own antiparticle. Lone spins have a count of their own. Two of them of one species can form a singlet, and spins in singlets are not counted. Their number is therefore even or odd, and no more than this can be said of it.
+
+The zero of both counts is empty space. A couple or a pair that enters or leaves a region changes no site and has $\bal00$ as well.
+
+\section{Balancing a transition}
+\label{sec:balance}
+
+A process is allowed only if the spins on its two sides agree, apart from those that the vacuum supplies. This section states the condition, applies it to a mass and lists what the vacuum can supply.
+
+\subsection{Conservation of the spin counts}
+
+\begin{proposition}
+\label{prop:balance}
+Let a process take place below $M_3$. \textup{(a)} The sums of $a$, of $b$, and of each label over all quanta are the same before and after, except for what the vacuum supplies. \textup{(b)} The number of lone spins stays even or odd.
+\end{proposition}
+
+\begin{proof}
+(a) Every vertex conserves $F$ and $X$, and with them $a$ and $b$. The labels are charges of gauge fields. In both cases only a field that has an expectation value in the vacuum can make up a difference, and for $F$ and $X$ also their anomaly (Sec.~\ref{sec:suppliers}). What enters from space has $\bal00$. (b) A singlet that forms removes two spins, a pair that enters or leaves changes the number by two, and an exchange does not change it. The parity is the matter parity, and no part of the vacuum is odd.
+\end{proof}
+
+\textit{Testing the converse.} Consider a given time-independent Hamiltonian $H$ on a finite space and two orthogonal sectors with projectors $P$ and $Q$. A transition between them is possible at some time precisely when $QH^jP$ is nonzero for some $j$. For the first such $j$ the term $(-it)^jQH^jP/j!$ dominates the amplitude at small times. If all the terms vanish, so does $Q\exp(-itH)P$. The characteristic polynomial allows us to stop at $j=d-1$ in a space of dimension $d$. Two states can have the same counts and still belong to separate invariant subspaces of $H$. This is why a supplier and a balance by themselves do not establish a transition.
+
+\textit{A couple is no supplier.} Let a process be short of two $A$ and two $B$ spins. Space is full of couples, and one couple more would not be noticed. But this couple would have to consist of spins that quanta have brought, and $F$ would change by four. No vertex does this. Space can thus bring couples and pairs into a region without any count, and quanta cannot become a part of space. The life of the proton depends on this (Sec.~\ref{sec:proton}).
+
+\textit{Example.} In the beta decay a $d$ quark goes over into a $u$ quark and an electron leaves. All are left-handed, so that the count is $\bal01\to\bal01+\bal01$. The right-hand side has one $B$ spin too many, and $\BL$ is short of $+1$. What is missing carries $\bal0{-1}$, $\BL=1$, and no electric charge. It is an antineutrino, and by its $B$ spin its helicity is $+\frac12$.
+
+\subsection{The two units required by a mass term}
+
+\begin{proposition}
+\label{prop:mass}
+\textup{(a)} A quark or a lepton with the helicity $\lambda=\pm\frac12$ has $X=-2\lambda$, and so has an antiparticle. \textup{(b)} A mass of a quark or a lepton requires that the vacuum supplies two units of $X$. \textup{(c)} A particle at rest that has spin zero and $X=0$ decays into two of them, and nothing else, only if the vacuum supplies two units of $X$.
+\end{proposition}
+
+\begin{proof}
+(a) A quantum of this kind with $\lambda=+\frac12$ brings an $A$ spin or takes a $B$ spin away, $\bal10$ or $\bal0{-1}$, and both have $X=-1$. For $\lambda=-\frac12$ it is the reverse. (b) A particle with a mass can be brought to rest, and a rotation then turns its spin around. Both helicities thus belong to one particle. The quarks, the leptons and the gauge bosons have $Q=0$ (chapter \ch{forces}), and by (a) the two differ by two units of $X$. States of the opposite helicity with the same numbers and labels exist, but they have $Q=\pm2$ and are not particles at these energies. (c) The two fermions have opposite momenta. For the total angular momentum zero their helicities are equal, and together they have $X=\mp2$.
+\end{proof}
+
+A quark or a lepton without a supplier is massless, and the forces alone cannot change this, because they have $X=0$. A mass therefore depends on whether the vacuum contains something that has two units of $X$ and the labels that are needed.
+
+In part (c) the supplier is the one that makes the mass, and it enters the amplitude at least once. How often it enters depends on the particle. If this couples to the trace of the energy-momentum tensor, as the inflaton does (chapter \ch{inflation}), or to the field that makes the mass, as the light field does, it is once, and the rate is proportional to the square of the mass.
+
+The proposition is about single quanta. A proton with three left-handed quarks has $X=3$ for both of its helicities, and most of its mass is the energy of the strong force. The odd spin has $X=0$ in both helicities and is treated in Sec.~\ref{sec:odd}.
+
+\subsection{What the vacuum supplies}
+\label{sec:suppliers}
+
+\begin{table}
+\caption{Suppliers, with the numbers that they add to a process. Each can also act in the opposite direction. The windings are no part of the vacuum. They act in the hot plasma (chapter \ch{matter}).}
+\label{tab:suppliers}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.35\columnwidth}>{\centering}p{.17\columnwidth}>{\centering}p{.08\columnwidth}>{\raggedright\arraybackslash}p{.28\columnwidth}}
+Supplier & $(a,b)$ & $X$ & Labels \\
+\colrule
+\up light field $h$ & $\bal1{-1}$ & $-2$ & $T_L=T_R=\frac12$ \\
+quark pairs of the strong force & $\bal1{-1}$ & $-2$ & those of $h$ \\
+condensate & $\bal{-2}0$ & $+2$ & $T_R=1$, $\BL=2$ \\
+order of the blocks at $M_3$ & $\bal{-2}2$ & $+4$ & none \\
+winding of the gluon field & $\bal{-6}6$ & $+12$ & 6 quarks, 6 antiquarks \\
+winding of the $W$ field & $\bal0{12}$ & $+12$ & 9 quarks, 3 leptons \\
+winding of the right-handed $W$ field & $\bal{-12}0$ & $+12$ & 9 antiquarks, 3 antileptons \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:suppliers} lists the suppliers that the theory has. The light field turns a $B$ into an $A$ spin or the reverse, and it needs a partner with weak isospin. The condensate gives or takes two $A$ spins, and it needs a partner with $\BL$. The strong force puts pairs of a quark and an antiquark into the vacuum \cite{nambu}. They have the numbers and the labels of $h$ and allow nothing that $h$ does not allow, but most of the mass of the proton comes with them.
+
+The order that the blocks have since $M_3$ replaces two spins of one species by two of the other. It is the reason why $h$ is a real field, and it has no effect on a single fermion, since it changes $X$ by four units. Chapter \ch{condensate} gives its operator the charge $-4$ where the table has $+4$. It counts blocks, which have $X=3$ with an $A$ and 1 with a $B$ spin, and the quanta here have $-1$ and $+1$. The two agree modulo 4, and both directions occur.
+
+The windings are the anomalies of chapter \ch{families}. One winding of the $W$ field makes one left-handed fermion of each of the twelve kinds. The gluon field makes one left-handed quark of each of the six flavors and takes one right-handed quark of each away.
+
+\begin{proposition}
+\label{prop:baryon}
+Of the suppliers in Table~\ref{tab:suppliers} only the windings of the two $W$ fields change the baryon number, and each changes it by three units.
+\end{proposition}
+
+\begin{proof}
+By $4B=F+(\BL)$ a supplier changes $B$ by a quarter of the sum of its $F$ and its $\BL$. For $h$, the quark pairs, the order of the blocks, and the gluon field both are zero. For the condensate they are $-2$ and $+2$. For the two $W$ fields they are $\pm12$ and 0.
+\end{proof}
+
+\section{Energy of the intermediate states}
+\label{sec:price}
+
+A process that balances can still be energetically forbidden. Table~\ref{tab:prices} gives the energy required for each spin configuration.
+
+\begin{table}
+\caption{Energies of spin states in a region of radius $R$, with $T=1/(2\pi R)$. Numbers in parentheses refer to chapters.}
+\label{tab:prices}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.60\columnwidth}>{\raggedright\arraybackslash}p{.32\columnwidth}}
+State & Energy \\
+\colrule
+\up couple (\ch{expansion}) & 0 \\
+one unpaired spin more beside free pairs (\ch{spacetime}) & $1/2R$ \\
+one more among the spins inside a horizon (\ch{leptons}) & $\frac18T=1/16\pi R$ \\
+broken singlet (\ch{expansion}) & $2/R$ \\
+fermion on its way, in its lowest wave (\ch{spacetime}), and a spin that is alone in the vacuum (\ch{condensate}) & $3/2R$ \\
+patch at the end of a level, with its gauge fields (\ch{scales}) & $\frac9{16}T$ \\
+entry of a horizon (\ch{gravity}) & $\frac14T$, and the entropy $\frac14$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Four rules go with the table.
+
+\textit{Only differences count.} An energy that is the same in every state changes nothing (chapter \ch{darkenergy}). What counts is always the difference between two states that can go over into each other.
+
+\textit{Energy sources.} A transition draws on different reservoirs at successive stages of expansion. During the hierarchy of levels the energy comes from the patches, after inflation from the inflaton, and later from the plasma.
+
+\textit{Virtual transitions.} A virtual intermediate state can lie an energy $E$ above the incident state. In second order this gives an energy denominator of magnitude $E$. For a fermion with the momentum $k$ the mass $M$ is a step of this kind, and the probability of the other helicity is $(M/2k)^2$ for $k\gg M$.
+
+\textit{Excitation energy and energy density.} The cost of an unpaired spin determines which transitions can occur. The stress tensor contains the energy of the fields. For a patch at the end of a level these two entries in Table~\ref{tab:prices} are $1/2R$ and $\frac9{16}T$, respectively (chapter \ch{scales}).
+
+\section{Exchange times and the expansion rate}
+\label{sec:time}
+
+A process that is allowed and has the energy it needs also takes time. There are two clocks.
+
+\textit{Exchange.} Two spins that are within reach of each other change places in the time $\pi/\Delta$, where $\Delta$ is the energy that their exchange is worth. The worth and the speed are the same number. An exchange that brings much energy is fast, and a slow one brings little. In space that expands at a constant rate it is completed only for $\Delta\ge\pi H$. If space contained nothing but matter and radiation, every exchange would be completed in the end (chapter \ch{condensate}).
+
+\textit{Meeting.} Spins that move as particles have to meet first. With the density $n$, the relative velocity $v$ and the cross section $\sigma$ this happens if $n\sigma v$ exceeds the expansion rate. For the unpaired spins of the levels Fig.~\ref{fig:balance}(b) shows how often it happens before the energy of the patches would drive the next expansion. After levels 2 and 3 they come too late, and space expands once more. After levels 4 and 5 they are in time, and space comes to rest.
+
+\begin{proposition}
+\label{prop:unfinished}
+Let new space bring pairs of spins at all times, each with the splitting $\Delta$ when it enters, so that their density $n$ stays constant. Let no exchange ever be completed, and let each pair hold the energy $f\Delta$, $f\le1$ (chapter \ch{condensate}). Let $H$ be the expansion rate that this energy alone would give. Then
+\begin{equation}
+ \Delta\leq\pi H,\qquad n\geq\frac{3H}{8\pi^2fG} , \label{eq:unfinished}
+\end{equation}
+also if space contains matter and radiation.
+\end{proposition}
+
+\begin{proof}
+The splitting of a pair decreases as the inverse scale factor, and the energy that it holds stays the same until its exchange is completed (chapter \ch{condensate}). A pair that begins at the scale factor $a_1$ reaches the phase $\Delta\,a_1\!\int_{a_1}^\infty da/(a^2H_{\rm tot})$, where $H_{\rm tot}$ is the full rate. For successively later beginnings, matter and radiation are diluted and this phase tends to $\Delta/H$ from below. If the limit exceeds $\pi$, a sufficiently late pair completes its exchange in finite time. At equality the limiting pair reaches $\pi$ only at infinite time. Thus the energy density is $nf\Delta\leq nf\pi H$, and by Einstein's equation it is $3H^2/8\pi G$.
+\end{proof}
+
+If the energy has to last only until today and not for ever, $\Delta<2.9\,\pi H$ is enough with the measured amount of matter, and $n$ can be 2.9 times smaller.
+
+A large energy density in slow exchanges requires many simultaneous exchanges per unit volume. For the expansion rate that the dark energy alone would give, 56.9 km/s/Mpc, the bound on $\Delta$ is $3.8\times10^{-33}$ eV, and for uncorrelated spins, $f=\frac34$, there would have to be one pair in every cube with a side of 9.4 fm.
+
+\begin{figure*}
+\includegraphics[width=.98\textwidth]{fig_balance}
+\caption{(a) The plane of the two numbers. Dots are left-handed (L) and right-handed (R) quarks and leptons and their antiparticles, which are marked with a bar. The quanta of the forces are at the origin. The arrows are the suppliers. A step of the light field $h$ connects L and R, which is the mass of the electron. A step of the condensate connects R with its own antiparticle, which is the mass of the heavy neutrinos. The left-handed neutrino reaches its antiparticle only in three steps. (b) How often an unpaired spin that a level leaves meets a partner before the energy of the patches sets the expansion rate (chapter \ch{condensate}). The bars are the ranges given there, and for level 5 a lower limit.}
+\label{fig:balance}
+\end{figure*}
+
+\section{Dilution of the products}
+\label{sec:place}
+
+Consider the products of a transition in a comoving volume. As the volume grows, the spins of newly formed space can replenish a component of the vacuum. A population of particles produced once is diluted by the expansion.
+
+\begin{proposition}
+\label{prop:place}
+What is a part of space in a stationary state has a constant density. What was made once and is conserved has a density that decreases as $a^{-3}$ with the scale factor $a$.
+\end{proposition}
+
+\begin{proof}
+New space contains free pairs, couples and unpaired spins in the proportions of the space from which it comes (chapters \ch{expansion} and \ch{scales}). If these do not change, neither do the densities. A number that is conserved is distributed over a volume that grows as $a^3$.
+\end{proof}
+
+By Einstein's equation the first kind drives the expansion if it has an energy, and the second slows it down. The condition matters after inflation. The free pairs are then a part of space, but their fraction oscillates and falls. This is the inflaton, and its density decreases as $a^{-3}$ (chapter \ch{expansion}).
+
+Something can end in four ways. It finds a partner in time, it goes over into something lighter, it comes too late, or it has no partner. With the two kinds this gives eight places (Table~\ref{tab:places}).
+
+\begin{table}
+\caption{Where spins are found, by what became of them and by whether they are a part of space.}
+\label{tab:places}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.20\columnwidth}>{\raggedright}p{.36\columnwidth}>{\raggedright\arraybackslash}p{.32\columnwidth}}
+ & Part of space & Made once \\
+\colrule
+\up partner found in time & couples, condensate: the vacuum & antimatter: gone \\[3pt]
+went over into something lighter & free pairs after inflation, the inflaton: gone & heavy neutrinos, all unstable particles: gone \\[3pt]
+too late & free pairs, and what levels 0 to 3 leave: they drive the expansion & light neutrinos since the plasma had 1 MeV, odd spins: relics \\[3pt]
+no partner & the last spins of the sections of level 5: the value of the light field & electrons and nucleons: matter \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+A spin that has found its partner in time releases its energy. In the left column this makes the vacuum. In the right column nothing remains but radiation. A spin that came too late keeps its energy as long as it is alone. Two odd spins could form a singlet, and they do not because they never meet (chapter \ch{darkmatter}). A spin of the right column without a partner keeps its energy for ever, and only a conserved number can be the reason. For the electrons and the nucleons it is the excess of matter, whose antiparticles are missing.
+
+The last place on the left has one occupant. Chapter \ch{condensate} gives a mean of one unpaired spin per closed section of level 5. Their density is constant and sets the value of the light field. Parity fixes the number of unpaired spins modulo two. Their energy depends on the completion of the exchange. The last spin exchanges with one member of a singlet divided by the horizon. The exchange releases its energy while leaving the number of unpaired spins unchanged. A residual energy per spin at fixed density would require a source proportional to the volume of new space. Section~\ref{sec:source} excludes such a source.
+
+\section{Coherence of alternative paths}
+\label{sec:size}
+
+The spin balance is the same for all three charged leptons, yet their masses differ. Each coefficient of a mass matrix involves an average over unresolved states. The order of averaging and multiplying the amplitudes depends on which paths leave a record in the surroundings.
+
+\subsection{The record of the path}
+
+Consider the contribution to a mass term made by a transition and its reverse. Let the transition have several ways $i$. The way $i$ acts on the family with the operator $K_i$ and on the internal state of the site with $O_i$, and it leaves the surroundings in the state $\ket{E_i}$. Between transitions the site and its exterior are in a color singlet, and $\langle O\rangle$ is the mean value in it.
+
+\begin{proposition}
+\label{prop:told}
+\textup{(a)} The contribution on the family is
+\begin{equation}
+ \sum_{ij}\braket{E_i}{E_j}\,g_{ij}\,K_i^\dagger K_j , \label{eq:told}
+\end{equation}
+with $g_{ij}=\langle O_i^\dagger O_j\rangle$ if the transition and its reverse are one event, and $g_{ij}=\langle O_i\rangle^*\langle O_j\rangle$ if the site and its exterior are in a color singlet between them. \textup{(b)} One event never gives less than two: the difference of the two mass terms has no negative eigenvalue.
+\end{proposition}
+
+\begin{proof}
+The transition is $\sum_iK_i\otimes O_i\otimes\ket{E_i}$. (a) The product of its adjoint with it, in the singlet of the site and its exterior, is the first case. In the second case the projector on this singlet stands between the two. (b) The unit operator minus a projector has no negative expectation value.
+\end{proof}
+
+\textit{A comparison of two families.} The preceding product gives a source $Y^0$ with one index for each chirality. Suppose the pair undergoes a further coherent comparison before the two family indices separate. Write $U$ for its unitary action and $\ket0$ for the original surroundings. When they return to $\ket0$ for every input, the matrix at the vertex is
+\[
+ Y_{ij}=\sum_{kl}\langle i,j,0|U|k,l,0\rangle\,Y^0_{kl}.
+\]
+It preserves $\sum_{ij}|Y_{ij}|^2$. It can change the relative sizes of the elements in a way that separate averages on the two paths cannot. For example, in chapter \ch{quarks} the real symmetric $xy$ part is multiplied by $1-p/2$, and the $xs$ part gains the coefficient $-\sqrt{p-p^2/4}$ relative to the old $xy$ part. The squares sum to one. The singlet of spins 3 and 4 carries the change during the comparison. If it leaves a distinguishable record, the two coefficients no longer exhaust the original norm. One must then keep the other final states as well.
+
+The overlap $\braket{E_i}{E_j}$ says what is recorded. If it is 1, nothing distinguishes the paths, and they are added before the square. If it is 0, they are recorded and added after it. It is a number that can be calculated, and between the two limits everything is possible. Table~\ref{tab:told} has the mean values for the operations that the chapters use.
+
+\begin{table}
+\caption{Mean values $g$ for one and for two events. In the last line the two pairs form their singlets at two different positions, and the number is relative to that for one position.}
+\label{tab:told}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.46\columnwidth}cc}
+Operation at the site & Lepton & Quark \\
+\colrule
+\up half an exchange of two pairs, one event & 1 & 1 \\
+half an exchange, two events & 1 & $\frac59$ \\
+singlets in both species, one event & $\frac12$ & $\frac16$ \\
+singlets in both species, two events & $\frac14$ & $\frac1{36}$ \\
+overlap of two positions & $\frac14$ & $-\frac18$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{Examples.} The bottom quark has $\frac59$ of the coupling of the tau, because its half exchange belongs to two events. The strange and the charm quark have $\frac16$, because their singlets form and open in one (chapter \ch{quarks}). The surroundings of a neutrino are the same after each of its four partners, and the overlap is 1. For a charged lepton the internal states of the spin and of the condensed spins are orthogonal, and the overlap is 0 (chapter \ch{leptons}).
+
+\textit{The end of an event.} Between a transition and its reverse, a spin can remain unpaired, a color exposed or a vacuum bond open. If all three close, the intermediate state is unique. Its projector separates the two transitions, each with its own mean amplitude. If any one remains open, the transitions constitute a single event.
+
+This decides the cases of the chapters on the masses. An electron forms its singlet with a spin of the vacuum, and a pair that it exchanges with the vacuum is like the one that it gets. Nothing is open, and each chirality is an event. The muon and the tau leave three spins of the family unpaired, and their two chiralities are read together. They have the same position. The surroundings nevertheless return twice, because a lepton is on its way between the two (chapter \ch{leptons}). For the up and the down quark the exchange is that of the electron, but it takes a pair of the color to another place and breaks bonds of the vacuum. All is closed only when the other chirality has brought the pair back. The singlets of the strange and the charm quark leave neither the color nor $\BL$ definite until they open. Half an exchange of two pairs of the site leaves a quark with a color, and it is an event by itself beside each chirality.
+
+\subsection{The record of the moment}
+
+\begin{proposition}
+\label{prop:moment}
+Let a transition $V$ take place between a time in which a system has the Hamiltonian $H$ and a time in which it has $H'$, and let nothing record its moment. Let the surroundings take up the difference of the energies, and let the time be long compared with the inverse differences of the levels. All that can be found afterward follows from
+\begin{equation}
+ \rho'=\sum_\omega V_\omega\,\rho\,V_\omega^\dagger,\qquad V_\omega=\sum_{E'-E=\omega}P'_{E'}\,V\,P_E , \label{eq:moment}
+\end{equation}
+where $P_E$ and $P'_{E'}$ project on the levels of $H$ and $H'$. If all differences $E'-E$ are different, the transition begins at a level of $H$ and ends at a level of $H'$.
+\end{proposition}
+
+\begin{proof}
+A transition at the time $t$ is $e^{iH't}Ve^{-iHt}=\sum_\omega e^{i\omega t}V_\omega$. The moments are not recorded, so their amplitudes are added. In this sum each $V_\omega$ goes together with a state of the surroundings that has taken up $-\omega$. For a long time these states are orthogonal for different $\omega$, and the parts are added after the square.
+\end{proof}
+
+\textit{Example.} Let a spin 3 be exchanged with two others with equal strength before the transition, $H\propto P_{31}+P_{32}$, and with opposite signs after it, $H'\propto P_{32}-P_{31}$. On the doublet of the three spins the levels are $\pm1$ and $\pm\sqrt3$, and the four differences are different. The transition then begins with the spins 1 and 2 in a singlet or in a triplet, and it ends at $45^\circ$ to both. These are the states of the neutrinos in chapter \ch{leptons}. If the Hamiltonian is the same before and after, two of the differences are equal and the beginning is not recorded.
+
+\textit{A step inside an exchange.} The same sum over the moments has another result if a step belongs to an exchange that begins and ends at given angles. An exchange $P$ of two spins to the angle $\theta$ is $e^{-i\theta P}$. A step at any angle between 0 and $\frac\pi2$, which commutes with $P$, contains
+\begin{equation}
+ \int_0^{\pi/2}e^{-i\theta P}\,d\theta=1-iP . \label{eq:halfway}
+\end{equation}
+This is half an exchange up to a factor, as chapter \ch{quarks} finds it from the conservation of probability. Here no energy goes to the surroundings, and nothing distinguishes the moments.
+
+\section{Applying the selection rules}
+\label{sec:method}
+
+\textit{1. Spin content.} Assign each incoming and outgoing quantum its spin count $\bal ab$ and its labels.
+
+\textit{2. Balance.} Sum each side separately. For any difference, seek a combination of entries in Table~\ref{tab:suppliers} that restores every number and label simultaneously. Couples cannot supply a deficit. If no such combination exists, the amplitude vanishes. Count lone spins modulo two.
+
+\textit{3. Energy.} Determine the energy of the final and intermediate states and identify the source of the required energy.
+
+\textit{4. Time.} Compare the exchange time $\pi/\Delta$ or the collision time $1/(n\sigma v)$ with the expansion time. Distinguish an exchange that completes, one that runs out of time and one for which there is no partner. Follow the decay of unstable products.
+
+\textit{5. Dilution.} Determine which products are replenished as space grows and which were produced once. Table~\ref{tab:places} gives their subsequent densities.
+
+\textit{6. Amplitude.} For each pair of paths leading to the same outcome, calculate the overlap of their final environmental states. Identify the record that separates a transition from its reverse or establish that they form a single event. Use Eq.~(\ref{eq:told}) for a transition followed by its reverse. Include any subsequent joint interaction of the outgoing family indices before separating them. If the state at the beginning or the end is not known, name the exchanges before and after and use Proposition~\ref{prop:moment}.
+
+The same rules apply in reverse. Given the initial and final states, each imbalance constrains a property of the missing contribution (Table~\ref{tab:shortage}).
+
+\begin{table}
+\caption{Inferences from a mismatch between the initial and final states.}
+\label{tab:shortage}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.36\columnwidth}>{\raggedright\arraybackslash}p{.56\columnwidth}}
+Discrepancy & Possible explanation \\
+\colrule
+\up $a$ or $b$, with a label & a quantum that carries both away, or a supplier in the vacuum \\
+$a$ or $b$, without a label & a supplier without charge \\
+the parity of the lone spins & a lone spin that has been overlooked \\
+the energy & an additional energy source or a lower intermediate state \\
+the time & more partners, or a stronger exchange \\
+the density today & a different dilution law in Table~\ref{tab:places} \\
+the amplitude & a different overlap of the records \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Read in reverse, the balance fixes the quantum numbers required of a missing contribution. The spin state determines whether a carrier with those numbers exists. The condensate in chapter \ch{condensate} is one example.
+
+\section{Masses, decays and cosmological abundances}
+\label{sec:cases}
+
+\begin{table*}
+\caption{Spin balance in particle processes. The third column gives the contribution required from the vacuum. The fourth gives the smallest set of carriers with the required quantum numbers (Appendix~\ref{app:checks}). Three-quark decay and neutron--antineutron conversion are excluded for every helicity.}
+\label{tab:cases}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.27\textwidth}>{\raggedright}p{.25\textwidth}>{\centering}p{.12\textwidth}>{\raggedright}p{.16\textwidth}>{\raggedright\arraybackslash}p{.12\textwidth}}
+Process & Count & Short of & Suppliers & Result \\
+\colrule
+\up $d_L\to u_L\,e_L\,\bar\nu$ & $\bal01\to\bal01+\bal01+\bal0{-1}$ & $\bal00$ & none needed & allowed \\
+mass of the electron, $e_L\to e_R$ & $\bal01\to\bal10$ & $\bal1{-1}$ & $h$ & mass $\propto h$ \\
+mass of the heavy neutrinos, $\nu_R\to\bar\nu_R$ & $\bal10\to\bal{-1}0$ & $\bal{-2}0$ & condensate & mass without $h$ \\
+mass of the light neutrinos, $\nu_L\to\bar\nu_L$ & $\bal01\to\bal0{-1}$ & $\bal0{-2}$ & $h$, $h$, condensate & mass $\propto h^2$ \\
+$d_Ld_L\to u_Lu_L\,e_Le_L$ & $2\bal01\to4\bal01$ & $\bal02$ & $h$, $h$, condensate & allowed, rare \\
+Majorana mass of the electron & $\bal10\to\bal{-1}0$ & $\bal{-2}0$ & none, charge & excluded \\
+$u_Lu_Ld_L\to e^+$ and mesons & $3\bal01\to\bal0{-1}$ & $\bal0{-4}$ & none, $B$ & excluded \\
+$u_Rd_Ru_L\to e^+$ and mesons & $2\bal10+\bal01\to\bal0{-1}$ & $\bal{-2}{-2}$ & none, $B$ & excluded \\
+$u_Ld_Ld_L\to\nu\nu\nu$ & $3\bal01\to3\bal01$ & $\bal00$, $\BL$ & none, $B$ & excluded \\
+neutron to antineutron & $3\bal01\to3\bal0{-1}$ & $\bal0{-6}$ & none, $B$ & excluded \\
+inflaton $\to h\,h$ & $0\to\bal1{-1}+\bal{-1}1$ & $\bal00$ & none needed & allowed \\
+inflaton $\to\nu_R\nu_R$ & $0\to2\bal10$ & $\bal20$ & condensate & rate $\propto M_N^2$ \\
+inflaton $\to h\,\nu_R\,\bar\nu_L$ & $0\to\bal{-1}1+\bal10+\bal0{-1}$ & $\bal00$ & none needed & allowed \\
+mass of the odd spin & 1 lone spin $\to$ 1 & $\bal00$ & none needed & allowed \\
+odd spin $\to h\,\nu$ & 1 lone spin $\to$ 0 & odd & none & excluded \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:cases} contains the cases of this section and some others.
+
+\subsection{The masses of quarks, leptons and neutrinos}
+
+\textit{The electron.} The left-handed electron carries a $B$ spin and the right-handed one an $A$ spin. The balance is short of $\bal1{-1}$ and of half a unit of $T_L$ and of $T_R$. The light field has exactly these numbers. The mass of the electron is therefore proportional to the expectation value of this field, and so are those of the muon, the tau, and all quarks.
+
+\textit{The heavy neutrinos.} A neutrino has no electric charge and can be its own antiparticle. The right-handed one is then short of two $A$ spins, with $T_R=1$ and $\BL=2$. This is what the condensate supplies. The mass needs no light field, so nothing ties it to the weak scale, and it is $\MN=4.27\times10^{10}$ GeV.
+
+\textit{The light neutrinos.} The left-handed neutrino is short of two $B$ spins with $T_L=1$, and no single supplier has these numbers. The condensate together with the order of the blocks has the spins, but with $T_R=1$ in place of $T_L=1$. The neutrino has to go another way,
+\begin{equation}
+ \bal01\xrightarrow{\;h\;}\bal10\xrightarrow{\rm\;condensate\;}\bal{-1}0\xrightarrow{\;h\;}\bal0{-1} , \label{eq:way}
+\end{equation}
+which is the path in Fig.~\ref{fig:balance}(a). An exhaustive search finds no shorter one. The first and the last step are masses of the kind of the electron, $m_{\rm D}$. Between them is the heavy neutrino, which costs $\MN$ and is present only in between. The mass is $m_{\rm D}^2/\MN$. This is the seesaw mechanism \cite{minkowski,seesaw}, and in the Standard Model without the condensate the same count leads to Weinberg's operator with two leptons and two Higgs fields \cite{weinberg}. With the unit $m_{\rm D}=1.26$ GeV of the neutrino couplings (chapter \ch{leptons}) it is 37 meV. The two values found there, 8.6 and 50 meV, lie on either side of it.
+
+The balance thus explains why $\MN$ stands in the denominator. The other fermions need one step, and the light neutrinos need three with a heavy state in the middle.
+
+\subsection{Stability of the proton}
+\label{sec:proton}
+
+The proton has three quarks, and a positron would have to take their place. If the quarks are left-handed, the balance is short of $\bal0{-4}$. For two right-handed quarks and one left-handed quark the numbers are more tempting. The quarks carry $\bal21$ and the positron, as the antiparticle of the left-handed electron, $\bal0{-1}$. The balance is short of exactly two $A$ and two $B$ spins, which is one couple. If the couple could join those of space, the proton would decay. It cannot, because a couple is no supplier (Sec.~\ref{sec:balance}).
+
+The general reason is the baryon number. By $4B=F+(\BL)$ every decay of three quarks into leptons is short of four units of the sum $F+(\BL)$, whatever the helicities are and however many leptons there are. For the positron it is $F$ that is short. For three neutrinos the spins balance, and $\BL$ is short of four units. By Proposition~\ref{prop:baryon} no supplier changes this sum but the windings of the two $W$ fields, and each of these changes it by twelve, which a single proton or neutron does not have. A neutron that goes over into an antineutron is short of eight units, and the same holds. It is not the energy or the time that prevents these processes. They do not balance.
+
+\subsection{Decays of the inflaton}
+
+The inflaton has spin zero, no label and $\bal00$. Two quanta of the light field balance without a supplier. Gauge bosons balance as well, and what suppresses them is that they are conformal (chapter \ch{inflation}). Two quarks or leptons are always short of two units of $X$ by Proposition~\ref{prop:mass}(c). For the heavy neutrinos the condensate supplies them, with the factor $\MN/\mu$ in the amplitude with the mass $\mu=2.96\times10^{13}$ GeV of the inflaton. The relative rate is $\frac12\MN^2/\mu^2=10^{-6}$ for each of them. For the electron the mass is so small that the decay does not matter.
+
+A third quantum changes the counting. A light scalar, a fermion and an antifermion balance without a supplier. In the decay into two light scalars, either scalar can be virtual and convert to a heavy neutrino and a light lepton. The two-body amplitude is proportional to the heavy mass. The three-body channel instead samples the Yukawa coupling over a range of invariant masses.
+
+Let $s$ be the invariant mass squared of the two fermions, $x=s/\mu^2$ and $z=\MN^2/\mu^2$. The scalar propagator squared gives $1/s^2$. The fermion spin sum supplies $s-\MN^2$, and the two successive phase spaces supply $1-\MN^2/s$ and $1-x$. For a single Yukawa singular value $y_0$, the fraction relative to the leading light doublet width is therefore
+\begin{align*}
+ \frac{\Gamma_3}{\Gamma_{hh}}&=\frac{2y_0^2}{16\pi^2}I(z),\\
+ I(z)&=\int_z^1\frac{dx}{x}(1-x)(1-z/x)^2\\
+ &=(1+2z)\ln(1/z)-\tfrac52+2z+\tfrac12 z^2 .
+\end{align*}
+The factor two counts the two scalar lines, including conjugate assignments. The Majorana particle supplies no further factor. With $y_0=0.007234$ from chapter \ch{leptons}, $I=10.58$ and the fraction is about $7\times10^{-6}$. The logarithm explains why this channel can exceed the direct production of one heavy species despite the extra particle in the final state. The rate counts decays. A direct decay produces two heavy neutrinos and a conversion produces one.
+
+\subsection{The odd spin}
+\label{sec:odd}
+
+The particle of chapter \ch{darkmatter} is a lone spin, and the second count applies to it.
+
+\textit{Stable.} A decay into quarks, leptons or quanta of the light field would end without a lone spin. By Proposition~\ref{prop:balance}(b) this does not happen. Two odd spins can go over into gravitons, since two lone spins and none are both even.
+
+\textit{Its mass.} The two helicities are the two species, so a mass has to turn a lone $A$ spin into a lone $B$ spin. Two charges count the difference of the two (chapter \ch{darkmatter}), and neither of them forbids it. The first is the charge $X$, which is conserved modulo four, while no supplier without a label has two units of it. But $X$ belongs to the sites, and a lone spin changes no site. It has $X=0$ in both helicities, and no supplier is needed. The second is the charge $Q$ of chapter \ch{forces}, which is $+1$ for one helicity and $-1$ for the other. The mass term of the triplet modes at $M_3$ changes it by two units (chapter \ch{forces}), so that $Q$ is not conserved exactly. What is left of $Q$ is its parity, and this is the count of Proposition~\ref{prop:balance}(b). It is one before and one after. No conservation law forbids the mass.
+
+For a quark or a lepton the same step would change $X$, $T_L$ and $T_R$, and it is excluded by Proposition~\ref{prop:balance}(a).
+
+\textit{The two kinds of lone spins.} A lone spin joins a region whose horizon divides many pairs, with the total spins $J_A=J_B=J$ of its two species. If it is an $A$ spin, the region has one unpaired $A$ spin more with the probability $(J+1)/(2J+1)$, or else one unpaired $B$ spin more, because the new spin has formed a singlet with one of the others (chapter \ch{spacetime}). For a $B$ spin it is the reverse. For large $J$ all these probabilities are one half, and the two cannot be told apart. In a closed section that contains all partners this does not hold.
+
+The mass is half of the rate that the energy of the vectors gives to level 5, $0.958/2R_5$ (chapter \ch{darkmatter}).
+
+\textit{Its origin.} The inflaton can decay into two odd spins, since their number is even. The two have equal helicities, as in Proposition~\ref{prop:mass}(c), so that the amplitude contains the mass, and the rate is proportional to its square.
+
+\subsection{The dark energy}
+\label{sec:source}
+
+The second neutrino gives the mass scale in the horizon energy of chapter \ch{darkenergy}. No population of neutrinos has to remain in each volume to hold that energy. A conserved population in a comoving volume has the same number of particles at all times. For the collective amplitude of radius $r=\sqrt2/m_2$ the energy in that physical volume is $1/(4\pi r)$. Its density and the corresponding rate are
+\[
+ \rho_\Lambda=\frac{3m_2^4}{64\pi^2},\qquad
+ H_\Lambda=\frac{m_2^2}{\sqrt{8\pi}\,\MP}.
+\]
+The energy in a comoving volume grows with the volume, while the local density stays fixed. The exchange sets a scale even in the absence of real neutrinos. We can now test possible carriers of a constant density with Table~\ref{tab:places}.
+
+\textit{Energy left from a level.} The energy density of the level 5 patches would give the rate $1/R_6=3.6\times10^{-5}$ GeV. The rate of the dark energy is $1.2\times10^{-42}$ GeV. Since the density scales as the square of the rate, the allowed fraction of that energy is of order $10^{-75}$. A carrier of constant density would have to be replenished as space expands. This places it in the left column of Table~\ref{tab:places}.
+
+\textit{Completed exchanges.} A spin that finds its partner releases its exchange energy. The resulting vacuum does not lie above a lower one to which it could go over. The mirror vacuum has the same energy. A region with lower Higgs energy collapses instead of becoming empty space (chapter \ch{darkenergy}).
+
+A second possibility is continual production. New space supplies new pairs, each retaining its energy until its exchange is complete. For exchanges much faster than expansion the resulting density is proportional to $H$ (chapter \ch{condensate}, Sec.~\textit{Exchanges in expanding space}). With the measured matter abundance this density would have been twice as large at the redshift one as it is today. Fitting the DESI distances \cite{desi} and the microwave acoustic scale \cite{planck}, even after varying the matter abundance and $H_0$, raises $\chi^2$ by 260 relative to a constant density.
+
+\textit{Incomplete exchanges.} A population whose exchanges have yet to finish could still retain a constant energy density today. This requires $\Delta<2.9\,\pi H$, or $1.1\times10^{-32}$ eV, and more than one pair per cube of side 13.5 fm. Only two populations are dense enough. The spins left by level 5 have already completed their exchanges. The free pairs of an expansion at this rate have density $H/G$, one per cube of side 3.5 fm. A remnant of $4\times10^{-56}$ of the inflationary pairs would give this density, but its energy oscillates and redshifts as matter (chapter \ch{darkenergy}).
+
+\textit{Spins without partners.} The light field in this entry of the table has already released its energy by exchange. To see the difficulty with a second population, compare an electron with a spin left unpaired by a horizon.
+
+Every process of Sec.~\ref{sec:balance} can run backward with all changes of quantum numbers reversed. A particle that cannot return to empty space cannot be supplied by newly formed space either. Electrons and odd spins made in earlier reactions therefore dilute as space expands.
+
+A spin left by a level has its partner beyond the horizon of that epoch. New space supplies such spins at constant density while the frames of the paired spins are larger than the horizon. Once the horizon overtakes the frames, the remnant oscillates and its energy redshifts as matter (chapter \ch{darkenergy}). A population still open today with the requisite energy would have initiated a further level, which the observations exclude.
+
+The count within the present horizon shows the size of the discrepancy. A single unpaired spin would carry the energy of one patch of this size, $10^{-123}$ of the dark energy. The same horizon contains $4\times10^{147}$ of the last $B$ spins. Leaving each alone in its section would give the expansion rate of a further level (chapter \ch{darkenergy}). These spins have paired with one another.
+
+\textit{Decay to a lighter state.} Decay depletes the parent population. Even before it decays, the oscillating inflaton redshifts as matter.
+
+The left column of Table~\ref{tab:places} thus contains no population that can supply the constant density. Counting one more open spin per ball of radius $1/m_2$ would give the larger energy of an ordinary level (chapter \ch{darkenergy}). With the energy of the levels fully released (chapters \ch{condensate} and \ch{darkenergy}), the energy $\rho_\Lambda$ resides in the horizon entries of empty space.
+
+\section{Summary}
+\label{sec:summary}
+
+The light field replaces one species by the other, while the condensate supplies or absorbs two $A$ spins. These two ways of providing the missing units of $X$ distinguish the mass terms of the quarks and leptons. Only windings of the $W$ fields change baryon number, and the change is incompatible with the decay of a single proton. Spins outside the sites obey a separate parity rule. It protects the lightest odd particle even in a vacuum that supplies pairs of spins.
+
+These conclusions follow from the same two counts (Table~\ref{tab:steps}). The distinction between an allowed reaction and an abundant product enters at the next stage. The reaction must occur before expansion separates the partners, and its products must survive the subsequent dilution. Their yield depends on the interference between paths that leave indistinguishable records.
+
+\begin{table*}
+\caption{Conservation laws of the spin balance. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.29\textwidth}>{\raggedright\arraybackslash}p{.65\textwidth}}
+Result & Rests on \\
+\colrule
+Balance of the sites, Proposition~\ref{prop:balance} & numbers of spins of the sites (\ch{forces}); gauge charges (\ch{families}) \\
+Two units for each mass, Proposition~\ref{prop:mass} & helicity and species (\ch{spacetime}) \\
+Baryon number, Proposition~\ref{prop:baryon} & $4B=F+(\BL)$ (\ch{families}) \\
+Unfinished exchanges, Proposition~\ref{prop:unfinished} & time of an exchange (\ch{condensate}); Einstein's equation (\ch{gravity}) \\
+Records of the path and the moment, Propositions~\ref{prop:told} and \ref{prop:moment} & quantum mechanics (\ch{spin}, \ch{time}); color singlet of a site (\ch{quarks}) \\
+No spin of space holds the dark energy, Sec.~\ref{sec:source} & these propositions; the end of the energy of the levels (\ch{condensate}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\appendix
+
+\section{Checks}
+\label{app:checks}
+
+\textit{Charges.} Assign to each quantum of Table~\ref{tab:formulas} the numbers $\bal ab$, the third components of $T_L$ and $T_R$, $\BL$, the color triality and the number of lone spins. For each quantum one can then check $4B=F+(\BL)$ and the electric charge $T_{3L}+T_{3R}+\frac12(\BL)$. Among the 1024 states of a quantum between two sites (chapter \ch{forces}), the 168 light states have the numbers of Table~\ref{tab:formulas}. Their 96 fermions have $X=-2\lambda$. The 48 states that leave a lone spin and carry no gauge charge have $X=0$ for both helicities and $Q=-2\lambda$.
+
+\textit{Reactions.} For each line of Table~\ref{tab:cases}, subtract the totals on the two sides. To find the smallest combination that supplies the difference, the search includes up to six light fields and six condensates, in both directions and with the order of the blocks included. The same search covers all helicities for the decays of three quarks into one lepton or antilepton or into three, and for neutron--antineutron conversion. Allowing couples as suppliers would balance the decays into one antilepton.
+
+\textit{Expansion and records.} The case in which expansion continually supplies new pairs is tested against the DESI distances and the acoustic scale. The phase of Proposition~\ref{prop:unfinished} is integrated with matter and radiation. Random systems provide tests of Propositions~\ref{prop:told} and \ref{prop:moment}. The calculation of the mean values in Table~\ref{tab:told} distinguishes one event from two and compares singlets formed at different positions.
+
+\begin{thebibliography}{9}
+\bibitem{brown} L. M. Brown, The idea of the neutrino, Phys. Today \textbf{31}(9), 23 (1978).
+\bibitem{nambu} Y. Nambu and G. Jona-Lasinio, Dynamical model of elementary particles based on an analogy with superconductivity. I, Phys. Rev. \textbf{122}, 345 (1961).
+\bibitem{minkowski} P. Minkowski, $\mu\to e\gamma$ at a rate of one out of $10^9$ muon decays?, Phys. Lett. B \textbf{67}, 421 (1977).
+\bibitem{seesaw} R. N. Mohapatra and G. Senjanovi\'c, Neutrino mass and spontaneous parity nonconservation, Phys. Rev. Lett. \textbf{44}, 912 (1980).
+\bibitem{desi} M. Abdul Karim \textit{et al.} (DESI Collaboration), DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints, Phys. Rev. D \textbf{112}, 083515 (2025), \arx{2503.14738}.
+\bibitem{planck} N. Aghanim \textit{et al.} (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. \textbf{641}, A6 (2020); \textbf{652}, C4(E) (2021), \arx{1807.06209}.
+\bibitem{weinberg} S. Weinberg, Baryon- and lepton-nonconserving processes, Phys. Rev. Lett. \textbf{43}, 1566 (1979).
+\end{thebibliography}
+
+\end{document}

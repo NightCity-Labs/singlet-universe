@@ -1,0 +1,673 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,array,graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\Mb}{\bar M}
+\newtheorem{proposition}{Proposition}
+\newcommand{\MP}{M_{\rm Pl}}
+\newcommand{\MR}{M_{W_R}}
+\newcommand{\gt}{\tilde g}
+\newcommand{\Rt}{\tilde{\cal R}}
+\newcommand{\Nf}{\ln a}
+\newcommand{\Ne}{N_{\rm e}}
+\newcommand{\Rs}{R_{\rm s}}
+\newcommand{\nh}{n_{\rm H}}
+\newcommand{\Sh}{S_{\rm H}}
+\newcommand{\yq}{y_{\rm q}}
+\newcommand{\elevenLight}{4}  % 11_condensate prop:light
+\newcommand{\elevenEnd}{6}    % 11_condensate prop:end
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{Inflation}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+All structure in the Universe has grown from small differences in density that inflation left behind. This chapter calculates them from the number of pairs of spins that find partners, which fluctuates from one region to another. The primordial scalar and tensor spectra measure two different properties of a horizon during inflation. To leading order in slow roll, the tensor power is 16 divided by the horizon entropy, while the scalar power is 2 divided by the entropy gained in one $e$-fold. The entries connecting the original states of the horizon to the new ones fix the inflaton potential to that of an $\alpha$-attractor with $\alpha=4$. Decay into the light Higgs field puts horizon exit of the pivot scale 51.9 $e$-folds before the end of inflation. The resulting scalar amplitude is $2.12\times10^{-9}$, compared with the measured $(2.10\pm0.03)\times10^{-9}$. The spectral index is $n_s=0.9642$ and the tensor-to-scalar ratio is $r=0.0128$.
+\end{abstract}
+
+\maketitle
+
+\section{The origin of the primordial fluctuations}
+\label{sec:used}
+
+The temperature of the microwave background varies across the sky by about one part in $10^5$. The primordial density fluctuations responsible for this variation also grew into the structure we see today. Inflation explains them by quantum fluctuations of the inflaton, which the expansion stretches to large scales. Their power as a function of wavelength, together with the power in gravitational waves, probes the shape and height of the inflaton potential. In most models the potential is a choice, and the observations are used to select it.
+
+Here the potential is known from the preceding chapters. During inflation the free pairs of space find partners. The coupled fraction $\lambda$ sets the inflaton field (chapter \ch{expansion}), and the initial expansion rate follows from level 4 (chapter \ch{scales}). Each observer's patch has the temperature of its horizon. Patches fluctuate in the number of pairs that have found partners, so they reach a given stage of expansion at slightly different times. This difference is the scalar perturbation, and it is the origin of all structure.
+
+Two features of the horizon enter the calculation. First, the states added during inflation can undergo transitions to the states already present. The entropy of these transitions sets the slope of the potential. Second, the initial fluctuations are correlations between neighboring patches. Each patch can have its own density and metric even when the resolution for matter is too coarse to describe a wave inside it.
+
+To identify the scales probed by the microwave background we follow the expansion through reheating. The decay rate depends on the light Higgs field of chapter \ch{condensate} and its couplings in chapter \ch{couplings}. The results can be compared with observation in three numbers. The amplitude of the perturbations and its dependence on the scale have been measured. The strength of the gravitational waves is a prediction. We use $\hbar=c=k_B=1$, $\MP=G^{-1/2}$, $\Mb=(8\pi G)^{-1/2}$ and signature $(-+++)$.
+
+Sections~\ref{sec:matrix} and \ref{sec:action} describe the growing horizon and the potential. Section~\ref{sec:spectra} contains the spectra, Sec.~\ref{sec:reheating} the decay of the inflaton and the time of horizon exit, Sec.~\ref{sec:light} the light field during inflation, Sec.~\ref{sec:onekind} the absence of perturbations of a second kind, and Sec.~\ref{sec:data} the comparison with measurements.
+
+\subsection*{The argument in brief}
+
+\textit{One matrix that grows.} The horizon of a patch has $\nh$ states and $\nh^2$ entries, each with the entropy $\frac14$ and the area $G$. At the beginning there are $n_\mu$ states. The pairs that find partners add $n$ new ones, so that
+\[
+ \nh=n_\mu+n,\qquad \Sh=\tfrac14\,(n_\mu^2+2n_\mu n+n^2) .
+\]
+The fraction of the new states is the coupled fraction of the pairs, $\lambda=n/\nh$ (Sec.~\ref{sec:matrix}).
+
+\textit{The potential.} The energy density of the horizon is $V=3/(8G^2\Sh)$. It decreases only because the entropy grows, and it is proportional to $(1-\lambda)^2$. The canonically normalized field is $\varphi=-\sqrt6\,\Mb\ln\lambda$. On the plateau the entropy grows through the term $2n_\mu n$, which is linear in a length and belongs to the entries that connect the old with the new states. This gives
+\[
+ V\propto\bigl(1-e^{-\varphi/(\sqrt6\,\Mb)}\bigr)^2 ,
+\]
+the $\alpha$-attractor with $\alpha=4$. If the entropy grew only with the area, $\alpha$ would be 1.
+
+\textit{The perturbations.} A patch has the temperature of its horizon, and its entropy fluctuates. If it gains $\Delta S$ in one $e$-fold, the variance of this gain is $2\Delta S$. A patch that has gained more is ahead of the others in the expansion, by $\delta S/\Delta S$ $e$-folds. The power of the perturbations is therefore
+\[
+ A_s=\frac{2}{\Delta S},\qquad{\cal P}_t=\frac{16}{\Sh}
+\]
+(Sec.~\ref{sec:spectra}).
+
+\textit{Horizon exit.} The rate of level 4 gives the entropy $5.3\times10^{11}$ at the beginning. The inflaton decays into quanta of the Higgs field at the rate 31~GeV. The observed modes then left the horizon 51.9 $e$-folds before the end of inflation, when the new states were 5\% of the old ones. In one $e$-fold the horizon gained the entropy $9.4\times10^8$, and
+\[
+ A_s=2.12\times10^{-9},\quad n_s=0.9642,\quad r=\tfrac{16}3\Bigl(\frac n{n_\mu}\Bigr)^2=0.0128 .
+\]
+
+\subsection*{The tensor signal}
+
+A measurement of $r$ by the Simons Observatory or LiteBIRD would distinguish $\alpha=4$ from the Starobinsky value $\alpha=1$ and from the string models with $3\alpha\le7$ in Ref.~\cite{ferrara}. To see why, hold the scalar amplitude fixed. This fixes the entropy gained in one $e$-fold. A measurement of the tensor amplitude then gives the total entropy at the same epoch. Their ratio probes how the two sets of horizon states are connected.
+
+\subsection*{Results from the preceding chapters}
+
+The chapter uses the following results.
+
+\textit{Chapters \ch{spacetime} and \ch{gravity}.} The gauge fields and the massless fermions are conformal.
+
+\textit{Chapter \ch{gravity}.} The $A$ spins in the causal patch of an observer have a total spin $J$, and the $B$ spins have the same. The degrees of freedom of the horizon are the entries of a Hermitian matrix of dimension $\nh=2J+1$. The spin $J$ has a distribution, and $\nh^2$ stands for the mean of $(2J+1)^2$. The radius of the horizon and Newton's constant are
+\begin{equation}
+ R=\nh L,\qquad G=4\pi L^2 , \label{eq:radius}
+\end{equation}
+so that there is one entry for each area $G$. At the temperature $T=1/2\pi R$ an entry has the energy $\frac14T$ and the entropy $\frac14$, and
+\begin{equation}
+ \Sh=\tfrac14\nh^2=\frac{\pi R^2}G . \label{eq:entropy}
+\end{equation}
+
+\textit{Chapter \ch{expansion}.} A fraction $\lambda$ of the pairs is coupled to a partner, and the fraction $1-\lambda$ is free and shares one rotation. The $A$ and the $B$ spins of a patch have a common total spin only from the free pairs. At constant $\lambda$ the Hubble rate is
+\begin{equation}
+ H=\mu\,(1-\lambda) , \label{eq:rate}
+\end{equation}
+where $\mu$ is the rate for $\lambda\to0$. The radius of the horizon is $R=1/H$ in the metric $g_{\mu\nu}$ of the Einstein frame. Matter moves in the metric of the Jordan frame,
+\begin{equation}
+ \gt_{\mu\nu}=\lambda^2g_{\mu\nu} . \label{eq:metric}
+\end{equation}
+The action of gravity is the Einstein-Hilbert action in $g_{\mu\nu}$ with the canonical scalar field
+\begin{equation}
+ \varphi=-\sqrt6\,\Mb\ln\lambda,\qquad V=3\mu^2\Mb^2(1-\lambda)^2 . \label{eq:potential}
+\end{equation}
+It contains no square of the Weyl tensor, because an entry has the same area on every horizon, and no corrections with the rate of change of $\lambda$, because the lowest mode of a frame has the same frequency for every amplitude and every rate. Inflation ends at $\lambda=0.734$, and afterwards $\varphi$ oscillates with the frequency $\mu$. The patch has the temperature $H/2\pi$, and in one $e$-fold $\varphi$ changes by a random amount with the mean square $(H/2\pi)^2$. The entropy of the horizon then has the variance $\langle\delta\Sh^2\rangle=2\,d\Sh/d\Nf$, where $\Nf$ is the number of $e$-folds of expansion.
+
+\textit{Chapter \ch{scales}.} Inflation begins in a patch of level 4, whose pairs are all free, $\lambda\to0$. The patches of this level have the radius $R_4=1/M_4$ with $M_4=3.05\times10^{13}$ GeV. Expansion stretches the waves of the fermions until they no longer supply the energy of the spins that they take out of a block, and only the free spin of the patch, which has no partner to lose, remains as a light fermion. The vacuum keeps the energy of three vectors and one fermion, the fraction $\frac{383}{405}$ of $\frac9{16}T$. The rate is therefore
+\begin{equation}
+ \mu=0.972\,M_4=2.96\times10^{13}\ {\rm GeV} . \label{eq:mu}
+\end{equation}
+It follows from the Planck mass, without another measured number. The few spins that meet a partner before inflation do not change it, because new space brings $10^4$ times as many free pairs (chapter \ch{condensate}).
+
+\textit{Chapters \ch{condensate} and \ch{couplings}.} The only light scalar field is the light Higgs field $h$, one real bidoublet with the four components $h_a$, which form the Higgs doublet of the Standard Model. At $M_3=2.97\times10^{16}$ GeV it has no mass, no quartic coupling and no coupling to the curvature, except for the contributions of loops (chapter \ch{condensate}, Proposition~\elevenLight). Right-handed neutrinos and the right-handed $W$ have masses of $4\times10^{10}$ and $7\times10^{10}$ GeV. The gauge couplings above these masses are those of chapter \ch{couplings}.
+
+\section{The horizon as one matrix}
+\label{sec:matrix}
+
+The entropy of a horizon is that of the entries of one matrix. As space expands the matrix grows, and the way in which its new part is connected with the old one determines the potential of the inflaton.
+
+\subsection{The initial and the new states}
+\label{sec:blocks}
+
+The reduced density matrix of a patch is invariant under separate rotations of its $A$ and its $B$ spins. By Schur's lemma it is proportional to the identity on the spin states of a given $J$ (chapter \ch{expansion}). All $\nh^2$ entries of the matrix therefore have the same probability. A change of the basis of the $\nh$ states acts on the matrix by conjugation and does not change its state. The entries therefore have the same energy levels, except possibly the trace, which is one of $\nh^2$ entries.
+
+A decomposition of the matrix into submatrices is a decomposition of the $\nh$ states of the total spin. At the beginning there were $n_\mu$ of them. A pair that joins the patch changes the dimension by $\pm1$. Each net step from $n'$ to $n'+1$ enlarges the space by one state and the matrix by one row and one column, which are $2n'+1$ entries. Let the space of the initial states be embedded in the larger one. Its complement has the dimension
+\begin{equation}
+ n=\nh-n_\mu , \label{eq:n}
+\end{equation}
+and the number of new entries is
+\begin{equation}
+ \sum_{n'=n_\mu}^{\nh-1}(2n'+1)=\nh^2-n_\mu^2=n^2+2n_\mu n . \label{eq:added}
+\end{equation}
+Of these $n^2$ form a new diagonal submatrix and $2n_\mu n$ the two off-diagonal ones [Fig.~\ref{fig:blocks}(a)]. Because all entries have the same probability, the result does not depend on the embedding, and the entropy is
+\begin{equation}
+ \Sh=\tfrac14\left(n_\mu^2+2n_\mu n+n^2\right)=\tfrac14(n_\mu+n)^2 . \label{eq:join}
+\end{equation}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_blocks}
+\caption{The entries of a horizon. (a) The initial patch and the new states are the diagonal submatrices, and the off-diagonal submatrices (light) connect them. Areas are proportional to entropy. (b) The inflaton potential ($\gamma=1$), the potential for off-diagonal submatrices with half the entropy ($\gamma=\frac12$), and that of the Starobinsky model, each in units of the height of its plateau. Dots mark the horizon exit of the mode $0.05\,{\rm Mpc}^{-1}$.}
+\label{fig:blocks}
+\end{figure}
+
+\subsection{The sum of the radii}
+
+By Eqs.~(\ref{eq:radius}) and (\ref{eq:rate}) the dimension of the matrix is
+\begin{equation}
+ \nh=\frac1{HL}=\frac{n_\mu}{1-\lambda},\qquad n_\mu=\frac1{\mu L} . \label{eq:nH}
+\end{equation}
+By Eq.~(\ref{eq:metric}) the radius of the horizon that matter measures is $\ell=\lambda R=\lambda\,\nh L$. The dimension of the new submatrix is therefore
+\begin{equation}
+ n=\nh-n_\mu=\lambda\,\nh=\frac\ell L . \label{eq:nl}
+\end{equation}
+At every $\lambda$ the horizon has $\nh$ states, of which $(1-\lambda)\,\nh=n_\mu$ are the initial ones and $\lambda\,\nh=n$ the new ones. The number of the new states is the Jordan-frame radius in units of $L$, and the number of the initial ones the radius $\ell_\mu=n_\mu L=1/\mu$ of the initial patch. In terms of radii
+\begin{equation}
+ \frac\ell\lambda=\ell_\mu+\ell,\qquad\lambda=\frac n{n_\mu+n}=\frac\ell{\ell_\mu+\ell} . \label{eq:sum}
+\end{equation}
+The inflaton is thus, up to a factor, the logarithm of the fraction of new states. On the plateau $n\ll n_\mu$. For $n\gg n_\mu$ one has $\lambda\to1$, and the entropy is $\pi\ell^2/G$ in the Jordan frame as well. The relative size of the new submatrix,
+\begin{equation}
+ z=\frac n{n_\mu}=\frac\lambda{1-\lambda} , \label{eq:z}
+\end{equation}
+is also the sum of the short-range couplings of a spin in the modular Hamiltonian of the complement of the patch (chapter \ch{expansion}).
+
+\textit{Numbers.} With Eq.~(\ref{eq:mu}) the initial patch has the dimension $n_\mu=1.46\times10^6$ and the entropy
+\begin{equation}
+ S_\mu=\tfrac14n_\mu^2=\frac\pi{G\mu^2}=5.3\times10^{11} . \label{eq:S0}
+\end{equation}
+The index $\mu$ refers to the rate at the beginning, as in chapter \ch{expansion}. The dimension $n_4=1.42\times10^6$ of chapter \ch{scales} belongs to the radius $R_4$ with which level 4 begins, and $n_\mu$ to the rate $\mu$. When the mode $0.05\,{\rm Mpc}^{-1}$ left the horizon, at $\lambda=0.048$, the new submatrix had the dimension $0.05\,n_\mu$. The entropies were $1.3\times10^9$ for the new diagonal submatrix and $5.3\times10^{10}$ for the off-diagonal ones, 40 times as much.
+
+\subsection{The potential as the inverse of the entropy}
+
+By chapter \ch{gravity} the entries of a horizon are the source of de Sitter space, for every $\nh$. The potential is their energy density,
+\begin{equation}
+ V=\frac{3H^2}{8\pi G}=\frac3{8G^2\Sh} , \label{eq:VS}
+\end{equation}
+which is Eq.~(\ref{eq:potential}) for $\Sh=S_\mu/(1-\lambda)^2$. In Planck units the potential is the inverse of the entropy, up to the factor $\frac38$, and it falls only when the entropy grows. The potential
+\begin{equation}
+ V=3\mu^2\Mb^2\left(1-e^{-\varphi/\sqrt6\,\Mb}\right)^2 \label{eq:alpha}
+\end{equation}
+belongs to the $\alpha$-attractors of Kallosh, Linde and Roest \cite{kallosh,klr}, $V\propto(1-e^{-\sqrt{2/3\alpha}\,\varphi/\Mb})^2$, with $\alpha=4$. The Starobinsky model \cite{starobinsky} has $\alpha=1$.
+
+\subsection{The off-diagonal submatrices}
+\label{sec:cross}
+
+The value of $\alpha$ depends on the off-diagonal submatrices. Let $S_\ell=\frac14n^2=\pi\ell^2/G$, and let the entries of these submatrices have the entropy $\frac14\gamma$ each, so that
+\begin{equation}
+ \Sh=S_\mu+2\gamma\sqrt{S_\mu S_\ell}+S_\ell . \label{eq:kappa}
+\end{equation}
+For $\gamma=1$ this is Eq.~(\ref{eq:join}). For $\gamma=0$ the entropies of the two submatrices add, as they do for two separate horizons. These bound two subsystems with total spins of their own, and the entries between them are not excited. The pairs that join an existing patch do not form a second horizon, because their spins couple to the total spin $J$ of those inside.
+
+With $\lambda=\ell H$, Eqs.~(\ref{eq:VS}) and (\ref{eq:kappa}) give
+\begin{equation}
+ \frac H\mu=\sqrt{1-(1-\gamma^2)\lambda^2}-\gamma\lambda . \label{eq:Vkappa}
+\end{equation}
+For $0\le\gamma\le1$ this is linear in $\lambda$ only at $\gamma=1$. The energy density of the entries is linear in the fraction $1-\lambda$ and in the temperature $H/2\pi$, and by Einstein's equation it is proportional to $H^2$. The rate (\ref{eq:rate}) and with it $\gamma=1$ follow from this.
+
+More generally, let the entropy begin to grow on the plateau as
+\begin{equation}
+ \Sh=S_\mu\left[1+c\left(\frac\ell{\ell_\mu}\right)^q+\dots\right] . \label{eq:power}
+\end{equation}
+Then $V=3\mu^2\Mb^2[1-c\lambda^q+\dots]$, where $\lambda^q=e^{-q\varphi/\sqrt6\,\Mb}$ and the constant $c$ only shifts $\varphi$, so that
+\begin{equation}
+ \alpha=\frac4{q^2} . \label{eq:q}
+\end{equation}
+The off-diagonal submatrices grow with the first power of a length. For every $\gamma>0$ they give $\alpha=4$ in the limit of many $e$-folds, $\gamma^2\Ne\gg3$. At $\Ne\simeq52$, where the observed modes lie, $r$ still depends on $\gamma$ and measures it. Without the off-diagonal submatrices the entropy grows with the area, and $\alpha=1$. The potential for $\gamma=0$ is $3\mu^2\Mb^2(1-\lambda^2)$. On the plateau it is that of the Starobinsky model, proportional to $(1-\lambda^2)^2$, up to a shift of $\varphi$.
+
+\section{The action in the Jordan frame}
+\label{sec:action}
+
+The perturbations can be calculated from the Einstein frame alone. The form of the action in the Jordan frame shows how the entropy enters gravity and exhibits the connection with $f(R)$ models. With $\chi=1/\lambda^2$ the action of chapter \ch{expansion} is
+\begin{align}
+ I&=\frac{\Mb^2}2\int\!d^4x\,\sqrt{-\gt}\,\left[\chi\Rt-U(\chi)\right]+I_{\rm m}[\gt_{\mu\nu}] , \nonumber\\
+ U&=\frac{2V}{\Mb^2\lambda^4}=6\mu^2\chi\left(\sqrt\chi-1\right)^2 , \label{eq:jordan}
+\end{align}
+where $\Rt$ is the Ricci scalar of $\gt_{\mu\nu}$. There is no separate kinetic term for $\chi$, whose variation gives $\Rt=U'(\chi)$. With $\sqrt\chi=1+\ell_\mu/\ell$ this is
+\begin{equation}
+ \Rt=\frac{12}{\ell^2}+\frac6{\ell_\mu\ell} , \label{eq:Rl}
+\end{equation}
+where the second term is due to the motion of the field. The elimination of $\chi$ gives an $f(\Rt)$ action with $f'=\chi$. With $s=\sqrt{1+4\Rt/3\mu^2}$ it is \cite{odintsov}
+\begin{equation}
+ f(\Rt)=\frac{3\mu^2}{128}\left(s^4+8s^3+18s^2-27\right) , \label{eq:closed}
+\end{equation}
+with $f'=\frac1{16}(s+3)^2$. Both $f'$ and $f''$ are positive for $\Rt\ge0$, so that there are neither ghosts nor tachyons.
+
+By Wald's formula \cite{wald,jkm} a horizon of area $4\pi\ell^2$ in the Jordan frame has the entropy
+\begin{equation}
+ f'\,\frac{4\pi\ell^2}{4G}=\left(1+\frac{\ell_\mu}\ell\right)^{\!2}\frac{\pi\ell^2}G=\frac\pi G(\ell_\mu+\ell)^2 , \label{eq:waldl}
+\end{equation}
+which is Eq.~(\ref{eq:join}) for every $\ell$. Chapter \ch{expansion} obtains the action from the number of entries for each triangle of a triangulated spacetime. Wald's formula gives the entropy of the horizon from this action, in agreement with the count of the entries.
+
+\textit{The isolated patch.} For $\lambda\to0$ all pairs are free. Then
+\begin{equation}
+ f=\frac{\Rt^2}{24\mu^2},\qquad I=\frac{S_\mu}{384\pi^2}\int\!d^4x\,\sqrt{-\gt}\;\Rt^2 . \label{eq:isolated}
+\end{equation}
+This action contains no length, as matter without coupled pairs has no unit of length. The horizon has the entropy $S_\mu$ for every $\ell$, and the potential is constant. On the four-sphere, the Euclidean form of de Sitter space, the integral is $384\pi^2$, and the action is the entropy itself.
+
+\textit{Growth of the entropy.} For large curvature
+\begin{equation}
+ f\simeq\frac{\Rt^2}{24\mu^2}+\frac{\Rt^{3/2}}{2\sqrt3\,\mu}+\dots \label{eq:large}
+\end{equation}
+In a de Sitter space without motion of the field the second term gives three quarters of the entropy of the off-diagonal submatrices. The last quarter comes from the second term of Eq.~(\ref{eq:Rl}). In the Starobinsky model, $f=\Rt+\Rt^2/6m^2$, the entropy of a de Sitter horizon is $4\pi/Gm^2+\pi\ell^2/G$, a constant and the usual area without a term linear in $\ell$. A power $\Rt^{3/2}$ between $\Rt$ and $\Rt^2$ is known to raise the tensor modes \cite{miranda,ivanov}. For small curvature $f\simeq\Rt+\Rt^2/6\mu^2$, which is the Starobinsky action for a scalar field of mass $\mu$.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig_sky}
+\caption{(a) Spectral index and tensor-to-scalar ratio. The thick lines cover the range of reheating, 50.7 to 56.2 $e$-folds for $\gamma=1$, the same for $\gamma=\frac12$, and 50.3 to 55.7 for the Starobinsky model, and the dots are for the decay into the light scalar field. The thin lines are Eq.~(\ref{eq:relation}) and the same relation for $\alpha=1$. The bands are the $1\sigma$ ranges of $n_s$ from Planck \cite{planck} and from Planck, ACT, and SPT together \cite{spt}, and the dashed line is the bound from BICEP/Keck \cite{bicep}. (b) The tensor-to-scalar ratio as a function of the entropy $\gamma$ of an off-diagonal entry relative to a diagonal one, Eq.~(\ref{eq:kappa}), for 51.9 $e$-folds (line) and for 50.7 to 56.2 (band). The red dot is the Starobinsky model, the green dot is $\gamma=\frac12$ (Sec.~\ref{sec:horizons}), and the bar shows an error of $\pm0.0012$, the one expected from the Simons Observatory \cite{so}.}
+\label{fig:sky}
+\end{figure*}
+
+\section{Primordial spectra}
+\label{sec:spectra}
+
+A patch has a temperature, and its entropy therefore fluctuates while it grows. The size of these fluctuations gives the spectra.
+
+\subsection{Entropy and its growth}
+
+By chapter \ch{expansion} the entropy of the horizon grows by $d\Sh/d\Nf$ in one $e$-fold, with a random part of the variance $2\,d\Sh/d\Nf$. A patch whose entropy is larger by $\delta\Sh$ is ahead by $\delta\Nf=\delta\Sh/(d\Sh/d\Nf)$ $e$-folds. This lead remains when the region that grows out of the patch is larger than the horizon, and it is the curvature perturbation of this region. The power per unit of $\ln k$ is that of the $e$-fold in which the scale $1/k$ leaves the horizon, $\langle\delta\Nf^2\rangle=2/(d\Sh/d\Nf)$. The two polarizations of the metric have the same damping as $\varphi$ and, with the canonical normalization, the same noise $(H/2\pi)^2$. The tensor power, the scalar amplitude, and their ratio are therefore
+\begin{equation}
+ {\cal P}_t=\frac{16}{\Sh},\quad A_s=\frac2{d\Sh/d\Nf},\quad r=8\,\frac{d\ln\Sh}{d\Nf} , \label{eq:entropies}
+\end{equation}
+which are the results of the usual calculation in slow roll (Appendix~\ref{app:spectra}). The tensor modes give the entropy of the horizon, and the scalar modes the entropy that it gains in one $e$-fold.
+
+\textit{Initial data on neighboring patches.} Evolving a mode from far inside the horizon can take its wavelength below the Planck length \cite{martin}. Here the resolution length for matter, $1/(\sqrt\pi\,\mu\lambda)$ in chapter \ch{expansion}, was $11/H$ when the observed modes left the horizon. Each patch is one frame, and the density of free pairs and the metric can vary from one frame to the next. The initial data describe these differences.
+
+\textit{The state of a wave.} A wave longer than a patch is a difference of $\lambda$ or of the metric from patch to patch. We follow it from the time at which its length is the diameter $2/H$, so that $x=k/aH=\pi$. The wave equation is second order. Two ensembles with the same initial variance of the amplitude can have different fractions of the growing mode. The variance of the momentum and its correlation with the amplitude fix that fraction. This distinction matters at the next order in slow roll.
+
+\textit{The initial covariance.} At this time each nonzero scalar mode and each tensor polarization is in the vacuum, with zero occupation in the regular de Sitter basis at the instantaneous $H$, as in the usual calculation of the spectra. This specifies correlations across patches. The thermal state seen by one observer fixes the local temperature but leaves the correlations between patches undetermined when $H$ varies.
+
+Write $N=\ln a$, and let $q$ denote $\zeta$ or one tensor mode with its constant normalization taken out. Its quadratic action in conformal time has kinetic coefficient $z_q^2$, with $z_\zeta=a\sqrt{2\epsilon}\,\Mb$ and $z_q=a\Mb/2$ for either tensor polarization. At the initial time $i$ set $D=1/(z_{q,i}\sqrt{2k})$. The reference data, with $H$ and $\epsilon$ held fixed in taking the de Sitter slope, are
+\begin{align}
+ u_i &= D(1-ix)e^{ix}/x , \nonumber\\
+ u_{N,i} &= -Dx e^{ix},\qquad x=\pi . \label{eq:modeinitial}
+\end{align}
+They obey $z_{q,i}^2 a_i H_i (u_i u_{N,i}^*-u_i^* u_{N,i})=i$ in units with $\hbar=1$. Any pure Gaussian mode has data $\alpha u+\beta u^*$ with $|\alpha|^2-|\beta|^2=1$. The occupation $|\beta|^2$ has the unique minimum zero up to the phase of the wave. For a mixed state zero expectation of the positive number operator likewise restricts the state to its vacuum. The condition fixes the full covariance.
+
+\textit{A measurement on two neighboring patches.} The momentum of the wave can be found from the relative motion of the frames of chapter \ch{gravity}. Put $p=z_q^2 q'$, with the prime denoting the derivative in conformal time. In a slice with flat scalar spatial metric let $\Sigma$ be the traceless part of the rate of approach of neighboring frames per unit distance. For a scalar, let $\Sigma_L$ multiply $\hat k_i\hat k_j-\delta_{ij}/3$. For a tensor take its projection $\Sigma_s$ on a polarization of unit norm. The linear constraints give $\Sigma_L=\epsilon\dot\zeta$ in this slice, and the tensor has $\Sigma_s=-\dot h_s/2$. Multiply by the physical area of a fixed comoving face. Per unit coordinate area the two measurements give
+\[
+ F=\frac pa=
+ \begin{cases}
+  2\Mb^2 a^2\Sigma_L & \text{scalar},\\
+  -\Mb^2 a^2\Sigma_s/2 & \text{tensor}.
+ \end{cases}
+\]
+Thus the longitudinal part of the relative velocity measures the scalar momentum, while the two transverse traceless components measure the momenta of the two gravitational waves. A second reading fixes how much of the motion is due to the displacement itself.
+
+For a real component with $[q,p]=i$ let $f=z_q/a$. The equation of motion $p'=-k^2z_q^2 q$ gives
+\[
+ F'=-k^2af^2q-aHF,\qquad [F,F']=ik^2f^2 .
+\]
+The two readings are taken on the same mode. It is the entire area integral that is differentiated. At the first reading define $W=F/(\sqrt k f)$ and $Z=F'/(k^{3/2}f)$. Since $[W,Z]=i$, the occupation is
+\begin{equation}
+ \frac{\|(F'-ikF)|\Psi\rangle\|^2}{2k^3 f^2}
+   =\frac12\langle W^2+Z^2-1\rangle .
+ \label{eq:patchvelocity}
+\end{equation}
+Here $|\Psi\rangle$ can include the spins outside the patches. At zero occupation $(W+iZ)|\Psi\rangle=0$. In the $W$ representation the equation is $(W+\partial_W)\Psi=0$, so that the wave is a Gaussian times one state of all the remaining spins. Its two variances are $1/2$ and the symmetrized correlation is zero. Using $Z=-\sqrt k\,z_q q-W/x$ gives the covariance of $q,p$ at $x=\pi$,
+\[
+ C_i=\frac12
+ \begin{pmatrix}
+ (1+\pi^{-2})/(kz_{q,i}^2)&-1/\pi\\
+ -1/\pi&kz_{q,i}^2
+ \end{pmatrix}.
+\]
+This is precisely Eq.~(\ref{eq:modeinitial}). The initial state can thus be tested by a difference of two measurements of the shear without following the mode to any shorter wavelength.
+
+The relation for the tensor power uses that the action contains no square of the Weyl tensor. Such a term with the coefficient $-\Mb^2/4m^2$ would divide $r$ by $1+2H^2/m^2$ and leave $A_s$ unchanged \cite{salvio}. By chapter \ch{expansion} its coefficient is zero, because an entry has the same area on every horizon.
+
+In terms of $z=n/n_\mu$ the entropy is $\Sh=S_\mu(1+z)^2$. In slow roll the new submatrix grows as
+\begin{equation}
+ \frac{dz}{d\Nf}=\frac{z^2(1+z)}3,\qquad\frac{dn}{d\Nf}\simeq\frac{n^2}{3n_\mu} , \label{eq:growth}
+\end{equation}
+where the second equation holds on the plateau. The number of new states grows in proportion to the number of entries of their submatrix. This gives
+\begin{equation}
+ A_s=\frac{3\,S_\mu}{S_\ell\,\Sh},\qquad r=\frac{16}3\,\frac{S_\ell}{S_\mu}=\frac{16}3\,z^2 . \label{eq:Asr}
+\end{equation}
+The tensor-to-scalar ratio is the entropy of the new diagonal submatrix relative to that of the initial patch, up to the factor $\frac{16}3$. The entropy of the off-diagonal submatrices follows from it as $2\sqrt{S_\mu S_\ell}=\frac12\sqrt{3r}\,S_\mu$. The spectral index and the number of $e$-folds to the end of inflation are
+\begin{align}
+ n_s&=1-\frac23\,z-\frac43\,z^2 , \label{eq:sr}\\
+ \Ne&=\frac3z-3\ln\!\left(1+\frac1z\right)-0.16 , \label{eq:N}
+\end{align}
+where the end of inflation is defined by $\ddot a=0$. The constant is chosen such that Eqs.~(\ref{eq:Asr}) and (\ref{eq:sr}) reproduce the numerical solution, and it includes the next order of the slow-roll expansion. The $z$ of these formulas is therefore 2\% smaller than $n/n_\mu$ at the horizon exit. For large $\Ne$, $z\simeq3/\Ne$, $n_s\simeq1-2/\Ne$ and $r\simeq48/\Ne^2$. At $\Ne=52$ the logarithm lowers $r$ from 0.018 to 0.013.
+
+\subsection{Relation of the two observables}
+
+Eliminating $z$ from Eqs.~(\ref{eq:Asr}) and (\ref{eq:sr}) gives
+\begin{equation}
+ n_s=1-\sqrt{\frac r{12}}-\frac r4 . \label{eq:relation}
+\end{equation}
+This contains neither $\mu$ nor the number of $e$-folds, so that it does not depend on reheating. For the potentials of Ref.~\cite{klr} with another $\alpha$ the 12 is replaced by $3\alpha$. The spectral index of Planck, $0.9649\pm0.0042$ \cite{planck}, and Eq.~(\ref{eq:relation}) give $r=0.012\pm0.003$.
+
+For another entropy of the off-diagonal entries, Eq.~(\ref{eq:kappa}),
+\begin{equation}
+ r=\frac{16}3\,z^2\left(\frac{\gamma+z}{1+\gamma z}\right)^2 , \label{eq:rkappa}
+\end{equation}
+where $z$ is $\ell/\ell_\mu$. At a given number of $e$-folds $r$ increases by more than a factor of three from $\gamma=0$ to $\gamma=1$ [Fig.~\ref{fig:sky}(b)], so that $\gamma$ can be measured.
+
+\section{Reheating and the number of \texorpdfstring{$e$}{e}-folds}
+\label{sec:reheating}
+
+To know which part of inflation is visible in the microwave background we have to know how much space has expanded since. This depends on the time at which the inflaton decays into particles.
+
+\subsection{Decay of the inflaton}
+
+After inflation $\lambda$ oscillates about 1 with frequency $\mu$. The homogeneous oscillation is equivalent to a gas of inflatons of mass $\mu$ at rest. The particles that they can produce follow from their coupling. Matter couples to $\lambda$ through the metric $\gt_{\mu\nu}$ alone. To first order in the inflaton field the coupling is proportional to the trace of the energy-momentum tensor, $\varphi\,T^\mu_\mu/(\sqrt6\,\Mb)$. The trace vanishes for conformal fields. The gauge fields and massless fermions of chapters \ch{forces} and \ch{families} therefore contribute little to the width. The main contribution comes from the light scalar and depends on its coupling to curvature.
+
+The curvature coupling can be determined in a static space. Write the term in the action as $-\frac12\xi\Rt\,h_ah_a$, with $\xi=\frac16$ for conformal coupling and $\xi=0$ for minimal coupling. A three-sphere at rest with radius $\Rs$ has $\Rt=6/\Rs^2$. A quantum of the spatially constant mode then has energy $\sqrt{6\xi}/\Rs$. In the spin description this mode replaces unpaired $A$ spins by $B$ spins throughout a closed region. The replacement costs zero energy at every radius (chapter \ch{condensate}, Proposition~\elevenLight). Hence
+\begin{equation}
+ \xi(M_3)=0 . \label{eq:xi}
+\end{equation}
+The coefficient of the scalar $\Rt h_ah_a$ is the same in every metric. The static calculation alone would leave room for a term $h^2\,\Box\ln\lambda$, which vanishes at constant $\lambda$. Proposition~3 of chapter \ch{expansion} fixes this point. Even for a time-dependent $\lambda$, matter depends on it only through $\gt_{\mu\nu}$. There is no separate derivative coupling. The dependence of the decay rate on the normalization of the kinetic term is especially simple. For inertia $\lambda^q$ in the time $t$ the rate is $q^2/4$ times the minimally coupled rate, for which $q=2$.
+
+\textit{Inertia of the light field.} Follow a single frame as $\lambda$ varies. Its radius is $1/(\mu\lambda)$, and it is the smallest part of space (chapters \ch{gravity} and \ch{expansion}). The light field describes the replacement of a spin in an exchange between sites. There is one amplitude per frame. The state treats all pairs in the frame alike, so a newly joined pair has the same share of the inertia as any other pair. When the frame divides, each daughter inherits its amplitude. Thus the number of frames in a fixed volume changes while the amplitude stays fixed.
+
+In units of the frame the kinetic term per frame is $\frac12(dh/d\tilde t)^2$, with $d\tilde t=\lambda\,dt$. In a fixed volume of the metric $g_{\mu\nu}$ the density of frames contributes $\lambda^3$, the time element contributes $\lambda$, and the two derivatives contribute $\lambda^{-2}$. The inertia in the time $t$ is therefore proportional to
+\[
+ \lambda^3\cdot\lambda\cdot\lambda^{-2}=\lambda^2 .
+\]
+The scalar fields among the horizon entries of chapter \ch{spacetime} have a different spectrum. They are conformally coupled, with constant-mode energy $1/\Rs$.
+
+\textit{Wavelength of the decay products.} Each daughter has wave number $k=\frac12\mu$, close to the inverse radius of a frame. To apply the long-wavelength rate at this momentum we need both the transformation law of the field and the range of wave numbers resolved when a couple joins.
+
+Replacing an $A$ spin by a $B$ spin preserves its direction for every observer (chapter \ch{condensate}). The local amplitude is a scalar, with the same normalization for every massless wave. Averaging over a frame would select its rest frame. When a couple joins, the field values at the old places are preserved (chapter \ch{forces}). The old frames alone determine every wave up to $k=\frac23\mu$, which includes the decay products. Finally the rate of change of $\lambda$ enters only at second order in the free fraction (chapter \ch{expansion}, Proposition~3).
+
+\textit{The strength of the field is a length of matter.} The same inertia follows from chapter \ch{forces} without a statement on frames. The normalization of the fields is fixed at level 3, and a field acts on a new couple as on an old one, because the two are in the same state. The number of couples does therefore not enter. At level 3 there is one unpaired spin in each section of the volume $2\pi^2R_3^3$. By $h^2=nR_3$ the value at which all of them are replaced is
+\begin{equation}
+ f=\frac1{\sqrt2\,\pi R_3}=\frac{0.225}{R_3}=6.7\times10^{15}\ {\rm GeV} , \label{eq:strength}
+\end{equation}
+and $h/f$ is the amplitude of the replacement, which has no unit. A quark has the mass $\yq f/\sqrt2=0.058/R_3$ at this value, far below the energy $2/R_3$ of the sites, so that the field is linear up to it. The square $(v/f)^2=(R_3/R_5)^3=1.3\times10^{-27}$ is the fraction of the spins that are replaced in the vacuum of today. When $\lambda$ changes, $R_3$ remains the same multiple of the radius of a frame, as it does when space expands (chapter \ch{expansion}, Proposition~3). Then $f$ is constant in lengths of matter, and the inertia of $h/f$ in the time $t$ is $f^2\lambda^2$.
+
+The spins that are present today are not what carries the waves. With $f^2=\nu R_3$ for the density $\nu$ of the unpaired spins of level 4 the strength would be $2.2\times10^{11}$~GeV, 21 times less than the zero-point motion $k/\pi$ of the quanta into which the inflaton decays. The light field of today shows the same. The last unpaired spins would allow values up to $v=246$~GeV, and quanta of the Higgs field with a larger momentum are produced. Equation~(\ref{eq:hmax}) is a limit to the supply of unpaired spins for a constant value, and not to the strength.
+
+Loops change $\xi$ below $M_3$. The combination $1-6\xi$, which measures the violation of the conformal symmetry, is renormalized as the square of a mass,
+\begin{equation}
+ 16\pi^2\,\frac{d\ln(1-6\xi)}{d\ln\mu'}=12\lambda_H+12\yq^2-\tfrac92\bigl(g_L^2+g_R^2\bigr) , \label{eq:runxi}
+\end{equation}
+where $\yq$ is the common coupling of the heaviest quarks (chapter \ch{couplings}) and $\mu'$ the scale. The gauge bosons dominate, and with the couplings of chapter \ch{couplings} $1-6\xi$ has increased by 3.5\% at $\mu'=\frac12\mu$. A scalar particle decays into one real scalar field at the rate $(1-6\xi)^2\mu^3/192\pi\Mb^2$ \cite{starobinsky,vilenkin,gorbunov}. With the four components of the light field the decay rate of the inflaton is
+\begin{equation}
+ \Gamma_\varphi=4\cdot\frac{(1-6\xi)^2m_\varphi^3}{192\pi\Mb^2}=31\ {\rm GeV} . \label{eq:decay}
+\end{equation}
+Here $m_\varphi=\mu$ is the mass of the inflaton. It is the frequency of the lowest mode of a frame, and the pairs that join space after inflation have the density of those that are there (chapter \ch{scales}).
+
+\textit{Matching at the upper scale.} Equation~(\ref{eq:xi}) holds for the field before the loops act, which is normalized at $1/R_3$. An end at an energy violates the conformal symmetry. It changes the term $(\partial h)^2$ and adds one of the form $\Rt h^2$, and the energy of the constant mode on a three-sphere contains both. At one loop this energy is a sum over the waves on the sphere. The loops of the quarks end at $1/R_3$. Those of the gauge bosons do not end, but are canceled by the heavy states of chapter \ch{couplings}. For each gauge boson, the logarithm of the energy has the weight $-12$ from its two transverse states and $+12$ from the fermions with the turned spins, six states with the mass $\frac43/R_3$ and two that begin at $1/R_3$. The heavy scalar fields contribute none. The longitudinal state belongs to $h$, has $+3$ and ends at $1/R_3$. The sum is finite, and below $1/R_3$ the weight $-9$ of Eq.~(\ref{eq:runxi}) is left. In the \mbox{$\overline{\rm MS}$} scheme, in which $\xi$ runs, it gives
+\begin{equation}
+ 1-6\xi(M_3)=1+\frac{3g^2}{16\pi^2}\Bigl[\tfrac13-0.137-\tfrac12\Bigr]=0.9985 . \label{eq:ends}
+\end{equation}
+The first term belongs to the quarks, the second to the sum of all states, and the third is the constant of the scheme for the gauge bosons, as $\frac13$ is that for the quarks. The part that does not depend on the size of space vanishes, because a constant $h$ costs nothing (chapter \ch{condensate}). The energy of the gauge fields themselves adds nothing to the decay, since its term vanishes for two free quanta of $h$. At $\frac12\mu$ this is $1-6\xi=1.033$, and the rate is 31.1~GeV. With the finite part of the loops, 1.1\% (chapter \ch{darkmatter}), it is
+\begin{equation}
+ \Gamma_\varphi=31.4(2)\ {\rm GeV} . \label{eq:decaycorr}
+\end{equation}
+Equation~(\ref{eq:decay}) sets the reference rate for the spectra. The finite correction in Eq.~(\ref{eq:decaycorr}) increases the baryon yield by $1.5\%$ (chapter \ch{matter}).
+
+The tree value at $\xi=0$ is 29 GeV. The trace anomaly gives a rate of 0.03 GeV into gauge bosons, mostly gluons (Appendix~\ref{app:numerics}), and each right-handed neutrino is produced with the relative rate $\frac12M_N^2/\mu^2=10^{-6}$.
+
+\textit{The response of the heavy condensate.} A massive vector has a longitudinal mode, which the inflaton produces at the rate of a minimal scalar, however small the mass is. For $W_R$ and $Z_R$ these modes are waves in which the condensed spins are turned. The masses of the gauge bosons in chapter \ch{condensate} follow from the answer of the condensate to a constant potential. At the wave number $\MR$ half a wavelength contains $2\times10^8$ condensed spins, which answer as one body. At $\frac12\mu$ there are few. With the full coupling of a point particle these waves would add about 22~GeV to the rate. We take the response at this frequency to be small. Two observations constrain it. Extending the turns up to $1/R_3$ would lower the mass of the $W_R$ that follows from the gauge couplings by $3.5\sigma$. The amount of dark matter confirms the count. It requires 4.00(8) light scalar fields. The gauge bosons of the charges $F$ and $X$ of chapter \ch{families} are not among the quanta below $M_3$.
+
+\textit{The cost of a real turn.} A scalar particle that turns a condensed spin is absent from the 1024 states of chapter \ch{forces} below $1/2R_3$. Consider turning the condensed spins themselves. The generators act on $N$ condensed spins of a region as on one body. By the proof of the mass matrix (chapter \ch{condensate}), in which each spin has the energy $2/R_3$ in the orthogonal state, its moment of inertia is $\frac14NR_3$. The levels of a turn against the surroundings are
+\begin{equation}
+ \frac{2j(j+1)}{NR_3},\qquad j=\tfrac12,1,\dots \label{eq:turnlevels}
+\end{equation}
+A wave with the wave number $k$ has opposite turns at the distance $\pi/k$, so that a region of this size has to be turned against the next one. For $k=\frac12\mu$ there are 21 condensed spins in it, with the density of chapter \ch{condensate}. Their lowest turn costs $3/2NR_3=2.1\times10^{15}$~GeV. This is 72 times the energy $\mu$ of a quantum of the inflaton. The inflaton cannot excite this level directly.
+
+The description by successive real turns of many spins thus applies up to about $8\times10^{11}$~GeV. The limit of unitarity for the scattering of such waves, $\sqrt{8\pi}\,v_R=1.3\times10^{12}$~GeV \cite{leequigg}, is close to it, and $\frac12\mu$ is 20 times higher. The same calculation for the light field gives the opposite. Its strength (\ref{eq:strength}) is that of one spin for each closed section of level 3, two neighboring regions have a common value, and the first level lies below $\mu$.
+
+\textit{The two outgoing vectors.} A massive vector still has a longitudinal polarization at the decay momentum. The energy of a real turn says little about the matrix element through virtual states. For $V=W_R,Z_R$ divide the matrix element of the trace from the vacuum to the two longitudinal modes by $2M_V^2-\mu^2$, its point particle value in a fixed phase convention. Call the ratio $F_V$. The coupling to the trace contributes $1/(\sqrt6\,\Mb)$ to the amplitude, the two-body phase space gives $1/(16\pi\mu)$ in the rate up to relative terms of order $M_V^2/\mu^2$, and the two neutral particles are identical. In the pole approximation this gives
+\begin{equation}
+ \Gamma_{LL}\simeq\frac{\mu^3}{192\pi\Mb^2}
+       \left(2|F_W|^2+|F_Z|^2\right).
+ \label{eq:turnwidth}
+\end{equation}
+The coefficient is $7.277$~GeV. To keep this separate channel below $0.2$~GeV requires
+\[
+ \left(\frac{2|F_W|^2+|F_Z|^2}{3}\right)^{1/2}<0.0957 .
+\]
+This bound concerns pair production. Radiation in the light channel can also produce a single longitudinal particle. We neglect the remaining corrections to the inclusive width.
+
+\subsection{Number of \texorpdfstring{$e$}{e}-folds}
+
+The decay rate is equal to the expansion rate at a temperature of $4.7\times10^9$ GeV. This is lower than the masses of the right-handed neutrinos, so that the radiation consists of the particles of the Standard Model. The expansion between the end of inflation and this temperature is that of nonrelativistic matter. With the entropy of the radiation conserved from then on, the mode $0.05\,{\rm Mpc}^{-1}$ left the horizon
+\begin{equation}
+ \Ne=51.9 \label{eq:folds}
+\end{equation}
+$e$-folds before the end of inflation. Two limits show how much this depends on reheating. If only the anomaly remained, as for a light field with the conformal coupling, it would be $\Ne=50.7$. If all the energy became radiation at the end of inflation, $\Ne=56.2$. How the radiation comes to equilibrium and what else it produces is the subject of chapter \ch{matter}.
+
+\subsection{The scalar amplitude}
+\label{sec:amplitude}
+
+With $\mu$ from chapter \ch{scales} the scalar amplitude is no longer a free parameter. The integration of the perturbations (Appendix~\ref{app:numerics}) gives
+\begin{equation}
+ A_s=2.12\times10^{-9} , \label{eq:As}
+\end{equation}
+compared with the measured $(2.10\pm0.03)\times10^{-9}$ \cite{planck}. The deviation is 0.7 standard deviations. In terms of the scale, the measured amplitude requires $\mu=0.967(7)\,M_4$. This counts the light fermions of growing space. Without any of them the rate would be $0.958\,M_4$ and the amplitude $2.06\times10^{-9}$, 1.3 standard deviations below the measured one. With all three the rate would be $M_4$ and the amplitude $2.24\times10^{-9}$, 4.8 standard deviations above it. The mass of the dark matter measures the same factor one level later (chapter \ch{darkmatter}). The amplitude increases nearly as $\Ne^2$. For fixed $\mu$ it therefore measures the number of $e$-folds,
+\begin{equation}
+ \Ne=51.6\pm0.4 , \label{eq:Nmeasured}
+\end{equation}
+which agrees with Eq.~(\ref{eq:folds}). The two limits, $A_s=2.03\times10^{-9}$ for the conformal coupling and $2.46\times10^{-9}$ for immediate radiation, are 2 and 12 standard deviations away.
+
+\subsection{The light field during inflation}
+\label{sec:light}
+
+A field with the minimal coupling that exists on the scale of the horizon fluctuates during inflation. The light field is a field of matter, so its lengths and times are those of the metric (\ref{eq:metric}), in which space expands by $d\tilde N_{\rm f}=d\Nf+d\ln\lambda$ $e$-folds at the rate
+\begin{equation}
+ \tilde H=\frac H\lambda\Bigl(1+\frac{d\ln\lambda}{d\Nf}\Bigr) . \label{eq:rateJ}
+\end{equation}
+When the observed modes left the horizon, this rate was 21 times $H$. In each $e$-fold each of the four components would change by $\tilde H/2\pi=9.6\times10^{13}$ GeV, independently in every horizon region. The quartic coupling of chapter \ch{couplings} is negative above $1.8\times10^{10}$ GeV, with the smallest value $-0.0036$ near $6\times10^{12}$ GeV, so that large values of the field grow further. With $h^2=h_ah_a$ the components obey
+\begin{equation}
+ \frac{dh_a}{d\tilde N_{\rm f}}=-\frac{\lambda_H(h)\,h^2+12\,\xi\tilde H^2}{3\tilde H^2}\,h_a+\frac{\tilde H}{2\pi}\,\eta_a(\tilde N_{\rm f}) , \label{eq:langevin}
+\end{equation}
+where $\eta_a$ is white noise with $\langle\eta_a(\tilde N_{\rm f})\,\eta_b(\tilde N_{\rm f}')\rangle=\delta_{ab}\,\delta(\tilde N_{\rm f}-\tilde N_{\rm f}')$. If the field took these steps during all of inflation, it would not end in the present vacuum. From $h_a=0$ at the time when the observed modes leave the horizon the solution of this equation is larger than $10^{15}$ GeV in 98\% of the regions at the end. The observed volume contains $e^{156}$ of them, and a single one in which the field does not return to the weak scale would have replaced the present vacuum \cite{higgstory}. That this vacuum exists thus constrains the field.
+
+The field cannot take these steps. It replaces the unpaired spins of the vacuum, and $n$ replaced spins per unit volume give it the value
+\begin{equation}
+ h^2=n\,R_3 , \label{eq:counts}
+\end{equation}
+as for the field of today (chapter \ch{condensate}). The length $R_3$ belongs to the strengths of the fields, which are those of level 3 in every later space (chapter \ch{forces}), and the measured expectation value of the Higgs field tests it. A value of the field therefore needs as many unpaired spins as it replaces. This is no force that holds the field back. A value above the largest one is not a state, because there is nothing left to replace, and a random step that would lead there does not take place. Level 4 has on average one of them in the volume $2\pi^2R_4^3$ of the lengths of matter (chapters \ch{expansion} and \ch{scales}). To be safe we allow here a density that is constant in the metric $g_{\mu\nu}$, as that of the pairs is. In the lengths of matter it is larger by $\lambda^{-3}$. The value obtained by replacing this mean supply is
+\begin{equation}
+ h_{\rm max}=\Bigl(\frac{R_3}{2\pi^2R_4^3}\Bigr)^{\!1/2}\lambda^{-3/2}=2.2\times10^{11}\ {\rm GeV}\;\lambda^{-3/2} . \label{eq:hmax}
+\end{equation}
+
+For example, take a ball of physical radius $1/H$ in the flat section. Its volume in the lengths of matter is $4\pi\lambda^3/(3H^3)$. With the larger trial density, the mean count when the observed modes left the horizon was $0.267$. The random steps of one $e$-fold with $h^2=4(\tilde H/2\pi)^2$ would need 22. At the end of inflation the patch contains 7, and the steps would need 2400. The inflaton is different in this respect. It is the density of the free pairs, of which a patch contains $10^{12}$, and its fluctuations need only $10^6$ of them. Equation~(\ref{eq:hmax}) is a limit for a value that is the same in a whole region, where one replaced spin is in all blocks with the same amplitude (chapter \ch{condensate}). It does not apply to the waves of the field that are shorter than the horizon. The zero-point motion of the four components at $k=\frac12\mu$ is $k/\pi=4.7\times10^{12}$~GeV, 21 times the limit, so that the vacuum itself would violate it. The number of replaced spins is not conserved either, because two unpaired $A$ spins can be replaced by two $B$ spins at no cost, and the vacuum is a superposition of all even numbers of them.
+
+\textit{From a mean to a limit on each region.} The part that matters for the growth of a long wave is its contribution to the constant value on each new section \cite{kirsten}. A mean of one unpaired spin per section gives a mean square for this value. It is important to check whether the largest value can be much larger, because the number of regions is so great.
+
+Use the counting volume $V_4=2\pi^2R_4^3$ in the lengths of matter. After pairing as many spins of each species as possible, each half of this section can leave either one spin or none. Two of different species together would be a whole pair. The two halves have the same residual parity (chapter \ch{scales}), so the count is zero or two. Suppose only these residual spins supply the persistent value, and that a long wave is read by averaging such values with positive weights adding to one, after transport to common axes. Then in each section and in every such average the triangle inequality gives
+\[
+ |h|\le\sqrt{\frac{2R_3}{V_4}}
+        =3.11\times10^{11}\ {\rm GeV}.
+\]
+This bound allows twice the mean number of replacements, even for correlated readings.
+
+For comparison, the square of this limit divided by the square of Eq.~(\ref{eq:hmax}) is $2\lambda^3$. During the last $51.9$ $e$-folds it grows to only $0.791$ at $\lambda=0.734$. Thus the more generous limits $2.1\times10^{13}$ GeV at horizon exit and $3.5\times10^{11}$ GeV at the end hold even with two residual spins. The unpaired spins that level 3 has left are denser, but the expansion dilutes them below those of level 4 within 7 $e$-folds. Additional ones would have to come from broken singlets. A broken singlet costs the energy $2/R$ (chapter \ch{expansion}), and at the temperature $1/2\pi R$ of the patch its probability is $e^{-4\pi}=3\times10^{-6}$.
+
+The largest value at the end is above the scale at which the quartic coupling becomes negative, but the field does not run away. The decays of the inflaton heat space from the beginning, and the plasma gives the field a mass that is larger than $|\lambda_H|^{1/2}h$, so that it returns to small values (chapter \ch{matter}). During the oscillation of $\lambda$ the horizon contains more and more unpaired spins, and the inflaton decays into the light field as in Sec.~\ref{sec:reheating}.
+
+\subsection{One kind of perturbation}
+\label{sec:onekind}
+
+Dark matter and ordinary matter could have perturbations of their own beside those of the radiation. At $0.05\,{\rm Mpc}^{-1}$ the data allow at most 3.8\% of the power for such a part if it is independent of the perturbations of the radiation, and 0.1\% if it goes with them \cite{planck}.
+
+\begin{proposition}
+\label{prop:onekind}
+Let patches differ in $\lambda$ alone when the observed modes leave the horizon. At equal energy density the number of particles of every kind for each quantum of radiation is then the same in all of them, whatever the inflaton decays into and whatever the plasma produces.
+\end{proposition}
+
+\begin{proof}
+In slow roll $\lambda$ determines its rate of change, and a deviation from this rate decreases as $a^{-3}$, by $e^{-156}$ during the $\Ne$ $e$-folds that follow. All patches therefore go through the same states, one earlier and the other later. This continues after inflation. The masses and the rates of the decays are properties of the vacuum and the same everywhere (chapter \ch{condensate}), and so is the case of the vacuum that decides the sign of the matter (chapter \ch{quarks}). What is produced is a function of the state, and at equal energy density the states are equal. For waves that are longer than the horizon nothing else enters.
+\end{proof}
+
+This is the known result for inflation with one field \cite{weinbergone}. Here it has to be shown that $\lambda$ is the only number. The pairs of a patch are alike, so that only their density, which is constant, and the share $\lambda$ can distinguish it from another one. Beside the pairs there are three things.
+
+(i) \textit{Unpaired spins.} At horizon exit the trial mean number per ball is only $0.267$. New space brings its own, and the difference is diluted with the volume.
+
+(ii) \textit{The light field.} Its value can differ, up to that of Eq.~(\ref{eq:hmax}). By giving masses to the products it changes the decay rate by about $2.1\,h^2/\mu^2$. It returns to zero in the plasma when only a small part of the inflaton has decayed, and the change of the whole decay is $3\times10^{-14}$.
+
+(iii) \textit{Odd spins that the expansion makes.} They are $3\times10^{-7}$ of the dark matter (chapter \ch{darkmatter}), too few to be seen whatever their distribution is.
+
+To bound an independent perturbation, follow patches with different initial conditions through the decay. The dark matter goes with the power $-\frac12$ of the decay rate and the ordinary matter with 1.8 (chapter \ch{darkmatter}). Independent differences of the rate from place to place have to be below $7\times10^{-5}$, and those of the mass of the odd spin below $4\times10^{-6}$. The theory has nothing of this size. Dark matter, ordinary matter and radiation have the same perturbations.
+
+\section{Comparison with measurements}
+\label{sec:data}
+
+\begin{table}
+\caption{Results at $0.05\,{\rm Mpc}^{-1}$ for the decay of the inflaton into the light scalar field. For $\gamma=1$ the only measured inputs are the Planck mass and the temperature of the microwave background. In the Starobinsky model the scale is chosen to agree with the measured amplitude. The measured values are from Refs.~\cite{planck,bicep}.}
+\label{tab:results}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & $\gamma=1$ & Starobinsky & Measured \\
+\colrule
+$10^9A_s$ & 2.12 & (2.10) & $2.10\pm0.03$ \\
+$n_s$ & 0.9642 & 0.9626 & $0.9649\pm0.0042$ \\
+$r$ & 0.0128 & 0.0040 & $<0.036$ \\
+$10^4\,dn_s/d\ln k$ & $-6.6$ & $-7.1$ & $-45\pm67$ \\
+$e$-folds & 51.9 & 51.5 & \\
+Mass (GeV) & $2.96\times10^{13}$ & $3.19\times10^{13}$ & \\
+$S_\mu$ & $5.3\times10^{11}$ & $1.8\times10^{12}$ & \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+We integrated the background and the scalar and tensor modes numerically, without the slow-roll approximation. Table~\ref{tab:results} lists the results, and Fig.~\ref{fig:sky}(a) compares them with the data. Equations~(\ref{eq:Asr}) to (\ref{eq:relation}) agree with the integration to $10^{-4}$ in both $n_s$ and $r$. Over the whole range of reheating, from 50.7 to 56.2 $e$-folds,
+\begin{equation}
+ n_s=0.9634\text{ to }0.9669,\qquad r=0.0134\text{ to }0.0111 . \label{eq:range}
+\end{equation}
+
+\textit{Spectral index.} The result for 51.9 $e$-folds lies $0.2\sigma$ below the Planck value and $1.1\sigma$ below the combination of Planck, ACT and SPT, $n_s=0.9679\pm0.0033$ \cite{act,spt}. The measured index also depends on the late expansion of the Universe. In $\Lambda$CDM the baryon acoustic oscillations measured by DESI \cite{desi} differ from the microwave background by $2.8\sigma$, and a fit to both moves the index to $0.9726\pm0.0028$ \cite{spt}, which is $3.0\sigma$ above the result. The late expansion is the subject of chapter \ch{darkenergy}.
+
+\textit{Tensor modes.} The case $\gamma=1$ and the Starobinsky model differ by $9\times10^{-3}$ in $r$, and $\gamma=1$ and $\frac12$ by $3\times10^{-3}$. The Simons Observatory forecasts an error of $1.2\times10^{-3}$ with observations until 2035 \cite{so}, and LiteBIRD aims at a total error below $2\times10^{-3}$ after its launch in 2036 \cite{litebird}. The two experiments can thus measure the off-diagonal submatrices, which connect the initial patch to the states that have joined since then. With Eq.~(\ref{eq:relation}) a second test follows from the spectral index and $r$ together, which does not depend on the scale and on reheating.
+
+\section{Worked examples}
+\label{sec:examples}
+
+\subsection{Four pairs}
+
+Let three pairs have $J=\frac12$ and one more pair join, such that $J=1$. The dimension increases from 2 to 3, and the number of entries from 4 to 9. One of the five new entries is the new diagonal submatrix, and four connect the new state with the two initial ones.
+
+\subsection{One \texorpdfstring{$e$}{e}-fold}
+
+For $\Ne=51.9$ Eq.~(\ref{eq:N}) gives $z=0.0490$. This is the effective value that belongs to the formulas of Sec.~\ref{sec:spectra}, while $n/n_\mu=0.0500$ at the horizon exit. In one $e$-fold the horizon gains $\frac13n_\mu z^2(1+z)=1.2\times10^3$ states and the entropy $\frac23S_\mu z^2(1+z)^2=9.4\times10^8$. The scalar amplitude is 2 divided by this number, $2.1\times10^{-9}$. The tensor power is $16/\Sh=2.7\times10^{-11}$.
+
+\subsection{Two horizons}
+\label{sec:horizons}
+
+The radii $r_b$ and $r_c$ of the black hole and the cosmological horizon in Schwarzschild--de Sitter space satisfy $r_b^2+r_br_c+r_c^2=\ell_{\rm dS}^2$, where $\ell_{\rm dS}$ is the radius of the empty space that remains when the black hole has evaporated (chapter \ch{gravity}). With both horizons present the entropy is the sum $S_b+S_c$, the case $\gamma=0$. The empty space has the entropy
+\begin{equation}
+ S_{\rm dS}=S_b+\sqrt{S_bS_c}+S_c , \label{eq:sds}
+\end{equation}
+with the additional term $\sqrt{S_bS_c}$. This is half of what two off-diagonal submatrices between complementary diagonal ones would have, $\gamma=\frac12$ in Eq.~(\ref{eq:kappa}). The two horizons are not complementary submatrices. The dimensions of complementary submatrices add up to that of the matrix, whereas $r_b+r_c>\ell_{\rm dS}$. For inflation $\gamma=\frac12$ would give $r=0.0098$.
+
+\section{Comparison with other work}
+\label{sec:compare}
+
+\textit{Plateau models.} The Starobinsky model and the $\alpha$-attractors have the same spectral index $1-2/\Ne$ for large $\Ne$, and $r=12\alpha/\Ne^2$ measures $\alpha$. Its value depends on the origin of the plateau. In supergravity it is set by the curvature of the field space and can have any positive value. Compactifications of M theory lead to $3\alpha=1,\dots,7$ \cite{ferrara}, and so to $r\le0.0083$ at the same number of $e$-folds. In these models the height of the plateau is a free parameter that is chosen to agree with the scalar amplitude. Here $3\alpha=12$, and the height is the rate of chapter \ch{scales}.
+
+\textit{Matrix models of horizons.} In the matrix models of de Sitter space by Banks, Fiol and Morisse \cite{bfm} and by Susskind \cite{susskind} the entropy of a horizon is proportional to $n^2$ and its radius to $n$. Two separate horizons are two diagonal submatrices, and in Susskind's description the off-diagonal entries between them stay in their ground state, like the strings between distant branes in matrix theory \cite{bfss}. This is the case $\gamma=0$ of Sec.~\ref{sec:cross}. A growing patch is not contained in these models. Here its matrix is that of one total spin, to which the new pairs add rows and columns.
+
+\textit{Origin of the perturbations.} Chapter \ch{expansion} compares the noise of the patch with stochastic inflation. The question whether the usual result depends on unknown physics at short lengths was raised by Martin and Brandenberger \cite{martin}. Here the patch is the smallest part of space, and no mode begins at a shorter length. The state at this time is the vacuum of Eq.~(\ref{eq:modeinitial}).
+
+\textit{Entropy and inflation.} Jacobson obtained Einstein's equation from the proportionality of entropy and area \cite{jacobson}. Chapter \ch{gravity} does this for the entries of the matrix, and here the number of the entries gives the potential of the inflaton. That the horizon gains much entropy in one $e$-fold whenever inflation is not eternal was shown by Arkani-Hamed \textit{et al.} \cite{arkani}. The gain is $10^9$ when the observed modes leave the horizon.
+
+\section{Summary}
+\label{sec:summary}
+
+The states of the original horizon and the states added by inflation belong to one total spin. Their dimensions add. In the entropy, the cross term between the two sets dominates the initial growth and gives the potential its $\alpha=4$ form. Scalar perturbations measure this growth, while tensor perturbations measure the full entropy. Eliminating the time of horizon exit gives the relation between $n_s$ and $r$ in Eq.~(\ref{eq:relation}).
+
+The location on this curve depends on reheating. Replacing an unpaired spin by the light field leaves the energy of a closed region unchanged. This fixes the minimal curvature coupling at $M_3$ and hence, after evolution to the decay scale, the rate at which the inflaton reheats the plasma. With the rate of level 4, the Planck mass and the microwave temperature set the normalization of the spectra. The scalar amplitude and tilt are already measured. The tensor amplitude remains a prediction.
+
+\begin{table*}
+\caption{From the horizon state to the primordial spectra. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.29\textwidth}>{\raggedright\arraybackslash}p{.65\textwidth}}
+Result & Rests on \\
+\colrule
+Potential and entropy, Eq.~(\ref{eq:VS}) & energy of an entry and Einstein's equation (\ch{gravity}); free and coupled pairs (\ch{expansion}) \\
+Spectra, Eq.~(\ref{eq:entropies}) & noise of a patch (\ch{expansion}); equations of the waves \\
+Relation of $n_s$ and $r$, Eq.~(\ref{eq:relation}) & slow roll in this potential \\
+Decay of the inflaton, Eq.~(\ref{eq:decay}) & the metric of matter (\ch{expansion}); one light scalar field (\ch{condensate}) \\
+Number of $e$-folds and amplitude, Eqs.~(\ref{eq:folds}), (\ref{eq:As}) & this decay; the rate $\mu$ (\ch{scales}); the microwave background \\
+One kind of perturbation, Proposition~\ref{prop:onekind} & equivalent pairs of constant density (\ch{expansion}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The decay rate in Table~\ref{tab:steps} sets the radiation temperature scale $4.7\times10^9$~GeV. The heavy neutrinos depart from equilibrium close to this temperature (chapter \ch{matter}).
+
+\appendix
+
+\section{Spectra and entropy}
+\label{app:spectra}
+
+In slow roll the power in tensor modes and the scalar amplitude are ${\cal P}_t=2H^2/\pi^2\Mb^2$ and $A_s=H^2/8\pi^2\epsilon\Mb^2$, with $\epsilon=-d\ln H/d\Nf$. The entropy of the horizon is $\Sh=\pi/GH^2=8\pi^2\Mb^2/H^2$, so that $\epsilon=\frac12\,d\ln\Sh/d\Nf$, and Eq.~(\ref{eq:entropies}) follows, with $r={\cal P}_t/A_s$.
+
+The field moves by $d\varphi/d\Nf=-\Mb^2V'/V$. With $V\propto1/\Sh$ and $\varphi=-\sqrt6\,\Mb\ln\lambda$ this becomes a relation between $\lambda$ and the entropy,
+\begin{equation}
+ \frac{d\ln\lambda}{d\Nf}=\frac16\,\frac{d\ln\Sh}{d\ln\lambda},\qquad r=\frac43\left(\frac{d\ln\Sh}{d\ln\lambda}\right)^2 . \label{eq:flow}
+\end{equation}
+For the entropy (\ref{eq:kappa}), $\Sh=S_\mu(1+2\gamma z+z^2)$ with $z=\ell/\ell_\mu$, and $\lambda=z\,(S_\mu/\Sh)^{1/2}$. Differentiating both with respect to $z$ gives
+\begin{equation}
+ \frac{d\ln\Sh}{d\ln\lambda}=\frac{2z(\gamma+z)}{1+\gamma z} \label{eq:dSdl}
+\end{equation}
+and thus Eq.~(\ref{eq:rkappa}). For $\gamma=1$ this is $2z$, so that $d\ln\lambda/d\Nf=\frac13z$, and with $\lambda=z/(1+z)$ one finds Eq.~(\ref{eq:growth}). The entropy then grows by $d\Sh/d\Nf=\frac23S_\mu\,z^2(1+z)^2$ in one $e$-fold, which gives the amplitude (\ref{eq:Asr}). The spectral index is
+\begin{equation}
+ n_s-1=-\frac d{d\Nf}\ln\frac{d\Sh}{d\Nf}=-\frac23\,z\,(1+2z) , \label{eq:index}
+\end{equation}
+and the integral of Eq.~(\ref{eq:growth}) is Eq.~(\ref{eq:N}).
+
+The attractors with any $\alpha=4/q^2$ have $\Sh=S_\mu/(1-\lambda^q)^2$. With $y=\lambda^q/(1-\lambda^q)$ the same steps lead to
+\begin{equation}
+ r=\frac{16}3\,q^2y^2,\qquad n_s-1=-\frac{2q^2}3\,y\,(1+2y) , \label{eq:anyalpha}
+\end{equation}
+and eliminating $y$ gives $n_s=1-\sqrt{r/3\alpha}-r/4$.
+
+\section{Numerical integration and checks}
+\label{app:numerics}
+
+\textit{Background.} With $X=\ln\lambda$, $V=3\mu^2\Mb^2\,v(X)$, and primes for $d/d\Nf$, the Friedmann equation and the equation of the field in chapter \ch{expansion} are
+\begin{align}
+ H^2&=\frac{\mu^2\,v}{1-X'^2}, \nonumber\\
+ X''&=-\left(1-X'^2\right)\left(3X'+\frac1{2v}\frac{dv}{dX}\right) , \label{eq:background}
+\end{align}
+with $\epsilon=3X'^2$. The integration starts on the slow-roll solution at $\lambda=0.02$, and inflation ends at $\epsilon=1$.
+
+\textit{Modes.} The curvature perturbation $\zeta$ and the tensor modes $\psi$ of comoving wave number $k$ obey
+\begin{align}
+ \zeta''+\left(3-\epsilon+\frac{\epsilon'}\epsilon\right)\zeta'+\frac{k^2}{a^2H^2}\,\zeta&=0 , \nonumber\\
+ \psi''+(3-\epsilon)\,\psi'+\frac{k^2}{a^2H^2}\,\psi&=0 . \label{eq:modes}
+\end{align}
+They start at $k=\pi aH$ with both data of Eq.~(\ref{eq:modeinitial}), and are followed for nine $e$-folds after $k=aH$, when they are constant. If they start at $k=5$, 10 or $30\,aH$ in this state, or at $k=300\,aH$ in the vacuum, the amplitude changes by less than $3\times10^{-3}$, and by $6\times10^{-4}$ between the first and the last case. The index and its running are the derivatives of $\ln A_s$ over an interval of one unit in $\ln k$ around $0.05\,{\rm Mpc}^{-1}$.
+
+\textit{Decay into gauge bosons.} The trace anomaly is $T^\mu_\mu=\sum_i(b_i\alpha_i/8\pi)\,F_i^2$. A coupling $\varphi F^2/4\Lambda$ gives the rate $\mu^3/64\pi\Lambda^2$ for each gauge boson, and therefore
+\begin{equation}
+ \Gamma_\varphi^{\rm an}=\frac{\mu^3}{1536\pi^3\Mb^2}\sum_i N_i\,b_i^2\alpha_i^2 . \label{eq:anomaly}
+\end{equation}
+This is half of the rate given in Ref.~\cite{tokareva}. The same rule reproduces the known rate $\alpha_s^2m_H^3/72\pi^3v^2$ for the decay of the Higgs boson into gluons. The products have the energy $\frac12\mu$, which is above $\MR$, so that the coefficients are those of chapter \ch{couplings} for U(1)$_{B-L}$, SU(2)$_L$, SU(2)$_R$ and SU(3)$_c$, $b_i=4,-\frac{19}6,-\frac{19}6,-7$ with $N_i=1,3,3,8$. With $\alpha_3=0.027$ and $\alpha_L=\alpha_R=0.024$ at $\frac12\mu$ the rate is 0.03 GeV.
+
+\textit{Number of $e$-folds.} After inflation the oscillating field is followed until its energy density falls as $a^{-3}$. Its decay into radiation at the constant rate $\Gamma_\varphi$ is then integrated together with the expansion, and from there the entropy of the plasma is conserved, with $g_*=106.75$ at reheating, $\frac{43}{11}$ today, and the temperature $T_0=2.7255$ K. This fixes $a_0/a$ and with it the number of $e$-folds between $k=aH$ and the end of inflation.
+
+\textit{Fluctuations of the light field.} The integration of Eq.~(\ref{eq:langevin}) follows $4\times10^4$ regions in the metric of matter, with noise throughout inflation. The number of unpaired spins in a patch sets the bound (\ref{eq:hmax}).
+
+\textit{Checks.} The state of six pairs, three of them in the patch, gives a direct test of the equal probabilities of the entries. The identities of Secs.~\ref{sec:matrix} to \ref{sec:spectra} can be checked algebraically, independently of the integration.
+
+\begin{thebibliography}{99}
+\bibitem{martin} J. Martin and R. H. Brandenberger, Trans-Planckian problem of inflationary cosmology, Phys. Rev. D \textbf{63}, 123501 (2001), \arx{hep-th/0005209}.
+\bibitem{kallosh} R. Kallosh and A. Linde, Universality class in conformal inflation, J. Cosmol. Astropart. Phys. \textbf{07} (2013) 002, \arx{1306.5220}.
+\bibitem{klr} R. Kallosh, A. Linde, and D. Roest, Superconformal inflationary $\alpha$-attractors, J. High Energy Phys. \textbf{11} (2013) 198, \arx{1311.0472}.
+\bibitem{starobinsky} A. A. Starobinsky, A new type of isotropic cosmological models without singularity, Phys. Lett. B \textbf{91}, 99 (1980).
+\bibitem{odintsov} S. D. Odintsov and V. K. Oikonomou, Inflationary $\alpha$-attractors from $F(R)$ gravity, Phys. Rev. D \textbf{94}, 124026 (2016), \arx{1612.01126}.
+\bibitem{wald} R. M. Wald, Black hole entropy is the Noether charge, Phys. Rev. D \textbf{48}, R3427 (1993), \arx{gr-qc/9307038}.
+\bibitem{jkm} T. Jacobson, G. Kang, and R. C. Myers, On black hole entropy, Phys. Rev. D \textbf{49}, 6587 (1994), \arx{gr-qc/9312023}.
+\bibitem{miranda} T. Miranda, J. C. Fabris, and O. F. Piattella, Reconstructing a $f(R)$ theory from the $\alpha$-attractors, J. Cosmol. Astropart. Phys. \textbf{09} (2017) 041, \arx{1707.06457}.
+\bibitem{ivanov} V. R. Ivanov, S. V. Ketov, E. O. Pozdeeva, and S. Yu. Vernov, Analytic extensions of Starobinsky model of inflation, J. Cosmol. Astropart. Phys. \textbf{03} (2022) 058, \arx{2111.09058}.
+\bibitem{weinbergone} S. Weinberg, Can non-adiabatic perturbations arise after single-field inflation?, Phys. Rev. D \textbf{70}, 043541 (2004), \arx{astro-ph/0401313}.
+\bibitem{planck} Y. Akrami \textit{et al.} (Planck Collaboration), Planck 2018 results. X. Constraints on inflation, Astron. Astrophys. \textbf{641}, A10 (2020), \arx{1807.06211}.
+\bibitem{spt} E. Camphuis \textit{et al.} (SPT-3G Collaboration), SPT-3G D1: CMB temperature and polarization power spectra and cosmology from 2019 and 2020 observations of the SPT-3G Main field, Phys. Rev. D \textbf{113}, 083504 (2026), \arx{2506.20707}.
+\bibitem{bicep} P. A. R. Ade \textit{et al.} (BICEP/Keck Collaboration), Improved constraints on primordial gravitational waves using Planck, WMAP, and BICEP/Keck observations through the 2018 observing season, Phys. Rev. Lett. \textbf{127}, 151301 (2021), \arx{2110.00483}.
+\bibitem{so} I. Abril-Cabezas \textit{et al.} (Simons Observatory), The Simons Observatory: Forecasted constraints on primordial gravitational waves with the expanded array of Small Aperture Telescopes, J. Cosmol. Astropart. Phys. \textbf{04} (2026) 051, \arx{2512.15833}.
+\bibitem{salvio} A. Salvio, Inflationary perturbations in no-scale theories, Eur. Phys. J. C \textbf{77}, 267 (2017), \arx{1703.08012}.
+\bibitem{vilenkin} A. Vilenkin, Classical and quantum cosmology of the Starobinsky inflationary model, Phys. Rev. D \textbf{32}, 2511 (1985).
+\bibitem{gorbunov} D. S. Gorbunov and A. G. Panin, Scalaron the mighty: Producing dark matter and baryon asymmetry at reheating, Phys. Lett. B \textbf{700}, 157 (2011), \arx{1009.2448}.
+\bibitem{higgstory} J. R. Espinosa, G. F. Giudice, E. Morgante, A. Riotto, L. Senatore, A. Strumia, and N. Tetradis, The cosmological Higgstory of the vacuum instability, J. High Energy Phys. \textbf{09} (2015) 174, \arx{1505.04825}.
+\bibitem{kirsten} K. Kirsten and J. Garriga, Massless minimally coupled fields in de Sitter space: O(4)-symmetric states versus de Sitter invariant vacuum, Phys. Rev. D \textbf{48}, 567 (1993), \arx{gr-qc/9305013}.
+\bibitem{act} E. Calabrese \textit{et al.} (Atacama Cosmology Telescope), The Atacama Cosmology Telescope: DR6 constraints on extended cosmological models, J. Cosmol. Astropart. Phys. \textbf{11} (2025) 063, \arx{2503.14454}.
+\bibitem{desi} M. Abdul Karim \textit{et al.} (DESI Collaboration), DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints, Phys. Rev. D \textbf{112}, 083515 (2025), \arx{2503.14738}.
+\bibitem{litebird} K. Aizawa \textit{et al.} (LiteBIRD Collaboration), LiteBIRD mission overview after mission reformation, \arx{2607.25285}.
+\bibitem{ferrara} S. Ferrara and R. Kallosh, Seven-disk manifold, $\alpha$-attractors, and $B$ modes, Phys. Rev. D \textbf{94}, 126015 (2016), \arx{1610.04163}.
+\bibitem{bfm} T. Banks, B. Fiol, and A. Morisse, Towards a quantum theory of de Sitter space, J. High Energy Phys. \textbf{12} (2006) 004, \arx{hep-th/0609062}.
+\bibitem{susskind} L. Susskind, Black holes hint towards de Sitter matrix theory, Universe \textbf{9}, 368 (2023), \arx{2109.01322}.
+\bibitem{bfss} T. Banks, W. Fischler, S. H. Shenker, and L. Susskind, M theory as a matrix model: A conjecture, Phys. Rev. D \textbf{55}, 5112 (1997), \arx{hep-th/9610043}.
+\bibitem{jacobson} T. Jacobson, Thermodynamics of spacetime: The Einstein equation of state, Phys. Rev. Lett. \textbf{75}, 1260 (1995), \arx{gr-qc/9504004}.
+\bibitem{arkani} N. Arkani-Hamed, S. Dubovsky, A. Nicolis, E. Trincherini, and G. Villadoro, A measure of de Sitter entropy and eternal inflation, J. High Energy Phys. \textbf{05} (2007) 055, \arx{0704.1814}.
+\bibitem{tokareva} D. Gorbunov and A. Tokareva, $R^2$-inflation with conformal SM Higgs field, J. Cosmol. Astropart. Phys. \textbf{12} (2013) 021, \arx{1212.4466}.
+\bibitem{leequigg} B. W. Lee, C. Quigg, and H. B. Thacker, Weak interactions at very high energies: The role of the Higgs-boson mass, Phys. Rev. D \textbf{16}, 1519 (1977).
+\end{thebibliography}
+\end{document}

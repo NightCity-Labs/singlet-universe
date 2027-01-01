@@ -1,0 +1,484 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\MP}{M_{\rm Pl}}
+\newcommand{\Mb}{\bar M}
+\newcommand{\MR}{M_{W_R}}
+\newcommand{\MN}{M_N}
+\newcommand{\BL}{B\!-\!L}
+\newcommand{\Gp}{\Gamma_\varphi}
+\newcommand{\tr}{\mathop{\rm tr}}
+\newcommand{\Real}{\mathop{\rm Re}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\fourteenSign}{11}  % 14_quarks prop:sign
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem*{lemma}{Lemma}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\newcommand{\Imag}{\operatorname{Im}}
+\begin{document}
+
+\title{The origin of matter}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+After inflation the inflaton decays and heats the Universe. We ask how much more matter than antimatter the three right-handed neutrinos of chapter \ch{condensate} leave behind when they disappear from the hot plasma, which is still being heated. The condensate gives the three neutrinos the same Majorana mass, because the energy with which it binds them does not depend on the family. Loops of the lighter leptons split the three masses by a few parts in a million, about as much as their decay widths, and this resonance amplifies the violation of $CP$. The decays first leave equal and opposite excesses in the muon and the tau family. The plasma removes the two excesses at different rates, and sphalerons convert part of the lepton number that is left into baryon number. The sign of the excess is tied to the sign of the phase of the quark mixing. The baryon yield is $n_B/s=8.9(5)\times10^{-11}$, or 1.02(6) of the measured value.
+\end{abstract}
+
+\maketitle
+
+\section{The excess of matter over antimatter}
+\label{sec:question}
+
+There is matter in the Universe and almost no antimatter. For each baryon present today the hot plasma of the early Universe contained more than a billion pairs of particles and antiparticles. The pairs annihilated, and the matter that we observe is the small excess that was left over. It amounts to $8.71(6)\times10^{-11}$ baryons per unit of entropy \cite{planck}. We ask where this excess comes from and calculate how large it is.
+
+An excess that was present before inflation would have been diluted away by it. The excess must therefore be produced afterwards, and this requires processes that change the number of baryons or leptons, a violation of $CP$ and a departure from thermal equilibrium. In the Standard Model the violation of $CP$ and the departure from equilibrium are both too small. The right-handed neutrinos of chapter \ch{condensate} supply all three. Their Majorana masses violate lepton number, their couplings violate $CP$ and they are heavy enough that their abundance falls out of equilibrium as the plasma cools. The sphaleron processes of the electroweak theory then convert part of the resulting excess of leptons into an excess of baryons. This is the mechanism of Fukugita and Yanagida \cite{fukugita}, known as leptogenesis.
+
+Leptogenesis is usually studied with the masses and couplings of the heavy neutrinos as free parameters, which experiments can hardly determine. In this manuscript they are fixed by the preceding chapters, and they have an unusual pattern. The heavy neutrinos obtain their masses from the condensate, and the energy with which the condensate binds them does not depend on the family. All three therefore have the same mass at the scale $M_3$. The lighter leptons distinguish the families only through loops. For the couplings of chapter \ch{leptons} the loops split the masses by about as much as the widths of the neutrinos. A superposition of the three neutrinos can then develop a relative phase of order one during a single lifetime. This is the regime of resonant leptogenesis \cite{pilaftsis}, in which the violation of $CP$ is strongly enhanced. The phases that violate $CP$ are those of the lepton mixing of chapter \ch{leptons}. How hot the Universe becomes is set by the decay of the inflaton of chapter \ch{inflation}.
+
+\subsection*{The argument in brief}
+
+\textit{Heat.} The inflaton decays into quanta of the Higgs field at the rate 31.2~GeV. A Universe filled with radiation alone would expand at this rate when its temperature is $4.7\times10^9$~GeV. Until about that time the inflaton keeps adding heat to the plasma, and the new entropy dilutes any baryon number that already exists (Sec.~\ref{sec:reheating}).
+
+\textit{Three nearly equal masses.} The three heavy neutrinos have the common mass $4.27\times10^{10}$~GeV. The largest splitting that the loops produce is about $3.9\times10^5$~GeV. When the matter is made, a heavy neutrino at rest disappears at a total rate of about $3\times10^5$~GeV, so that a superposition of the three oscillates about once during its life (Sec.~\ref{sec:heavy}).
+
+\textit{The excess.} As the plasma cools, the number of heavy neutrinos falls a little more slowly than the number in equilibrium, and the surplus is one part in a thousand. The decays of this surplus produce antimuons and taus in equal numbers. Each of the reactions that remove them involves leptons of one handedness only, and the coupling to the Higgs field turns a tau from one handedness into the other faster than a muon. The plasma therefore removes the two excesses at different rates. What is left is about 7\% of the excess of antimuons. It is proportional to the product $|U_{e1}U_{e2}U_{e3}|=\sqrt6/36$ of elements of the lepton mixing matrix, and it would vanish if the muon and the tau had equal masses (Theorem~\ref{th:sign}).
+
+\textit{The amount.} At $4.2\times10^9$~GeV, when half of the matter has been made, the three families of heavy neutrinos together number $1.1\times10^{-5}$ per unit of entropy. Only 19\% of the final entropy exists at that time, so that the same neutrinos amount to $2.1\times10^{-6}$ per unit of final entropy. The calculation of Sec.~\ref{sec:amount} finds that one unit of $\BL$ survives for about $1.1\times10^4$ of these neutrinos, and the sphalerons leave a third of it in baryons. With rounded numbers this gives
+\[
+ \frac{n_B}s\simeq\frac13\cdot\frac{2.1\times10^{-6}}{1.1\times10^4}\simeq6.4\times10^{-11} .
+\]
+In the loop that splits the masses, the probability that the neutrino exchanges its spin with the condensate depends on a momentum, and this can be taken as the momentum of the light scalar field or as that of the lepton (Sec.~\ref{sec:split}). The estimate above is for the light field. For a plasma in equilibrium the full calculation gives $6.3\times10^{-11}$ in the first case and $7.4\times10^{-11}$ in the second, and the first value is the reference for the corrections that follow. While the inflaton heats the plasma, some kinds of particles deviate from their equilibrium numbers by one part in $10^4$. This matters, because the surplus of heavy neutrinos is itself only one part in a thousand. The lag of the plasma and several smaller corrections together raise the reference yield by about 42\%, to $8.9(5)\times10^{-11}$, compared with the measured $8.71(6)\times10^{-11}$. All of this requires the condensate to exist already when the matter is made, and its pairs form above $9\times10^9$~GeV (Sec.~\ref{sec:reheating}).
+
+\textit{The sign.} The phase of the lepton mixing decides whether antimuons or taus are left in excess, and so whether the excess is one of matter or of antimatter. The sign of this phase is tied to the sign of the phase of the quark mixing (chapter \ch{quarks}). Which particles are called matter is a convention, but the relation between the sign of the baryon excess and the sign of the quark phase is not (Sec.~\ref{sec:theorem}). This relation does not depend on which of the two species of spins has condensed (Sec.~\ref{sec:walls}).
+
+\section{Masses, couplings and the reheating rate}
+\label{sec:used}
+
+The calculation uses the following results of the earlier chapters. We use $\hbar=c=k_B=1$, the Planck mass $\MP=1.2209\times10^{19}$~GeV and $\Mb=\MP/\sqrt{8\pi}$.
+
+\textit{Chapters \ch{expansion}, \ch{scales} and \ch{inflation}.} At the end of inflation the coupled fraction $\lambda$ of the pairs oscillates about 1 with the frequency $\mu=0.972/R_4=2.96\times10^{13}$~GeV. This frequency equals the expansion rate at the beginning of inflation, because the pairs that join space after inflation have the same density as the pairs already present (chapters \ch{expansion} and \ch{scales}). The oscillation is equivalent to particles of mass $\mu$ at rest, the quanta of the inflaton. Each of them decays into two quanta of the light scalar field $h$, which has four real components and couples minimally to the curvature at $M_3=2.97\times10^{16}$~GeV. The decay rate is
+\begin{equation}
+ \Gp=4\cdot\frac{(1-6\xi)^2\mu^3}{192\pi\Mb^2}=31.2\ {\rm GeV} , \label{eq:rate}
+\end{equation}
+where loops have changed the coupling $\xi$ of $h$ to the curvature from 0 to $-0.006$.
+
+\textit{Chapter \ch{condensate}.} Unpaired $A$ spins condense in pairs of right-handed neutrinos. This gives the three right-handed neutrinos the same Majorana mass $\MN=\mu_0=4.27\times10^{10}$~GeV and the right-handed $W$ the mass $\MR=\sqrt e\,\MN=7.05\times10^{10}$~GeV. The vacuum in which the $A$ spins have condensed and the vacuum in which the $B$ spins have condensed have the same energy. We consider the history in which one species condenses throughout the observed region (Sec.~\ref{sec:walls}).
+
+\textit{Chapter \ch{couplings}.} The gauge coupling of the right-handed $W$ is $g_R^2/4\pi=1/39.7$ at $\MR$. The coupling of the tau to the light field is $y_\tau=0.0101$ at $\MN$.
+
+\textit{Chapter \ch{leptons}.} In the space of the families the coupling of the neutrinos to the light field is a real symmetric matrix $Y_\nu$. Its unit is $y_0=0.00723$, the coupling that gives a fermion the mass $\Gamma/16\pi$. This unit is 1.9\% larger than $\frac23(y_e+y_\mu+y_\tau)$. The eigenvalues of $Y_\nu$ are 0, $\cos\frac\pi8-\sin\frac\pi8$ and $\cos\frac\pi8+\sin\frac\pi8$, and its eigenvectors are the states of the light neutrinos. In the same space the electron is the real state $\ket s$, and the muon and the tau are the states $\ket{e_\pm}$, which are complex conjugates of each other. The lepton mixing has $\theta_{23}=45^\circ$ and $\delta=270^\circ$, and in the other vacuum of the leptons $\delta=90^\circ$. If the muon and the tau had equal couplings, the theory would be invariant under $CP$ combined with the exchange of the two.
+
+\textit{Chapter \ch{quarks}.} Above $\MR$ the group SU(2)$_R$ is unbroken, and the two members of a right-handed doublet have the same coupling matrix $S$. For a neutrino, whose partner in the doublet is a charged lepton, $S$ is the coupling matrix of the charged leptons (chapter \ch{leptons}). A right-handed fermion exchanges its spin with a condensed one with the probability $F=\MR^2/(k^2+\MR^2)$ and otherwise couples with $S$. The squares of the two couplings add, and the two do not interfere. The signs of the angle $\gamma$ of the quark mixing and of the phase $\delta$ of the lepton mixing are tied to each other.
+
+\section{Reheating}
+\label{sec:reheating}
+
+The matter is made while the inflaton is still decaying, and the first task is therefore to follow how the Universe is heated. The inflaton decays predominantly into two quanta of the light field. A fraction of about $10^{-3}$ of the decays goes into gluons and other gauge bosons, and the direct decays into pairs of right-handed neutrinos account for about $3\times10^{-6}$ in all three families together (chapter \ch{inflation}). The three-body decay of chapter \ch{balance}, in which one of the light quanta turns into a heavy neutrino and a lepton, has a different final state and is counted separately. The stable particle of chapter \ch{darkmatter} takes part in about one of $10^{13}$ decays. Nearly all the energy of the inflaton thus becomes radiation. The energy densities of the inflaton and of the radiation follow from
+\begin{equation}
+ \dot\rho_\varphi=-(3H+\Gp)\rho_\varphi,\quad \dot\rho_{\rm r}=-4H\rho_{\rm r}+\Gp\,\rho_\varphi , \label{eq:heat}
+\end{equation}
+with $H^2=(\rho_\varphi+\rho_{\rm r})/3\Mb^2$ and $\rho_{\rm r}=(\pi^2/30)\,g_*T^4$, $g_*=106.75$. As long as the inflaton dominates, the temperature decreases only as $T\propto H^{1/4}$ \cite{giudice}, because new heat is added all the time. A Universe filled with radiation alone would have the expansion rate $\Gp$ at $4.7\times10^9$~GeV, the value given in chapter \ch{inflation}. Until then most of the entropy is still to be produced, and any excess that exists earlier is diluted. At $T=4.2\times10^9$~GeV, 19\% of the final entropy is present.
+
+In the oscillation that the rate (\ref{eq:rate}) describes, the coupled fraction $\lambda$ passes through 1 and reaches values up to 1.12. Chapter \ch{expansion} shows which states have $\lambda>1$ and that the equation of motion holds for them.
+
+\textit{No excess at first.} All particles of the plasma come from quanta of the real field $h$, which carry no charge and are produced in pairs. Before the condensate forms, $\BL$ is the charge of an unbroken gauge symmetry, and the matrix $S$ conserves the lepton number of each family. The plasma therefore has no excess of leptons when the heavy neutrinos acquire their masses.
+
+\textit{How close the plasma is to equilibrium.} The decay products have the energy $\frac12\mu=1.5\times10^{13}$~GeV and divide it among more and more particles by radiating in the plasma. The rate of this process is of the order $\alpha^2T\sqrt{T/E}$ \cite{harigaya}. With $\alpha=0.034$ for the strong interaction it is $9\times10^4$~GeV at $T=4.5\times10^9$~GeV, a thousand times the expansion rate. It exceeds the expansion rate as long as $T$ is below about $8\times10^{10}$~GeV, which is therefore the highest temperature at which the plasma is in thermal equilibrium. For the average particle the equilibrium holds to better than $10^{-4}$. The few particles with 5 to 15 times the energy $T$, which are the ones that make and remove the heavy neutrinos, deviate from it by about as much, and this matters for the amount of matter (Sec.~\ref{sec:lag}).
+
+\textit{When the condensate can exist.} At first the plasma is too hot for the condensate of chapter \ch{condensate}. Consider a transition from the fully symmetric vacuum directly to the cold condensate. The condensate lowers the potential energy by $\frac12e^2\cdot9\mu_0^4/64\pi^2=(2.05\times10^{10}\,{\rm GeV})^4$, but it costs pressure. In the symmetric state the three right-handed neutrinos and the three gauge bosons of SU(2)$_R$ are massless and contribute to the pressure of the plasma. In the condensate they are massive and keep only part of it. The free energies of the two states are equal at about $2.3\times10^{10}$~GeV, where the massive particles keep $45\%$ of the pressure. At this temperature the inflaton still dominates, and space expands at the rate of about $4\times10^4$~GeV.
+
+\textit{The condensate forms in two steps.} The estimate above treats the condensate as forming all at once. In fact the unpaired $A$ spins left by level 4 are already present in the vacuum with a fixed density, and all sites share one internal state from the beginning, because each site inherits this state from its own couple (chapter \ch{condensate}, Sec.~\textit{The internal state}). This common direction of the unpaired spins is the first step. Below $1.4\times10^{11}$~GeV the plasma does not change it, and it already makes the right-handed $W$ heavy. The second step is the pairing of the spins, which gives masses to the right-handed neutrinos and to $Z_R$. Both the ordinary and the dark matter require the pairs to form before the plasma has cooled to $7\times10^9$~GeV. The following paragraphs determine when they form.
+
+\textit{The energy that pairing releases.} The common internal state releases no energy, so the vacuum that has this state but no pairs still holds the full energy density $\rho=27\mu_0^4/(128\pi^2)$ of the exchanges (chapter \ch{condensate}). It is the energy of the exchanges between the two species, one for each unpaired $A$ spin. When all $A$ spins have paired, none is left for such an exchange, and the whole of $\rho$ is released.
+
+How much of this energy is released depends on how far the pairing has gone. Let $y$ be the squared modulus of the order parameter of the pairs, in units of its value in the cold vacuum. In the state of chapter \ch{condensate} each pair of modes is filled with an amplitude, and the phase of this amplitude is the same for all pairs. A single closed pair costs no energy. The energy comes from the exchanges, which act between two pairs of modes, so that it is proportional to a product of two amplitudes. We take it to be $\rho y$. The squared masses that the pairs give are proportional to $y$ as well.
+
+\textit{When pairing begins.} Against this release of energy stands the pressure that the plasma loses when the heavy neutrinos and $Z_R$ become massive, with the squared masses $y\mu_0^2$ and $ye\mu_0^2$. For small $y$ the free energy density changes in first order by
+\[
+ \Delta {\cal F} =
+ y\left(\frac{1+e}8\,T^2\mu_0^2-\rho\right)+o(y).
+\]
+The coefficient of $y$ changes sign at $T=3\sqrt3\,\mu_0/(4\pi\sqrt{1+e})=9.2\times10^9$~GeV. Below this temperature the first pairs lower the free energy, and they do so without crossing a barrier. The number of condensed spins then grows and releases still more energy (chapter \ch{condensate}), so that this is the latest time. The order parameter grows at a rate above $10^8$~GeV, while space expands at the rate $1.1\times10^3$~GeV.
+
+\textit{Why there is no barrier.} The potential of chapter \ch{condensate} develops a barrier in a plasma. It has no term linear in the number of condensed spins, and it describes a change in this number. Here the spins are already present, and at the beginning only the coherence of their pairs changes.
+
+Pairs without a common phase give the neutrinos no mass, so that the plasma loses no pressure to them. But like the energy in the loops of the gauge bosons, their energy begins only in second order in their fraction. Once the coefficient of $y$ is negative, pairs with a common phase gain energy in first order in their fraction, and at the onset they are therefore favored. Regions that choose different phases have the same masses, with the strings of chapter \ch{condensate} between them.
+
+\textit{Decays into waves of the condensate.} The rate (\ref{eq:rate}) includes only decays into the light scalar field. A condensate that exists while the inflaton decays also has waves in which its spins are turned, the longitudinal modes of $W_R$ and $Z_R$, and the inflaton can decay into them as well. Turning the 21 condensed spins within half a wavelength costs a large energy. For this channel we therefore take the matrix element to be small, as in chapter \ch{inflation}.
+
+\textit{The masses in the plasma.} The masses $\MN$ and $\MR$ have their final values as soon as the condensate exists, because by chapter \ch{condensate} a mass is a property of the vacuum alone. The rate $\Gamma=63.3$~GeV from which the two masses are calculated belongs to a vacuum without particles, and it does not mark a time in the history of the Universe. The plasma decides whether there is a condensate, but not the values of the masses that the condensate gives.
+
+\textit{The light field.} At the end of inflation the light field is at most $3.5\times10^{11}$~GeV, the conservative limit that chapter \ch{inflation} obtains from the spins available for replacement. This is above $1.8\times10^{10}$~GeV, where the quartic coupling $\lambda_H$ of the field becomes negative, and one may ask whether the field then runs away to large values. It does not. The first decays of the inflaton heat space to $2.6\times10^{12}$~GeV within the first $e$-fold, and the plasma gives the field a thermal mass of $0.37\,T$. From then on, until the field has become small, this thermal mass is larger than $|\lambda_H|^{1/2}h=1.8\times10^{10}$~GeV. For a homogeneous field, which is the most dangerous case, the amplitude falls to $6\times10^{10}$~GeV within four $e$-folds and to $3\times10^8$~GeV within eight. A field ten times larger also returns to small values, whereas one of $5\times10^{12}$~GeV would run away. These estimates assume a plasma in equilibrium, and without the plasma the field would run away after five $e$-folds. Nor does the heat create bubbles in which the field is large. The energy $S_3$ of such a bubble is that of the static solution in the same potential, and $S_3/T$ is at least $1.3\times10^3$ at every temperature up to the highest one. For a single bubble to form in the region observed today, $S_3/T$ would have to be as small as 240. The vacuum with one condensate is therefore reached and kept. It is not the state of lowest energy, but its decay at present has no observable probability (chapter \ch{couplings}).
+
+\section{The heavy neutrinos}
+\label{sec:heavy}
+
+Once the condensate exists, the three heavy neutrinos have their masses, and the matter is made as they disappear from the plasma. This section gives the rates at which they disappear, the small differences between their masses and the symmetries that decide when an excess survives.
+
+\subsection{Rates}
+
+The Universe departs from equilibrium here only insofar as the heavy neutrinos disappear more slowly than the temperature falls. A heavy neutrino can disappear in two ways. It can decay into a lepton and a quantum of the light field, with the width matrix
+\begin{equation}
+ \Gamma_{\rm D}=\frac{\MN}{8\pi}\,Y_\nu Y_\nu^{\sf T} , \label{eq:width}
+\end{equation}
+whose eigenvalues are 0, $2.6\times10^4$ and $1.5\times10^5$~GeV. Or it can disappear through the right-handed $W$. A heavy neutrino and a right-handed lepton of the plasma form a right-handed $W$, which decays into two quarks. In addition the heavy neutrino decays into a lepton and two quarks, and a quark can convert it into a lepton. The sum of these rates, $\Gamma_W$, is the same for the three families and for all their superpositions. $\Gamma_W$ is larger for faster neutrinos, and the calculation follows each momentum separately. At $T=4.2\times10^9$~GeV its mean is $5.8\times10^5$~GeV [Fig.~\ref{fig:matter}(a)], while the expansion rate is 53~GeV. The number of heavy neutrinos therefore stays close to its equilibrium value, with a relative excess of the order $(\MN/T)H/\Gamma_W=10^{-3}$. The matter comes from this excess.
+
+\begin{figure*}
+\includegraphics[width=.98\textwidth]{fig_matter}
+\caption{(a) Rates against the temperature: the mean rate $\Gamma_W$ of the processes with a right-handed $W$, the two widths of Eq.~(\ref{eq:width}), the expansion rate $H$ and the rates at which the couplings of the tau and the muon act on right-handed leptons (dashed). In the shaded region between 10\% and 90\% of the matter is produced. (b) The baryon number divided by the measured one, as a function of the decay rate of the inflaton. The thick line is for the momentum of the light field in Eq.~(\ref{eq:split}), the thin line for that of the lepton. The black bar is the result for the rate (\ref{eq:rate}).}
+\label{fig:matter}
+\end{figure*}
+
+\subsection{Mass splittings of the heavy neutrinos}
+\label{sec:split}
+
+Three neutrinos of the same mass are an extreme case of resonant leptogenesis \cite{pilaftsis}. How much of their equality survives at low energies decides how much matter is left. Two facts determine it:
+
+\begin{proposition}
+\label{prop:split}
+\textup{(a)} The three heavy neutrinos have equal masses at $M_3=2.97\times10^{16}$~GeV. \textup{(b)} At momenta large compared with $\MR$ the coupling in the loop approaches $S$ of the charged leptons.
+\end{proposition}
+
+\begin{proof}
+(a) The mass of a heavy neutrino is the energy with which the condensate binds its $A$ spin (chapter \ch{condensate}). The binding acts on this spin and on its partner in the condensate. The family is a state of four other spins, and the binding does not involve them. As a matrix in the space of the families the binding is therefore a multiple of the unit matrix. That the three masses are equal is a relation between three states. Such a relation includes the fields that the three states have in common, but not a field that belongs to one of them alone, because only the evolution due to a common field commutes with the exchanges that take one state into another (chapter \ch{leptons}). The three states have the same charges, so that the fields of the gauge bosons are common to them and contribute to the common value of the mass, which is the physical mass (chapter \ch{condensate}). The couplings to the light field are different for the three states, so the evolution due to this field does not commute with the exchanges of the four spins, and the relation holds without it. The light field has all momenta up to $M_3$, and above $M_3$ there are no sites that could emit it. The masses are therefore equal at $M_3$, and the loops of the light field below $M_3$ separate them.
+
+The common binding is matched at $M_3$ without an additional finite term that distinguishes the families. Masses equal at $\MN$ would instead require such a term: the binding would have to contain a part that cancels the loops, $-\MN D$ with the matrix $D$ of Eq.~(\ref{eq:split}). This part acts on the family. But the permutations of the four spins act irreducibly on the three families (chapter \ch{forces}), and by Schur's lemma an operator that does not involve the four spins has no such part.
+
+(b) The two members of a doublet differ only by the exchange of the neutrino's spin with a condensed one. In a fluctuation of momentum $k$ this exchange occurs with the probability $F(k^2)$ (chapter \ch{couplings}). Without it the neutrino is a member of an unbroken doublet, and the other member, a charged lepton, has the coupling $S$ (chapter \ch{quarks}).
+\end{proof}
+
+\textit{No interference.} For quarks the two ways of coupling, through an exchange with a condensed spin and through $S$, lead to different states of the vacuum (chapter \ch{quarks}) and cannot interfere. The spin of a neutrino, however, has the internal state of the condensed ones, so that its amplitude $aY_\nu+(1-a)S$ could contain an interference term. For an exchange $|a|^2=\Real a=F$ (chapter \ch{couplings}), and the square of the amplitude is
+\begin{equation}
+ F\,Y_\nu^2+(1-F)\,S^2+i\,\Imag a\,\bigl(Y_\nu S-SY_\nu\bigr) . \label{eq:square}
+\end{equation}
+Because $|a|^2=\Real a$, the symmetric product of the two matrices drops out, and only a commutator is left. This term cancels as well. The phase of $a$ is that of an evolution in time and is the same for particles and antiparticles, and the mass matrix of a Majorana particle contains the matrix of the particles and the transposed matrix of the antiparticles, in which $S$ is replaced by $S^*$. In their sum the last term of Eq.~(\ref{eq:square}) cancels, and the squares add. There is a second reason, which holds already for the particles alone. An open $A$ spin that has not been exchanged and one that is shared equally by the $N$ condensed spins are two states with the overlap $1/\sqrt{N+1}$, which is $2\times10^{-4}$ for the $2.6\times10^7$ spins within reach. The two couplings therefore do not mix.
+
+\textit{What the two vertices can compare.} The weights $F$ and $1-F$ can also be obtained from the loop itself. The fluctuation between the two vertices of the loop contains a lepton and a quantum of the light field. Only the light field carries the right isospin. Mark by 0 the open spin that it carries, and let the $N$ condensed spins within reach be the remaining positions. On this line the exchanges occur at the scale $\MR$. Suppose that the two ends of the loop can tell whether the marked spin has returned, and that at each end separately the other positions can be permuted without changing the answer.
+
+Only two cases can then be told apart. If a permutation $g$ leaves 0 in place, the names of the other positions can be restored at one end. For any other $g$ we can give the name 1 to the image of 0 at one end and to its preimage at the other, and undo all the remaining permutations. What remains is the exchange of 0 and 1. With $n=N+1$ positions, every matrix of couplings in this comparison therefore has the form
+\[
+ Q(g)=Q_0+Q_1\,\frac{n\,\delta_{g(0),0}-1}{n-1}.
+\]
+This is the matrix between the two insertions, before the integration over the duration of the fluctuation.
+
+Let $\tau$ be the Schwinger parameter of the light field. With equal exchanges the operator that moves the mark, in units of $\MR^2$, is
+\[
+ L=\frac1n\sum_{i<j}(1-P_{ij})=1-P_{\rm u},
+\]
+where $P_{\rm u}$ projects onto the uniform vector. Indeed, $L$ applied to a vector gives at each position $i$ the value at $i$ minus the mean of all values. The diagonal element at 0 of $\exp(-\tau\MR^2 L)$ is $1/n+(1-1/n)e^{-\tau\MR^2}$. The factor multiplying $Q_1$ therefore averages to exactly $e^{-\tau\MR^2}$. Integrating with the factor $e^{-k^2\tau}$ at Euclidean momentum $k$ gives
+\[
+ \frac{Q_0}{k^2}+\frac{Q_1}{k^2+\MR^2}.
+\]
+Only the first term can contribute to the width, since $\MN<\MR$. Thus $Q_0=Y_\nu Y_\nu^{\sf T}$ in the symmetric correction to the mass. At large momentum the doublet gives $Q_0+Q_1=\Real S^2$. Multiplied by $k^2$, the sum above becomes $FQ_0+(1-F)(Q_0+Q_1)$, with precisely the weights $F=\MR^2/(k^2+\MR^2)$ and $1-F$. The weight $F$ enters once because the mark is compared once, between the two ends. Two independent tests of its survival would square the weight. The two fractions together describe the loop with its vertices, and the second residue $Q_1$, a difference of matrices, need not be positive by itself.
+
+Part (b) expresses a rule of field theory: the breaking of a symmetry at the scale $\MR$ does not change the dependence on much higher scales. The logarithm of $M_3$ in the normalization of the field must therefore be the same for both members of a doublet. The same rule holds for the quarks, where it can be tested, since the fields of right-handed quarks at rest are normalized by loops with $S$ above $\MR$. Without this normalization the ratio $m_b/m_s$ would be 55.0, about seven quoted errors above the measured value. With the normalization and the complete return of chapter \ch{quarks} the ratio is 54.10, compared with the measured 54.07(12). The rule does not affect the strong $CP$ phase, because a normalization is a positive Hermitian matrix.
+
+Loops of the leptons and the light field between $M_3$ and $\MN$ thus change the masses to $\MN(1+D)$ with the matrix
+\begin{equation}
+ D=-\frac1{8\pi^2}\bigl[J\,Y_\nu Y_\nu^{\sf T}+(\Lambda-J)\,\Real S^2\bigr] . \label{eq:split}
+\end{equation}
+Here $\Lambda=13.5$ is the integral over $\ln k$ from $\MN$ to $M_3$, including the running of the couplings and the constant of the loop. The first term comes from loop momenta below $\MR$. For a neutrino on its mass shell its coefficient is
+\begin{equation}
+ J=\int_0^1dx\,x\ln\frac{e-1+x}{1-x}=1.18 , \label{eq:J}
+\end{equation}
+when $F$ is taken as a function of the momentum of the light field.
+Since $\MR^2/\MN^2=e$, the integral can be done for a general ratio $r=\MR^2/\MN^2$, which gives
+\[
+ J(r)=\tfrac12\left[\ln r+r+(r-1)^2\ln(1-1/r)\right]
+\]
+for $r>1$, so that $J(e)=1.18202$. With $F$ taken as a function of the momentum of the lepton instead, $J$ is 0.61. The results below are given for this case as well, for comparison.
+
+\textit{A test independent of the amount.} In the family basis of chapter \ch{leptons} put $v=(1,0,1)^{\sf T}/\sqrt2$ and $c=(1,0,-1)^{\sf T}/\sqrt2$. The neutrino matrix annihilates $v$, and $c$ is an eigenvector of $\Real S^2$ orthogonal to $v$. Hence $v^{\sf T}Dc=0$ for all values of $J$ and $\Lambda$. If the two ends of the loop could compare the names of two other spins as well, the two cases of the mark would no longer be the only ones, and this matrix element would in general not vanish. It therefore tests the rule that the two ends compare only the return of the mark, independently of the measured abundance.
+
+The tau dominates in $S^2$, with $\Real S^2=\frac12y_\tau^2(1-\ket s\bra s)$. The differences between the three eigenvalues of $\MN D$ lie between $0.5\times10^5$ and $3.9\times10^5$~GeV, comparable to the widths, because both are of second order in the unit $y_0$, which the neutrinos share with the charged leptons. The superpositions of the heavy neutrinos therefore oscillate about once during their life. Splittings that grow with the logarithm $\ln(M_3/\MN)$ are known from models of radiative leptogenesis \cite{felipe,branco}. In those models the coupling of the tau acts through the Dirac matrix, which gives a much smaller effect.
+
+\subsection{Flavor dependence of the asymmetry}
+\label{sec:theorem}
+
+In the plasma a lepton of one family is distinguished from the others by its coupling to the light field, $y_\mu$ or $y_\tau$. At the temperatures considered these couplings act neither instantly nor negligibly slowly [Fig.~\ref{fig:matter}(a)], and the leptons have to be followed as matrices in the space of the families. The following theorem gives the symmetries that decide when an excess survives.
+
+\begin{theorem}
+\label{th:sign}
+Let the plasma have no excess of leptons at first. The excess of $\BL$ that the heavy neutrinos leave \textup{(a)} is zero if $y_\mu=y_\tau$, \textup{(b)} changes its sign if $y_\mu$ and $y_\tau$ are interchanged, or if the vacuum with $\delta=270^\circ$ is replaced by that with $\delta=90^\circ$, \textup{(c)} is zero if one of the three elements $U_{e1}$, $U_{e2}$, $U_{e3}$ is zero and \textup{(d)} is zero if $D$ of Eq.~(\ref{eq:split}) is a function of $Y_\nu Y_\nu^{\sf T}$ alone.
+\end{theorem}
+
+\begin{proof}
+(b) $CP$ combined with the exchange of $\ket{e_+}$ and $\ket{e_-}$ leaves $Y_\nu$, $\ket s$ and the gauge interactions invariant and interchanges $y_\mu$ with $y_\tau$. The total $\BL$ is odd under this operation. Replacing one vacuum by the other is $CP$ alone. (a) follows from (b). (c) If $U_{ei}=0$, the reflection $\ket{\nu_i}\to-\ket{\nu_i}$ of all families, light and heavy, left- and right-handed, leaves $Y_\nu$ and $\ket s$ invariant. It interchanges $\ket{e_+}$ and $\ket{e_-}$ up to a phase, because these two states are determined by $\ket s$ and the orientation. It thus interchanges $y_\mu$ with $y_\tau$ and does not change $\BL$. By (b) the excess is then zero. (d) Because $Y_\nu$ is real, leptons and antileptons are produced in different numbers only through the antisymmetric imaginary part of the matrix $n$ that describes the superpositions of the heavy neutrinos. If all matrices are functions of $Y_\nu Y_\nu^{\sf T}$, $n$ is real and symmetric.
+\end{proof}
+
+By (a) and (c) the product of the moduli
+\begin{equation}
+ |U_{e1}U_{e2}U_{e3}|=\frac{\sqrt6}{36}=0.068 \label{eq:product}
+\end{equation}
+is a measure of the effect. It is twice the modulus of the Jarlskog invariant of the lepton mixing. The $CP$ violation that makes the matter is thus the one that is measured in neutrino oscillations. There is no other phase, since $Y_\nu$ and the Majorana masses are real. In models with this symmetry the relation between the matter excess and the phase of the lepton mixing has been studied before \cite{mohapatranishi}.
+
+How the excess arises can be followed step by step. In the decay of a heavy neutrino in empty space the leptons and antileptons of all families together are equally numerous, because the trace of the product of the symmetric matrix $Y_\nu Y_\nu^{\sf T}$ with an antisymmetric matrix is zero. What the decays produce at first are antimuons and taus in equal numbers, but the two interact differently in the plasma. A tau is converted between its left- and right-handed states faster than a muon, so that the reactions with the heavy neutrinos and with the right-handed $W$ reduce the two numbers by different amounts. More antimuons than taus remain, and the sphalerons convert this deficit of leptons into an excess of baryons.
+
+\textit{The sign.} In the vacuum with $\delta=270^\circ$ the excess is matter. Since which particles are called matter is a convention, what has a physical meaning is the relation of the excess to another violation of $CP$, that of the quarks. The energy that connects quarks and leptons is lowest if the angle $\gamma=\arg(-V_{ud}V_{ub}^*/V_{cd}V_{cb}^*)$ of the quark mixing is $+63^\circ$ in this vacuum (chapter \ch{quarks}, Proposition~\fourteenSign). In the other vacuum $\delta=90^\circ$ and $\gamma=-63^\circ$, and antimatter remains. Exchanging the names of matter and antimatter then restores the signs of the first case. In either vacuum, therefore, the particles that remain are those for which $\gamma$ is positive, as is observed.
+
+The sign must be the same throughout the region that we observe. If the quarks chose the sign of $\gamma$ only when the condensate forms, regions with matter and regions with antimatter would alternate, and the two would cancel. The sign of $\gamma$ was therefore chosen before inflation, and that of $\delta$ with it. That $\delta$ has the sign that goes with $\gamma$ follows if quarks and leptons made this choice in one process, and the energy also favors this sign (chapter \ch{quarks}).
+
+The relation between the sign of the excess and that of $\gamma$ is the same for all decay rates of the inflaton from 8 to 500~GeV. It does depend on the ratio of the two heavy masses. The net excess is a small difference between the numbers of antimuons and taus, and if $\MR$ were larger than $2.2\,\MN$ more taus than antimuons would remain. The condensate gives $\MR/\MN=\sqrt e\simeq1.65$.
+
+\section{The amount of matter}
+\label{sec:amount}
+
+With the rates and the splittings of the masses known, the amount of matter follows from kinetic equations. Appendix~\ref{app:kinetic} gives the equations for the matrix of the heavy neutrinos at each momentum and for the numbers of the leptons. Their solution for the rate (\ref{eq:rate}) and a plasma in equilibrium is
+\begin{equation}
+ \frac{n_B}{s}=\begin{cases}6.3\times10^{-11},&0.72\ \text{of the measured value},\\7.4\times10^{-11},&0.84\ \text{of the measured value},\end{cases} \label{eq:result}
+\end{equation}
+for the momentum of the light field and for that of the lepton in the loop. In the first case the three families contribute to $\frac13B-L$, in units of the measured baryon number, 10.60 (muon), $-9.78$ (tau) and $-0.09$ (electron), so that 7\% of the contribution of the muon remains. Between 10\% and 90\% of the matter is produced while the temperature falls from 5.1 to $3.5\times10^9$~GeV, half of it by $4.2\times10^9$~GeV, within the first 0.38 of the lifetime of the inflaton. The entropy produced afterwards dilutes it by a factor of 5.2.
+
+The yield depends most strongly on how long reheating lasts. For decay rates of the inflaton of 10 and 100~GeV it would be 0.05 and 3 to 4 times the measured abundance.
+
+\textit{Sensitivity to the masses.} Table~\ref{tab:errors} gives the response of the yield to changes in the inputs. The ratio $\MR/\MN$ has the largest effect, since the right-handed $W$ is what keeps the heavy neutrinos near equilibrium. A change of 1\% in this ratio changes the amount by 12\%. The ratio is constrained in two ways. Chapter \ch{condensate} finds the value $\sqrt e$ from the rates of the bonds, and loops change it by one or two tenths of a percent. Independently, the square of the ratio appears as the number $N_{\rm b}/N_0$ in the mass matrices of the quarks, where the data give 2.715(2), and an error of 1\% in the ratio would raise the $\chi^2$ of the twelve quantities in the leading quark calculation from 13 to more than 400 (chapter \ch{quarks}).
+
+The common scale of the two heavy masses also matters. The amount decreases by 33\% if both masses are larger by 10\%, because fewer heavy neutrinos are then present at the late times when most of the entropy is produced. The strong interaction increases the rates of the right-handed $W$ through quarks by the fraction $\alpha_s/\pi=1\%$, which decreases the amount by less than 1\%.
+
+\begin{table}
+\caption{Changes of the equilibrium yield, 0.72 of the measured abundance, when one input is changed.}
+\label{tab:errors}
+\begin{ruledtabular}
+\begin{tabular}{lc}
+Input & Change \\
+\colrule\noalign{\vskip2pt}
+$\MN$ and $\MR$ both larger or smaller by 10\% & $-33\%$, $+45\%$ \\
+$\MR/\MN$ larger or smaller by 1\% & $+12\%$, $-11\%$ \\
+$\mu$ larger by 1\% & $+6\%$ \\
+momentum of the lepton in $F$ & $+17\%$ \\
+$\Lambda$ larger or smaller by 1 & $+3\%$, $-4\%$ \\
+masses without the effect of the plasma & $-4\%$ \\
+rates of the tau and the muon $+20\%$, $-20\%$ & $-3\%$, $+3\%$ \\
+rates of the right-handed $W$ $+3\%$ & $-3\%$ \\
+masses of the light neutrinos $+2\%$ & $+1\%$ \\
+exchange of momentum with the plasma & $<1\%$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{The first quanta}
+\label{sec:first}
+
+So far the plasma has been taken to be in equilibrium. The particles that the inflaton has just produced are not. The two quanta into which an inflaton decays each have the energy $1.5\times10^{13}$~GeV, 3500 times the temperature. They split into more and more particles until these have the energy typical of the plasma. On the way there are, for a short time, quarks and leptons of $10^{11}$ to $10^{13}$~GeV. If a right-handed quark of this energy meets an antiquark of the plasma, the two can form a right-handed $W$, and in 13\% of all cases it decays into a heavy neutrino and a lepton. At $4\times10^9$~GeV one inflaton makes 0.10 heavy neutrinos in this way. We treat the splitting of the fast particles in leading order.
+
+Few of these heavy neutrinos contribute. A heavy neutrino leaves an excess only if it lives long enough for its superpositions to oscillate, and a fast one meets a right-handed $W$ sooner and oscillates more slowly. One with the energy $1.12\,\MN$ leaves a third of what a neutrino at rest leaves, and one with $1.5\,\MN$ leaves 4\%. For the rate (\ref{eq:rate}) the first quanta increase the amount by 9.7\%,
+\begin{equation}
+ \frac{n_B}{s}=\begin{cases}6.9\times10^{-11},&0.79\ \text{of the measured value},\\8.1\times10^{-11},&0.93\ \text{of the measured value}.\end{cases} \label{eq:total}
+\end{equation}
+If the fast particles split 25\% faster or slower, the increase is 8.9 or 11.0\%, and if their collisions slow them down by 40\% more or less, it is 8 or 13\%.
+
+\textit{Smaller corrections.} Several smaller effects change the yield. They are given here for $F$ as a function of the momentum of the light field. (i) The decay rate of the inflaton is 31.4(2)~GeV if the ends of the loops at $M_3$ and their finite part are included (chapter \ch{inflation}), 1\% more than Eq.~(\ref{eq:rate}). This gives 1.5\% more matter. (ii) The strong interaction in the decays into quarks and the four components of the light field in the decays of the right-handed $W$ together take 0.7\% away.
+
+(iii) The pair of a lepton and a quantum of $h$ in the loop on the line of a heavy neutrino lies in a frame that holds the spin of the neutrino, so that the loop ends at the total energy $5/2R_3$ (chapter \ch{couplings}). $\Lambda$ is then 13.6, and the amount changes by less than 1\%. (iv) The interactions in the plasma decrease its pressure. The expansion of the pressure in the couplings is known to the fifth order \cite{gynther}. With $\alpha_s=0.033$ the pressure is 1.8\% below that of free particles. Three quarters of this is due to the strong interaction, which is included to this order, and the electroweak part is an estimate from the first two orders. At the same energy density the plasma is then hotter, and the amount increases by 3\%.
+
+(v) The next order in the couplings of the top quark and of the gauge bosons \cite{laine} increases the widths (\ref{eq:width}) by 0.8\%, of which the plasma contributes 0.01\%, and the amount by 0.5\%. (vi) With the next order of their collisions the fast particles split 14 to 24\% faster, and the first quanta add 9.1\% in place of 9.7\%. (vii) The exchange of right-handed $W$ bosons between quarks at its own finite rate takes 0.2\% away (Appendix~\ref{app:kinetic}).
+
+(viii) \textit{The helicity.} The right-handed $W$ acts on one handedness only, and when the matter is made the momenta of the heavy neutrinos are about half their mass. An excess of leptons that the right-handed $W$ absorbs leaves behind an excess of heavy neutrinos of one helicity, and these give part of the leptons back. The reactions therefore reduce the excesses of muons and of taus more slowly and leave the two more alike. This takes 4.5\% away.
+
+(ix) The masses that the particles have in the plasma take 1\% away, and the memory of the momentum and the helicity in the scattering $N\ell\to N\ell$ adds 0.3\%. With a plasma in equilibrium, the first quanta and these corrections, the amount is 0.77 of the measured one.
+
+\subsection{Deviations of the plasma from equilibrium}
+\label{sec:lag}
+
+The plasma itself is not quite in equilibrium either, and this turns out to be the largest correction. The excess comes from the deviation of the heavy neutrinos from equilibrium, which is one part in a thousand. A deviation of the plasma of one part in $10^4$ is therefore not negligible if it concerns the particles that make and remove the heavy neutrinos. Such a deviation arises because, as long as the inflaton decays, the plasma cools more slowly than space expands. In a comoving volume the number of particles with the energy $E$ then has to grow at the rate $(E/T)\,\eta$ with $\eta=\Gp\rho_\varphi/4\rho_{\rm r}$, which is at first five eighths of the expansion rate. These particles come from the splitting of the more energetic decay products and from collisions of slower particles, and both take time. We treat these processes in leading order of the couplings.
+
+Right-handed leptons are the slowest to catch up, because only the hypercharge acts on them. At $4\times10^9$~GeV a fraction $1.2\times10^{-4}$ of those with the energy $8\,T$ is missing. Since one of them is needed to remove a heavy neutrino in the reaction $N\ell\to q\bar q$, more heavy neutrinos are left. Among the quarks and gluons, on the other hand, there are too many fast ones, $10^{-5}$ at $8\,T$ and several $10^{-4}$ at $15\,T$, and these make additional heavy neutrinos. We follow all nine kinds of particles of the plasma with the splitting of one particle into two during many soft collisions, the exchange of gauge bosons, the exchange of places of a fermion and a gauge boson, the annihilation of two particles into two others and the reactions of the top quark \cite{amy}. Relative to a plasma in equilibrium without the first quanta, the amount increases by $20\%$ from the right-handed leptons, by $15\%$ from the quarks and gluons and by $6\%$ from the doublets of leptons and the light field. Together with the fast particles above $40\,T$ the increase is $42\%$, in place of the $9\%$ of the first quanta alone. In the calculation the squared couplings of the plasma are the measured ones at these energies, 0.42 for the strong interaction, 0.32 for the weak one and 0.16 for the hypercharge. The lag of the plasma changes the excess of leptons directly by less than 0.01\%.
+
+With all processes together in one calculation the amount is
+\begin{equation}
+ 1.00(6)\ \text{of the measured amount} . \label{eq:leading}
+\end{equation}
+The error includes the rates of the plasma, varied by 20 to 30\%, the fast particles that come from above $40\,T$, the rate at which the tau changes its handedness, the decay rate of the inflaton, the loops and the rates of the right-handed $W$. The corrections of the next order in the plasma are of the first power in the couplings \cite{caronhuot,ghiglieri}. For the hypercharge, which governs the right-handed leptons, they add $2.4(24)\%$. With them the result is
+\begin{equation}
+ \frac{n_B}s=8.9(5)\times10^{-11},\qquad1.02(6)\ \text{of the measured value}. \label{eq:final}
+\end{equation}
+
+\textit{Ordinary and dark matter from one decay rate.} The amount agrees with the measured one, and the same decay of the inflaton gives 1.00(1) of the measured amount of dark matter (chapter \ch{darkmatter}). When the masses and couplings of the particles are calculated together, the same mechanism gives $n_B/s=8.93\times10^{-11}$ and $\Omega_{\rm dark}h^2=0.11997$ (chapter \ch{comparison}).
+
+\textit{The mass of $Z_R$.} The heavy neutrinos also exchange momentum with the plasma through the $Z_R$. This makes the slow neutrinos as fast as the others, which leaves less matter. With $M_{Z_R}=\MR$ (chapter \ch{condensate}) the effect is negligible, as it is for every larger mass. Only a lighter $Z_R$ could change this. It does not occur, because the energy of the condensate is lowest at this mass.
+
+\textit{The mass of the inflaton.} The decay rate is proportional to $\mu^3$, and the amount of matter to the fifth or sixth power of $\mu$, so it matters what sets $\mu$. The mass of the inflaton is the frequency of the lowest mode of a frame and is set by the density of the pairs that join space after inflation. These pairs have the density of growing space, in which one light fermion is present besides the three vectors, and this gives $\mu=0.972/R_4$ (chapter \ch{scales}). Since $\mu$ equals the expansion rate at the beginning of inflation, the primordial perturbations measure it as well. They give $0.967(7)/R_4$.
+
+\section{The choice of the vacuum}
+\label{sec:walls}
+
+The calculation so far has taken the same species of spins to have condensed throughout the region that we observe. This section asks what happens if it has not. The condensate forms when the Universe expands at the rate of $4\times10^4$~GeV. No signal connects regions that are farther apart than the horizon at that time, and the region observed today contains about $10^{66}$ of them. If each region chooses between the condensates of $A$ and of $B$ spins on its own, domain walls form between them \cite{zeldovich}. For a first estimate of their energy, constrain the path between the two vacua to the axes, so that one condensate vanishes before the other grows. With the potential of chapter \ch{condensate} and with $v_R=2\MR/g_R$ for the normalization of the field, such a wall has the energy per unit area
+\begin{equation}
+ \sigma=2.8\,\mu_0^3=2.2\times10^{32}\ {\rm GeV}^3 . \label{eq:sigma}
+\end{equation}
+This trial path has a corner at the origin, where both condensates vanish and the energy is large. Letting the two condensates overlap avoids this corner. A wall can pass through an overlap even though no homogeneous vacuum with both condensates is stable.
+
+\textit{The stationary wall.} Let $a=\sqrt{n_A/n_0}$ and $b=\sqrt{n_B/n_0}$, and write $x=\max(a,b)$, $y=\min(a,b)$. Use the potential of chapter \ch{condensate} on both sides of $a=b$. At zero temperature, with fixed orientations and no difference in energy between the vacua, take the gradient energy to be $K^2[(\partial_z a)^2+(\partial_z b)^2]/2$, with $z$ the distance normal to the wall and $K=2\mu_0/g_R$. After the vacuum energy is subtracted, the potential is $C\mu_0^4[F(x)+G(y)]$, where $C=9/(64\pi^2)$ and
+\begin{align*}
+ F(x)&=e^2/2+x^4(\ln x^2-3/2),\\
+ G(y)&=y^4\bigl[\ln y^2-3/2-k\{\ln(\zeta y^2)-c\}\bigr],\\
+ k&=8\zeta^2/3,\qquad \zeta=1.40 .
+\end{align*}
+On each half of the wall the potential is thus a sum of a term in $x$ and a term in $y$, and the two fields separate. Take $u=z\mu_0^2\sqrt{2C}/K$, with the origin at the crossing $a=b$. On the right the derivatives vanish in the vacuum $(\sqrt e,0)$, so that the two first integrals are $dx/du=\sqrt{F(x)}$ and $dy/du=-\sqrt{G(y)}$. The other half follows by reflection and interchange of the species. Continuity of the derivatives of $a$ and $b$ requires $F(d)=G(d)$ at the common value $d$ of the two fields at the crossing. Thus
+\begin{align*}
+ 0&=e^2/2+kd^4[\ln(\zeta d^2)-c],\\
+ \sigma_{\rm wall}
+ &=2K\mu_0^2\sqrt{2C}\left[
+ \int_d^{\sqrt e}\!\sqrt{F(t)}\,dt+
+ \int_0^d\!\sqrt{G(t)}\,dt\right].
+\end{align*}
+The tension also follows by minimizing the sum of gradient and potential energy along the path. On each half the square of each field derivative equals its potential term in the coordinate $u$. The derivative of the bracket with respect to the joining value $d$ is $\sqrt{G(d)}-\sqrt{F(d)}$. The first point at which $F$ and $G$ cross gives a local minimum within this class of profiles. Minimizing $F-G$ shows that such a crossing requires $c>3/2-\frac12\ln(8/3)$. For $c=3/2$ and $g_R^2=4\pi/39.7$ it lies at $d=0.821$ and gives $\sigma_{\rm wall}=1.66\,\mu_0^3=1.30\times10^{32}$~GeV$^3$.
+
+\textit{When walls would dominate.} Suppose the walls are stable and one horizon area of wall remains in each horizon volume. During radiation domination the energy density of the walls, $\sigma H$, then falls more slowly than that of the radiation, $3H^2/(8\pi G)$. For the path through the origin the walls dominate below $T=3\times10^6$~GeV, and with a tenth of the tension below $9\times10^5$~GeV. This temperature scales as $\sqrt{\sigma}$, and the stationary profile gives $2.28\times10^6$~GeV. Either estimate excludes a network of walls that persists with this density.
+
+\textit{One choice in the observed region.} Let $L$ regions each condense either species with probability $1/2$. If the choices are independent, the probability that all regions agree is $2(1/2)^L=2^{1-L}$. There is a second possibility with exactly the same probabilities in each region. One shared record has the two values $A$ and $B$ with equal weights, and in each region the species that condenses is the one in the record. Then the regions agree with probability one. In either case interchanging $A$ and $B$ leaves the law unchanged. Only a measurement on two regions distinguishes the two cases. If $s_i=\pm1$ denotes the two answers in region $i$, then for $i\ne j$ one has $\langle s_i s_j\rangle=0$ in the first case and one in the second.
+
+That the same species has condensed throughout the observed region can come about in two ways. Regions that are causally separated when the condensate forms may have inherited the choice from a common record, which must then be older than the condensate. Or a difference in pressure between the two vacua may have removed the walls after they formed, and the time available before the walls must be gone sets a lower bound on this pressure difference. Before estimating it, we show that the sign of the excess is the same in both vacua.
+
+\textit{The sign of the excess does not depend on the species.} The exchange of the two species together with a reflection of space takes a region with condensed $A$ spins into one with condensed $B$ spins. All coupling matrices are Hermitian (chapter \ch{quarks}), so that this is an exact symmetry. It takes quarks into quarks and leaves their number as it is. Regions of both kinds therefore keep matter, because the position of the quarks and its mirror image were chosen before inflation and are the same in both (chapter \ch{quarks}). The symmetry gives no reason, however, why there should be no walls.
+
+\textit{The energy difference.} A neutrino that is light on one side of a wall cannot enter the region of the other vacuum, because it is heavy there. The Majorana mass behind the wall reflects it as an antineutrino. A wall that sweeps through the plasma therefore removes the excess of leptons in front of it, and the walls must be gone before the matter is made. Half of the matter is present at $4.2\times10^9$~GeV. By then an energy difference $\Delta V$ between the two vacua has to do two things. Its pressure has to exceed that of the tension, $\Delta V>\sigma H\approx1.2\times10^{34}\,{\rm GeV}^4$ with the tension (\ref{eq:sigma}), which is $7\times10^{-8}$ of the energy of the condensate. And it has to push the walls through the plasma. Three neutrinos and three gauge bosons that are massless on one side of a wall are heavy on the other side and are reflected by it. On a wall moving with a small velocity $v$ they exert the pressure $2\rho v$, where $\rho$ is their energy density. Without $\Delta V$ a wall moves only because it is curved. To follow both motions we describe the walls as the surfaces on which a Gaussian random field $m$ vanishes \cite{ojk,hindmarsh}. With $D=\sigma/2\rho$, the scale factor $a$ and
+\begin{equation}
+ s=s_i+\int_{t_i}^t\!\frac{2D}{3a^2}\,dt,\qquad w=\frac{3\,\Delta V}{\sqrt{2\pi}\,\sigma}\,s^{3/4}\!\int_{s_i}^s\!\frac{a\,ds^\prime}{(s^\prime)^{5/4}} \label{eq:walls}
+\end{equation}
+their area per comoving volume is $1/(\pi\sqrt s)$, and the vacuum with the higher energy keeps the fraction $\frac12\,{\rm erfc}(w/\sqrt2)$ of space. At the formation time $t_i$ take $a(t_i)=1$ and $s_i=(L_i/\pi)^2$ for an initial separation $L_i$ of the walls. In a simulation on a lattice the fraction of space that has changed to the lower vacuum agrees with this within 15\%. Let the pairs form at $0.88\times10^{10}$ or $1.2\times10^{10}$~GeV, below and above the temperature found in Sec.~\ref{sec:reheating}, with $L_i$ between $10^{-4}$ and $10^{-2}$ of the horizon. With the tension of Eq.~(\ref{eq:sigma}), a tenth of space is still in the other vacuum at $4.2\times10^9$~GeV for
+\begin{equation}
+ \Delta V=(1\text{ to }11)\times10^{36}\ {\rm GeV}^4 , \label{eq:DV}
+\end{equation}
+or 0.6 to $6\times10^{-5}$ of the energy of the condensate. For the stationary profile the pressure needed to overcome the tension alone is smaller by the factor $1.66/2.84$. The full estimate changes less, because the tension also enters the evolution of the area of the walls. Repeating Eq.~(\ref{eq:walls}) with this tension, for formation temperatures of $0.88$ and $1.2$ in units of $10^{10}$~GeV, gives $(0.89\text{ to }10.3)\times10^{36}$~GeV$^4$.
+
+\textit{A choice before inflation.} A choice made before inflation would survive until the condensate forms. A property of the vacuum on which all transitions in a patch agree is passed on to all the space that enters later (chapter \ch{quarks}), and the plasma is never hot enough to change the common direction of the unpaired spins. But a preference for one species cannot be such a property. During inflation space consists of free pairs, and nothing distinguishes one pair from another. The following lemma states what this implies.
+
+\begin{lemma}
+Let a state of pairs of an $A$ and a $B$ spin stay the same if whole pairs are exchanged. Every question about it that names neither a pair nor a direction of space has the same answer for the $A$ and for the $B$ spins.
+\end{lemma}
+
+\begin{proof}
+The interaction exchanges spins, and what can be asked of the spins of one species without reference to a direction of space is a sum of their permutations $\Pi$. If the $A$ and the $B$ spins are permuted together, whole pairs change places and the state stays the same. Hence $\Pi_A=\Pi_B^{-1}$ on this state. A question that names no pair contains, together with a permutation, all others that differ from it only by the names of the pairs. These are the permutations with cycles of the same lengths, and the inverse is one of them. The sum over them is therefore the same for both species.
+\end{proof}
+
+The lemma excludes a choice made by questions of this kind, about pairs that are not distinguished from one another. A correlation between two records is a different case. The common internal state that the unpaired spins have before their pairs form is an example of such a record. Each site has it from its couple, which is alike in both species (chapter \ch{condensate}), so that both species have it, and the direction of one does not exclude that of the other. The order in which three spins go round can also be passed on to later space, as the position of the quarks is, but it has opposite values for the two species and so prefers neither.
+
+Nor could a condensate have formed in the first patch of level 4. The unpaired spins of level 3 in this patch have couples next to them only for the time $0.826\,R_4$ (chapter \ch{condensate}). In this time the order parameter of the condensate grows from $6\times10^{-4}$ by a factor of only 2.3, and a condensate formed then would give the right-handed $W$ the mass $2\times10^{15}$~GeV today. After inflation, therefore, the law is the same for both species, and independent preparations in the separate regions would give the first of the two distributions above, in which all regions agree only with the probability $2^{1-L}$.
+
+\textit{The symmetry of the two species.} This symmetry can be checked directly on finite sets of spins. The state $\ket\Phi$ is invariant under the exchange of $A$ and $B$ (chapter \ch{singlet}), and the exchange interaction of chapter \ch{time} is the same for both species. Every pair contributes one spin of each species. Three possible sources of an energy difference between the two vacua can be estimated. First, the numbers of spins could differ. The energy of the condensate grows with the square of the number of unpaired spins, so that to give the energy difference (\ref{eq:DV}) the numbers of $A$ and $B$ spins would have to differ by a fraction $3\times10^{-6}$ or more, whereas chance gives $3\times10^{-13}$ in a horizon. Second, the couplings of the two SU(2) groups could differ. But the relation between the mass and the rate, which gives the energy of the condensate, contains no coupling (chapter \ch{condensate}), so that such a difference would not change this energy. Third, the choices that the vacuum made at $M_3$ could produce a difference if they were different for left- and right-handed particles. For the quarks the neutron limits such a difference. Let the half exchange, the difference between the cyclic orders or the angle of the end state of chapter \ch{quarks} differ by the fractions $\pm e$ for the two chiralities. The coupling matrices are then not Hermitian, and the strong $CP$ phase is $0.08\,e$, $2.3\,e$ or $4.6\,e$. The limit on the electric dipole moment of the neutron, $1.8\times10^{-26}\,e\,$cm, gives $e<9\times10^{-10}$, $3\times10^{-11}$ or $2\times10^{-11}$. For the leptons the mass of the muon allows $e=2\times10^{-3}$, a much larger difference. But the energy of the condensate contains the coupling matrix $Y$ of the leptons as $\tr Y^\dagger Y$ for one species and as $\tr YY^\dagger$ for the other, and the two traces are equal for every matrix. A difference between the two energies begins with the fourth power of the couplings, and it is below $10^{-10}$ of the energy of the condensate.
+
+\textit{The size of an energy difference.} The symmetry between the species thus gives the two histories equal weights. To select one species dynamically would require an energy difference of the size (\ref{eq:DV}).
+
+\section{Worked examples}
+\label{sec:examples}
+
+Three estimates by hand show where the main numbers of this chapter come from.
+
+\textit{How many neutrinos are needed.} At $T=4.2\times10^9$~GeV, or $\MN/T=10.3$, each family of heavy neutrinos has the density $(x^2/\pi^2)K_2(x)\,T^3=1.7\times10^{-4}\,T^3$ with $x=\MN/T$. With the entropy density $46.8\,T^3$ all three families together have $1.1\times10^{-5}$ neutrinos per unit of entropy, and $2.1\times10^{-6}$ per unit of the final entropy. The first value in Eq.~(\ref{eq:result}) requires a $\BL$ of $1.9\times10^{-10}$, since the sphalerons leave a third of it in baryons \cite{benso}. One unit of $\BL$ thus remains for $1.1\times10^4$ heavy neutrinos present at this time.
+
+\textit{The oscillation.} Without its trace the matrix $D$ has the eigenvalues $-3.4$, $-2.3$ and $5.7$ in units of $10^{-6}$. For $\MN=4.27\times10^{10}$~GeV the largest difference of the masses is $3.9\times10^5$~GeV. A neutrino at rest has the total rate $\Gamma_W\approx3\times10^5$~GeV at this temperature, so that the phase that develops during its life is of the order of 1. A splitting ten times larger or smaller would reduce the effect.
+
+\textit{The temperature of the condensation.} The three massless gauge bosons of SU(2)$_R$ and the three neutrinos with two states each count as $6+\frac78\cdot6=11.25$ degrees of freedom. Their pressure is $11.25\,\pi^2T^4/90=1.23\,T^4$. With their masses $\mu_0$ and $\sqrt e\,\mu_0$ in the condensed state they keep 45\% of it at $T=0.53\,\mu_0=2.3\times10^{10}$~GeV, and at this temperature the pressure they lose equals the energy density $0.0526\,\mu_0^4$ of the condensate.
+
+\section{Comparison with other work}
+\label{sec:others}
+
+Leptogenesis with neutrinos of nearly equal masses was developed by Pilaftsis and others \cite{pilaftsis}, and with a splitting from the running of the masses in Refs.~\cite{felipe,branco}. The matrix equations for the superpositions of the heavy neutrinos and of the lepton families are known \cite{dev}. The importance of the families was recognized in Refs.~\cite{nardi,abada}, and that the phase $\delta$ of the lepton mixing can be the only source of the violation of $CP$ in Ref.~\cite{pascoli}. A right-handed $W$ usually suppresses the matter, because it keeps the heavy neutrinos close to equilibrium \cite{cosme,frere}. For the present masses this suppression is moderate. Without the right-handed $W$ the matter would be produced differently, since one of the three heavy neutrinos has no other way to decay. That the walls between the vacua of left-right symmetric models have to disappear was discussed in Ref.~\cite{mishra} and reviewed in Ref.~\cite{saikawa}. What is different here is that the masses, the couplings, the angles and the heating of the Universe come from one theory, with the Planck mass as the unit.
+
+\section{Summary}
+\label{sec:summary}
+
+The inflaton decays into the light scalar field and heats the Universe above the temperature at which the right-handed neutrinos condense. The condensation and the departure of the heavy neutrinos from equilibrium happen at different stages of the heating. The pairs of the condensate form by $9.2\times10^9$~GeV, and the dark matter requires them to form above $7\times10^9$~GeV, so that the heat they release does not dilute it. At $4\times10^9$~GeV the heavy neutrinos disappear, while the inflaton is still decaying, and leave an excess of matter. The same decay rate of the inflaton gives 1.02(6) of the measured abundance of ordinary matter and 1.00(1) of the measured abundance of dark matter (chapter \ch{darkmatter}). The two yields change in opposite directions with the decay rate, and together they favor 1.00(2) of its calculated value.
+
+The resonance has two ingredients. The three heavy neutrinos share a common binding energy at $M_3$, and at momenta large compared with $\MR$ they couple like the charged leptons. The loops between $M_3$ and $\MN$ therefore split their masses by about a decay width. The excess needs the violation of $CP$ in the lepton mixing, and its sign relative to the phase of the quark mixing is the observed one.
+
+The symmetry of Theorem~\ref{th:sign}, $CP$ combined with the exchange of the muon and the tau, fixes $\theta_{23}=45^\circ$ and $\delta=270^\circ$ for the observed sign of the quark phase. A measured departure from either value would test the same symmetry that makes the excesses of muons and taus cancel. If neutrinoless double beta decay proceeds by the exchange of light Majorana neutrinos, a lower bound on $m_{\beta\beta}$ above 4~meV, after allowing for the nuclear matrix elements, would also conflict with the mass matrix of chapter \ch{leptons}. Chapter \ch{comparison} compares these quantities with experiment.
+
+\begin{table*}
+\caption{Reheating, the kinetics of the heavy neutrinos and the sign of the baryon asymmetry. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.29\textwidth}>{\raggedright\arraybackslash}p{.65\textwidth}}
+Result & Rests on \\
+\colrule\noalign{\vskip2pt}
+Temperature and entropy, Eq.~(\ref{eq:heat}) & decay of the inflaton (\ch{inflation}) \\
+Formation of the condensate at $2\times10^{10}$~GeV & potential of the condensate (\ch{condensate}) \\
+Nearly equal heavy neutrinos, Proposition~\ref{prop:split} & binding of the $A$ spins (\ch{condensate}); loops of the leptons (\ch{leptons}) \\
+Sign of the excess, Theorem~\ref{th:sign} & real Dirac matrix (\ch{leptons}); phase of the quarks (\ch{quarks}) \\
+Amount of matter, Eqs.~(\ref{eq:result}), (\ref{eq:total}) & kinetics of the heavy neutrinos; conversion by sphalerons \\
+One vacuum in the observed region, Sec.~\ref{sec:walls} & two vacua of equal energy (\ch{condensate}); motion of walls \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\appendix
+
+\section{Kinetic equations}
+\label{app:kinetic}
+
+For each momentum $p$, with the energy $E$, the heavy neutrinos are described by a Hermitian matrix $n$ in the space of the families, the deviation of their number from equilibrium in a comoving volume. The matrix is stationary on the time scale of the expansion, because all rates are larger than $H$ by at least three orders of magnitude, and it satisfies
+\begin{align}
+ &\frac\MN E\Bigl(i\,[\MN D_T,n]+\tfrac12\{\Gamma_{\rm D},n\}\Bigr)+\Gamma_W(p)\,n-{\cal G}\nonumber\\
+ &\qquad=-\dot n_{\rm eq}(p)\,1+{\cal F} . \label{eq:kin}
+\end{align}
+$D_T=D+Y_\nu Y_\nu^{\sf T}\,T^2/6\MN^2$ includes the forward scattering by quanta of the light field in the plasma \cite{biondini}. $\cal G$ describes the exchange of momentum with the plasma and the neutrinos that a right-handed $W$ produces again, in equal parts for the three families. $\cal F$ is the contribution of an excess of leptons to the production of neutrinos. The source on the right, $-\dot n_{\rm eq}$, is the change of the equilibrium number at fixed comoving momentum. The lepton number produced per unit of time is
+\begin{equation}
+ \sum_p\frac{\MN^2}{16\pi E}\,c\,(n-n^{\sf T})\,c^\dagger,\quad \sum_p\frac{\Gamma_W}2\,U_\ell^\dagger(n-n^{\sf T})\,U_\ell \label{eq:sources}
+\end{equation}
+for the doublets, with $c=(Y_\nu U_\ell)^\dagger$, and for the right-handed leptons. $U_\ell$ has the states of the electron, the muon and the tau as columns.
+
+The numbers $\frac13B-L$ of the families and the numbers of the right-handed charged leptons are Hermitian matrices as well. They are changed by the sources (\ref{eq:sources}), by the inverse reactions and by the couplings of the tau and the muon, which convert right-handed into left-handed leptons at the rate $8.64\times10^{-3}\,y^2T$ \cite{bodeker}. The electroweak and strong sphalerons are taken to be in equilibrium, as are the couplings of the top, bottom and charm quarks and the exchange of right-handed $W$ bosons between quarks. With these reactions in equilibrium and zero hypercharge, the numbers determine the chemical potentials. The baryon number is 0.3328 times the final $\BL$ \cite{benso}.
+
+\textit{Reactions that are neither fast nor absent.} To test the approximation of chemical equilibrium, give each reaction its own rate and follow the charges that it violates. The charm and the strange quark, whose couplings act about as fast as space expands, have no effect at all, and neither has a mixing of the families of quarks. The exchange of right-handed $W$ bosons and the sphalerons treat the three families alike, so that these reactions stay in equilibrium without a net rate. Still, the exchange of right-handed $W$ bosons between quarks is not instantaneous. Its rate is about 1900~GeV at $4.2\times10^9$~GeV, forty times the expansion rate, and nearly half of it goes through the resonance. With this finite rate the amount is smaller by 0.2\%.
+
+$\Gamma_W$ includes the decay into three particles, the scattering by leptons through the resonance and the scattering by quarks and antiquarks, with nine pairs of quarks and the light field and with Fermi statistics. At $\MN/T=10$ these have the mean rates 0.5, 5.2 and $0.2\times10^5$~GeV. A further process, with the rate $0.8\times10^5$~GeV, leads back to a heavy neutrino.
+
+\section{Numerical checks}
+\label{app:checks}
+
+\textit{A second calculation.} An independent integration follows the full time evolution of the matrices on a fixed grid of comoving momenta, without the stationary approximation. It calculates the heating and the chemical potentials separately. At the two comparison points the full evolution gives 0.648 and 0.756 in units of the measured abundance, against 0.647 and 0.755 in the stationary approximation. The rates through the resonance agree with those of a $W$ on its mass shell within 3 to 15\%, as expected from its width.
+
+\textit{Convergence.} The calculation used in the text integrates the equations in 1500 steps of $\ln T$ from $\MN/T=4$ to 60 for twelve momenta. Twice the number of steps changes the result by less than 0.1\%, and so does a start at $\MN/T=5$. The numerical solution satisfies statements (a) to (d) of Theorem~\ref{th:sign} to better than $10^{-8}$. A calculation on six spins with their fields verifies part (a) of Proposition~\ref{prop:split}.
+
+\textit{Sign of the excess.} An independent check starts from the standard parametrization of the two mixing matrices and follows particles and antiparticles separately and in time. It determines the chemical potentials from the conserved charges. It gives matter for $\delta=270^\circ$ and antimatter for $\delta=90^\circ$. For a single mean momentum the two calculations agree in magnitude within 30\%, although the second uses only approximate rates for the right-handed $W$. In the limit in which $\Gamma_W$ is larger than all other rates, the antisymmetric part of $n$ is proportional to $i\,[D,\Gamma_{\rm D}]/\Gamma_W^3$, and the signs of the numbers of antimuons and taus can be followed by hand, though not the sign of their difference.
+
+\textit{Dependence on the rates.} With a common set of couplings, two independent calculations of the excess agree within 8\% for decay rates of the inflaton from 20 to 56~GeV. With the same splittings of the masses and the same set of reactions as well, the difference falls to 0.4\%.
+
+\textit{The first quanta.} All particles of the Standard Model split with the rates of Refs.~\cite{mukaida,arnold}, in which many soft collisions with the plasma act together, with the next-to-leading logarithm. Collisions with a larger exchange of momentum take energy from the fast particles at the rate $\frac14C\alpha m_{\rm D}^2\ln(3ET/m_{\rm D}^2)$ \cite{peigne} and give part of it to a particle of the plasma. Here $C$ is the squared charge and $m_{\rm D}$ the Debye mass. Heavy neutrinos are made at the resonance of the right-handed $W$ and by its exchange, including those that a right-handed $W$ returns. Each of them is followed with Eq.~(\ref{eq:kin}) at its own energy.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{planck} N. Aghanim \textit{et al.} (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. \textbf{641}, A6 (2020); \textbf{652}, C4(E) (2021), \arx{1807.06209}.
+\bibitem{fukugita} M. Fukugita and T. Yanagida, Baryogenesis without grand unification, Phys. Lett. B \textbf{174}, 45 (1986).
+\bibitem{giudice} G. F. Giudice, E. W. Kolb, and A. Riotto, Largest temperature of the radiation era and its cosmological implications, Phys. Rev. D \textbf{64}, 023508 (2001), \arx{hep-ph/0005123}.
+\bibitem{harigaya} K. Harigaya and K. Mukaida, Thermalization after/during reheating, J. High Energy Phys. \textbf{05} (2014) 006, \arx{1312.3097}.
+\bibitem{mukaida} K. Mukaida and M. Yamada, Cascades of high-energy SM particles in the primordial thermal plasma, J. High Energy Phys. \textbf{10} (2022) 116, \arx{2208.11708}.
+\bibitem{arnold} P. Arnold and C. Do\u{g}an, QCD splitting/joining functions at finite temperature in the deep Landau-Pomeranchuk-Migdal regime, Phys. Rev. D \textbf{78}, 065008 (2008), \arx{0804.3359}.
+\bibitem{peigne} S. Peign\'e and A. Peshier, Collisional energy loss of a fast heavy quark in a quark-gluon plasma, Phys. Rev. D \textbf{77}, 114017 (2008), \arx{0802.4364}.
+\bibitem{gynther} A. Gynther and M. Veps\"al\"ainen, Pressure of the Standard Model at high temperatures, J. High Energy Phys. \textbf{01} (2006) 060, \arx{hep-ph/0510375}.
+\bibitem{blaizot} J.-P. Blaizot, E. Iancu, and Y. Mehtar-Tani, Medium-induced QCD cascade: democratic branching and wave turbulence, Phys. Rev. Lett. \textbf{111}, 052001 (2013), \arx{1301.6102}.
+\bibitem{pilaftsis} A. Pilaftsis, $CP$ violation and baryogenesis due to heavy Majorana neutrinos, Phys. Rev. D \textbf{56}, 5431 (1997), \arx{hep-ph/9707235}; A. Pilaftsis and T. E. J. Underwood, Resonant leptogenesis, Nucl. Phys. B \textbf{692}, 303 (2004), \arx{hep-ph/0309342}.
+\bibitem{felipe} R. Gonz\'alez Felipe, F. R. Joaquim, and B. M. Nobre, Radiatively induced leptogenesis in a minimal seesaw model, Phys. Rev. D \textbf{70}, 085009 (2004), \arx{hep-ph/0311029}.
+\bibitem{branco} G. C. Branco, R. Gonz\'alez Felipe, F. R. Joaquim, and B. M. Nobre, Enlarging the window for radiative leptogenesis, Phys. Lett. B \textbf{633}, 336 (2006), \arx{hep-ph/0507092}.
+\bibitem{mohapatranishi} R. N. Mohapatra and C. C. Nishi, Implications of $\mu$-$\tau$ flavored $CP$ symmetry of leptons, J. High Energy Phys. \textbf{08} (2015) 092, \arx{1506.06788}.
+\bibitem{zeldovich} Ya. B. Zel'dovich, I. Yu. Kobzarev, and L. B. Okun, Cosmological consequences of a spontaneous breakdown of a discrete symmetry, Sov. Phys. JETP \textbf{40}, 1 (1975).
+\bibitem{dev} P. S. B. Dev, P. Millington, A. Pilaftsis, and D. Teresi, Flavour covariant transport equations: An application to resonant leptogenesis, Nucl. Phys. B \textbf{886}, 569 (2014), \arx{1404.1003}.
+\bibitem{nardi} E. Nardi, Y. Nir, E. Roulet, and J. Racker, The importance of flavor in leptogenesis, J. High Energy Phys. \textbf{01} (2006) 164, \arx{hep-ph/0601084}.
+\bibitem{abada} A. Abada, S. Davidson, F.-X. Josse-Michaux, M. Losada, and A. Riotto, Flavour issues in leptogenesis, J. Cosmol. Astropart. Phys. \textbf{04} (2006) 004, \arx{hep-ph/0601083}.
+\bibitem{pascoli} S. Pascoli, S. T. Petcov, and A. Riotto, Leptogenesis and low energy $CP$-violation in neutrino physics, Nucl. Phys. B \textbf{774}, 1 (2007), \arx{hep-ph/0611338}.
+\bibitem{cosme} N. Cosme, Leptogenesis, neutrino masses and gauge unification, J. High Energy Phys. \textbf{08} (2004) 027, \arx{hep-ph/0403209}.
+\bibitem{frere} J.-M. Fr\`ere, T. Hambye, and G. Vertongen, Is leptogenesis falsifiable at LHC?, J. High Energy Phys. \textbf{01} (2009) 051, \arx{0806.0841}.
+\bibitem{ojk} T. Ohta, D. Jasnow, and K. Kawasaki, Universal scaling in the motion of random interfaces, Phys. Rev. Lett. \textbf{49}, 1223 (1982).
+\bibitem{hindmarsh} M. Hindmarsh, Analytic scaling solutions for cosmic domain walls, Phys. Rev. Lett. \textbf{77}, 4495 (1996), \arx{hep-ph/9605332}.
+\bibitem{mishra} S. Mishra and U. A. Yajnik, Spontaneously broken parity and consistent cosmology with transitory domain walls, Phys. Rev. D \textbf{81}, 045010 (2010), \arx{0911.1578}.
+\bibitem{saikawa} K. Saikawa, A review of gravitational waves from cosmic domain walls, Universe \textbf{3}, 40 (2017), \arx{1703.02576}.
+\bibitem{biondini} S. Biondini, N. Brambilla, M. A. Escobedo, and A. Vairo, $CP$ asymmetry in heavy Majorana neutrino decays at finite temperature: The nearly degenerate case, J. High Energy Phys. \textbf{03} (2016) 191, \arx{1511.02803}.
+\bibitem{bodeker} D. B\"odeker and D. Schr\"oder, Equilibration of right-handed electrons, J. Cosmol. Astropart. Phys. \textbf{05} (2019) 010, \arx{1902.07220}.
+\bibitem{benso} C. Benso, D. B\"odeker, K. Kamada, K. Mukaida, L. Sagunski, P. Schicho, and K. Schmitz, Baryon number freeze-out in the Standard Model, precisely, \arx{2609.07467}.
+\bibitem{amy} P. Arnold, G. D. Moore, and L. G. Yaffe, Effective kinetic theory for high temperature gauge theories, J. High Energy Phys. 01 (2003) 030, \arx{hep-ph/0209353}.
+\bibitem{caronhuot} S. Caron-Huot, O($g$) plasma effects in jet quenching, Phys. Rev. D \textbf{79}, 065039 (2009), \arx{0811.1603}.
+\bibitem{ghiglieri} J. Ghiglieri, G. D. Moore, and D. Teaney, Jet-medium interactions at NLO in a weakly-coupled quark-gluon plasma, J. High Energy Phys. 03 (2016) 095, \arx{1509.07773}.
+\bibitem{laine} M. Laine and Y. Schr\"oder, Thermal right-handed neutrino production rate in the non-relativistic regime, J. High Energy Phys. 02 (2012) 068, \arx{1112.1205}.
+\end{thebibliography}
+\end{document}

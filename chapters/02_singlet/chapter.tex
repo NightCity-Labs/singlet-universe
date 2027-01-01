@@ -1,0 +1,787 @@
+\documentclass[aps,pra,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\Mr}{\mathcal M'}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{A}
+\newcommand{\B}{B}
+\newcommand{\s}{\mathbf s}
+\newcommand{\n}{\mathbf n}
+\newcommand{\m}{\mathbf m}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{The singlet state and Born's rule}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+The Universe consists of pairs of spins $\frac12$, an $A$ spin and a $B$ spin in each, and nothing outside it could distinguish one direction from another or one pair from the others. This chapter finds the state of all the pairs together and shows what a probability is in a system that exists only once. For any even number $N$ of pairs one state vector does not change when all spins of either species are rotated together and when pairs are exchanged. It is the singlet $\Phi$. Because the pairs in it are equivalent, the many blocks of pairs that the one system contains take the place of the copies on which a measurement is usually repeated. In each block the spins of one species record the initial state $i$ of the other. The relative frequency of $i$ followed by a final state $f$ after an evolution $U$ is then $|\bra fU\ket i|^2$ times the frequency of $i$. This is Born's rule. As a relation between averages over all blocks it is exact for a finite number of pairs, and fluctuations appear when the two frequencies are estimated from a sample of separate blocks.
+\end{abstract}
+
+\maketitle
+
+\section{Probability in a Universe that exists only once}
+\label{sec:question}
+
+Chapter \ch{spin} showed that the parts of the Universe are spins $\frac12$, connected in pairs of one spin $\A$ and one spin $\B$. It described the pairs relative to a common rule that says which directions of $\A$ and of $\B$ are the same. Such a rule can itself be made of pairs. This chapter finds the state of all the pairs together, including those that furnish the rule, and the meaning of a probability in this state.
+
+Most systems can be in many different states. A gas can have different temperatures and a magnet can point in different directions. The axiom permits no analogous distinction for the whole, and this is a strong requirement on the spin pairs. All possible choices of relative axes must describe the same physical state. We shall find that an unlimited number of identical pairs can be in exactly as many ways as a single pair, which is one. The state of the Universe is therefore not an initial condition that has to be chosen. For an even number of pairs in elementary relations the state with both rotation and permutation symmetry is a single singlet $\Phi$, and the following chapters calculate with it.
+
+Probabilities in this state raise a difficulty. Ordinarily Born's rule is a postulate, and one tests it by preparing many copies of a system. The Universe occurs only once, and nothing outside can prepare another one. It contains many blocks of pairs, however, and permutation symmetry makes blocks of the same size equivalent. These blocks take the place of the copies. The probability of an outcome is then the fraction of equivalent blocks in which it occurs, and Born's rule becomes a relation between two such fractions.
+
+\textit{Relation to earlier work.} The idea that the state of a closed system contains the probabilities is older. It was worked out for a system that consists of $N$ copies in the same state $\ket\psi$, by Finkelstein \cite{finkelstein}, Hartle \cite{hartle} and Graham \cite{graham}. The relative frequency of an outcome $\ket i$ is then an observable of the whole, $F_N=\frac1N\sum_a\ket i\bra i_a$, and with $p=|\braket i\psi|^2$
+\begin{equation}
+ \bigl\|(F_N-p)\,\psi^{\otimes N}\bigr\|^2=\frac{p\,(1-p)}N . \label{eq:hartle}
+\end{equation}
+For large $N$ the state is nearly an eigenstate of the relative frequency with the eigenvalue $p$, and Hartle concluded that the infinite system is in an eigenstate. The frequency then has the value $p$ by the eigenvalue-eigenstate link, the rule that an observable has a definite value if the system is in one of its eigenstates. This rule does not mention probabilities. Hartle also treated transitions, with an apparatus that records successive results. Farhi, Goldstone and Gutmann extended the argument \cite{farhi}, and Aguirre and Tegmark applied it to the copies that an infinite universe contains \cite{aguirre}. At finite $N$, however, the variance in Eq.~(\ref{eq:hartle}) is not zero, so the argument depends on the limit. Caves and Schack showed that the operators $F_N$ do not determine a unique operator for infinitely many copies, and that the limit has no consequence for a finite number of them \cite{caves}. The argument also assumes that the system is a product of identical copies, which something outside has to prepare.
+
+\textit{The ensemble in one system.} Here the members of the ensemble are parts of one closed system, and they are equivalent by the symmetry of its state. They are the blocks of $k$ of its $N$ pairs. An outcome is a projector $Q$ on states of a block, and its relative frequency is the mean $\overline Q$ of this projector over all blocks. $\overline Q$ is an observable of the whole system. As the blocks overlap, the outcomes that it averages cannot in general all be recorded together. For example, two blocks of two pairs may have a pair in common. Measuring the total spin of one block can then disturb the total spin of the other. We can nevertheless form the mean of the two projectors as an operator. This distinction between an average over blocks and a series of measurements on disjoint blocks will matter when we calculate the spread of a frequency.
+
+The spins $\B$ of a block are a record of the initial state $i$ of its spins $\A$. The main result is that the frequency of the blocks that start in $i$ and end in $f$ after an evolution $U$ is exactly $|\bra fU\ket i|^2$ times the frequency of those that start in $i$. It holds for every $N\ge k$ and needs only the permutation symmetry. With both symmetries the two frequencies themselves have no spread. In the unlimited whole this is also true of the outcomes in disjoint blocks, which can be recorded together. The state of the whole is then what a state is in chapter \ch{spin}, a list of relative frequencies, with the parts of the one system as the ensemble.
+
+Section~\ref{sec:whole} finds the state of an unlimited number of pairs, and Sec.~\ref{sec:state} the corresponding state $\Phi$ of $N$ pairs. For finite $N$, the reduced states of $\Phi$ (Sec.~\ref{sec:rho}) determine the conditional probabilities of Page and Wootters \cite{pagewootters} and the fluctuations of a sample (Secs.~\ref{sec:born} and \ref{sec:large}). The proofs for an unlimited number of pairs are in Appendix~\ref{app:unlimited}.
+
+\subsection*{The argument in brief}
+
+\textit{The state of the whole.} All pairs are identical and in a pure state, so that relative to a rule they are all in the same state $\ket g$. The states with different $g$ differ only by the names of the directions, and nothing in the whole says which names are right. One pair more or less changes nothing either, because their number is unlimited (Sec.~\ref{sec:whole}).
+
+\textit{The state of $N$ pairs.} For $N$ pairs this state is a vector that stays the same if all spins of one species are rotated and if two pairs are exchanged. The first condition gives each species the total spin zero, which it can have in $d$ ways $\ket\mu$. The second leaves one combination of them,
+\[
+ \ket\Phi=\frac1{\sqrt d}\sum_{\mu=1}^d\ket\mu_\A\ket\mu_\B\;\propto\int\!dg\;\ket g^{\otimes N}
+\]
+(Theorem~1).
+
+\textit{What a spin can share.} Since the spins of a species add up to zero, the correlations of a spin with all others add up to those of one singlet, $\sum_bc_{ab}=1$. If a boundary separates $q$ spins from their partners, the total spin $j$ inside has
+\[
+ \langle(2j+1)^2\rangle=1+3q
+\]
+(Sec.~\ref{sec:correlations}). Chapter \ch{gravity} finds the area of a surface in this number.
+
+\textit{Born's rule.} The total spin of a block can be formed in $m$ ways, and in $\Phi$ those of the two species are maximally entangled. The spins $\B$ thus record in which state $i$ the spins $\A$ of the block begin. A state $i$ is found in the fraction $1/m$ of the blocks with this total spin. After an evolution $U$ the final state $f$ is found with it in the fraction
+\[
+ \frac1m\,\bigl|\bra fU\ket i\bigr|^2 .
+\]
+The ratio of the two frequencies is the square of the amplitude, for every number of pairs (Theorem~3).
+
+\textit{Whole and parts.} The whole does not distinguish its pairs, and its parts do. If every outcome treated all pairs alike, $\Phi$ would be the only state there is and nothing could be found in it. The parts can be told apart, even if the state leaves open which of them are partners (Sec.~\ref{sec:names}).
+
+\subsection*{Exact frequencies for a finite number of pairs}
+
+The frequency arguments of Finkelstein, Hartle and Graham \cite{finkelstein,hartle,graham} concern an increasingly large collection of copies, and the objection of Caves and Schack \cite{caves} concerns the limit of this collection. In $\Phi$ the exact relation between the frequencies follows from permutation symmetry at a fixed number of pairs. The averages of invariant outcomes over all blocks have no spread in $\Phi$. An observer, however, can record only a portion of the ensemble, and a sample of mutually disjoint blocks generally exhibits fluctuations. Section~\ref{sec:trials} calculates them.
+
+The result also bears on the proposal in quantum gravity that a closed universe has a single state \cite{mcnamara,harlow}. A single state seems to leave no room for the variety of what we observe. But one state can encode the conditional frequencies of many different histories of its parts.
+
+\section{The axiom and the spin pairs}
+\label{sec:used}
+
+The chapter uses the following results of chapter \ch{spin}.
+
+\textit{Axiom (chapter \ch{spin}).} The Universe as a whole has no property, where a property is something that could be different. What can be observed are relations between its parts. The whole is therefore not a mixture, and a change of names, which alters no relation, leaves it as it is. A finite number of relations would be a property, so the number is unlimited.
+
+\textit{The pairs (chapter \ch{spin}).} An elementary relation connects two spins $\frac12$ in the singlet $\ket s$. The Universe consists of these relations, and relative to a rule there are no others. All spins $\A$ form one species and all spins $\B$ the other. If the directions of the two species are named separately, the state of a pair is
+\begin{equation}
+ \ket g=(g\otimes\one)\ket s ,\qquad g\in\SU(2) . \label{eq:g}
+\end{equation}
+The rotation $g$ is the rule that assigns to each direction for $\B$ a direction for $\A$. It is the same for all pairs. The probability of the outcomes $\n$ for $\A$ and $\m$ for $\B$ is $\frac14(1-\n\cdot R_g\m)$, where $R_g$ is the rotation that belongs to $g$, so that the same measurement on both always gives opposite outcomes. Relative to $g$ different pairs are unrelated, and the state of $k$ pairs is $\ket g^{\otimes k}$.
+
+\textit{Preparation by measurement (chapter \ch{spin}).} Every state of the spins $\A$ can be prepared by a measurement on the spins $\B$ of the same pairs, and the reverse. In quantum mechanics Schr\"odinger called this property of entangled states steering \cite{schrodinger}.
+
+\textit{Probability and state (chapter \ch{spin}).} The probability of an outcome is defined as its relative frequency in many identical systems, and a state is defined as the list of the probabilities of all outcomes. In the closed system the identical systems are its blocks of $k$ pairs. The state of the whole is therefore, by definition, the list of the relative frequencies of the outcomes in its blocks. The definition does not use the eigenvalue-eigenstate link. Section~\ref{sec:born} shows that it is consistent.
+
+\section{The state of an unlimited number of pairs}
+\label{sec:whole}
+
+We first describe all pairs relative to a given rotation $g$, as in chapter \ch{spin}, and then ask what remains if no $g$ is given. The result is a single state.
+
+\subsection{The pairs relative to a given rotation \texorpdfstring{$g$}{g}}
+\label{sec:relative}
+
+Relative to a rule $g$ all pairs are in the same pure state $\ket g$, and different pairs are unrelated. Let $\omega_g$ be this state of an unlimited number of pairs, in which every $k$ of them are in the state $\ket g^{\otimes k}$.
+
+Less is needed for this than chapter \ch{spin} says about the pairs. A change of names is a common rotation of all spins $\A$, a common rotation of all spins $\B$ or an exchange of $i$ and $-i$. The observables that need no rule are those that do not change under the common rotations of the two species. Suppose only that the whole is not a mixture for these observables and that nothing changes if two pairs are exchanged.
+
+\textit{Proposition 1.} (a) Let a state of the observables that need no rule, for an unlimited number of pairs, not be the mean of two different states, and let it not change when pairs are exchanged. Then all pairs are in the same pure state $x$ of a pair, which is determined up to a change of names, and the state is the mean $\phi_x$ over all names. Every $\phi_x$ is such a state.
+
+(b) Let $\phi$ be the mean of all $\omega_g$. For the observables that need no rule all $\omega_g$ and $\phi$ are one and the same state, and it is not the mean of two different states.
+
+(c) If any finite or infinite set of pairs is added to $\phi$, or removed such that infinitely many remain, the state of the pairs is again $\phi$.
+
+(d) Suppose that every spin can be compared with every other, so that only a common rotation of all spins of both species is a change of names. The whole is then the product $\omega_{\one}$ of the singlets $\ket s$. Its observables that do not change under this common rotation correspond one to one to those of (b), both with their limits. The correspondence preserves sums, products and frequencies. It leaves the observables of (b) and the exchanges of pairs unchanged, and an observable that compares a spin $\A$ with a spin $\B$ becomes the same question with the directions translated by the other pairs.
+
+The proof is in Appendix~\ref{app:unlimited}.
+
+\subsection{The state when no rotation is given}
+\label{sec:without}
+
+A rule consists of systems, and for the whole these are pairs like all others. A question about some pairs that is asked relative to a rule is therefore a question about these pairs and those of the rule together. Whether two spins of one species form a singlet, for example, needs no direction at all. Whether a pair gives equal outcomes in a certain direction needs other pairs that connect the directions of the two species, and other spins, which have been found in some state, that define the direction. All questions that can be asked in the Universe are of this kind. Their observables do not change under common rotations, and by Proposition~1(b) their answers are the same for every $g$.
+
+This is the state of the whole. It is $\phi$, in which every $k$ pairs have the density matrix
+\begin{equation}
+ \rho_k=\int\!dg\;\bigl(\ket g\bra g\bigr)^{\otimes k} , \label{eq:limit}
+\end{equation}
+with the normalized Haar measure $dg$. To say that all pairs are in one state $\ket g$, while nothing says in which, and to say that they are in the state $\phi$ is the same statement.
+
+The integral does not make $\phi$ a mixture. It would be one for somebody outside who has a rule with which to compare $g$, and there is nobody outside. For the questions that can be asked it is not composed of different states, as the axiom requires of the whole. That $g$ is not given is essential for the parts. If it were, $k$ pairs would be in the pure state $\ket g^{\otimes k}$, and a subsystem would have no entropy. By Proposition~1(c) one more pair changes nothing. A universe with an unlimited number of pairs and one with an additional pair are the same universe.
+
+\subsection{One state of the whole}
+\label{sec:oneway}
+
+By Proposition~1(a) the whole can be in exactly as many ways as a single pair. A property of the pair would be a property of the whole. To see what this means, take pairs of systems with two levels without the condition that their relation has no property. Up to names the state of such a pair is
+\begin{equation}
+ \ket x=\sqrt{\tfrac{1+r}2}\,\ket{\uparrow\downarrow}-\sqrt{\tfrac{1-r}2}\,\ket{\downarrow\uparrow} ,\qquad0\le r\le1 . \label{eq:x}
+\end{equation}
+All spins $\A$ then lean by the amount $r$ to the same side of one direction. The direction cannot be observed, but $r$ can. Two spins $\A$ of different pairs are found in a singlet with the frequency
+\begin{equation}
+ \tfrac14\,(1-r^2) . \label{eq:rfraction}
+\end{equation}
+Each $r$ gives a different universe, and nothing would decide between them. The elementary relation has no such number. It is the singlet, with $r=0$, and the whole has one state. The frequency $\frac14$ is the same in every description of it.
+
+This is also a reason why the parts of the Universe have partners. Relative to a rule a spin without a partner is in a pure state, and this is a direction. An unlimited number of identical spins without partners would all have the same direction, the case $r=1$. No two of them would ever be found in a singlet, and the whole would be a magnet.
+
+\subsection{One or two species of spins}
+\label{sec:species}
+
+The directions of the spins $\A$ and of the spins $\B$ have been named separately, because nothing compares a spin $\A$ with a spin $\B$ except the pairs. It remains to examine whether all spins could be compared with each other directly. If two spins can be compared with a third, they can be compared with each other. Comparison therefore divides the spins into classes, and since all pairs are identical, the two spins of every pair are in one class or in two. If there are two classes, all states $\ket g$ differ only by names, and nothing is left that could be different. If there is one class, the angle $\theta$ of the rotation $g$ can be observed, because the partners are found in a singlet with the frequency $\cos^2\frac\theta2$. The axis of the rotation would single out an observable of the two members, which a relation without a property does not do. Only $g=\one$ is left. Each pair is then the singlet in the common names, and the whole is the product of these singlets, the state $\omega_{\one}$. If it were a different universe, the axiom would allow two.
+
+It is in fact the same universe, because the pairs themselves compare $\A$ with $\B$. If $M$ pairs have been found in a state $\ket{g_0}$, they say which direction of a spin $\B$ corresponds to a direction of a spin $\A$. According to them a further pair is found in the singlet with the probability $1-3/(2M+4)$ (Sec.~\ref{sec:pairs}), and in the unlimited whole there is no limit to $M$. By Proposition~1(d) every question about the spins of a single species has the same answer in $\phi$ if it is asked relative to the other pairs. A direct comparison of $\A$ and $\B$ would add nothing to what the pairs already say. Two species or one is a choice between two sets of names for the directions and a single one.
+
+For the same reason it is only a name which member of a pair is called $\A$. An exchange of the two members of one pair, with the directions translated by the rule, changes the state by no more than its sign, and this holds for each pair separately. For pairs that have been found in different states $\ket g$ this is no longer so. Which of their spins belong to the same species is then a relation between the pairs, like the relative directions.
+
+This manuscript names the two species separately. In chapter \ch{spacetime} the rotation $g$ of a set of pairs relative to others becomes a position in space, and half the difference between the numbers of the spins $\A$ and $\B$ becomes the helicity of a particle.
+
+\section{The singlet \texorpdfstring{$\Phi$}{Phi} of \texorpdfstring{$N$}{N} pairs}
+\label{sec:state}
+
+The following chapters calculate with a finite number $N$ of pairs and take the limit $N\to\infty$ at the end. This section finds the state of $N$ pairs that corresponds to $\phi$. It is a vector, with which it is easier to calculate than with a mean over $g$.
+
+\subsection{Symmetric states of pairs}
+
+The Hilbert space of $n$ spins $\frac12$ is $\bigoplus_jV_j\otimes\Mm_j$, where $j=\frac n2,\frac n2-1,\dots\ge0$ is the total spin. Rotations act irreducibly on $V_j$, which has the dimension $2j+1$. Permutations of the spins act on the multiplicity space $\Mm_j$, by Schur-Weyl duality irreducibly and by inequivalent representations for different $j$ \cite{fulton}. The dimension of $\Mm_j$ is
+\begin{equation}
+ m_j(n)=\binom n{\frac n2-j}-\binom n{\frac n2-j-1} . \label{eq:mult}
+\end{equation}
+The permutations and the square of the total spin are real matrices in the product basis of the spins, so that $\Mm_j$ has an orthonormal basis $\ket\alpha$ in which the permutations act by real orthogonal matrices $R_j$. For $n$ pairs, with $n$ spins $\A$ and $n$ spins $\B$, let
+\begin{equation}
+ \ket{\Omega_j}=\frac1{\sqrt{m_j}}\sum_\alpha\ket\alpha_\A\ket\alpha_\B \label{eq:Omega}
+\end{equation}
+be the maximally entangled state of the spaces $\Mm_j$ of the two species.
+
+\textit{Lemma.} The states of $n$ pairs that are symmetric under permutations of the pairs form the space $\bigoplus_jV_j\otimes V_j\otimes\ket{\Omega_j}$.
+
+\textit{Proof.} The permutations of the pairs act only on the multiplicity spaces, on $\Mm_j$ for the spins $\A$ and on $\Mm_{j'}$ for the spins $\B$. A vector $\sum c_{\alpha\beta}\ket\alpha_\A\ket\beta_\B$ is symmetric if and only if $R_j\,c\,R_{j'}^{\mathsf T}=c$, or $R_j\,c=c\,R_{j'}$, for every permutation. By Schur's lemma $c=0$ for $j\ne j'$, and for $j=j'$ the matrix $c$ is a multiple of the identity. $\square$
+
+\subsection{Uniqueness of \texorpdfstring{$\Phi$}{Phi}}
+
+The state of $N$ pairs must not change under the following two changes, because they alter no relation between the pairs.
+
+\textit{Rotations.} A common rotation $h$ of all spins $\A$ and a common rotation $h'$ of all spins $\B$ take every $\ket g$ into $\ket{hgh'^{-1}}$ and change only the names of the directions. In canonical gravity the state of a closed universe satisfies the analogous condition, since it is annihilated by the constraints that generate the symmetries \cite{dewitt}. A direction could only be defined by a reference frame outside \cite{bartlett}.
+
+\textit{Permutations.} A pair has no property by which it could be distinguished from the others. If two pairs are exchanged, $\A$ with $\A$ and $\B$ with $\B$, no relation is changed.
+
+A state vector $\ket\Psi$ is taken by them into a multiple of itself. The phases form a one-dimensional representation of $\SU(2)\times\SU(2)\times S_N$. The group $\SU(2)$ has only the trivial one, so the total spin of each species is zero, and $N$ is even. The symmetric group $S_N$ has two, the trivial one and the sign. The space $\Mm$ of the singlets of all $N$ spins of one species is $\Mm_0$ for $n=N$. On it $S_N$ acts by the irreducible representation whose Young diagram has two rows of length $N/2$, and the sign occurs in $\Mm\otimes\Mm$ only if this diagram is equal to its transpose. This is the case for $N=4$ alone, where one further state changes its sign when two pairs are exchanged. For all other even $N$ the vector itself is invariant,
+\begin{equation}
+ (h\otimes h')^{\otimes N}\ket\Psi=\ket\Psi ,\qquad\Pi_{ab}\ket\Psi=\ket\Psi , \label{eq:invariant}
+\end{equation}
+where $\Pi_{ab}$ exchanges the pairs $a$ and $b$. The dimension of $\Mm$
+\begin{equation}
+ d=\binom N{N/2}-\binom N{N/2-1} \label{eq:d}
+\end{equation}
+is the Catalan number 1, 2, 5, 14 for $N=2$, 4, 6, 8.
+
+\textit{Theorem 1.} For every even $N$ there is, up to a phase, exactly one state that is invariant under $\SU(2)_\A\times\SU(2)_\B$ and under permutations of the pairs. It is
+\begin{equation}
+ \ket\Phi=\frac1{\sqrt d}\sum_{\mu=1}^d\ket\mu_\A\ket\mu_\B , \label{eq:Phi}
+\end{equation}
+where $\ket\mu$ is a real orthonormal basis of $\Mm$. For odd $N$ there is none.
+
+\textit{Proof.} Invariance under rotations requires that the total spin of each species is zero, which is possible only for even $N$. Since $V_0$ has one dimension, the lemma leaves the state $\ket{\Omega_0}$ of the $N$ pairs, which is $\ket\Phi$. $\square$
+
+The state $\Phi$ is known in two other fields. An even number of spin-1 bosons with antiferromagnetic interaction has a ground state in which all atoms together form a singlet of $\SO(3)$ \cite{law,ho,castin}, and $\Phi$ is its counterpart for $\SO(4)=[\SU(2)\times\SU(2)]/\mathbb Z_2$. The pairs are identical bosons with four internal states, which transform as the vector representation of $\SO(4)$. In quantum gravity $\Phi$ is an intertwiner of representations $(j,j)$ of $\SU(2)\times\SU(2)$, here $N$ of them with $j=\frac12$, which Barrett and Crane introduced for four representations \cite{barrettcrane} and Yetter generalized to any number \cite{yetter}. Reisenberger proved that it is the only solution of the constraints by which it was defined \cite{reisenberger}.
+
+The state is maximally entangled between the singlet spaces of the two species, with the entanglement entropy $\ln d$. Spins of one species alone have no such state for $N>2$, because the permutations act on $\Mm$ by an irreducible representation with more than one dimension, which leaves no state as it is.
+
+\subsection{\texorpdfstring{$\Phi$}{Phi} as an integral over the common rotation}
+\label{sec:rotation}
+
+The relation to the state $\phi$ is seen in another form of $\Phi$,
+\begin{equation}
+ \ket\Phi=\left(\frac{2^N}d\right)^{1/2}\int\!dg\;\ket g^{\otimes N} , \label{eq:integral}
+\end{equation}
+with the normalized Haar measure $dg$ (Appendix~\ref{app:integral}). This is Barrett's integral for the intertwiner \cite{barrett}. In each term all pairs have the same rotation $g$ between the directions of $\A$ and of $\B$, and no $g$ is distinguished. For odd $N$ the integral vanishes, because $g$ and $-g$ contribute with opposite signs.
+
+The vector $\Phi$ is a superposition of the states $\ket g^{\otimes N}$, and $\phi$ is their mean. For large $N$ states with different $g$ are orthogonal, and no question about $k$ of the pairs distinguishes the two. For $N\to\infty$ the density matrix of $k$ pairs in $\Phi$ becomes $\rho_k$ of Eq.~(\ref{eq:limit}), as Sec.~\ref{sec:limit} shows.
+
+\subsection{The number of pairs}
+\label{sec:number}
+
+The parts of a finite universe can find out how large it is. In a singlet of $N$ spins the fraction of all sets of two spins that are found in a singlet is fixed by the total spin,
+\begin{equation}
+ \frac{N+2}{4\,(N-1)} . \label{eq:count}
+\end{equation}
+It is $\frac12$ for four pairs, $\frac25$ for six and $\frac13$ for ten. Two more pairs would change it, so $N$ is a property of the finite whole. In a block of $k$ pairs the density matrix differs from its limit by a distance of the order $k/N$, which is $0.46\,k/N$ for $1\ll k\ll N$ [Eq.~(\ref{eq:distance})]. Only in the limit nothing depends on $N$, and by Proposition~1(c) a universe with more pairs is then exactly the same. The axiom is satisfied by the unlimited whole and by no finite one. Where nothing else is said the following chapters take $N\to\infty$.
+
+The two conditions of this section select $\Phi$ among the vectors. For the observables that need no rule they are not enough. Let the spins $\A$ have the total spin $j$ and the spins $\B$ as well, and let all directions of the two total spins be equally frequent. The state $\ket{\Omega_j}\bra{\Omega_j}\otimes\one_j/(2j+1)^2$ of the $N$ pairs is not a mixture for these observables, and it does not change when pairs are exchanged. For even $N\ge6$ a finite whole could thus be in $\frac N2+1$ ways, one for each $j$, and for two and four pairs a sign under the exchanges allows a few more. They can be told apart by the fraction
+\begin{equation}
+ \frac14-\frac{j(j+1)-\frac34N}{N(N-1)} , \label{eq:jfraction}
+\end{equation}
+which goes to $\frac14(1-r^2)$ with $r=2j/N$. These are the universes of Eq.~(\ref{eq:x}). What excludes them, for every $N$ and in the limit, is that they do not consist of elementary relations.
+
+\subsection{Opposite outcomes relative to other pairs}
+\label{sec:pairs}
+
+In chapter \ch{spin} the two spins of a pair always have opposite outcomes. This seems to contradict the state $\Phi$, in which a single pair is maximally mixed (Sec.~\ref{sec:rho}). Its two spins have equal and opposite outcomes equally often in any two directions, because no rule says which directions are the same. The opposite outcomes of chapter \ch{spin} are found relative to a rule, and the rule consists of other pairs. How many are needed can be calculated.
+
+Let $M$ pairs be found in the state $\ket{g_0}^{\otimes M}$. In Eq.~(\ref{eq:integral}) each $g$ is multiplied by $\cos^M\!\chi$, where $\cos\chi=\frac12\,\tr\,g_0^\dagger g$. For $N\to\infty$ the terms with different $g$ do not interfere (Sec.~\ref{sec:limit}), and $k$ further pairs are in the state $\ket g^{\otimes k}$ with a weight proportional to $\cos^{2M}\!\chi\,dg$ and $dg\propto\sin^2\!\chi\,d\chi$. The mean of $\sin^2\!\chi$ is $3/(2M+4)$. The rotation from $g_0$ to $g$ has the angle $2\chi$ and an axis in a random direction. If a further pair is measured in directions that are the same according to $g_0$, the two outcomes are therefore equal with the probability
+\begin{equation}
+ P_{\rm equal}=\tfrac13\,\langle1-\cos2\chi\rangle=\frac1{M+2} . \label{eq:recovered}
+\end{equation}
+This is $\frac12$ if no other pair has been measured, $\frac13$ after one, and it goes to zero for many. For $M\to\infty$ all further pairs are in the product state $\ket{g_0}^{\otimes k}$, in which they are independent and always have opposite outcomes. These are the pairs from which chapter \ch{spin} started. The two chapters describe the same state, $\omega_g$ relative to a rule and $\phi$ without one. Chapter \ch{spacetime} uses such pairs as a reference frame.
+
+Exchanging the two species takes $g$ into $g^{-1}$, up to a sign that cancels for even $N$, and leaves Eq.~(\ref{eq:integral}) unchanged. Nothing distinguishes $\A$ from $\B$, as the axiom requires of the two systems of a relation.
+
+The preparation of states by measurements on the partners holds in $\Phi$ for every division of the pairs into a subsystem and its complement. For a pure state with the reduced density matrix $\rho$ of the subsystem, the outcome $f$ on the complement prepares $\rho^{1/2}f^{\mathsf T}\rho^{1/2}$, and up to the norm these are all states on the support of $\rho$. A subsystem of the Universe has exactly the states that can be prepared by measurements on its complement.
+
+\subsection{Telling the pairs apart}
+\label{sec:names}
+
+An exchange of two pairs changes nothing in the whole, and neither does a common rotation. For the parts the two are different. A direction has to be defined by other pairs. That one pair is not another needs no definition, because blocks without common systems are separate parts (Postulate~1 of chapter \ch{spin}). The outcomes on $n$ spins are all matrices $e$ with $0\le e\le1$ (Theorem~1 there), and among them are those that treat the spins differently, such as the singlet of the spins 1 and 2 in a block of three.
+
+Without such outcomes there would be nothing to find. A projector that commutes with the rotations of both species and with all exchanges of pairs takes $\Phi$ into a multiple of itself by Theorem~1, so that it is certain or impossible. If the pairs can be told apart the two species have $d^2$ states with total spin zero, 25 for six pairs in place of one. There are events in the Universe because it has parts.
+
+Which pair is called 1 is a choice. If the names are changed, the outcomes and the state that is conditioned on them change together, and all frequencies remain the same. This is why the mean over all blocks, which Sec.~\ref{sec:born} uses, describes each of them.
+
+Distinguishing pairs need not specify their partners. The pairing is a separate relation that may or may not be recorded in the state (Sec.~\ref{sec:world}). Similarly, unless a record specifies which pairs belong to a subsystem, even its number of pairs can be indefinite. The particles in chapter \ch{spacetime} are subsystems of this kind.
+
+\subsection{Correlations between spins of different pairs}
+\label{sec:correlations}
+
+The later chapters use the correlations of a spin with the others of its species, in particular their sum. Let $\s^\A_a$ and $\s^\B_a$ be the spins of the pair $a=1,\dots,N$. The operator that exchanges two spins of the same species, their permutation, is
+\begin{equation}
+ P_{ab}=\tfrac12+2\,\s_a\cdot\s_b , \label{eq:swap}
+\end{equation}
+which is $-1$ if the two spins form a singlet and $+1$ if they form a triplet. A transposition of two pairs is $P^\A_{ab}P^\B_{ab}$. It leaves $\ket\Phi$ unchanged, so that
+\begin{equation}
+ P^\A_{ab}\ket\Phi=P^\B_{ab}\ket\Phi . \label{eq:exchange}
+\end{equation}
+The two species have the same total spin in every set of pairs, as the lemma also shows. This is the simplicity constraint by which the Barrett-Crane intertwiner was defined \cite{barrettcrane,reisenberger}. For spins $\frac12$ it is equivalent to the permutation symmetry, because $P_{ab}^2=\one$ turns Eq.~(\ref{eq:exchange}) into $P^\A_{ab}P^\B_{ab}\ket\Phi=\ket\Phi$. It then says that the pairs are identical bosons, and together with the invariance under rotations it determines the state, by Theorem~1.
+
+The correlation of two spins of one species is normalized to one in a singlet,
+\begin{equation}
+ c_{ab}=-\tfrac43\,\langle\s_a\cdot\s_b\rangle . \label{eq:c}
+\end{equation}
+In a state in which the species has total spin zero, $\sum_{b\ne a}\s_b=-\s_a$ gives
+\begin{equation}
+ \sum_{b\ne a}c_{ab}=1 \label{eq:sumrule}
+\end{equation}
+for every spin $a$. In $\Phi$ all pairs are equivalent, so that
+\begin{equation}
+ c_{ab}=\frac1{N-1},\qquad\langle\s_a\cdot\s_b\rangle=-\frac3{4(N-1)} , \label{eq:corr}
+\end{equation}
+which vanishes for $N\to\infty$. Let $j$ be the total spin of the spins of one species in a subsystem. With $j(j+1)=\sum_a\s_a^2+2\sum_{a<b}\s_a\cdot\s_b$ and Eq.~(\ref{eq:sumrule})
+\begin{equation}
+ \langle(2j+1)^2\rangle=1+3\sum_{a\,{\rm in},\,b\,{\rm out}}c_{ab} \label{eq:entries}
+\end{equation}
+in every state in which the species has total spin zero, where $a$ is a spin of the subsystem and $b$ one of the same species outside. A singlet that lies within the subsystem contributes nothing, and one that is divided contributes 3. For $k$ pairs in $\Phi$ the sum is $k(N-k)/(N-1)$.
+
+If a Hamiltonian $H$ is invariant under the same rotations and permutations, $H\ket\Phi$ is invariant and by Theorem~1 a multiple of $\ket\Phi$. The state is therefore stationary, as in canonical gravity. Only changes of one part of the system relative to another can be observed \cite{pagewootters}, and for these the reduced density matrices are needed.
+
+\subsection{The world as a part of \texorpdfstring{$\Phi$}{Phi}}
+\label{sec:world}
+
+In $\Phi$ all pairs are equivalent, and in the world they are not. Some spins are strongly correlated with each other and hardly at all with the rest. The world is therefore not $\Phi$ as a whole. It is a finite number of pairs of $\Phi$ together with a record of some of their relations, and what is observed in it are frequencies among all sets of pairs that have this record. This section describes the simplest record, which says that certain spins of one species are in singlets with each other. Two such spins are called partners.
+
+\textit{Proposition 2.} Let $q$ couples of spins $\A$ of the state $\Phi$ of $N$ pairs be found in singlets, with no pair in more than one couple. Then the spins $\B$ of each couple are in a singlet as well, and the other $n=N-2q$ pairs are in the state $\Phi$ of $n$ pairs. The frequency of this outcome is $d_n/d_N$, where $d_N$ is the number (\ref{eq:d}) of singlets of $N$ spins. For $N\to\infty$ it is $4^{-q}$.
+
+\textit{Proof.} Let $Q$ be the product of the projectors $\frac12(1-P^\A_{ab})$ on the singlets of the couples. By Eq.~(\ref{eq:exchange}) each of them has the same effect on $\ket\Phi$ as that of the spins $\B$, so that both species of each couple are in singlets in $Q\ket\Phi$. The other $n$ pairs are then in a pure state. $Q$ commutes with their permutations and with all rotations, and the singlets of the couples are invariant, so that this state is invariant under $\SU(2)_\A\times\SU(2)_\B$ and under permutations. By Theorem~1 it is $\Phi$. The frequency is $\bra\Phi Q\ket\Phi$, the fraction of the $d_N$ singlets in which all couples are in singlets. $\square$
+
+If a pair belongs to a couple, the entanglement of its spin $\A$ with its spin $\B$ is replaced by that of $\A$ with $\A$ and of $\B$ with $\B$. The fraction
+\begin{equation}
+ \lambda=\frac{2q}N \label{eq:partners}
+\end{equation}
+of the pairs that have partners measures how far a region with this record differs from $\Phi$. It is zero in $\Phi$ and one if all pairs have partners. Chapter \ch{expansion} describes the expansion of space by the growth of such a fraction.
+
+\textit{Not a property of the whole.} The number $\lambda$ refers to a record. If only the number $q$ of couples among all pairs is given, the projectors $Q$ are summed over all choices. The sum commutes with all permutations, and its effect on $\ket\Phi$ is a multiple of $\ket\Phi$. Nothing has then been learned, and all pairs are equivalent.
+
+\textit{A record of connections.} A record can divide the pairs into sets and say how many partners the spins $\A$ of one set have in another, without saying which. It distinguishes the sets, and the pairs of one set remain equivalent. Two experiments are possible. A binary test of a randomly chosen list has the mean success frequency of the individual tests of Proposition~2. In a measurement whose outcomes are tables of counts, the frequency of a table is the fraction of all complete pairings with that table (chapter \ch{time}, Lemma on the partners). For a fixed table of complete pairings both procedures, conditioned on success, give the same reduced state of the other species. The spins $\B$ are then in the mean of the states that belong to the choices, and since the total spin in every set has the same frequencies for the two species, this determines $\langle(2j+1)^2\rangle$ for both. A spin whose partner is in another set, with nothing said about which spin it is, has the correlations $c_{ab}$ with the spins of that set, and their sum is one. It thus contributes 3 to Eq.~(\ref{eq:entries}), as a spin with a known partner does. Which pairs are partners is a relation between them, and to name the pairs does not say it. The world of the later chapters has a record of this kind (chapter \ch{time}).
+
+\textit{Records do not change the mean.} If two spins of a species are tested for a singlet, they are found in one with the frequency $(N+2)/[4(N-1)]$ and then have the correlation $c=1$, and otherwise $c=-\frac13$. The mean of the two is $1/(N-1)$, as before the test. Correlated spins are found in the parts of $\Phi$ that have the corresponding record, but the writing of records does not make spins more correlated on average.
+
+\section{The reduced state of a block of pairs}
+\label{sec:rho}
+
+What can be found on a block of pairs is contained in its reduced density matrix, and the symmetry of $\Phi$ determines it. Consider a block of $k$ pairs. Let $\Mm_j$ be the multiplicity spaces of its $k$ spins of one species, with the dimensions $m_j=m_j(k)$, and $\Mr_j$ those of the other $N-k$ spins, with the dimensions $m'_j=m_j(N-k)$. In a singlet of all $N$ spins the block and the rest have the same total spin, so that
+\begin{equation}
+ \Mm=\bigoplus_j\Mm_j\otimes\Mr_j ,\qquad d=\sum_jm_jm'_j . \label{eq:split}
+\end{equation}
+
+\textit{Theorem 2.} The reduced density matrix of $k$ pairs in the state $\ket\Phi$ is
+\begin{equation}
+ \rho_k=\bigoplus_jp_j\,\ket{\Omega_j}\bra{\Omega_j}\otimes\frac{\one_j}{(2j+1)^2} ,\qquad p_j=\frac{m_jm'_j}d , \label{eq:rhok}
+\end{equation}
+where $\one_j$ is the identity on $V_j\otimes V_j$.
+
+\textit{Proof.} The state is symmetric in the pairs of the block, so that by the lemma $\rho_k$ acts on the space $\bigoplus_jV_j\otimes V_j\otimes\ket{\Omega_j}$. It commutes with the rotations $\SU(2)_\A\times\SU(2)_\B$, which act on the spaces $V_j\otimes V_j$ by inequivalent irreducible representations, and by Schur's lemma it is a multiple of the identity on each of them. The weight $p_j$ is the expectation value of the projector on the total spin $j$ of the block. In the state (\ref{eq:Phi}) this is the fraction of the dimension of $\Mm$ that belongs to $j$ in Eq.~(\ref{eq:split}). $\square$
+
+\begin{table}
+\caption{Weights $p_j$ of the total spin $j$ in a block of $k$ pairs, and the dimensions $m_j$ of the multiplicity spaces.}
+\label{tab:weights}
+\begin{ruledtabular}
+\begin{tabular}{ccccc}
+$k$ & $j$ & $m_j$ & $p_j$ & $p_j$ for $N\to\infty$ \\
+\colrule
+1 & $\frac12$ & 1 & 1 & 1 \\[3pt]
+2 & 0 & 1 & $\frac{N+2}{4(N-1)}$ & $\frac14$ \\[3pt]
+ & 1 & 1 & $\frac{3(N-2)}{4(N-1)}$ & $\frac34$ \\[3pt]
+3 & $\frac12$ & 2 & $\frac{N+2}{2(N-1)}$ & $\frac12$ \\[3pt]
+ & $\frac32$ & 1 & $\frac{N-4}{2(N-1)}$ & $\frac12$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:weights} gives the weights for up to three pairs. A single pair is maximally mixed, with $\rho_1=\one/4$. In a larger block the total spins of the two species have the same magnitude, but their directions are random and uncorrelated. The $(2j+1)^2$ joint states of the two total spins are equally probable. All other correlation between the species is in the pure state $\ket{\Omega_j}$ of the multiplicity spaces.
+
+\section{Born's rule}
+\label{sec:born}
+
+This section finds Born's rule in the state $\Phi$. We first say what it means that a block begins in one state and ends in another, and then count the blocks in which this is the case.
+
+\subsection{Initial and final states}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_pairs}
+\caption{A block of $k$ pairs in the system of $N$ pairs. For each total spin $j$ the multiplicity spaces of the spins $\A$ and $\B$ of the block are in the maximally entangled state $\ket{\Omega_j}$. The spins $\B$ record the initial state $i$, and the final state $f$ of the spins $\A$ is related to it by the evolution $U$.}
+\label{fig:pairs}
+\end{figure}
+
+For every operator $X$ on $\Mm_j$ the state (\ref{eq:Omega}) satisfies
+\begin{equation}
+ (X\otimes\one)\ket{\Omega_j}=(\one\otimes X^{\mathsf T})\ket{\Omega_j} . \label{eq:choi}
+\end{equation}
+The correspondence of Jamio\l kowski and Choi between operators and bipartite states rests on this identity \cite{jamiolkowski,choi}. If the spins $\B$ of the block are found in the state $\ket{i^*}$, the complex conjugate of $\ket i\in\Mm_j$ in the real basis, then the spins $\A$ are in the state $\ket i$. The spins $\B$ are thus a record of the state of the spins $\A$. The block is said to start in $i$ if its spins $\B$ are found in $\ket{i^*}$.
+
+An evolution of the spins $\A$ of the block that is invariant under rotations acts on $\Mm_j$ by a unitary operator $U$. Every such $U$ can be produced, up to a phase, by exchange interactions $J_{ab}\,\s_a\cdot\s_b$ with couplings that depend on time \cite{kempe,marin}. The block starts in $i$ and ends in $f$ if the spins $\B$ are found in $\ket{i^*}$ and the spins $\A$, after the evolution, in $\ket f$ (Fig.~\ref{fig:pairs}). In the Heisenberg picture this outcome is the projector
+\begin{equation}
+ Q_{fi}=\bigl(U^\dagger\ket f\bra fU\bigr)_\A\otimes\bigl(\ket{i^*}\bra{i^*}\bigr)_\B , \label{eq:Q}
+\end{equation}
+which acts as the identity on $V_j\otimes V_j$ and vanishes for other total spins of the block. Such an evolution is compatible with a stationary state. By Eq.~(\ref{eq:exchange}) the Hamiltonian
+\begin{equation}
+ H=\sum_{a<b}J_{ab}\,\bigl[(\s_a\cdot\s_b)_\A-(\s_a\cdot\s_b)_\B\bigr] \label{eq:HAB}
+\end{equation}
+annihilates $\ket\Phi$ for arbitrary couplings $J_{ab}$, also if they depend on time. If the couplings are those within the block, its spins $\A$ evolve by $U$ and its spins $\B$ by $U^*$, and the state of the whole does not change. The outcome (\ref{eq:Q}) is then a correlation between two times. The spins $\B$ are in $\ket{i^*}$ at the first time and the spins $\A$ in $\ket f$ at the second.
+
+The outcomes for a basis $\ket f$ of $\Mm_j$ add up to the projector $Q_i=\sum_fQ_{fi}$ on the blocks that start in $i$. Since for every $j$ the dimension $m_j$ grows without limit with $k$, any quantum system with a finite number of states can be represented in this way, with any unitary evolution.
+
+The smallest example has $k=3$ and $j=\frac12$, where $\Mm_j$ has two dimensions. Its basis states are those in which the spins 1 and 2 form a singlet or a triplet. This is the exchange-only qubit proposed for quantum dots \cite{divincenzo}. If the spins 1 and 2 are initially in a singlet and the interaction $J\,\s_2\cdot\s_3$ acts for a time $t$, the squared amplitude to find them in a singlet again is
+\begin{equation}
+ \bigl|\bra fU\ket i\bigr|^2=1-\tfrac34\sin^2\frac{Jt}2 . \label{eq:osc}
+\end{equation}
+
+\subsection{Relative frequency in the closed system}
+
+For an operator $Q$ on $k$ pairs let $Q_{a_1\dots a_k}$ be the same operator on the pairs $a_1,\dots,a_k$. Its mean over all blocks is
+\begin{equation}
+ \overline Q=\frac{(N-k)!}{N!}\sum_{a_1,\dots,a_k}Q_{a_1\dots a_k} , \label{eq:mean}
+\end{equation}
+where the sum runs over all ordered sets of $k$ different pairs. The $k!$ orders of the same pairs count as different blocks, because an outcome can refer to the individual spins, as in the example of a singlet of the spins 1 and 2. $\overline Q$ is in general not a projector, and its eigenvalues lie between 0 and 1.
+
+\textit{Theorem 3.} In every state $\ket\Psi$ of $N\ge k$ pairs that is symmetric under permutations of the pairs,
+\begin{equation}
+ \overline Q_{fi}\,\ket\Psi=\bigl|\bra fU\ket i\bigr|^2\;\overline Q_i\,\ket\Psi . \label{eq:born}
+\end{equation}
+
+\textit{Proof.} Let $T=|\bra fU\ket i|^2$ and $D=Q_{fi}-T\,Q_i$. By the lemma the projector on the symmetric states of a block is $S=\sum_j\one_j\otimes\ket{\Omega_j}\bra{\Omega_j}$. The state $\ket\Psi$ is symmetric in the pairs of each block, so that the mean of $D$ over the $k!$ permutations of these pairs, applied to $\ket\Psi$, is $SDS\ket\Psi$. This is proportional to $\bra{\Omega_j}D\ket{\Omega_j}$ with the total spin $j$ of $i$ and $f$. Equation~(\ref{eq:choi}) gives $\bra{\Omega_j}Q_i\ket{\Omega_j}=1/m_j$ and $\bra{\Omega_j}Q_{fi}\ket{\Omega_j}=T/m_j$, and $D$ has the expectation value zero. $\square$
+
+Equation~(\ref{eq:born}) is Born's rule for relative frequencies. In any system of identical pairs the state is an eigenvector of $\overline Q_{fi}-T\,\overline Q_i$ with the eigenvalue zero. Its mean vanishes, so that the frequency of the blocks that start in $i$ and end in $f$ is the fraction $|\bra fU\ket i|^2$ of the frequency of those that start in $i$. The square arises because $Q_{fi}$ takes $\ket{\Omega_j}$ into the product state $U^\dagger\ket f\ket{i^*}$ with the amplitude $\bra fU\ket i/\sqrt{m_j}$, and the mean over the permutations, which is the projector on $\ket{\Omega_j}$, takes this state back with the conjugate amplitude.
+
+The proof uses only the permutations of the pairs within each block, and the result holds for every $N\ge k$. It applies, for example, to the product $\psi^{\otimes N}$ of $N$ copies of any state of a pair. In such a state the frequency $\overline Q_i$ itself fluctuates, as in Eq.~(\ref{eq:hartle}), while its relation to $\overline Q_{fi}$ is exact. Neither frequency has a spread if the state is also invariant under rotations.
+
+\textit{Theorem 4.} For every operator $Q$ on $k$ pairs that is invariant under the rotations of at least one species,
+\begin{equation}
+ \overline Q\,\ket\Phi=\tr(\rho_kQ)\,\ket\Phi . \label{eq:eigen}
+\end{equation}
+
+\textit{Proof.} The vector $\overline Q\ket\Phi$ is symmetric under permutations of the pairs, and one species has the total spin zero. By the lemma the other has it as well, and by Theorem~1 the vector is a multiple of $\ket\Phi$. The factor is the matrix element $\bra\Phi\overline Q\ket\Phi=\bra\Phi Q\ket\Phi$, since all blocks are equivalent. $\square$
+
+The theorem shows that the definition of the state is consistent. By this definition $\tr(\rho_kQ)$ is the relative frequency of the outcome $Q$ in the blocks. The relative frequency is also an observable of the whole, $\overline Q$, to which $\Phi$ assigns probabilities as to any other. If these gave a finite probability to values different from $\tr(\rho_kQ)$, the state would contradict its own meaning. In $\Phi$ this does not happen for any invariant outcome, at any $N$. It is not true of every state. In the product state of Eq.~(\ref{eq:hartle}) the frequency has a spread at every finite $N$, and in the argument of Hartle the infinite limit and the eigenvalue-eigenstate link are needed to conclude that it has the value $p$.
+
+The theorem also shows which outcomes have a meaning for the whole. An outcome that refers to the relative directions of the two species, such as the singlet $\ket s$ of a single pair, presupposes a rule $g$ that the whole does not have. For it $\Phi$ is not an eigenstate of $\overline Q$, and the spread does not vanish for $N\to\infty$ (Sec.~\ref{sec:discussion}). Such an outcome has a frequency only relative to pairs that define $g$ (Sec.~\ref{sec:pairs}).
+
+For the outcomes (\ref{eq:Q}) the eigenvalues are
+\begin{equation}
+ q_i=\frac{p_j}{m_j} ,\qquad q_{fi}=\frac{p_j}{m_j}\,\bigl|\bra fU\ket i\bigr|^2 . \label{eq:start}
+\end{equation}
+Both depend on $N$ through $p_j$, which is positive for $N\ge k+2j$, but their ratio does not. The state $\ket\Phi$ is an eigenstate of $\overline Q$ for all invariant $Q$ at once, including outcomes whose projectors do not commute. In a single block such outcomes cannot in general all be certain, but their frequencies in the whole system have no spread.
+
+The simplest case shows how this is possible. In a singlet of $N$ spins the sum of $\s_a\cdot\s_b$ over all $a<b$ is fixed by the total spin. By Eq.~(\ref{eq:swap}) the fraction of the two-spin subsets that form a singlet is then fixed as well, and it is $(N+2)/[4(N-1)]$. For six spins it is $\frac25$. If the six spins are divided into three disjoint subsets of two, the fraction in this division can only be 0, $\frac13$ or 1, since two singlets leave the third subset in a singlet as well. In the state $\ket\Phi$ these values have the weights $\frac15$, $\frac35$ and $\frac15$, and the fraction fluctuates. Its mean over all divisions is nevertheless exactly $\frac25$. In general, outcomes in disjoint blocks can be recorded together, while the projectors of two blocks that share spins need not commute. In one partition of the system into disjoint blocks the frequency of an outcome is the number of blocks in which it is found, divided by the number of blocks. This number fluctuates, whereas its mean over all partitions, which is $\overline Q$, does not.
+
+\subsection{Fluctuations in a sample of separate blocks}
+\label{sec:trials}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_oscillation}
+\caption{Fraction of the blocks of three pairs that end with the spins 1 and 2 in a singlet, among those that start in this state, as a function of the time $t$ for the exchange interaction $J\,\s_2\cdot\s_3$. The line is the exact value in the closed system, from Eqs.~(\ref{eq:osc}) and (\ref{eq:born}). The band is one standard deviation, $[T(1-T)/n]^{1/2}$, for $n=25$ blocks that start in the singlet. The mean number in one partition of 300 pairs into 100 blocks is 25.3. It is cut off at one.}
+\label{fig:osc}
+\end{figure}
+
+The mean over all blocks includes blocks that share pairs, and their outcomes cannot in general be recorded together. An observer records outcomes in separate blocks. Let the system be partitioned into $L$ disjoint blocks of $k$ pairs and a remainder. Since its state $\ket\Psi$ is symmetric in the pairs of each block, by the lemma it has the form
+\begin{equation}
+ \ket\Psi=\sum_{j_1\dots j_L}\ket{\Omega_{j_1}}\cdots\ket{\Omega_{j_L}}\,\ket{\psi_{j_1\dots j_L}} , \label{eq:product}
+\end{equation}
+where $\ket{\psi_{j_1\dots j_L}}$ is a state of the total spins of the blocks and of the remaining pairs. For $\ket\Phi$ it is proportional to the Barrett-Crane intertwiner of the representations $(j_r,j_r)$ of the blocks and $(\frac12,\frac12)$ of the remaining pairs. The outcomes (\ref{eq:Q}) act on the states $\ket{\Omega_j}$ alone.
+
+Let $\ket{\Psi_n}$ be the component of $\ket\Psi$ in which $n$ of the blocks start in $i$. The multiplicity spaces of each of these blocks are then in the product state $\ket i\ket{i^*}$, in which $Q_{fi}$ has the expectation value $T=|\bra fU\ket i|^2$. The number $n_{fi}$ of those that end in $f$ is a sum of $n$ projectors in a product state, and as in Eq.~(\ref{eq:hartle})
+\begin{equation}
+ \Bigl\|\Bigl(\frac{n_{fi}}n-T\Bigr)\Psi_n\Bigr\|^2=\frac{T\,(1-T)}n\,\|\Psi_n\|^2 . \label{eq:variance}
+\end{equation}
+The number of blocks that start in $i$ takes the place of the number of copies. No external preparation is needed, since the members of the ensemble are the blocks whose spins $\B$ are found in $\ket{i^*}$. In the state $\ket\Phi$ their mean number is $Lp_j/m_j$. Theorem~4 applies also to the joint outcomes in several disjoint blocks, which together are one larger block. If $n$ of the blocks start in $i$, the frequency with which $n_{fi}$ of them end in $f$, averaged over all choices of the blocks, is the binomial distribution with the mean $Tn$, and $\ket\Phi$ is an eigenstate of it. Figure~\ref{fig:osc} shows the exact frequency and the fluctuations in one partition for the example of three pairs.
+
+In the unlimited whole these fluctuations vanish, whatever has been found or done in finitely many blocks.
+
+\textit{Theorem 5.} Let $Q$ be a projector on states of $k$ pairs that is invariant under the rotations of at least one species, $q$ its frequency in $\phi$, and $Q_1,Q_2,\dots$ the same outcome in disjoint blocks. For every state $\psi$ that results from $\phi$ by operations on finitely many pairs,
+\begin{equation}
+ \Bigl\|\Bigl(\frac1L\sum_{l=1}^LQ_l-q\Bigr)\psi\Bigr\|^2=\frac{q\,(1-q)}L+O(L^{-2}) . \label{eq:partition}
+\end{equation}
+
+The proof is in Appendix~\ref{app:unlimited}. In every infinite set of disjoint blocks that is chosen without reference to the outcomes the frequency is the number $q$, and no other value has any weight. For the outcomes (\ref{eq:Q}) the ratio of the two numbers is $q_{fi}/q_i=T$. An observer who records the outcomes of more and more blocks thus finds the frequencies of Theorem~4. Equation~(\ref{eq:partition}) has the form of Eq.~(\ref{eq:hartle}) for copies in a product state. Here nothing has to prepare the copies. They are the blocks of the one state.
+
+\subsection{Probability in one block}
+\label{sec:single}
+
+Equations (\ref{eq:born}) and (\ref{eq:eigen}) are statements about the whole system. Chapter \ch{spin} defined the probability of an outcome as its relative frequency in many identical systems. The blocks are identical by the symmetry of the state, and the probability of an outcome $Q$ in one of them is thus the frequency $q$. No other definition in terms of the frequency is possible. Let the probability be a function $w(q)\ge0$ of the frequency $q$ of the outcome alone, the same for all outcomes, that is additive for outcomes that exclude each other and has the sum one for a complete set of outcomes.
+
+\textit{Theorem 6.} For the frequencies in the state $\ket\Phi$ with $N\ge4$ these conditions imply $w(q)=q$.
+
+\textit{Proof.} Three pairs with $j=\frac12$ have a multiplicity space of two dimensions and the weight $p=(N+2)/[2(N-1)]>\frac12$. Let $i$ and $i'$ be orthogonal states of this space. An outcome that starts in $i$ and one that starts in $i'$ exclude each other, and by the choice of the final states their frequencies $u$ and $v$ take all values between 0 and $p/2$. Hence $w(u+v)=w(u)+w(v)$ in this range. Since $w$ is not negative, additivity implies that it does not decrease, and it is therefore linear, $w(q)=cq$ for $q\le p$. As $p>\frac12$, there is an outcome with the frequency $\frac12$. Its complement has the same frequency, so that $2w(\frac12)=1$ and $c=1$. If $q>p$, the complementary outcome has the frequency $1-q<\frac12$, and again $w(q)=1-(1-q)=q$. For an unlimited number of pairs $p=\frac12$, and the proof is the same. $\square$
+
+The probability that a block which starts in $i$ ends in $f$ is thus $q_{fi}/q_i=T$. The same holds for the joint outcomes in several disjoint blocks. Given the initial states of the blocks, the final states of different blocks are independent, since the state $\ket i\ket{i^*}$ of each block is a factor of its own. The blocks that start in $i$ are therefore repeated trials with the probability $T$, at every $N$ with room for two blocks or more. The initial states themselves are correlated for finite $N$, because the total spins of all blocks add up to zero. For $N=6$, for example, two disjoint blocks of three pairs always have the same total spin.
+
+Gleason's theorem and its extension by Busch give Born's rule for a single system from the additivity of probabilities \cite{gleason,busch}, and Zurek obtains it from the symmetry of entangled states under swaps that can be undone in the environment \cite{zurek}. Equation~(\ref{eq:exchange}) is a symmetry of this type, since a swap of two spins $\A$ is undone by a swap of the corresponding spins $\B$. Theorem~6 uses the additivity of Gleason's theorem together with the condition that the probability depends only on the frequency. The frequencies are additive by definition, $\overline{Q+Q'}=\overline Q+\overline{Q'}$, which makes the proof short.
+
+\subsection{Evolution relative to a clock}
+\label{sec:clock}
+
+Page and Wootters described the evolution of a system in a stationary universe by its correlation with a clock \cite{pagewootters}. Let a block contain a clock with $K$ orthogonal states $\ket t$ and a system that has evolved by $U(t)$ when the clock reads $t$. For example, let the block consist of two parts with total spins $j_1$ and $j_2$ that are coupled to $j$. Then $\Mm_{j_1}\otimes\Mm_{j_2}$ is a subspace of $\Mm_j$, with the states of the clock in the first factor and those of the system in the second. The conditional probabilities of Page and Wootters follow from Eq.~(\ref{eq:born}) with $U=\one$ if the initial state is
+\begin{equation}
+ \ket i=\frac1{\sqrt K}\sum_t\ket t\,U(t)\ket{\psi_0} . \label{eq:history}
+\end{equation}
+Of the blocks in this state the fraction $1/K$ is found with the clock at $t$, and of these the fraction $|\bra fU(t)\ket{\psi_0}|^2$ is found with the system in $f$. Page and Wootters obtained this number by applying Born's rule to the state of the whole, whereas here it is a ratio of relative frequencies.
+
+The same holds for two successive readings of the clock. Let $W=\sum_t\ket t\bra t\otimes U(t)$, and let $C$ be a unitary operator of the clock alone. If $W(C\otimes\one)W^\dagger$ takes the place of $U$, the fraction of the blocks starting with the system in $i$ at the reading $s$ that end with the system in $f$ at the reading $t$ is
+\begin{equation}
+ \bigl|\bra tC\ket s\bigr|^2\;\bigl|\bra f\,U(t)\,U(s)^\dagger\,\ket i\bigr|^2 . \label{eq:clock}
+\end{equation}
+The first factor is the fraction of the blocks that end at the reading $t$, and the second does not depend on $C$. For $U(t)=e^{-iht}$, where $h$ is the Hamiltonian of the system, the second factor is the transition probability given by the Schr\"odinger equation for the time $t-s$, although the state of the whole is stationary. Kucha\v r objected to the original proposal that it does not give the correct probabilities for measurements at two times \cite{kuchar}, and Giovannetti, Lloyd and Maccone resolved this by including a memory that records the first measurement \cite{giovannetti}. In the present state the spins $\B$ already contain this record. The first reading is found in the spins $\B$ and the second in the spins $\A$, and Eq.~(\ref{eq:clock}) follows from the frequency of this one joint outcome.
+
+\subsection{Bell correlations}
+
+The outcomes cannot be explained by values that the spins of a block carry independently of the measurement on the other species. Consider the blocks of three pairs with $j=\frac12$. For the spins $\A$ choose two of the three, 12, 23 or 31, and ask whether they form a singlet. Do the same for the spins $\B$, with an independent choice. If the choices are the same, the answers agree in all blocks. If they differ, the answers agree in one quarter of the blocks, because the squared overlap of two of the three singlet states is $\frac14$. Suppose now that every block had predetermined answers to the three questions, the same for $\A$ and $\B$ and independent of the question asked of the other species. At least two of the three answers would then be equal in every block, and different choices would agree on average in at least one third of the blocks. The value $\frac14$ contradicts this bound. The argument is Bell's theorem \cite{bell} in the form given by Mermin \cite{mermin}.
+
+\section{The limit of many pairs}
+\label{sec:large}
+
+When the number of pairs becomes large, $\Phi$ can be compared with states in which all pairs share one rotation $g$. This shows how $\Phi$ approaches the state $\phi$ of the unlimited whole, and what remains of the correlations in the limit.
+
+\subsection{Condensate of pairs}
+
+For large $N$ the state $\Phi$ can be compared with the product state of Eq.~(\ref{eq:hartle}), since by Eq.~(\ref{eq:integral}) it is a superposition of such products. With $g=x_0+i\,\mathbf x\cdot\boldsymbol\sigma$ and a real unit vector $x_l$, $l=0,\dots,3$, this is $\ket g=\sum_lx_l\ket{e_l}$, where $\ket{e_0}=\ket s$ and $\ket{e_l}=(i\sigma_l\otimes\one)\ket s$ for $l\ge1$ form the magic basis of Hill and Wootters \cite{hill}. If $a_l^\dagger$ creates a pair in the state $\ket{e_l}$, then
+\begin{equation}
+ \ket\Phi=\left(\frac d{2^NN!}\right)^{1/2}\Bigl(\sum_la_l^\dagger a_l^\dagger\Bigr)^{N/2}\ket0 \label{eq:boson}
+\end{equation}
+(Appendix~\ref{app:integral}). Both forms are known for spin-1 bosons \cite{castin}. The integral is a superposition of condensates, in each of which all pairs are in the same maximally entangled state $\ket g$, and all $g$ have the same weight. In Eq.~(\ref{eq:boson}) the bosons form a condensate of $N/2$ two-boson singlets of $\SO(4)$, like the ground state of spin-1 bosons \cite{law,ho,castin} with four components instead of three. The condensate is fragmented \cite{ho,mueller}, since the one-body density matrix $\langle a_l^\dagger a_{l'}\rangle=\frac N4\delta_{ll'}$ has four equal eigenvalues.
+
+That all pairs share the same state $\ket g$ is visible in the correlations between two pairs. By Eq.~(\ref{eq:corr}) the correlation of two spins of the same species vanishes for $N\to\infty$. The correlation between the species does not vanish,
+\begin{equation}
+ \bigl\langle(\s_a\cdot\s_b)_\A\,(\s_a\cdot\s_b)_\B\bigr\rangle=\frac{3\,(N+1)}{16\,(N-1)}\to\frac3{16} . \label{eq:nematic}
+\end{equation}
+For large $N$ the spins of different pairs have no preferred relative direction. In each term of Eq.~(\ref{eq:integral}), however, the same rotation $g$ relates $\A$ to $\B$ in all pairs.
+
+\subsection{Limit of the reduced density matrices}
+\label{sec:limit}
+
+For $N\to\infty$ at fixed $k$ the ratio $m'_j/d$ goes to $(2j+1)/2^k$, and
+\begin{equation}
+ p_j\to\frac{(2j+1)\,m_j}{2^k} , \label{eq:pjlimit}
+\end{equation}
+and $\rho_k$ becomes the density matrix (\ref{eq:limit}) of $k$ pairs in $\phi$. This follows from Eq.~(\ref{eq:integral}). The trace over the other pairs multiplies the terms $(\ket g\bra{g'})^{\otimes k}$ by $\braket{g'}g^{N-k}$, which tends to zero unless $g'=\pm g$. The two signs belong to the same state, since $\ket{-g}=-\ket g$. This is the de Finetti representation \cite{hudson,cavesfuchs} of a block from an infinite system of identical pairs, with the invariant measure on the states $\ket g$. The state $\ket g^{\otimes k}$ is a sum over $j$ of products of $\ket{\Omega_j}$ with a maximally entangled state of the two total spins. Only the latter depends on $g$, so an invariant outcome has the same expectation value for every $g$. For $1\ll k\ll N$ the trace distance between the density matrix for $N$ pairs and its limit is
+\begin{equation}
+ \tfrac12\sum_j\bigl|p_j-p_j^{(\infty)}\bigr|\simeq0.46\,\frac kN , \label{eq:distance}
+\end{equation}
+while the general bound on the trace distance for bosons with four internal states is $8k/N$ \cite{christandl}.
+
+The entropy of a block, which is its entanglement entropy with the rest, is
+\begin{equation}
+ S_k=-\sum_jp_j\ln\frac{p_j}{(2j+1)^2} . \label{eq:Sk}
+\end{equation}
+It is $2\ln2$ for one pair, and $S_k=S_{N-k}$ because the whole is in a pure state. When $k$ and $N-k$ are both large
+\begin{equation}
+ S_k\simeq\frac32\ln\frac{k\,(N-k)}N+1.033 \label{eq:entropy}
+\end{equation}
+(Appendix~\ref{app:large}). The factor $\frac32$ has a simple origin. A block of $k$ pairs determines each of the three parameters of $g$ with an uncertainty of order $k^{-1/2}$, so it can distinguish a number of rotations proportional to $k^{3/2}$.
+
+\subsection{Sums of correlations over all pairs}
+\label{sec:unlimited}
+
+For finitely many pairs $\Phi$ agrees in the limit with $\phi$, and by Proposition~1(b) with pairs that are all in one state $\ket g$. Some statements refer to all pairs together. The correlations of a spin with the others of its species add up to one in $\Phi$, Eq.~(\ref{eq:sumrule}), and to zero in a product of pairs, although for $N\to\infty$ each single one is zero in both. The total spin of a subsystem does not depend on this difference. For any state, whatever its total spin is,
+\begin{equation}
+ \langle(2j+1)^2\rangle=1+3\sum_{a\,{\rm in}}\Bigl(1-\sum_{b\,{\rm in},\,b\ne a}c_{ab}\Bigr) , \label{eq:inside}
+\end{equation}
+which contains only correlations inside the subsystem. Since the left side is at least one, the correlations of a spin inside any subsystem add up to at most one on average, whatever the state of the whole is. With Eq.~(\ref{eq:sumrule}) it becomes Eq.~(\ref{eq:entries}). For $k$ pairs it gives $1+3k$ in the product of pairs, which is also the limit for $\Phi$.
+
+Readers starting from ordinary quantum mechanics can therefore begin with the state of the whole. There is an unlimited number of pairs of spins $\frac12$, all in the same maximally entangled state, and nothing says in which. This is the state that follows from the axiom. To follow the motion of a part we shall say which spins belong to it, which serve as its clock and what the others record. Even for the same spins the two ways of recording their partners in this chapter give different experiments.
+
+\section{Every history occurs}
+\label{sec:histories}
+
+Born's rule gives the ratio of two frequencies. The frequencies themselves show that $\Phi$ contains every history that has an amplitude.
+
+\textit{Theorem 7.} Let a history of $k$ pairs begin in the state $i$ with total spin $j$ and end in $f$ after the evolution $U$. For $N\to\infty$ the blocks with this history have the relative frequency
+\begin{equation}
+ q_{fi}=\frac{2j+1}{2^k}\,\bigl|\langle f|U|i\rangle|^2 \label{eq:allhist}
+\end{equation}
+in $\Phi$. It is positive for every history whose amplitude is not zero. The ratio of the frequencies of two histories with the same beginning does not depend on $N$.
+
+\textit{Proof.} By the results above the frequency is $(p_j/m_j)\,|\langle f|U|i\rangle|^2$, where $p_j$ is the weight of the total spin $j$ of the block and $m_j$ the dimension of the multiplicity space. The block and the other $N-k$ pairs have the same total spin for each species, so that $p_j=m_j(k)\,m_j(N-k)/m_0(N)$, which is positive for $N\ge k+2j$. For $N\to\infty$ it tends to $(2j+1)\,m_j(k)/2^k$, since a block of $k$ independent spins has the $2^k$ states $\sum_j(2j+1)\,m_j(k)$, all equally probable. The factor $p_j/m_j$ is common to all histories with the same beginning and cancels in their ratio.
+
+The whole contains no history that is favored over others that are equally possible. If it lacked some of them, this would be a property of the whole. A history with the same past as ours, in which a given nucleus decayed an hour earlier, is therefore somewhere in $\Phi$, and so is one with the same reader and the same page up to now. How often each occurs is fixed. Among the blocks that begin with the same record the frequencies of what follows are in the ratio of Born's rule,
+\begin{equation}
+ \frac{q_{fi}}{q_{f'i}}=\frac{|\langle f|U|i\rangle|^2}{|\langle f'|U|i\rangle|^2} . \label{eq:histborn}
+\end{equation}
+
+In a space with infinitely many copies the fraction of those with a certain outcome depends on the order in which they are counted, as the fraction of the even numbers among all numbers does. This is the measure problem of cosmology \cite{guth}. It does not arise for the outcomes in blocks of one size, Eq.~(\ref{eq:histborn}), because the ratio has the same value at every finite $N$ and the limit is taken afterwards. The copies are not at a distance from us that one could travel. A place is a relation between pairs within one block (chapter \ch{spacetime}), and different blocks have no common place.
+
+\section{Worked examples}
+\label{sec:examples}
+
+\subsection{Four pairs}
+
+Four spins of one species have two singlet states. In $\ket1$ the spins 1 and 2 form a singlet and so do 3 and 4. In $\ket2$ the spins 1 and 2 form a triplet, 3 and 4 another one, and the two triplets are coupled to total spin zero. The state of the four pairs is
+\begin{equation}
+ \ket\Phi=\frac1{\sqrt2}\bigl(\ket1_\A\ket1_\B+\ket2_\A\ket2_\B\bigr) . \label{eq:four}
+\end{equation}
+In this basis the exchanges of neighboring spins are
+\begin{equation}
+ P_{12}=P_{34}=\begin{pmatrix}-1&0\\0&1\end{pmatrix},\quad P_{23}=\begin{pmatrix}\frac12&\frac{\sqrt3}2\\\frac{\sqrt3}2&-\frac12\end{pmatrix} , \label{eq:foursw}
+\end{equation}
+up to the sign of $\ket2$. They are real orthogonal matrices $R$, and $R\otimes R$ leaves $\sum_\mu\ket\mu\ket\mu$ unchanged. No other vector of the four-dimensional space has this property for all three.
+
+The first two pairs have the total spin 0 or 1 in both species, each with the probability $\frac12$. Their density matrix is $\frac12$ times the projector on the product of the two singlets, plus $\frac1{18}$ times the identity on the nine states of the total spins $j=1$ of the two species. In both states of Eq.~(\ref{eq:four}) the mean of the singlet projector over the six two-spin subsets is $\frac12$. In $\ket1$ two subsets are singlets, and each of the other four is found in a singlet with the probability $\frac14$, which gives $\frac16(2+4\cdot\frac14)=\frac12$. This is the value $(N+2)/[4(N-1)]$ for $N=4$.
+
+\subsection{Born's rule at different \texorpdfstring{$N$}{N}}
+
+Take blocks of three pairs, the initial state $i$ in which the spins 1 and 2 form a singlet, and the interaction $J\,\s_2\cdot\s_3$ acting until $Jt=\pi$. The final state $f=i$ then has the fraction $\frac14$ by Eq.~(\ref{eq:osc}). Table~\ref{tab:sizes} gives the two frequencies of Eq.~(\ref{eq:start}).
+
+\begin{table}
+\caption{Frequency $q_i$ of the blocks of three pairs that start with the spins 1 and 2 in a singlet, and frequency $q_{fi}$ of those that also end in this state at $Jt=\pi$.}
+\label{tab:sizes}
+\begin{ruledtabular}
+\begin{tabular}{ccccc}
+$N$ & $p_{1/2}$ & $q_i$ & $q_{fi}$ & $q_{fi}/q_i$ \\
+\colrule
+4 & 1 & $\frac12$ & $\frac18$ & $\frac14$ \\[3pt]
+6 & $\frac45$ & $\frac25$ & $\frac1{10}$ & $\frac14$ \\[3pt]
+10 & $\frac23$ & $\frac13$ & $\frac1{12}$ & $\frac14$ \\[3pt]
+$\infty$ & $\frac12$ & $\frac14$ & $\frac1{16}$ & $\frac14$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+For four pairs there are 24 ordered blocks. The frequency of the initial state is 12 of 24 and that of both states 3 of 24. These are eigenvalues of the sum of 24 projectors in the state (\ref{eq:four}), although in a single block neither outcome is certain.
+
+\subsection{A sample of 100 blocks}
+
+Three hundred pairs are divided into 100 blocks of three. On average 25.3 of the blocks start in $i$. If the number is 25, at $Jt=\pi$ the mean number of blocks that end in $i$ is 6.25, with a standard deviation of $(25\cdot\frac14\cdot\frac34)^{1/2}=2.2$. An observer who records the outcomes of these blocks finds the statistics of 25 trials with the probability $\frac14$. The mean over all partitions of the 300 pairs has no such deviation.
+
+\subsection{Counting the pairs}
+
+Suppose that the parts of a universe find that two spins of a species are in a singlet with the frequency 0.252508. By Eq.~(\ref{eq:count}) it consists of 300 pairs. With 302 pairs the frequency would be 0.252492, and this would be a different universe. A frequency of exactly $\frac14$ says that there is no number. If the frequency were 0.24, the pairs would have the weights of Eq.~(\ref{eq:x}) with $r=0.2$, and one would have to ask why $r$ has this value.
+
+\subsection{Mutual information of two pairs}
+
+For $N\to\infty$ one pair has the entropy $2\ln2=1.386$, since each of its four states is equally probable. Two pairs have the weights $p_0=\frac14$ and $p_1=\frac34$ and the entropy
+\begin{equation}
+ S_2=-\tfrac14\ln\tfrac14-\tfrac34\ln\tfrac1{12}=2.210 . \label{eq:S2}
+\end{equation}
+Two independent pairs would have 2.773. The difference 0.562 is their mutual information, and it comes from the common rotation $g$. It is not visible in the spins of one species, whose correlation vanishes in this limit. The total spins of the two species are equal in every outcome, which for two independent pairs happens with the probability $\frac14\cdot\frac14+\frac34\cdot\frac34=\frac58$.
+
+\section{Comparison with other work}
+\label{sec:discussion}
+
+In a closed system of identical spin pairs the blocks of $k$ pairs form the ensemble of Born's rule. Equation~(\ref{eq:born}) holds in it at every $N\ge k$, and since $\overline Q$ is a finite sum of projectors, neither the limit in the argument of Sec.~\ref{sec:question} nor the objections to it play a role. In particular the limit has no consequence for a finite number of copies, while Theorems~3 and 4 are exact for every $N$ and the probability in one block is defined as this frequency. The invariant state is an eigenvector of the frequency of every invariant outcome, which agrees with reading the state as the list of these frequencies. The frequency is the probability of the outcome in one block. The outcomes in one partition, which can be recorded together, fluctuate about these values for finite $N$ according to Eq.~(\ref{eq:variance}), and in the unlimited whole they have the same frequencies without a spread (Theorem~5). Caves and Schack objected that for infinitely many copies the frequency is not determined by the operators $F_N$ \cite{caves}. For the states of $\phi$ the limit is a number in every infinite set of disjoint blocks, and it is the same number in all of them. The convergence is that of the norm, as for the operators $F_N$, and what is different is that the blocks are parts of one state and do not have to be prepared.
+
+By Theorem~4 a frequency has no spread if the outcome is invariant under the rotations of one species. Outcomes that refer to the relative orientation of the two species can have frequencies with a spread. For example, the fraction of the pairs that are in the singlet state $\ket s$ has the expectation value $\frac14$ and the variance $(N+4)/(16N)$ in the state $\ket\Phi$, which does not vanish for $N\to\infty$. The state does not fix this orientation. An invariant outcome has to define it by a reference frame inside the system. Castro-Ruiz \textit{et al.} considered one quantum reference frame of finite size that serves for all copies, and found that the relative frequencies of different outcomes then do not commute, even for infinitely many copies \cite{castro}. Here each block can contain its own reference frame. The direction of a spin relative to other spins of the same block is an invariant outcome \cite{bartlett,poulin}. A finite $k$ limits the angular resolution of such a frame, but the frequency of the outcome has no spread for any $k$.
+
+The results extend from spins $\frac12$ to systems of $D$ levels if $\SU(2)$ is replaced by $\SU(D)$ and $N$ is a multiple of $D$. The singlets then again form a real irreducible representation of the permutations, and the theorems hold with the irreducible representations of $\SU(D)$ instead of the total spin $j$, Theorem~6 for $N\ge2D$. For spins larger than $\frac12$ with invariance under rotations alone the singlets are a reducible representation, and the invariant state is not unique.
+
+Several arguments in quantum gravity lead to the conclusion that the Hilbert space of a closed universe has one dimension \cite{mcnamara,harlow}. For even $N$ the invariant subspace of the spin pairs has precisely this dimension. For every initial state $i$ and every evolution $U$ of a system with up to $m_j$ states, the frequencies of the final states in $\ket\Phi$ are those of Born's rule.
+
+\section{Summary}
+\label{sec:summary}
+
+All the pairs together have one state, and Born's rule is a relation between frequencies in this one state. For every even $N$ the independent rotations of the two species, the permutations of the pairs and elementary relations select one singlet $\Phi$. In its integral representation each term has the same relative rotation $g$ for all pairs. The integral sums the amplitudes over $g$.
+
+Permutation symmetry lets us compare two frequencies in this one system. Among the blocks with a record of the initial state $i$, the fraction with final state $f$ after $U$ is $|\bra fU\ket i|^2$. The relation between the two block averages is exact at finite $N$. The limit of many pairs enters when we ask how closely a sample of disjoint blocks reproduces that frequency. Chapter \ch{time} determines $U$ from the state and a clock. Table~\ref{tab:steps} shows how the results follow from each other.
+
+\begin{table*}
+\caption{The singlet and the frequencies of observations on its subsystems. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{p{.39\textwidth}p{.55\textwidth}}
+Result & Rests on \\
+\colrule
+One state of the whole, Proposition~1 & the axiom; an unlimited number of identical pairs in elementary relations (\ch{spin}) \\
+The state $\Phi$ of $N$ pairs, Theorem~1 & invariance under rotations of each species and under exchanges of pairs \\
+Correlations of the spins, Eqs.~(\ref{eq:sumrule}) and (\ref{eq:entries}) & total spin zero of each species \\
+State of a part with a record of partners, Proposition~2 & Theorem~1 \\
+Born's rule, Theorems~3 and 4 & a probability is a relative frequency (\ch{spin}); permutation symmetry \\
+No other function of the frequency, Theorem~6 & additivity over outcomes that exclude each other \\
+No spread in the unlimited whole, Theorem~5 & different pairs are unrelated relative to a rule (\ch{spin}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The world is a part of $\Phi$ with a record of some relations of its pairs. If the record says which spins of a species are partners in singlets, the other pairs are again in the state $\Phi$ (Proposition~2). The later chapters use the following results. The spins $\A$ of $\Phi$ have total spin zero, the spins $\B$ have total spin zero, and $\Phi$ is the only such state that is invariant under permutations of the pairs. It is a superposition of products in which all pairs have the same rotation $g$, Eq.~(\ref{eq:integral}). If many pairs define a $g$, the others are independent pairs in the state $\ket g$, and without this every $k$ pairs have for $N\to\infty$ the density matrix (\ref{eq:limit}). The space of $n$ spins is $\bigoplus_jV_j\otimes\Mm_j$, and the multiplicity spaces $\Mm_j$ with the dimensions (\ref{eq:mult}) carry the states and evolutions of quantum systems. Two spins of a species are exchanged by $P_{ab}=\frac12+2\,\s_a\cdot\s_b$, and exchange interactions with opposite couplings for the two species leave $\Phi$ unchanged, Eq.~(\ref{eq:HAB}). In $\Phi$ the correlations of a spin with all others of its species add up to one for every $N$, Eq.~(\ref{eq:sumrule}), inside a subsystem they add up to at most one on average, and those that a boundary divides determine the mean square of the total spin of a subsystem, Eq.~(\ref{eq:entries}). The state $\Phi$ is stationary, and chapter \ch{time} asks how its parts evolve in time and measure each other.
+
+\appendix
+
+\section{The state as an integral over SU(2)}
+\label{app:integral}
+
+The Haar measure is invariant under multiplication by a fixed element of the group. Since $\ket s=(\epsilon\otimes\one)\,2^{-1/2}({\ket{\uparrow\uparrow}}+{\ket{\downarrow\downarrow}})$ with $\epsilon\in\SU(2)$, the singlet $\ket s$ in Eq.~(\ref{eq:g}) can therefore be replaced by the symmetric state $2^{-1/2}({\ket{\uparrow\uparrow}}+{\ket{\downarrow\downarrow}})$ under the integral. The mean of $g^{\otimes N}$ over the group is the projector $\sum_\mu\ket\mu\bra\mu$ on the space $\Mm$ of singlets. With $\sigma$ running over the $2^N$ states of the product basis,
+\begin{align}
+ \int\!dg\;\ket g^{\otimes N}&=2^{-N/2}\sum_\sigma\sum_\mu\ket\mu_\A\braket\mu\sigma\,\ket\sigma_\B\nonumber\\
+ &=2^{-N/2}\sum_\mu\ket\mu_\A\ket\mu_\B , \label{eq:norm}
+\end{align}
+because the components $\braket\mu\sigma$ are real. This is $(d/2^N)^{1/2}\ket\Phi$, which proves Eq.~(\ref{eq:integral}). The square of the norm is $\iint dg\,dg'\,\braket{g'}g^N=\int dg\,(\frac12\,\tr\,g)^N=d/2^N$.
+
+In the basis $\ket{e_l}$ one has $\ket g^{\otimes N}=(N!)^{-1/2}(x\cdot a^\dagger)^N\ket0$. The mean of $(x\cdot y)^N$ over the unit sphere of the vectors $x$ is an $\SO(4)$-invariant polynomial of degree $N$ in $y$ and therefore proportional to $(y\cdot y)^{N/2}$. By the value of the norm the factor is $2^{-N}d$, which gives Eq.~(\ref{eq:boson}). This is also a second proof of Theorem~1. The symmetric states of $N$ pairs correspond to the homogeneous polynomials of degree $N$ in a four-vector, and among these there is one invariant under $\SO(4)$ if $N$ is even, up to a factor, and none if $N$ is odd.
+
+\section{Large blocks}
+\label{app:large}
+
+Equation (\ref{eq:mult}) with $n=k$ can be written as $m_j=\frac{2j+1}{k/2+j+1}\binom k{k/2-j}$. For large $k$ it is proportional to $(2j+1)\,e^{-(2j+1)^2/2k}$, and $m'_j$ is given by the same expression with $N-k$. If both are large,
+\begin{equation}
+ p_j\propto(2j+1)^2\,e^{-(2j+1)^2/2\Lambda^2},\qquad\Lambda^2=\frac{k\,(N-k)}N , \label{eq:maxwell}
+\end{equation}
+so that $y=(2j+1)/\Lambda$ has the Maxwell distribution $f(y)=(2/\pi)^{1/2}y^2e^{-y^2/2}$. Its second moment agrees with the exact value $\langle(2j+1)^2\rangle=1+3k(N-k)/(N-1)$ of Eq.~(\ref{eq:entries}). As $2j+1$ changes in steps of two, $p_j=2f(y)/\Lambda$, and
+\begin{align}
+ S_k&=-\Bigl\langle\ln\frac{2f(y)}\Lambda\Bigr\rangle+2\,\langle\ln\Lambda y\rangle\nonumber\\
+ &=\tfrac32\ln\Lambda^2+\tfrac32-\tfrac32\ln2+\tfrac12\ln\pi . \label{eq:constant}
+\end{align}
+The constant is 1.033, which gives Eq.~(\ref{eq:entropy}).
+
+For $N\to\infty$ at fixed $k$ the first correction to the limit (\ref{eq:pjlimit}) is
+\begin{equation}
+ \frac{p_j}{p_j^{(\infty)}}=1+\frac{3k+1-(2j+1)^2}{2N}+O(N^{-2}) . \label{eq:correction}
+\end{equation}
+The trace distance is therefore $\frac1{4N}\sum_jp_j^{(\infty)}|3k+1-(2j+1)^2|$, which is $3/(4N)$ for two pairs and $3/(2N)$ for three. For large $k$ it becomes $(k/4N)\,\langle|3-y^2|\rangle$ with the mean $8\,(3/2)^{3/2}e^{-3/2}/\sqrt\pi=1.850$, which is $0.4625\,k/N$ and gives Eq.~(\ref{eq:distance}).
+
+\section{An unlimited number of pairs}
+\label{app:unlimited}
+
+\textit{Proposition~1(a).} We first determine how many different one-pair density matrices can enter the state of the whole. By the quantum de Finetti theorem an exchange-invariant state of infinitely many pairs is a mean of product states \cite{hudson},
+\begin{equation}
+ \int\!d\mu(\sigma)\;\sigma^{\otimes\infty} , \label{eq:definetti}
+\end{equation}
+with a unique measure $\mu$. The proposition concerns only observables that need no rule. To extend their state $\sigma_0$ to all observables, average each observable $X$ over the common rotations of the two species and evaluate the result $\mathcal E(X)$ in $\sigma_0$. The extension $\sigma_0\circ\mathcal E$ is invariant under exchanges and rotations. Equation~(\ref{eq:definetti}) applies, and uniqueness makes $\mu$ rotation invariant.
+
+If two distinct rotation orbits occurred in the support of $\mu$, an invariant set of orbits and its complement could both have positive measure. Restricting and normalizing $\mu$ on the two sets would give two distinct rotation-invariant states. Some observable distinguishes them, and its rotation average distinguishes them equally well. This would decompose $\sigma_0$ on the very observables that need no rule. Thus $\mu$ is the uniform measure on a single orbit.
+
+The exchange $\Pi$ of the first two pairs now tests the purity of a representative $\sigma$ of this orbit. Its two outcomes have weights
+\[
+ \tr\!\left[\frac{1\pm\Pi}{2}(\sigma\otimes\sigma)\right]
+ =\frac12(1\pm\tr\sigma^2).
+\]
+The product state is block diagonal in these two sectors and $\Pi$ needs no rule. If $\tr\sigma^2<1$, both weights are positive and conditioning on the two outcomes again decomposes $\sigma_0$ into distinct states. Hence $\sigma=\ket x\bra x$.
+
+The orbit consists of the states $(h\otimes h')\ket x$. Uniqueness of $\mu$ determines $x$ up to these rotations. Conversely the proof of (b) below applies to every $\phi_x$ upon replacing $\ket g$ by $(h\otimes h')\ket x$. Exchanging $i$ and $-i$ complex conjugates $x$. Its Schmidt form (\ref{eq:x}) is real, so this exchange too amounts to a change of names of directions.
+
+\textit{Proposition~1(c).} Every infinite set of pairs is in the state $\omega_g$ if all pairs are. Its state in $\phi$ is $\int dg\,\omega_g$, whether pairs have been added or removed.
+
+\textit{Proposition~1(b).} Let $\mathcal O$ be the algebra of the observables of finitely many pairs and their limits in norm, and $\mathcal O^G$ the part of it that is invariant under the common rotations $G=\SU(2)_\A\times\SU(2)_\B$.
+
+\textit{One state.} A rotation $(h,h')\in G$ takes $\omega_g$ into $\omega_{hgh'^{-1}}$, and every $g'$ is of the form $hgh'^{-1}$. An observable in $\mathcal O^G$ thus has the same expectation value in all $\omega_g$ and in their mean $\phi$.
+
+\textit{Invariant states.} The mean $\mathcal E(X)$ of an observable $X$ over the rotations in $G$ is in $\mathcal O^G$. A state $\sigma$ of $\mathcal O^G$ therefore defines an invariant state $\sigma\circ\mathcal E$ of $\mathcal O$, and every invariant state of $\mathcal O$ is obtained in this way from exactly one $\sigma$. Since $\phi$ is invariant, it is pure on $\mathcal O^G$ if it is not the mean of two different invariant states of $\mathcal O$.
+
+\textit{Purity.} Let $\phi=\frac12(\phi_1+\phi_2)$ with invariant states $\phi_1$ and $\phi_2$. Since $\phi_1\le2\phi$, there is an operator $T\ge0$ that commutes with all observables in the representation of $\mathcal O$ that belongs to $\phi$, such that $\phi_1$ is the expectation value of $TX$ in the vector that represents $\phi$ \cite{bratteli}. This representation is the direct integral of those that belong to the $\omega_g$, where $g$ and $-g$ give the same state. Each $\omega_g$ is a product of pure states, so its representation is irreducible. The mean of an observable of one pair over the first $n$ pairs converges for $n\to\infty$ to its expectation value in $\ket g$, and these values determine $g$ up to its sign. The functions of $\pm g$ are therefore limits of observables. An operator that commutes with all of them acts for each $g$ separately, and since the representations are irreducible it is a number $f(g)\ge0$ there. Hence
+\begin{equation}
+ \phi_1=\int\!dg\;f(g)\,\omega_g . \label{eq:component}
+\end{equation}
+The weight $f$ is determined by $\phi_1$ through the same means. As $\phi_1$ is invariant, $f(hgh'^{-1})=f(g)$ for all $h$ and $h'$. So $f$ is constant, and $\phi_1=\phi$. $\square$
+
+\textit{Proposition~1(d).} Consider the observables that need no rule together with their limits in the representation of $\phi$. By the proof of (b) the functions of $\pm g$ are limits of observables, so an operator among these limits is a function $X(g)$, where $X(g)$ acts on the pairs in the state $\omega_g$. It needs no rule if a common rotation $h$ of all spins $\A$ and $h'$ of all spins $\B$, written ${\cal U}$, gives
+\begin{equation}
+ X(hgh'^{-1})={\cal U}\,X(g)\,{\cal U}^\dagger . \label{eq:equivariant}
+\end{equation}
+Every $g$ is of the form $hh'^{-1}$, so $X$ is determined by $O=X(\one)$. The rotations with $h=h'$ leave $g=\one$ unchanged, and $O$ must not change under them. These are the common rotations of all spins of both species. Conversely, every $O$ that does not change under them gives such a function,
+\begin{equation}
+ X(g)=(g\otimes\one)\,O\,(g\otimes\one)^\dagger , \label{eq:translate}
+\end{equation}
+with $g$ on every spin $\A$. It is the question $O$ with the directions translated by the rule $g$. If $O$ does not change under the rotations of the spins $\A$ alone, it is $X(g)=O$, and the same holds for an exchange of pairs. The mean over the rotations is continuous, so all these operators are limits of observables that need no rule. The map from $O$ to $X$ preserves sums and products, and since $\omega_g$ is $\omega_{\one}$ with the spins $\A$ rotated by $g$, the frequency of $X$ in $\phi$ is that of $O$ in $\omega_{\one}$. $\square$
+
+\textit{Theorem~5.} Let $\psi$ be represented by $X\phi$, where $X$ acts on finitely many pairs, with $\phi(X^\dagger X)=1$. All blocks except a number $n_0$ of them contain none of these pairs. For such a block $Q_l$ commutes with $X$. A rotation of one species takes $\omega_g$ into every other $\omega_{g'}$, and $Q$ does not change under the rotations of one of them, so that $\omega_g(Q_l)=q$ for all $g$. Since $\omega_g$ is a product, $\omega_g\bigl(X^\dagger YX(Q_l-q)\bigr)=0$ for every $Y$ on pairs that are not in the block. In the square of the sum the terms with $l\ne l'$ therefore vanish if one of the two blocks contains none of the pairs of $X$. The $L-n_0$ terms with $l=l'$ in such blocks give $q(1-q)$ each, and the remaining terms together at most $n_0^2$. Division by $L^2$ gives Eq.~(\ref{eq:partition}). $\square$
+
+\section{Block frequencies in finite systems}
+\label{app:check}
+
+For even $N$ from 2 to 8, diagonalizing $\sum_{a<b}P_{ab}$ on the spin states gives the singlets of each species. The subspace of $\Mm\otimes\Mm$ invariant under transpositions of neighboring pairs has dimension one. The spectra of $\rho_k$ were computed for $k\le3$ by tracing out the other pairs. Theorem~3 was checked for $k=3$ on random symmetric states of 3, 4 and 5 pairs, and Theorem~4 by summing over all 24 ordered blocks for $N=4$ and all 120 for $N=6$, with random states $i$ and $f$ and random unitary operators $U$. The fluctuations and the independence of two blocks were checked for $N=6$. The absolute deviations in these finite systems are below $10^{-10}$. Equation~(\ref{eq:rfraction}) was checked for random changes of names, Eq.~(\ref{eq:jfraction}) for the states of up to eight spins with all values of $j$, and Theorem~5 for three disjoint blocks of two pairs after a random operation on the first. Equations~(\ref{eq:distance}), (\ref{eq:entropy}) and (\ref{eq:correction}) concern large systems and were compared with exact sums over $j$ for up to 12\,000 pairs.
+
+\begin{thebibliography}{99}
+\bibitem{finkelstein} D. Finkelstein, The logic of quantum physics, Trans. N.Y. Acad. Sci. \textbf{25}, 621 (1963).
+\bibitem{hartle} J. B. Hartle, Quantum mechanics of individual systems, Am. J. Phys. \textbf{36}, 704 (1968), \arx{1907.02953}.
+\bibitem{graham} N. Graham, The measurement of relative frequency, in \textit{The Many-Worlds Interpretation of Quantum Mechanics}, edited by B. S. DeWitt and N. Graham (Princeton University Press, Princeton, 1973), p. 229.
+\bibitem{farhi} E. Farhi, J. Goldstone, and S. Gutmann, How probability arises in quantum mechanics, Ann. Phys. (N.Y.) \textbf{192}, 368 (1989).
+\bibitem{aguirre} A. Aguirre and M. Tegmark, Born in an infinite universe: A cosmological interpretation of quantum mechanics, Phys. Rev. D \textbf{84}, 105002 (2011), \arx{1008.1066}.
+\bibitem{caves} C. M. Caves and R. Schack, Properties of the frequency operator do not imply the quantum probability postulate, Ann. Phys. (N.Y.) \textbf{315}, 123 (2005), \arx{quant-ph/0409144}.
+\bibitem{pagewootters} D. N. Page and W. K. Wootters, Evolution without evolution: Dynamics described by stationary observables, Phys. Rev. D \textbf{27}, 2885 (1983).
+\bibitem{schrodinger} E. Schr\"odinger, Discussion of probability relations between separated systems, Proc. Cambridge Philos. Soc. \textbf{31}, 555 (1935).
+\bibitem{dewitt} B. S. DeWitt, Quantum theory of gravity. I. The canonical theory, Phys. Rev. \textbf{160}, 1113 (1967).
+\bibitem{bartlett} S. D. Bartlett, T. Rudolph, and R. W. Spekkens, Reference frames, superselection rules, and quantum information, Rev. Mod. Phys. \textbf{79}, 555 (2007), \arx{quant-ph/0610030}.
+\bibitem{fulton} W. Fulton and J. Harris, \textit{Representation Theory: A First Course} (Springer, New York, 1991).
+\bibitem{law} C. K. Law, H. Pu, and N. P. Bigelow, Quantum spins mixing in spinor Bose-Einstein condensates, Phys. Rev. Lett. \textbf{81}, 5257 (1998), \arx{cond-mat/9807258}.
+\bibitem{ho} T.-L. Ho and S. K. Yip, Fragmented and single condensate ground states of spin-1 Bose gas, Phys. Rev. Lett. \textbf{84}, 4031 (2000), \arx{cond-mat/9905339}.
+\bibitem{castin} Y. Castin and C. Herzog, Bose-Einstein condensates in symmetry breaking states, C. R. Acad. Sci. Paris, Ser. IV \textbf{2}, 419 (2001), \arx{cond-mat/0012040}.
+\bibitem{barrettcrane} J. W. Barrett and L. Crane, Relativistic spin networks and quantum gravity, J. Math. Phys. \textbf{39}, 3296 (1998), \arx{gr-qc/9709028}.
+\bibitem{yetter} D. N. Yetter, Generalized Barrett-Crane vertices and invariants of embedded graphs, J. Knot Theory Ramif. \textbf{8}, 815 (1999), \arx{math/9801131}.
+\bibitem{reisenberger} M. P. Reisenberger, On relativistic spin network vertices, J. Math. Phys. \textbf{40}, 2046 (1999), \arx{gr-qc/9809067}.
+\bibitem{barrett} J. W. Barrett, The classical evaluation of relativistic spin networks, Adv. Theor. Math. Phys. \textbf{2}, 593 (1998), \arx{math/9803063}.
+\bibitem{jamiolkowski} A. Jamio\l kowski, Linear transformations which preserve trace and positive semidefiniteness of operators, Rep. Math. Phys. \textbf{3}, 275 (1972).
+\bibitem{choi} M.-D. Choi, Completely positive linear maps on complex matrices, Linear Algebra Appl. \textbf{10}, 285 (1975).
+\bibitem{kempe} J. Kempe, D. Bacon, D. A. Lidar, and K. B. Whaley, Theory of decoherence-free fault-tolerant universal quantum computation, Phys. Rev. A \textbf{63}, 042307 (2001), \arx{quant-ph/0004064}.
+\bibitem{marin} I. Marin, L'alg\`ebre de Lie des transpositions, J. Algebra \textbf{310}, 742 (2007).
+\bibitem{divincenzo} D. P. DiVincenzo, D. Bacon, J. Kempe, G. Burkard, and K. B. Whaley, Universal quantum computation with the exchange interaction, Nature (London) \textbf{408}, 339 (2000).
+\bibitem{gleason} A. M. Gleason, Measures on the closed subspaces of a Hilbert space, J. Math. Mech. \textbf{6}, 885 (1957).
+\bibitem{busch} P. Busch, Quantum states and generalized observables: A simple proof of Gleason's theorem, Phys. Rev. Lett. \textbf{91}, 120403 (2003).
+\bibitem{zurek} W. H. Zurek, Probabilities from entanglement, Born's rule from envariance, Phys. Rev. A \textbf{71}, 052105 (2005), \arx{quant-ph/0405161}.
+\bibitem{kuchar} K. V. Kucha\v r, Time and interpretations of quantum gravity, in \textit{Proceedings of the 4th Canadian Conference on General Relativity and Relativistic Astrophysics}, edited by G. Kunstatter, D. Vincent, and J. Williams (World Scientific, Singapore, 1992); reprinted in Int. J. Mod. Phys. D \textbf{20}, 3 (2011).
+\bibitem{giovannetti} V. Giovannetti, S. Lloyd, and L. Maccone, Quantum time, Phys. Rev. D \textbf{92}, 045033 (2015), \arx{1504.04215}.
+\bibitem{bell} J. S. Bell, On the Einstein Podolsky Rosen paradox, Physics \textbf{1}, 195 (1964).
+\bibitem{mermin} N. D. Mermin, Bringing home the atomic world: Quantum mysteries for anybody, Am. J. Phys. \textbf{49}, 940 (1981).
+\bibitem{hill} S. Hill and W. K. Wootters, Entanglement of a pair of quantum bits, Phys. Rev. Lett. \textbf{78}, 5022 (1997), \arx{quant-ph/9703041}.
+\bibitem{mueller} E. J. Mueller, T.-L. Ho, M. Ueda, and G. Baym, Fragmentation of Bose-Einstein condensates, Phys. Rev. A \textbf{74}, 033612 (2006).
+\bibitem{hudson} R. L. Hudson and G. R. Moody, Locally normal symmetric states and an analogue of de Finetti's theorem, Z. Wahrscheinlichkeitstheorie Verw. Gebiete \textbf{33}, 343 (1976).
+\bibitem{cavesfuchs} C. M. Caves, C. A. Fuchs, and R. Schack, Unknown quantum states: The quantum de Finetti representation, J. Math. Phys. \textbf{43}, 4537 (2002), \arx{quant-ph/0104088}.
+\bibitem{christandl} M. Christandl, R. K\"onig, G. Mitchison, and R. Renner, One-and-a-half quantum de Finetti theorems, Commun. Math. Phys. \textbf{273}, 473 (2007), \arx{quant-ph/0602130}.
+\bibitem{castro} E. Castro-Ruiz, N. Cohen, L. C. Barbado, and \v C. Brukner, Quantum incompatibility of Born probabilities, \arx{2607.12032}.
+\bibitem{poulin} D. Poulin, Toy model for a relational formulation of quantum theory, Int. J. Theor. Phys. \textbf{45}, 1189 (2006).
+\bibitem{mcnamara} J. McNamara and C. Vafa, Baby universes, holography, and the swampland, \arx{2004.06738}.
+\bibitem{harlow} D. Harlow, M. Usatyuk, and Y. Zhao, Quantum mechanics and observers for gravity in a closed universe, J. High Energy Phys. \textbf{02} (2026) 108, \arx{2501.02359}.
+\bibitem{bratteli} O. Bratteli and D. W. Robinson, \textit{Operator Algebras and Quantum Statistical Mechanics 1}, 2nd ed. (Springer, Berlin, 1987).
+\bibitem{guth} A. H. Guth, Eternal inflation and its implications, J. Phys. A \textbf{40}, 6811 (2007), \arx{hep-th/0702178}.
+
+\end{thebibliography}
+\end{document}

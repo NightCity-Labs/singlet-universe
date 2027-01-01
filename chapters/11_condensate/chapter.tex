@@ -1,0 +1,1109 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\s}{\mathbf s}
+\newcommand{\tv}{\mathbf t}
+\newcommand{\Jv}{\mathbf J}
+\newcommand{\MP}{M_{\rm Pl}}
+\newcommand{\yq}{y_q}
+\newcommand{\MR}{M_{W_R}}
+\newcommand{\BL}{B\!-\!L}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\nineSites}{1}      % 09_gauge_forces prop:sites
+\newcommand{\nineCoupling}{6}   % 09_gauge_forces prop:coupling
+\newcommand{\nineLepton}{7}     % 09_gauge_forces prop:lepton
+\newcommand{\nineOrthogonal}{8} % 09_gauge_forces prop:orthogonal
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem*{lemma}{Lemma}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{Symmetry breaking}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+The gauge symmetry of chapters \ch{forces} and \ch{families} is broken twice, first to that of the Standard Model and then, at the scale of the $W$ and the Higgs boson, to that of electromagnetism. This chapter finds both steps and calculates their scales. The spins that inflation leaves without a partner belong to two species. Spins of one species bind in singlets with the charges of a pair of right-handed neutrinos. Their condensate leaves the gauge group of the Standard Model. The slowest exchange that can reach completion in the expanding vacuum fixes the condensate scale and gives the right-handed $W$ a mass of $7.05\times10^{10}$ GeV. Replacing an unpaired spin of one species by one of the other produces the Higgs doublet, with vanishing mass and quartic coupling at the upper scale. At the next step of the recursion of chapter \ch{scales}, one spin of the second species remains in each closed three-sphere. Its density fixes the electroweak scale. For the resonance mass we obtain $M_W=[3/(4\sqrt\pi)]^{46}\MP=80.361$ GeV, compared with $80.3625\pm0.0077$ GeV measured.
+\end{abstract}
+
+\maketitle
+
+\section{The two scales of symmetry breaking}
+\label{sec:question}
+
+Chapters \ch{forces} and \ch{families} found the gauge group $\text{SU(4)}\times\text{SU(2)}_L\times\text{SU(2)}_R$ and three families of quarks and leptons. This group is larger than that of the Standard Model, and it forbids masses. In the world that we observe the symmetry is broken, and the scales at which this happens are far apart. This chapter describes how the spins of the vacuum break the symmetry and calculates the scales.
+
+The first change of symmetry has already taken place. At $M_3$ the vacuum of chapter \ch{forces} selects a lepton direction within the four states of a full site. The six vectors connecting leptons to quarks acquire mass, leaving
+\[
+ \mathrm{SU}(3)_c\times\mathrm{SU}(2)_L
+ \times\mathrm{SU}(2)_R\times\mathrm{U}(1)_{\BL}.
+\]
+At the next transition in Fig.~\ref{fig:remaininggroup} the right-handed condensate leaves the generator $Y=T_{3R}+(\BL)/2$ unbroken. At the weak scale the last unpaired spins select the electromagnetic generator $Q_{\rm em}=T_{3L}+Y$.
+
+\begin{figure*}
+\centering
+\definecolor{gaugeInk}{HTML}{203D59}
+\definecolor{gaugeTeal}{HTML}{006F71}
+\definecolor{gaugeGold}{HTML}{975115}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=gaugeInk,
+  group/.style={fill=gaugeInk!6,minimum height=23pt,minimum width=320pt},
+  gScale/.style={anchor=east,text=gaugeGold},
+  process/.style={anchor=west,text=gaugeTeal}]
+  \node[group] at (0,0)
+   {$\mathrm{SU}(4)\times\mathrm{SU}(2)_L\times\mathrm{SU}(2)_R$};
+  \node[group] at (0,-68)
+   {$\mathrm{SU}(3)_c\times\mathrm{SU}(2)_L\times\mathrm{SU}(2)_R\times\mathrm{U}(1)_{\BL}$};
+  \node[group] at (0,-136)
+   {$\mathrm{SU}(3)_c\times\mathrm{SU}(2)_L\times\mathrm{U}(1)_Y$};
+  \node[group] at (0,-204)
+   {$\mathrm{SU}(3)_c\times\mathrm{U}(1)_{\rm em}$};
+  \draw[gaugeInk,line width=.8pt,->] (0,-14) -- (0,-54);
+  \draw[gaugeInk,line width=.8pt,->] (0,-82) -- (0,-122);
+  \draw[gaugeInk,line width=.8pt,->] (0,-150) -- (0,-190);
+  \node[gScale] at (-9,-26) {$M_3=3.0\times10^{16}\ {\rm GeV}$};
+  \node[anchor=east] at (-9,-41) {Six quark--lepton vectors};
+  \node[process] at (9,-26) {Lepton state of a full site};
+  \node[anchor=west] at (9,-41) {$(\BL)\ket{\Omega}=-\ket{\Omega}$};
+  \node[gScale] at (-9,-94) {$\MR=7.05\times10^{10}\ {\rm GeV}$};
+  \node[anchor=east] at (-9,-109) {$W_R^+,\,W_R^-,\,Z_R$};
+  \node[process] at (9,-94) {Right-handed neutrino pair};
+  \node[anchor=west] at (9,-109) {$Y=1+\tfrac12(-2)=0$};
+  \node[gScale] at (-9,-162) {$M_W=80.361\ {\rm GeV}$};
+  \node[anchor=east] at (-9,-177) {$W^+,\,W^-,\,Z$};
+  \node[process] at (9,-162) {One $B$ spin in place of an $A$ spin};
+  \node[anchor=west] at (9,-177) {$Q_{\rm em}=\tfrac12-\tfrac12=0$};
+\end{tikzpicture}
+\caption{Successive reductions of the gauge group. Each arrow separates the scale and the vectors that acquire mass (left) from the state that selects the surviving group (right). At fixed occupation a phase of $\ket{\Omega}$ leaves the state of the site unchanged. The neutrino pair is neutral under $Y=T_{3R}+(\BL)/2$, and the replacement is neutral under $Q_{\rm em}=T_{3L}+Y$. The first scale is $1/R_3$ and the other two are charged vector masses.}
+\label{fig:remaininggroup}
+\end{figure*}
+
+In the Standard Model the minimum of the Higgs potential sets the weak scale. The field and its potential are added to the theory, and the observed $W$ mass fixes the minimum once the gauge coupling is known. Its distance from the origin in field space is seventeen orders of magnitude smaller than the Planck mass. Why it is so small is not explained, and this is one of the main open problems of particle physics.
+
+Here the vacuum itself breaks the symmetry, because it contains spins. At the end of inflation a few spins have no partner, since their possible partners were beyond the horizon. Each of them has the charges of a neutrino. Later two such spins can form a singlet, as two electrons do in a superconductor. A vacuum that is full of these pairs is a condensate of right-handed neutrinos. It has a direction in the internal space, and the group that leaves this direction unchanged is that of the Standard Model.
+
+Only one species condenses. Pairing of the other species continues according to the recursion of chapter \ch{scales} until a single spin remains per closed section. This spin breaks electroweak symmetry. Each iteration squares the preceding length in natural units, so by the last step one spin occupies an enormous volume. The small density of these spins sets the weak scale. In terms of the Planck mass,
+\begin{equation}
+ M_W=\frac{\MP}{\varsigma^{46}},\qquad\varsigma=\frac{4\sqrt\pi}3=2.363 , \label{eq:idea}
+\end{equation}
+which is 80.361 GeV. The measured mass is 80.3625(77) GeV.
+
+Replacing an unpaired spin of one species by one of the other produces a massless excitation with the quantum numbers of the Higgs doublet. A fermion couples to this excitation when its own spin undergoes the reverse replacement (chapter \ch{couplings}).
+
+\textit{Binding and axial charge.} Single gauge boson exchange repels two right-handed neutrinos. A condensate therefore requires another source of attraction. There is also a constraint on its order parameter. The axial charge $X+F$ forbids Dirac masses for the quarks and leptons. Breaking this symmetry only at the weak scale would give a weak-scale axion. Spin exchange binds the neutrinos, and the order of Eq.~(\ref{eq:D}) breaks the axial symmetry at $M_3$.
+
+Section~\ref{sec:unpaired} describes the unpaired spins after inflation, Secs.~\ref{sec:condensate} to \ref{sec:scale} the condensate, the masses of the gauge bosons and the first scale. Section~\ref{sec:higgs} contains the light scalar field and Sec.~\ref{sec:weak} the mass of the $W$.
+
+\subsection*{The argument in brief}
+
+\textit{The group.} The unpaired spins that inflation leaves have the charges of a neutrino. Those of one species form singlets with each other. All pairs have the same internal state, and the rotations that leave this state unchanged are the gauge group of the Standard Model (Sec.~\ref{sec:condensate}).
+
+\textit{The rate.} A mass has to follow from the vacuum by itself, and the vacuum contains nothing but its spins. Two of them have to be exchanged before the expansion of space separates them. An exchange with the energy splitting $\Delta$ takes the time $\pi/\Delta$, so that $\Delta\ge\pi H$. A larger splitting would divide the pairs into old ones that have completed their exchange and young ones that have not, but in the vacuum nothing depends on the age, so that $\Delta=\pi H$. The same energy determines the expansion rate $H$ by Einstein's equation. In the comparison the energy cancels, and the rate is
+\[
+ \Gamma=\frac{8\pi^2}3\,f\,G\,n ,
+\]
+where $n$ is the number of exchanges per volume and $f$ the probability of the symmetric state (Proposition~\ref{prop:time} and Corollary~\ref{cor:vacuum}). Only an unpaired $A$ and an unpaired $B$ spin at sites are exchanged in this way. An exchange within a species goes together with that of the partners and is over before the end, and a spin without a charge takes part in no other one.
+
+\textit{The last level.} The energy of the unpaired spins accelerates the expansion only if a spin meets fewer than 1.3 partners through the gauge forces before this energy takes over. The number is 0.1 to 0.4 after level 3, and inflation follows. It is 130 to 400 after level 4, and no further inflation follows (Sec.~\ref{sec:end}).
+
+\textit{From a rate to a mass.} Two spins that have been exchanged have the same internal state, and such bonds give the gauge bosons their mass. In the vacuum a spin gets its last bond as often as it loses it, because the exchanges take place at the rate at which space separates the spins. The last bond therefore neither costs nor gains energy. This condition fixes the energy that a gauge boson releases when it gets the mass $M$. It is $9M^4/128\pi^2$ per volume, and three of them release the energy of the exchanges. With Einstein's equation a rate $\Gamma$ thus belongs to the mass
+\[
+ M=\sqrt{\varsigma\,\MP\,\Gamma} ,
+\]
+with $\varsigma=4\sqrt\pi/3$ (Corollary~\ref{cor:mass}). A patch of the radius $1/M$ expands at the same rate by the recursion of chapter \ch{scales}. It holds for each gauge boson by itself, whatever their number is. The spins that inflation leaves have the rate 63 GeV. It gives $4.3\times10^{10}$ GeV, the mass of the right-handed neutrinos (Sec.~\ref{sec:scale}).
+
+\textit{The mass of the $W$.} The spins of the other species find partners at one more level, whose closed sections have the radius $R_5=\varsigma^{31}/\MP$. One spin is left in each of them, in the volume $2\pi^2R_5^3$. It is alone and has the energy $3/2r$ in a region of the radius $r$, which is $f=\frac34$ of the splitting $2/r$ of an exchange. All numerical factors then cancel, and
+\begin{gather*}
+ \Gamma_5=\frac G{R_5^3}=\frac\MP{\varsigma^{93}} ,\\
+ M_W=\sqrt{\varsigma\,\MP\,\Gamma_5}=\frac\MP{\varsigma^{46}}=80.361\ {\rm GeV} .
+\end{gather*}
+The exponent is $\frac12(3\times31-1)$, where the 3 is that of a volume (Sec.~\ref{sec:weak}). The weak scale is small because there is only one spin in a large volume. The number also measures the energy $\frac9{16}T$ of a patch at the end of level 4, that of three vectors and three fermions.
+
+\subsection*{Comparison with other theories of symmetry breaking}
+
+The right-handed $W$ acquires its mass of $7.05\times10^{10}$ GeV from the density of spins in the condensate. The ordinary $W$ measures the much smaller density of spins left over after one further round of pairing. Radiative corrections change the relation between the field and the coupling while preserving the number of these last spins. This is how the weak scale remains small. The spectrum contains one light Higgs boson and no axion.
+
+Left-right symmetric theories admit the same two transitions \cite{mohapatrapati,senjanovic}. Their scalar potentials contain parameters that set the two scales. In models of fermion condensation \cite{bhl,akhmedov} the scale is set by the strength of a new interaction. Here the binding follows from exchange. Its competition with expansion fixes the first scale, and the volume per remaining spin fixes the second.
+
+\section{Spin exchange and the energy scales}
+\label{sec:used}
+
+Units are $\hbar=c=k_B=1$, and $\MP=G^{-1/2}$.
+
+\textit{Chapter \ch{singlet}.} The universe is in the singlet $\ket\Phi$ of $N$ pairs of spins $\frac12$, $A$ and $B$. The $A$ spins have total spin zero, the $B$ spins have total spin zero, and the state is invariant under permutations of the pairs.
+
+\textit{Chapters \ch{time} and \ch{spacetime}.} A subsystem with the density matrix $\rho$ evolves with the Hamiltonian $-T\ln\rho$. For the spins of one species this is an exchange interaction. The operator $P_{ab}=\frac12+2\,\s_a\cdot\s_b$ permutes two spins and is $-1$ in their singlet and $+1$ in their triplet. The number of pairs in a subsystem is not fixed. On a three-sphere of radius $r$ a massless state with $N_A$ and $N_B$ unpaired spins has the energy
+\begin{equation}
+ \frac\omega r,\qquad\omega=\frac{N_A+N_B}2+1 . \label{eq:omega}
+\end{equation}
+
+\textit{Chapter \ch{scales}.} In a sequence of levels the pairs of spins find partners and form the frames of which space consists. Inflation takes place during level 4. A horizon divides pairs, and at the end of a level it leaves an unpaired spin in half of the patches. On the closed section on which these spins are at rest, a three-sphere of radius $R_k$ that two patches fill, there is one unpaired spin on the average. The unpaired spins are again in the state $\Phi$ and have the same exchange interaction as all spins. A patch has the energy $\frac9{16}T$ of the massless fields, at the temperature $T=1/2\pi R_k$. They are three vectors and three Weyl fermions. Even the longest fermion wave of a patch has the energy $3/2R_k$ that the three spins at its end cost, so the energy is complete at the end of every level. In expanding space the waves are longer, only the vectors and one fermion remain, and level 4 expands at $0.972/R_4$. By Einstein's equation the energy $\frac9{16}T$ in each volume $\frac43\pi/M^3$ corresponds to the scale
+\begin{equation}
+ M'=\frac{M^2}{\varsigma\,\MP} , \label{eq:recursion}
+\end{equation}
+with $\varsigma$ of Eq.~(\ref{eq:idea}), and $M=1/R_k$ determines the next radius $R_{k+1}=1/M'$. The radii are $R_k=\varsigma^{2^k-1}/\MP$, and
+\begin{align}
+ 1/R_3&=2.97\times10^{16}\ {\rm GeV},\nonumber\\
+ 1/R_4&=3.05\times10^{13}\ {\rm GeV},\nonumber\\
+ 1/R_5&=3.22\times10^7\ {\rm GeV} . \label{eq:radii}
+\end{align}
+During level 4 the actual rate is 3\% lower than $1/R_4$. Only the radius $R_4$ of the section at rest is used in this section. The density of pairs in space is constant, because pairs enter as space expands (chapter \ch{expansion}), and with it that of the unpaired spins.
+
+\textit{Chapter \ch{forces}.} A site is a couple with the unpaired spins beside it. It has three $A$ and three $B$ spins, or one spin fewer (Proposition~\nineSites). Since space consists of couples, there are sites everywhere and at all times, while the strengths of the fields are those of level 3. A full site has four internal states, the fundamental representation of SU(4). A site of type $R$ lacks an $A$ spin and has two internal states, a doublet of SU(2)$_R$. A site of type $L$ lacks a $B$ spin and has a doublet of SU(2)$_L$. The exchange of two pairs of a full site acts on its internal states as $\Pi\otimes\Pi$, where $\Pi$ is a reflection with $\Pi^2=1$ and $\tr\Pi=0$. At $M_3=1/R_3$ all gauge couplings are equal, $\alpha=1/n_2$ with the number $n_2=\frac32\varsigma^4=46.79$ of spin states of a patch of level 2 (Proposition~\nineCoupling). Below $M_3$ the full sites of the vacuum are in the lepton state $\ket\Omega$, which every exchange $\Pi\otimes\Pi$ leaves invariant, and SU(4) is broken to SU(3)$_c\,\times\,$U(1)$_{\BL}$ (Proposition~\nineLepton). If all sites of type $R$, or all of type $L$, are in one internal state in the vacuum, the orthogonal state has the energy $2/R_3$ above it (Proposition~\nineOrthogonal).
+
+\textit{Chapter \ch{families}.} A transported $A$ spin is a right-handed fermion and a transported $B$ spin a left-handed one. A family consists of $(4,2,1)$ and $(4,1,2)$, where the second multiplet contains the right-handed fields, whose antiparticles are the $\Psi^c$ of chapter \ch{families}. The charge $F$ is fermion number. The charge $X$ of a site is $-(N_A-N_B)$ up to a constant, chosen here as 1. With $X=1-(N_A-N_B)$ a site that absorbs a quantum with the charge $q$ changes $N_A-N_B$ by $-q$. The charge is 1 for a full site, 0 for type $L$ and 2 for type $R$. A block of a full site and a site of type $L$ or $R$ then has $X=1$ or 3, which modulo 4 is the charge of the left- or the right-handed neutrino. The left-handed fields $\Psi$ and $\Psi^c$ have $(F,X)=(1,1)$ and $(-1,1)$, and a scalar bidoublet $(1,2,2)$ has $(0,-2)$. The two charges are generators of the gauge group U(8) of the $\mathcal N=4$ theory from which chapters \ch{forces} and \ch{families} obtain the families, called the parent theory here, and their gauge bosons are massive. The electric charge is
+\begin{equation}
+ Q_{\rm em}=T_{3L}+T_{3R}+\tfrac12(\BL) . \label{eq:Q}
+\end{equation}
+
+\section{Unpaired spins after inflation}
+\label{sec:unpaired}
+
+Both steps of symmetry breaking are due to the spins that inflation leaves without a partner. This section finds their density, their charges and their energy.
+
+\subsection{The spins that level 4 leaves}
+\label{sec:blocks}
+
+At the end of inflation space consists of frames of coupled pairs, and among $3\times10^{12}$ pairs there is one unpaired spin (chapter \ch{scales}). On the average each closed section of radius $R_4$ contains one of them. It is an $A$ spin or a $B$ spin with equal probability, so there are
+\begin{equation}
+ \nu_0=\frac1{4\pi^2R_4^3} \label{eq:n0}
+\end{equation}
+of each species per unit volume. A closed section of radius $R_k$ on which the spins are at rest is called a section of level $k$. The unpaired spins are in the state $\Phi$, so no two of them are distinguished by their distance, and a section is a volume for counting and not a piece of space with a boundary.
+
+The volume $2\pi^2R_4^3$ of a section and the volume $\frac43\pi R_4^3$ of a patch, to which the energy $\frac9{16}T_4$ belongs, are different, and both appear below. An observer sees one half of the closed section, with the volume $\pi^2R_4^3$ up to the horizon, and the other half belongs to the observer at the opposite point. For a constant energy density the energy conjugate to the time of this observer is reduced by the redshift, and
+\begin{equation}
+ \int_0^{\pi/2}4\pi R^3\sin^2\!\chi\,\cos\chi\,d\chi=\frac{4\pi}3R^3 , \label{eq:redshift}
+\end{equation}
+where $\cos\chi$ is the redshift factor at the distance $R\chi$. Energies are counted in this volume, and spins in the volume of the section.
+
+\subsection{The charges of an unpaired spin}
+\label{sec:charges}
+
+A site is a couple with the unpaired spins beside it (chapter \ch{forces}). Space consists of couples at all times, so an unpaired spin finds a couple wherever it is. The spins counted in this chapter are those that belong to sites and have internal states there. The end of this section shows that their density is Eq.~(\ref{eq:n0}) at every time. Such a spin passes from place to place by exchanges, and its charges are those of the change that it causes where it arrives. A site has one couple and at most three spins of a species. An $A$ spin can therefore arrive only at a site of type $R$, which lacks one and becomes full, and a $B$ spin only at a site of type $L$. For the $A$ spin this is an entry between a full site and one of type $R$, with a quartet of SU(4) and a doublet of SU(2)$_R$, and for the $B$ spin one between a full site and one of type $L$, with a doublet of SU(2)$_L$. In the state of lowest energy the full site is in the lepton state, because the three other states of the quartet lie higher by $2/R_3$ (chapter \ch{forces}). The $A$ spin thus has $T_R=\frac12$ and $\BL=-1$, the quantum numbers of a right-handed lepton, and the $B$ spin has $T_L=\frac12$ and $\BL=-1$.
+
+The unpaired spin with the two sites that give it these charges is called a block. For an $A$ spin they are a full site and one of type $R$. Their unpaired $B$ spins form a singlet, and an $A$ spin of the full site is unpaired [Fig.~\ref{fig:condensate}(a)]. For a $B$ spin the two species are interchanged (Table~\ref{tab:spins}). A block is a set of spins and has no size of its own, and there is one block for each section on the average. A site of type $R$ alone would have $T_R=\frac12$ and $\BL=0$ and by Eq.~(\ref{eq:Q}) the electric charge $\pm\frac12$. It is a place at which a spin can arrive and not a spin that moves.
+
+\textit{Neutrality of the blocks.} The condensate itself determines which member of the doublet is neutral. When the spins condense they select one state $v$ of the doublet, the same for all blocks (Theorem~\ref{th:state}). Of $T_{3R}$ and $\BL$ only the combination that vanishes for $v$ remains a symmetry of the vacuum, and this combination is the hypercharge, from which the electric charge follows. The state $v$ is the neutrino because the charge is defined by the vacuum. The axes of $T_{3L}$ and $T_{3R}$ are a choice of gauge in each block, made here such that $v$ has $T_{3R}=\frac12$. Missing neutrinos, with the opposite charges, are equally probable (Sec.~\ref{sec:pairs}), so the density of $\BL$ vanishes.
+
+\textit{How many spins have charges.} An $A$ spin that arrives at a site changes $T_R$ by $\frac12$, and a $B$ spin changes $T_L$ by $\frac12$. The parities of their numbers in a region are therefore the values of two elements of the gauge group,
+\begin{equation}
+ \begin{aligned} z_R&=(-1)^{2T_R}=(-1)^{N_A},\\ z_L&=(-1)^{2T_L}=(-1)^{N_B} , \end{aligned} \label{eq:signs}
+\end{equation}
+which are the transformations $-1$ of SU(2)$_R$ and SU(2)$_L$. Right-handed quarks and leptons have $z_R=-1$, left-handed ones have $z_L=-1$, and the scalar field that replaces one by the other has both. All other fields have none, and neither has a condensed pair. The product $z_Lz_R$ is $(-1)^{3(\BL)}$.
+
+\begin{lemma}
+\textup{(a)} No process inside a region changes $z_L$ and $z_R$. If as many of its spins as possible are in singlets, an $A$ spin with charges is unpaired for $z_R=-1$ and a $B$ spin for $z_L=-1$, and no other. \textup{(b)} In the vacuum of the massless quarks and leptons the four cases have the probability $\frac14$ each, for every region that is large against $R_3$ and at every rate of expansion.
+\end{lemma}
+
+\begin{proof}
+(a) A singlet takes two spins of one species. The two signs belong to the gauge group, so that they can be read on the surface of the region \cite{krauss}, and they change only if a quark, a lepton, or the scalar field crosses it. (b) Massless fields are not affected by the expansion of a homogeneous space. Their vacuum in a ball of the radius $R$ of flat space is the thermal state with $T=1/2\pi R$ \cite{casini}, as in a patch with a horizon. A wave of the frequency $\omega$ gives the factor $\tanh^2(\pi\omega R)$ for the particle and the antiparticle to the mean value of the sign, and one wave packet after another crosses the horizon. The waves of one field with angular momentum $\frac12$ alone give the factor $e^{-1/4}$ in the time $R$. In a ball they give $e^{-1/2}$ whenever the radius grows by the factor $e$. There are 24 left-handed and 24 right-handed fields. The mean values of $z_L$ and $z_R$ are thus $e^{-6}$ after the time $R$ and of the order $10^{-36}$ if the surface is drawn as sharply as $R_3$ in a ball of radius $R_4$. With the waves of all angular momenta they are $e^{-2\times10^6}$ (chapter \ch{scales}).
+\end{proof}
+
+The four cases are those of chapter \ch{scales}: no unpaired spin, a single $A$ spin, a single $B$ spin, or a whole pair, which has the charges of the scalar field. One patch in four has a single $A$ spin, and the density is $1/4\pi^2R_4^3$. The whole pairs are not counted. Two of them together have $z_L=z_R=1$ and $\BL=0$ and form singlets without a cost [Theorem~\ref{th:higgs}(a)], so that they become couples when they find each other. This number is not that of particles, whose density would decrease. It is the number of patches, each with its pairs. By the Lemma on new pairs of chapter \ch{expansion} an end of a chain is found as often among the pairs that enter as among those that were there, one for a fixed number of pairs. The density of all pairs is constant while space expands (chapter \ch{expansion}), and in new space, which is cold and flat, a patch has the four cases with the same probabilities as at the end of the level. The mass of the heavy neutrinos has no effect, because $\mu_0R_4=0.0014$. The partner of the spin is in another patch. The masses of the charged leptons are proportional to the density and give 0.99999(5) spins for each section (chapter \ch{leptons}). The patches of level 3 have the four cases with the same probabilities. They are as small as the sites, but between $1/R_3$ and $1/R_2$ all states of the entries between sites are massless (chapter \ch{forces}), and the horizon divides their quanta as well.
+
+\textit{Unpaired spins without a charge} are left as well (chapter \ch{darkmatter}). They have no energy in the vacuum by itself (Sec.~\ref{sec:freeze}) and are not counted.
+
+\begin{table}
+\caption{The unpaired spin of a block, in the gauge in which the condensed state has $T_{3R}=\frac12$.}
+\label{tab:spins}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+Spin & State & Sites & $T_{3L}$ & $T_{3R}$ & $\BL$ & $Q_{\rm em}$ \\
+\colrule
+$A$ & $\nu_R$ & full and $R$ & 0 & $\frac12$ & $-1$ & 0\\[2pt]
+$B$ & $\nu_L$ & full and $L$ & $\frac12$ & 0 & $-1$ & 0\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}
+\includegraphics[width=.96\textwidth]{fig_condensate}
+\caption{(a) A pair of the condensate. In each site two $A$ spins (blue) and two $B$ spins (red) are in singlets (gray lines). Large dots are unpaired spins of a site, and the circle is the missing $A$ spin of a site of type $R$. The unpaired $B$ spins of a full site and of a site of type $R$ form a singlet, and the two sites have the quantum numbers of a right-handed neutrino. The unpaired $A$ spins of two right-handed neutrinos form a singlet (blue line). (b) Lowest energies of four blocks, $p$ of them with an unpaired $A$ spin, in a closed region of radius $r$, with the number of states for each way in which the other spins form singlets. The replacement of an unpaired $A$ spin by a $B$ spin and the reverse replacement lead from the state with $p=2$ to 16 states with the energy $3/r$.}
+\label{fig:condensate}
+\end{figure*}
+
+\subsection{The energy of unpaired spins}
+\label{sec:energies}
+
+The energies of spins in a closed region of radius $r$ follow from its symmetry (chapter \ch{expansion}, Sec.~IV\,D, Lemma). A definite number of spins with total spin zero in each species has none. One unpaired spin has the energy $3/2r$, of which $1/2r$ is that of the spin and $1/r$ the zero-point energy. An unpaired $A$ and an unpaired $B$ spin that are not correlated have $3/r$ together. Two unpaired spins of one species have $2/r$ in their triplet and none in their singlet. Up to a constant their exchange interaction is therefore
+\begin{equation}
+ H_{\rm ex}=\frac2r\,\s_a\cdot\s_b=\frac1r\bigl(P_{ab}-\tfrac12\bigr) . \label{eq:Hex}
+\end{equation}
+The constant is chosen such that the mean over the four states of the two spins is zero, and the singlet then has $-3/2r$. Other spins of the region do not change these energies as long as they are in singlets, whatever their number is. Neither do the internal states, because all internal states of a site have the same total spins. This changes when the vacuum selects one of them (Sec.~\ref{sec:masses}). A spin that is added to a system of whole pairs has the energy $1/2r$ by Eq.~(\ref{eq:omega}), because the zero-point energy of the system is there already.
+
+\subsection{Blocks with one unpaired spin}
+\label{sec:equal}
+
+A block with an unpaired $A$ spin consists of a full site and a site of type $R$. Its five $A$ spins have total spin $\frac12$ and its six $B$ spins total spin zero. For an unpaired $B$ spin the species are interchanged. The unpaired spin has the spin $\s$ and the internal doublet $\tv$ of SU(2)$_R$ or SU(2)$_L$.
+
+\begin{theorem}
+\label{th:higgs}
+Let a closed region of radius $r$ contain an even number $n_{\rm b}$ of blocks, $p$ of them with an unpaired $A$ spin and the others with an unpaired $B$ spin. (a) For every even $p$ the lowest energy is zero. The unpaired spins of each species then have total spin zero. (b) For every odd $p$ the lowest energy is $3/r$. One unpaired spin of each species is left, and there are 16 states for each way in which the other spins form singlets.
+\end{theorem}
+
+\begin{proof}
+(a) If the unpaired spins of each species have total spin zero, the same holds for all $11\,n_{\rm b}$ spins of the region. Their number is definite, so that they have no energy (Sec.~\ref{sec:energies}), and no energy is negative. (b) For odd $p$ the region has an odd number of spins of each species, with a total spin of at least $\frac12$. By part (c) of the Lemma of chapter \ch{expansion} the lowest energy is $3/r$, that of one unpaired $A$ and one unpaired $B$ spin. They have four states. The signs (\ref{eq:signs}) of the region are $z_L=z_R=-1$, and the smallest internal spins are $T_L=T_R=\frac12$, which gives four internal states.
+\end{proof}
+
+The theorem holds for every number of blocks and for every $r$. It uses no interaction of the internal states, and it does not depend on which of the spins are partners.
+
+\section{The condensate of right-handed neutrinos}
+\label{sec:condensate}
+
+Unpaired spins of one species can form singlets with each other, as electrons do in a superconductor. This section finds the interaction that binds them, the state that they form and the group that leaves it unchanged.
+
+\subsection{The binding of the pairs}
+
+Two unpaired $A$ spins of different blocks that form a singlet are called a condensed pair here, to distinguish them from the pairs of an $A$ and a $B$ spin that make up $\ket\Phi$. Two right-handed neutrinos in the same internal state form the representation $(\overline{10},1,3)$ or its conjugate. In this channel the exchange of an SU(4) gauge boson contributes $\frac12\bigl[C(10)-2C(4)\bigr]=\frac38$ and that of an SU(2)$_R$ gauge boson $\frac12\bigl[C(3)-2C(2)\bigr]=\frac14$ in units of $\alpha/r$, where $C$ is the quadratic Casimir operator. The sum is a repulsion $\frac58\,\alpha/r$. If SU(4) is broken to SU(3)$_c\,\times\,$U(1)$_{\BL}$, the exchange of the gauge boson of $\BL$ gives the same $\frac38$.
+
+The exchange interaction (\ref{eq:Hex}) acts on the spins alone and is the same for all internal states. In the singlet it is attractive, with the energy $-3/2r$. The ratio of the two energies is $\frac{12}5\,\alpha^{-1}$, which is 112 at $1/R_3$. With the couplings at the scale of the condensate it is 115. The condensed pairs are bound by the same interaction that forms the short-range singlets at every level, and the gauge bosons change its strength by 1\%.
+
+\subsection{The internal state}
+
+The two spins of a pair are in a singlet. Their internal states are those of the sites at which they are, because a spin by itself has none (chapter \ch{forces}). For an $A$ spin these are the sites of type $R$ at which it can arrive. Such a site has two $A$ and three $B$ spins, a couple with one unpaired $B$ spin. By chapter \ch{scales} the state of the spins at the end of a level is a product of the couples, which are in singlets of both species, and of the state of the unpaired spins.
+
+\begin{lemma}
+Let each of $n$ sites of type $R$ consist of a couple of space and one unpaired $B$ spin. \textup{(a)} Every site is in the same internal state $v$, in which the two $B$ spins of its couple form a singlet. \textup{(b)} The exchange of the internal states of any two sites leaves the state invariant, whatever the state of the unpaired spins is.
+\end{lemma}
+
+\begin{proof}
+(a) The $B$ spins of the couple are in a singlet. The three $B$ spins of the site then have total spin $\frac12$ in one way. (b) The exchange of two sites with all their spins exchanges two couples, which are equal factors of the state, and the two unpaired spins. The total spin of a site is that of its unpaired spin. The exchange of the two sites is therefore also the product of the exchange of the unpaired spins with that of the internal states. Hence the latter is 1.
+\end{proof}
+
+Which of the three $B$ spins is called the unpaired one is a choice of the basis at each place, and it is not observable. The internal states of two sites can differ only if a pair is divided between them, which is a quantum between the two sites (chapter \ch{forces}). If two pairs are divided between two of four sites, the four are in one common state with the probability 0.75, and with four divided pairs in a ring with 0.23. The vacuum is the state of lowest energy and contains no quanta. This is the argument by which chapter \ch{forces} finds the full sites in the lepton state (Proposition~\nineLepton). New space consists of couples as the old one does, so that every place has the state $v$ by itself. The conditions of the following theorem are thus satisfied.
+
+\begin{theorem}
+\label{th:state}
+Let $n>2$ unpaired $A$ spins be in pairs of total spin zero with internal wave functions $\Lambda_{ab}$, and let the state be invariant under the exchange of the internal states of any two spins. Then $\Lambda_{ab}=v_av_b$ with the same $v$ for all pairs.
+\end{theorem}
+
+\begin{proof}
+For two pairs the invariance requires $\Lambda_{ab}\Lambda'_{cd}=\Lambda_{ac}\Lambda'_{bd}$ for all indices. Choose $b$, $d$ with $\Lambda'_{bd}\ne0$. Then $\Lambda_{ac}=\Lambda_{ab}\Lambda'_{cd}/\Lambda'_{bd}$ is a product of a function of $a$ and a function of $c$. The exchange of the two spins of a pair makes $\Lambda$ symmetric, so the two functions are proportional, $\Lambda_{ab}\propto v_av_b$, and similarly $\Lambda'_{ab}\propto v'_av'_b$. The invariance under the exchange between the pairs requires $v'\propto v$.
+\end{proof}
+
+\textit{Example.} For a pair with $\Lambda=\sigma_x/\sqrt2$, which has $T_R=1$ and $T_{3R}=0$, the exchange of two spins of different condensed pairs has the expectation value $\frac12$. In general it is $\sum_is_i^4$ with the singular values $s_i$ of $\Lambda$, and it is one only for rank one. A vacuum of such pairs with $\BL=0$ would give a mass to $W_R$ and none to $Z_R$. The theorem excludes it.
+
+A state of $n$ spins that is symmetric under all exchanges need not be a product. But the choice of the basis of internal states is a choice of gauge, and only averages over the gauge group are observable. The symmetric states of $n$ doublets form one irreducible representation of SU(2)$_R$, with $T_R=\frac12n$, so by Schur's lemma all of them have the same average, which is also that of $v^{\otimes n}$. We choose the gauge in which $v$ has $T_{3R}=\frac12$ in every block. The condensed spins are then right-handed neutrinos.
+
+The invariance concerns the internal states alone. The spins are in singlets, and the wave function of the positions and of the families makes the state of the fermions antisymmetric. The exchanges of two internal states keep the total internal spin of a region. It changes with the quanta of the right-handed $W$, which carry internal spin from site to site.
+
+\textit{The energy of the orthogonal state.} The generator of a subsystem is $-\ln\rho$ with the relative frequencies $\rho$ in all subsystems of the same kind, which are those that no record distinguishes (chapter \ch{time}). The sites of the condensed spins are of one kind, and all of them are in $v$. The energy $2/R_3$ of chapter \ch{forces} therefore applies to the orthogonal state. Without a condensate the sites of right-handed neutrinos and electrons are of one kind, their internal states point in all directions, and no direction has an energy of its own. The common state does not set free any energy. A couple in a singlet is empty space, so that a site in $v$ has the energy of its unpaired spin. A site in which no state is distinguished has the energy that belongs to its total spin $\frac12$, which is the same (chapter \ch{forces}).
+
+\subsection{The state of the condensed pairs}
+\label{sec:pairs}
+
+The number of unpaired spins in a region is not fixed, because they are exchanged with the surroundings. A rotation by $2\pi$ changes the sign of every state with an odd number of unpaired spins. The state $\ket\Phi$ is invariant under rotations, so there are no superpositions of even and odd numbers. Superpositions occur for numbers that differ by two, and the vacuum has the form of the state of Bardeen, Cooper and Schrieffer \cite{bcs,bloch},
+\begin{equation}
+ \ket{{\cal V}_R}=\prod_{\ell,i}\bigl(\sqrt{1-x_\ell}+e^{i\chi}\sqrt{x_\ell}\,\psi^\dagger_{\ell i\uparrow}\psi^\dagger_{\bar\ell i\downarrow}\bigr)\ket0 , \label{eq:bcs}
+\end{equation}
+where $\psi^\dagger$ creates a right-handed neutrino, $\ell$ and $\bar\ell$ are two modes that are related by time reversal, $i$ is the family, $x_\ell$ the probability that the pair of modes is occupied, and $\chi$ a phase common to all pairs. The order parameter, with the spinor indices $\alpha$ and $\beta$,
+\begin{equation}
+ \langle\nu_R^{\alpha i}\,\nu_R^{\beta j}\rangle\propto\varepsilon^{\alpha\beta}\,\delta^{ij}\sum_\ell\sqrt{x_\ell(1-x_\ell)}\,e^{i\chi} \label{eq:order}
+\end{equation}
+has off-diagonal long-range order in the sense of Yang \cite{yang}. A Lorentz-invariant vacuum has no density of $\BL$. The state therefore contains pairs in addition to those of the symmetric state and pairs that are missing in it, with equal probability. A missing right-handed neutrino leaves the partner of its $A$ spin unpaired and has the opposite charges, so that both kinds of pairs contribute to the same order parameter, as in the vacuum of a Majorana fermion. The wave function of two identical fermions is antisymmetric, the singlet of the spins is antisymmetric and the internal wave function is symmetric, so that it is symmetric in the families. All families have the same pairing energy, because the exchange interaction does not distinguish them. The symmetric matrix then has equal singular values and is $\delta^{ij}$ in a suitable basis.
+
+\subsection{The unbroken group}
+
+A gauge transformation leaves the state (\ref{eq:bcs}) invariant if its generator vanishes on $v$. Applying the stabilizer argument of chapter \ch{families} to this condensate, we find that SU(3)$_c\,\times\,$SU(2)$_L$ and the hypercharge
+\begin{equation}
+ Y=T_{3R}+\tfrac12(\BL) \label{eq:Y}
+\end{equation}
+remain, as in Ref.~\cite{mohapatrasenjanovic}. The pair has $T_{3R}=1$, $\BL=-2$ and $L=2$. Three gauge bosons become massive, $W_R^\pm$ and one neutral boson $Z_R$. The phase $\chi$ is the longitudinal component of $Z_R$. Baryon number remains conserved, because $F$ and $\BL$ change by $2$ and $-2$ and $4B=F+(\BL)$. The condensate changes $\BL$ by two units, so the matter parity $(-1)^{3(\BL)}$ is an exact discrete gauge symmetry \cite{krauss}.
+
+\section{Masses of the gauge bosons}
+\label{sec:masses}
+
+\subsection{The energy of a rotation}
+
+The three $B$ spins of a site of type $R$ have total spin $\frac12$ in two ways, which are its two internal states. As long as no state is selected the three spins are equivalent, and the two states have the same energy. In the condensate all condensed spins have the internal state $v$. The basis can be chosen such that two of the three $B$ spins form a singlet in $v$ and a triplet in the orthogonal state $v'$. By chapter \ch{forces} (Proposition~\nineOrthogonal) the state $v'$ then has the energy
+\begin{equation}
+ \Delta_3=\frac2{R_3} \label{eq:gap}
+\end{equation}
+above $v$. The energy $\Delta_3$ is used here also for changes of the number of condensed spins. For pairs of modes that are rarely filled this follows from the symmetry. The three internal states of a pair, with both spins in $v$, one turned, or both turned, are a triplet of SU(2)$_R$ above the empty state, so that adding a pair costs as much as turning one of its spins. If a pair of modes is filled with the probability $x$, the energy is at most $\Delta_3/(1-x)$. It is a self-consistent field. The internal state $v$ is determined by the other condensed spins, and if they were rotated together with the site, there would be no difference in energy. The same holds for the sites of type $L$ and the $B$ spins that condense at the next level (Sec.~\ref{sec:weak}).
+
+\begin{proposition}
+\label{prop:mass}
+Let the vacuum contain $n$ condensed spins per unit volume in the internal state $v$, with the relative variance ${\cal F}=(\langle{\cal N}^2\rangle-\langle{\cal N}\rangle^2)/\langle{\cal N}\rangle$ of their number, and let all excitations created by the generators $T_a$ have the energy $\Delta_3$. The gauge bosons have the mass matrix
+\begin{align}
+ M^2_{ab}=g_ag_b\,nR_3\Bigl[&\tfrac12\bra v\{T_a,T_b\}\ket v\nonumber\\
+ &+({\cal F}-1)\bra vT_a\ket v\bra vT_b\ket v\Bigr] . \label{eq:massmatrix}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+A constant potential $A_0^a$ adds $g_aA_0^aQ_a$ with $Q_a=\sum_iT_a^{(i)}$ to the energy. In second order the energy changes by $-\langle(g_aA_0^a\delta Q_a)^2\rangle/\Delta_3$, where $\delta Q_a=Q_a-\langle Q_a\rangle$. For ${\cal N}$ spins in the state $v$
+\begin{equation}
+ \frac{\langle\{\delta Q_a,\delta Q_b\}\rangle}{2\,\langle{\cal N}\rangle}=\tfrac12\langle\{T_a,T_b\}\rangle+({\cal F}-1)\langle T_a\rangle\langle T_b\rangle . \label{eq:cov}
+\end{equation}
+The energy density $-\frac12M^2_{ab}A_0^aA_0^b$ gives Eq.~(\ref{eq:massmatrix}). The vacuum is Lorentz invariant (chapter \ch{spacetime}), so the effective Lagrangian is $\frac12M^2_{ab}A^a_\mu A^{b\mu}$.
+\end{proof}
+
+This is the equation of London and London for a superconductor \cite{london}, $M^2=e^2n/m$, with $R_3/4$ in the place of $1/m$ for the two generators of SU(2)$_R$ that change $v$. In terms of a doublet $h$ with $|h|^2=\frac12v_h^2$ it is
+\begin{equation}
+ v_h^2=nR_3,\qquad M_W=\tfrac12\,g\,v_h . \label{eq:vev}
+\end{equation}
+The energy of a replaced spin gives the same number. Let a closed region of the radius $R_3$ and the volume $V$ contain one replaced spin. By Theorem~\ref{th:higgs} it has the energy $3/R_3$ and the spins of the first wave of a massless field, $k^2=3/R_3^2$ (Sec.~\ref{sec:higgs}). The energy of a wave of the doublet is $v_h^2V\,k^2$. The two agree for $v_h^2V=R_3$, which is Eq.~(\ref{eq:vev}) for one spin in the volume $V$.
+
+\textit{Lepton sites.} The number of full sites in the lepton state is fixed, ${\cal F}=0$, and Eq.~(\ref{eq:massmatrix}) is a covariance. With $\ket\Omega$ in the place of $v$ it vanishes for every generator that has $\ket\Omega$ as an eigenvector. Nine generators of SU(4) have this property, those of SU(3)$_c$ and U(1)$_{\BL}$. The other six, which convert leptons into quarks, get equal masses. Equation~(\ref{eq:mxrate}) gives their size.
+
+\textit{Right-handed neutrinos.} The number of condensed spins is not fixed, ${\cal F}\ne0$, and a gauge boson is massless only if $Tv=0$. For $W_R$
+\begin{equation}
+ \MR^2=\tfrac14\,g_R^2\,nR_3=\pi\alpha_RR_3\,n . \label{eq:MWR}
+\end{equation}
+The fields $W_{3R}$ and $B_{\BL}$, with the coupling $g_{\BL}$ to $\frac12(\BL)$, have the mass matrix
+\begin{equation}
+ \tfrac14\,{\cal F}\,nR_3\begin{pmatrix}g_R^2&-g_Rg_{\BL}\\-g_Rg_{\BL}&g_{\BL}^2\end{pmatrix} . \label{eq:neutral}
+\end{equation}
+One combination is massless. It is the gauge boson of $Y$, with $1/g_Y^2=1/g_R^2+1/g_{\BL}^2$. The other one is $Z_R$, with
+\begin{equation}
+ M_{Z_R}^2={\cal F}\,\Bigl(1+\frac{g_{\BL}^2}{g_R^2}\Bigr)\MR^2 . \label{eq:ZR}
+\end{equation}
+From $\alpha_{\BL}=\frac32\alpha_4$ at $1/R_3$ and the one-loop running of chapter \ch{families} the bracket is 2.08 at the scale $\mu_0$ found below. The variance is ${\cal F}=1$ for a Poisson distribution of single spins and ${\cal F}=2$ for a Poisson distribution of pairs, which corresponds to a Higgs triplet. With additional and missing neutrinos ${\cal F}$ is the variance of the difference of their numbers divided by the mean of the sum. For the state (\ref{eq:bcs}), in which different pairs are uncorrelated, it is $2\sum_\ell x_\ell(1-x_\ell)/\sum_\ell x_\ell$, which is 2 for pairs that are spread over many modes. This would give $M_{Z_R}=2.0\,\MR$. Correlations between the pairs, which the state (\ref{eq:bcs}) does not contain, reduce ${\cal F}$. Section~\ref{sec:equilibrium} determines it from the energy of the condensate and finds $M_{Z_R}=\MR$, or ${\cal F}=0.48$. The mass of $W_R$ does not depend on ${\cal F}$.
+
+\section{The scale of the condensate}
+\label{sec:scale}
+
+The condensate determines which gauge bosons have a mass, and its density determines how large the mass is. The density follows from a competition between the exchange of spins and the expansion of space.
+
+\subsection{The vacuum by itself}
+\label{sec:alone}
+
+The mass of a particle is a property of the vacuum. It is the same everywhere and at all times, in an empty region today as in the plasma of the early universe, where the interaction with the plasma adds to it but does not change the vacuum. Chapter \ch{time} gives the reason. The evolution of a system follows from its state alone, and systems that are not correlated with it have no influence. A mass is a rate in the evolution of an excitation of the vacuum, so it follows from the state of the vacuum and from nothing else. This state consists of singlets and keeps nothing of the way in which it was reached. A calculation of a mass must therefore not contain the history of the universe. Radiation, matter, and the inflaton that oscillates after inflation are particles or waves in the vacuum and not a part of it. This has three consequences for the scale of the condensate.
+
+(i) The only energy is that of the vacuum's own spins. They lose it when they have found partners, and couples carry none. The energy of two unpaired spins is therefore the energy of their exchange and nothing else.
+
+(ii) The energy density is the same at all times. The energy of two spins in a region of radius $r$ is that of their exchange, and by Eq.~(\ref{eq:Hex}) it depends on $r$ and on the state of the two spins alone. When a part of the spins has condensed the energy changes with the state, and that of the vacuum is the energy of its massless fields and not a sum over the spins (chapter \ch{scales}). The vacuum is the same everywhere and at all times, and so is the region that a spin has around it. A spin that has just entered with new space and an old one are equivalent, because $\Phi$ does not change if their pairs are exchanged (chapter \ch{singlet}). The energy of an unpaired spin therefore does not depend on its age. Space that expands on account of this energy expands at a constant rate $H$.
+
+(iii) On the section on which the spins are at rest relative to each other the geometry follows from their own energy. A constant energy density $\rho$ makes this section a three-sphere of radius $(3/8\pi G\rho)^{1/2}$ (chapter \ch{scales}). The number of unpaired spins is counted on it, because all spins of this section can be exchanged with each other (Sec.~\ref{sec:freeze}).
+
+\textit{Two given spins.} The exchange of two given spins has to be distinguished from the energy of a spin. How two spins evolve relative to each other follows from a region that contains both, and each region has a flow of its own (chapter \ch{time}). When the exchange begins this is the region that every spin has around it. As space expands the two spins move apart, and the region that contains them grows with the scale factor. By Eq.~(\ref{eq:Hex}) their splitting $2/r$ decreases in inverse proportion to it. The energy of each of the two spins does not decrease, because each has at any time a region of the old size around it, with other spins that have entered. These spins are also in the region that contains the two, and there they act on both in the same way.
+
+\subsection{Exchanges in expanding space}
+\label{sec:freeze}
+
+Consider the unpaired spins of two blocks and an operator $P$ that exchanges them together with everything that distinguishes them. Let the exchange interaction place the states with $P=1$ by $\Delta$ above those with $P=-1$. The probability of $P=1$ is $f=\frac12(1+\langle P\rangle)$. If the two spins are of different species, the exchanged state is orthogonal to the original one, so that $\langle P\rangle=0$ and $f=\frac12$. For two uncorrelated spins of one species $P$ is the exchange operator of the spins alone, $\langle P\rangle=\frac12$, and $f=\frac34$. The exchange interaction of chapter \ch{time} acts between spins of one species. For two spins of different species the interaction is not specified. It only has to be the same for the two blocks, so that it commutes with $P$.
+
+\begin{proposition}
+\label{prop:time}
+(a) Let all other interactions act on the two spins in the same way. After the time $\pi/\Delta$ the two spins have changed places, for every initial state, and apart from this the state is the one to which the other interactions alone would have led. If $\Delta$ changes with time this is the case when its integral over time is $\pi$. (b) For the pair by itself the overlap with the initial state first reaches its minimum at this time, for every $f$ between 0 and 1. (c) Let space expand at the constant rate $H$, and let $\Delta$ be the splitting of the two spins when the exchange begins. It is completed only if $\Delta\ge\pi H$. (d) Let there be at all times $n$ pairs of unpaired spins per unit volume with the energy $f\Delta$ each, and let their energy be the fraction $\gamma\le1$ of the energy density that determines $H$. The exchange is completed only if
+\begin{equation}
+ H\ge\frac{\Gamma_f(n)}{\gamma},\qquad\Gamma_f(n)=\frac{8\pi^2}3\,f\,G\,n . \label{eq:rate}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+(a) The Hamiltonian is $\frac12\Delta(1+P)+H'$. The interactions with a third spin occur as $P_{ac}+P_{bc}$, so $P$ commutes with $H'$. The evolution is the product of the one with $H'$ and that with the first term. After $\pi/\Delta$ the latter is $e^{-i\pi(1+P)/2}=-P$, and only the integral of $\Delta$ enters if it changes. (b) The squared overlap is $|1-f+fe^{-i\Delta t}|^2=1-4f(1-f)\sin^2\frac12\Delta t$. (c) The splitting of the two spins decreases in inverse proportion to the scale factor. The phase accumulated from the beginning is
+\begin{equation}
+ \int_0^\infty\Delta\,e^{-Ht}\,dt=\frac\Delta H , \label{eq:phase}
+\end{equation}
+which has to be at least $\pi$. (d) The energy density of the unpaired spins is constant, $\gamma\rho=nf\Delta$. Einstein's equation is $3\gamma H^2=8\pi G\,nf\Delta$, and $\Delta=3\gamma H^2/(8\pi Gnf)\ge\pi H$ is Eq.~(\ref{eq:rate}).
+\end{proof}
+
+\textit{Two spins of different species.} Let two blocks be equal except for the species of their unpaired spins. The operator $P$ then exchanges the two spins, and with them everything that distinguishes the blocks. The state before the exchange is the sum of a state with $P=1$ and one with $P=-1$ with equal weights, so that $f=\frac12$. We take the interaction to be the exchange itself, $\frac12\Delta(1+P)$ with $\Delta=2/r$ as within a species. By consequence (i) of Sec.~\ref{sec:alone} the vacuum has the energy of the exchanges and no other. Each of the two states then has one energy, and the proposition applies with $\gamma=1$. For $n$ pairs of blocks per unit volume the mean energy of a pair above its lowest state is $E=\frac12\Delta=\rho/n$ with the energy density $\rho$, and the exchange takes the time $\pi/\Delta=\pi/2E$. By the theorem of Margolus and Levitin \cite{margolus} no state with the mean energy $E$ reaches an orthogonal one in a shorter time, whatever the interaction is. A state of two energies with equal weights is the case in which this shortest time is reached. The rate $\Gamma_{1/2}(n)$ therefore does not depend on the interaction that exchanges the spins, as long as it is strong enough (Sec.~\ref{sec:end}).
+
+\textit{Example.} At fixed $n$ and $\gamma=1$ Einstein's equation gives $\Delta=\pi H^2/\Gamma_f$, and the phase (\ref{eq:phase}) is $\pi H/\Gamma_f$. For $H=\Gamma_f$ it is $\pi$, and the exchange is just completed. For $H=\frac12\Gamma_f$ and $f=\frac12$ it is $\frac\pi2$, and the squared overlap with the initial state is still $\frac12$.
+
+\textit{Only the vacuum sets a scale.} The phase is finite because the integral of the inverse scale factor over time is finite, which requires that the expansion accelerates. In a space that is filled with matter or radiation this integral has no limit. Every exchange is then completed, however small its splitting is, and no scale would follow.
+
+\textit{The exchange of the vacuum.} Proposition~\ref{prop:time} gives a limit. In the vacuum by itself the splitting is determined completely. After the phase $\varphi$ the evolution of the two spins is $e^{-i\varphi/2}(\cos\frac12\varphi-i\sin\frac12\varphi\,P)$, and $\cos\frac12\varphi$ is the amplitude with which they have not changed places.
+
+\begin{corollary}
+\label{cor:vacuum}
+Let the vacuum by itself contain $n$ pairs of spins per unit volume that are exchanged. (a) Their splitting is $\Delta=\pi H$, and the expansion rate is $H=\Gamma_f(n)$. (b) The region in which two spins are exchanged has the radius $r=2/\pi H$, and its equator is the horizon of a spin in its middle. (c) No vacuum in which these exchanges are completed has a lower energy density, whatever the splittings are, and radiation or matter makes it larger. (d) Two pairs of an $A$ and a $B$ spin that nothing distinguishes, with all four spins in the region, are exchanged at the age $\ln2/H$, and they have no energy.
+\end{corollary}
+
+\begin{proof}
+(a) If $\Delta<\pi H$ the phase (\ref{eq:phase}) stays below $\pi$. At all times the amplitude with which two given spins have not changed places is then at least $\cos(\Delta/2H)>0$. The state would keep something of the way in which it was reached, which that of the vacuum does not (Sec.~\ref{sec:alone}). If $\Delta>\pi H$ the exchange is completed at the finite age $t$ with $1-e^{-Ht}=\pi H/\Delta$. Older pairs would have released their energy and younger ones not, but by consequence (ii) the energy does not depend on the age. For $\Delta=\pi H$ all pairs have their energy at every age, and their exchange is completed at the end of all times. With $\gamma=1$ Eq.~(\ref{eq:rate}) is an equality. (b) By Eq.~(\ref{eq:Hex}) $\Delta=2/r$. With the scale factor one at the beginning of the exchange, light covers the distance $\int_0^\infty e^{-Ht}dt=1/H$ until the end. This is the distance of the horizon, and it is $\frac12\pi r$, a quarter of a great circle of the region. (c) Let $n_i$ of the pairs have the splitting $\pi H/y_i$ with $y_i\le1$. If a pair keeps its energy to the end, their energy density is $\sum_in_if\pi H/y_i$. If it gives it up when its exchange is completed, the fraction $1-(1-y_i)^3$ of the pairs is younger and still has it, and $[1-(1-y)^3]/y=3-3y+y^2\ge1$. In both cases the energy density is at least $nf\pi H$, and Einstein's equation gives $H\ge\Gamma_f(n)$. (d) The state does not change if the two pairs are exchanged. The exchange $P$ of their $A$ spins therefore leads to the same state as that of their $B$ spins, and this remains so, because the interaction is the same in both species. By (b) each species has the splitting $\pi H$. Together they evolve with $e^{-i\varphi P}$ in place of $e^{-i\varphi P/2}$, up to a phase, so that the exchange is completed at $\varphi=\frac12\pi$, or $e^{-Ht}=\frac12$. By consequence (ii) the pairs then have no energy at any age.
+\end{proof}
+
+\textit{The same splitting without ages.} After the time $t$ two spins with the splitting $\Delta$ have not yet changed places with the probability
+\[
+ \cos^2\Bigl[\frac\Delta{2H}\bigl(1-e^{-Ht}\bigr)\Bigr] .
+\]
+We take this to be the probability that a state returns to itself under the evolution of the patch (chapter \ch{spacetime}). In de Sitter space every state moves away from itself in the end, so that the probability goes to zero and $\Delta/H$ is an odd multiple of $\pi$. For $3\pi$ or more the state would have returned completely at a finite time. It would then return again and again, and the probability would not go to zero. Only $\Delta=\pi H$ remains, and a state with this probability exists.
+
+The exchange of the vacuum is thus made once, and it takes all the time that there is. After the time $1/H$ its phase is $0.63\pi$. The time $\pi/\Delta=1/H$ is the one that it would need if space did not expand. The rate $\Delta/\pi$ of the exchanges and the rate $H$ at which space separates the spins are the same. If the vacuum contains exchanges with different splittings, only the slowest one has energy. A faster one is completed at a finite age, and by consequence (ii) it then has no energy at any age.
+
+\textit{Several kinds of spins.} The vacuum contains the pairs that level 4 has left and the last spins of level 5, and their exchanges have different rates. Two questions have to be kept apart, which mass belongs to an exchange, and which energy a space has.
+
+\textit{Lemma on several exchanges.} Let the state of the vacuum be a product of factors, one for each kind of spins that is not correlated with the others. (a) The rate of an exchange and the mass that belongs to it are functions of its own factor. They are those of the vacuum that contains this kind alone. (b) In a vacuum that is the same at all times and expands at the rate $H$, exchanges with a rate above $H$ have no energy, and none can have a rate below $H$. If any exchange has energy, it is the slowest, with the rate $H$. (c) In a history an exchange has its energy as long as it is open.
+
+\textit{Proof.} (a) The generator $-\ln\rho$ of a product is a sum with one term for each factor. The terms commute, and what one kind of spins does is the same whatever the others do (chapter \ch{time}). The phase of an exchange and the state that it leads to are thus determined by the factor to which its two spins belong. A property of a factor can be calculated in any state that contains this factor, and the simplest is the one that contains nothing else. This is the vacuum by itself, to which Corollary~\ref{cor:vacuum} applies. (b) is the proof of part (a) of this corollary for each factor. An exchange with $R>H$ is completed at a finite age, and one with $R<H$ is never completed. Consequence (ii) and the condition that the state keeps nothing of its beginning exclude the energy of the first and the presence of the second. (c) In a history the state at one time is not that of all other times, and consequence (ii) does not apply. $\square$
+
+The right-handed neutrinos and the $W$ belong to different factors. The $A$ spins are in singlets with each other, and the last $B$ spins are correlated with nothing in their sections (Sec.~\ref{sec:weak}). The rate $\Gamma=63$~GeV is therefore that of the first factor and $\Gamma_5=2\times10^{-16}$~GeV that of the second, and neither is the rate at which space expands. The space of today expands more slowly than every one of its exchanges, so that all of them are completed and have no energy (chapter \ch{darkenergy}).
+
+\textit{Many spins.} The spins of a species in a region are equivalent and have equal couplings (chapter \ch{time}), and the corollary holds for every two of them at once. In the sum over all pairs the phase up to the end is $\frac12\pi J(J+1)$ for the total spin $J$, up to a constant. For an even number of spins it is a multiple of $\pi$, so that the evolution of all spins together is 1 or $-1$ in each multiplet. On a closed section it is 1 from the infinite past to the infinite future. For pairs whose two spins are both in the region the two species contribute the same, and the evolution to the end is 1.
+
+\textit{The region.} Part (b) contains a second argument, which does not use the age. If nothing distinguishes a place in the region of an exchange, the region is a three-sphere, and a spin in its middle sees one half of it up to the horizon, as on the closed section of chapter \ch{scales}. The light that reaches this spin at the end of all times has come from the equator, on the way $\frac12\pi r=1/H$, and $2/r$ is $\pi H$. The region is measured by the time of light, because the overlap of two states contains the light cones, and lengths only up to a common factor (chapter \ch{spacetime}). The lowest frequency of a massless wave with the conformal coupling that vanishes on the horizon is also $\pi$ over the time of light to the horizon, on a closed section and on a flat one.
+
+\textit{The section at rest.} That an exchange is completed at the end, neither earlier nor never, can be tested where the splitting is known. On a closed section at rest the radius is $1/H$ and a broken singlet has the energy $2H$ (chapter \ch{expansion}). The scale factor increases as $\cosh Ht$, and the phase from the moment of rest to the end is $\int_0^\infty2H\,dt/\cosh Ht=\pi$. Every two spins of the section are thus exchanged once as well. The closed section at rest is one region of equivalent spins, and this is why the unpaired spins are counted on it. Both cases are the same up to a change of scale. With the phase $\eta$ and the angle $\chi$ of the unit three-sphere the map $t\pm x=H^{-1}\tan\frac12(\eta\pm\chi)$, which preserves the light cones, takes the section at rest, its horizon, and the end into the flat section of any moment, its horizon, and the end. What differs is the energy at the beginning, $2H$ or $\pi H$, because spins that start from rest separate more slowly. In the vacuum by itself no moment is one of rest.
+
+\textit{Smaller regions.} At the end of a level the unpaired spins are told apart by the sections in which they are. Their regions are smaller than the horizon allows, and their exchanges are faster. If pairs with the splitting $\pi H/y$ enter with new space at the constant density $n$, the rate is
+\begin{equation}
+ H=(3-3y+y^2)\,\Gamma_f(n) , \label{eq:descent}
+\end{equation}
+by the fraction of the pairs that still have the energy. It is three times $\Gamma_f$ for the fastest exchanges and decreases to $\Gamma_f$ for $y=1$. By Proposition~\ref{prop:time}(a) the spins have changed places after a completed exchange, whatever their state was before. Each completed exchange thus replaces the correlations that were there, the regions grow, and a later exchange is a slower one. An exchange with $y>1$ is not completed and replaces nothing. The exchange of the vacuum by itself is therefore also the slowest one that is completed.
+
+The rate $\Gamma_f(n)$ contains $G$ and the number density alone. For the exchange of a block with an unpaired $A$ and one with an unpaired $B$ spin $f=\frac12$, and with the density $\nu_0$ of Eq.~(\ref{eq:n0})
+\begin{equation}
+ \Gamma=\frac G{3R_4^3}=\frac{\MP}{3\varsigma^{45}}=63.3\ {\rm GeV} . \label{eq:Gamma}
+\end{equation}
+The splitting is $\pi\Gamma=199$ GeV.
+
+\textit{The energy of a pair.} An $A$ and a $B$ spin have $\frac12\Delta=1/r$ together. This is what one more whole pair adds to the energy of a region that contains unpaired spins of both species, Eq.~(\ref{eq:omega}). The region of the exchange contains many of them, and their zero-point energy occurs only once. A region in which a single spin of each species is unpaired has the energy $3/r$ (Sec.~\ref{sec:energies}).
+
+\textit{Spins without a site.} Level 4 also leaves pairs whose spins belong to no site. In half of the patches the horizon divides an odd number of them, and up to a quarter of the patches keep a whole pair (chapters \ch{scales}, \ch{darkmatter}). The region of the exchange has the volume of $3\times10^{34}$ sections and contains both spins of all these pairs. A spin without a site has a single internal state, and nothing distinguishes one of the pairs from another. By Corollary~\ref{cor:vacuum}(d) their exchanges within a species have no energy, whatever their number is. An exchange between the species leads to no other state, because nothing shows whether such a spin is an $A$ or a $B$ spin.
+
+\begin{lemma}
+Let an odd number of pairs be in the state with the lowest total spin of each species that is invariant under the permutations of the pairs, and let two regions divide the spins such that one pair is divided and each region has as many singlets as possible. \textup{(a)} If one whole pair is counted with the other region, the unpaired spins of the two regions change their species. \textup{(b)} The state is the equal sum over all divisions with an unpaired $A$ spin in the first region and an unpaired $B$ spin in the second. It is also the equal sum over all divisions with an unpaired $B$ spin in the first region and an unpaired $A$ spin in the second.
+\end{lemma}
+
+\begin{proof}
+(a) With $k$ whole pairs and the $A$ spin of the divided pair a region has $k+1$ $A$ spins and $k$ $B$ spins. For even $k$ an $A$ spin is unpaired and for odd $k$ a $B$ spin. (b) Let $Q$ project on the lowest total spin of each species in each region. The sum of $\pi Q$ over all permutations $\pi$ of the pairs takes the state into one that is invariant under these permutations. It has the same total spins, because $Q$ commutes with the rotations of each species. The permutations act irreducibly on the states of a given total spin (chapter \ch{singlet}), so that there is only one such state.
+\end{proof}
+
+The number of pairs of a region is recorded nowhere, and it makes no difference with which region a pair is counted (chapter \ch{spacetime}). The exchange of an unpaired $A$ spin and an unpaired $B$ spin of two regions is therefore no change of the state, $\langle P\rangle=1$. For spins at sites a whole pair more does not change the species. It has $z_L=z_R=1$, and the charge of the unpaired spin would be left at a site without a spin, which costs at least $1/2R_3$ (chapter \ch{forces}). The two states have different signs $z_L$ and $z_R$ and are orthogonal, $\langle P\rangle=0$.
+
+The pairs without a site are couples, a part of space, and new space brings them as couples like all others.
+
+\textit{Spins at sites.} The exchange of two $A$ spins at sites goes together with that of their partners as well, and it has no energy. But the type of a site shows whether its unpaired spin is an $A$ or a $B$ spin, and the signs (\ref{eq:signs}) can be read around it. If the $A$ spin of one pair is exchanged with the $B$ spin of another, two sites change their types, and the exchange of the two partners changes the types of the two other sites. These states are orthogonal to each other, so that each of the two exchanges is made once and is completed at the end. A spin without a site cannot take part in them, because the gauge charges are conserved. The energy of the vacuum is therefore that of the exchanges between the two species, one for each unpaired $A$ spin, as in Eq.~(\ref{eq:Gamma}). The pairs at sites do not become couples either. Two $A$ spins at sites have the charges of two neutrinos, and a couple has none.
+
+\textit{With a spin of a couple.} An unpaired spin at a site can also be exchanged with a spin of its species from a couple that the horizon divides. This is a single exchange with $f=\frac34$, one for each unpaired spin. By Eq.~(\ref{eq:rate}) it is completed down to the rate $3\,\Gamma$, before the exchange between the species. It is the last one where only one species is left (Sec.~\ref{sec:weak}).
+
+The rate $\Gamma$ belongs to the vacuum and is not a time in the history of the universe. The space of today does not expand at this rate, because all its spins have completed their exchanges and the vacuum has no energy left. In the hot universe the same vacuum is reached in another way. By chapter \ch{matter} the pairs of the condensate form at the latest when the plasma has cooled to $9.2\times10^9$ GeV and the expansion rate is $1.1\times10^3$ GeV. The masses that follow from $\Gamma$ are those of the state that is reached, whatever the rate is at that moment.
+
+\subsection{The mass scale}
+\label{sec:mass}
+
+The rate says how fast space expands while two spins are exchanged. A mass belongs to the state that the exchanges lead to. By Theorem~\ref{th:state} the exchange operator of the internal states of any two condensed spins is $+1$ there. Two such spins are called bonded. (The spins of a pair are in a singlet and their internal states are bonded.) As long as nothing relates the internal states of two spins, the gauge fields that turn one of them against the other are massless. The bonds give these fields the mass $M$ of Proposition~\ref{prop:mass}, and $M^2$ is proportional to the number $N_{\rm b}$ of spins to which a spin is bonded.
+
+\begin{corollary}
+\label{cor:mass}
+Let the vacuum by itself with the expansion rate $H$ get its bonds by the exchanges of Corollary~\ref{cor:vacuum}. The two gauge bosons that change the internal state of the bonded spins then have the mass $M$ with
+\begin{equation}
+ H=H(M)=\frac{M^2}{\varsigma\,\MP},\qquad\varsigma=\frac{4\sqrt\pi}3 . \label{eq:HM}
+\end{equation}
+for every gauge coupling.
+\end{corollary}
+
+\begin{proof}
+We first calculate the simplest case for a weak coupling, in lowest order. The Lemma below shows that the result is the same in all others.
+
+\textit{The last bond.} Bonds are formed at the rate $\Delta/\pi$ of the exchanges and lost at the rate $H$ at which space separates the spins. By Corollary~\ref{cor:vacuum} the two rates are equal. In a stationary state that is invariant under time reversal the state with the last bond of a spin and the state without it then have the same probability, and hence the same energy. Let $V(N_{\rm b})$ be the energy density relative to the vacuum without bonds. Its second derivative is the energy of two bonded spins with respect to each other, and it vanishes at the number $N_0$ of bonds that this vacuum has.
+
+\textit{The energy of a gauge boson.} A gauge boson with three states of spin and with $M^2\propto N_{\rm b}$ contributes \cite{coleman}
+\begin{equation}
+ V_1=\frac{3M^4}{64\pi^2}\Bigl[\ln\frac{N_{\rm b}}{N_0}+c\Bigr] , \label{eq:V1}
+\end{equation}
+where $c$ contains all waves that are much shorter than $1/M$. There is no term linear in $N_{\rm b}$, because a pair of condensed spins is in a singlet and costs no energy other than that of its bonds. The second derivative with respect to $N_{\rm b}$ is proportional to $2\ln(N_{\rm b}/N_0)+3+2c$. It vanishes at $N_0$ for $c=-\frac32$, whatever happens at short distances, and $V_1$ is $-9M^4/128\pi^2$ there.
+
+\textit{The last bond and a whole spin.} A spin that joins the condensate with all its bonds changes the energy by $V'(N_{\rm b})$. It forms its bonds one after the other, and $V'(N_{\rm b})$ is the sum of $V''(k)$ over the bonds $k\le N_{\rm b}$. The last of them is the energy $V''(N_{\rm b})$ of two condensed spins with respect to each other. Detailed balance of the last bond is therefore the condition $V''(N_0)=0$. The condition $V'=0$ is the balance of whole spins, in a condensate that can take them up and give them off. It determines the number of condensed spins in Theorem~\ref{th:e}.
+
+The relation (\ref{eq:HM}) can also be stated as a law without bonds. A mass $M$ belongs to the rate at which a patch of the radius $1/M$ expands by the recursion of chapter \ch{scales}. We use it for every particle that gets its mass in an exchange. Two measurements test its constant at scales almost nine powers of ten apart, the mass of the $W$ and the heaviest of the light neutrinos, which is inversely proportional to $\mu_0$ (chapter \ch{leptons}).
+
+\textit{The balance.} Without bonds the vacuum with a given number of spins has the energy density $\rho$ of the exchanges and nothing else, and with its bonds it has none (Sec.~\ref{sec:alone}). In the field theory the difference is what the gauge bosons release when they get their masses. The internal states of the bonded spins form a doublet, and an SU(2) has three gauge bosons. With $\frac12\{T_a,T_b\}=\frac14\delta_{ab}$ all three have the mass $M$ by Eq.~(\ref{eq:massmatrix}) for ${\cal F}=1$, whatever $v$ is. This is the simplest case, with one gauge coupling and with no other interaction of the condensed spins. Each of the three releases $9M^4/128\pi^2$, and together they release all of $\rho$,
+\begin{equation}
+ \rho=\frac{27}{128\pi^2}\,M^4 , \label{eq:rho0}
+\end{equation}
+and Einstein's equation $3H^2=8\pi G\rho$ is $H^2=9GM^4/16\pi$.
+\end{proof}
+
+\begin{lemma}
+Let a massless particle be ended by an exchange that leads to an orthogonal state, in a vacuum that is the same at all times. Its energy depends on the wave number $k$ and on the rate $R$ of the exchange alone. It is $(k^2+\varsigma\,\MP R)^{1/2}$, whatever interactions the particle has.
+\end{lemma}
+
+\begin{proof}
+\textit{One rate.} A spin has at any time a region of the same size around it, with other spins that have entered (Sec.~\ref{sec:alone}). What is left of the particle after the times $t$ and $s$ is then the product of what is left after $t$ and after $s$, and this is $e^{-R(t+s)}$.
+
+\textit{No coupling.} In a closed region of the radius $r$ the energy of a massless particle is $[\frac12(N_A+N_B)+1]/r$. It is a count of its unpaired spins (chapter \ch{spacetime}). An interaction cannot change it by a small amount. For a lower energy there would be states of negative norm, and for a higher one there would have to be additional states, in which an unpaired spin is in a singlet, or for a scalar two added spins of each species, and these are not counted (chapter \ch{expansion}). Without the exchange a massless particle with all its interactions therefore has the energy $k$ of a free one, for every helicity.
+
+\textit{One function.} An exchange between two orthogonal states leaves the particle with the amplitude $1-a$ and changes it with the amplitude $a$, where $|a|^2={\rm Re}\,a$, whatever the two states are (chapter \ch{couplings}). We take the energy to be one function of $k$ and $R$ for all particles and all couplings. A gauge boson determines it. It is ended when it breaks a bond, at the rate $R=H$, and it has the mass $M$. For a weak coupling the relation between the two is Eq.~(\ref{eq:HM}). Since the function does not contain the coupling, it is this one for every coupling.
+\end{proof}
+
+\textit{Dependence on the gauge coupling.} The number of condensed spins that belongs to a mass follows from Eq.~(\ref{eq:MWR}) or (\ref{eq:vev}) and is renormalized. The rate that belongs to it is not. The energy $\rho$ is that of the exchanges and not that of the quarks and leptons in the loops of a gauge boson. If the energy of these loops were counted, the function would depend on the coupling. The interactions do change the propagator, in which they distribute the particle over the states of the interacting system. The strength of its coupling then runs, and an unstable particle has a width (Sec.~\ref{sec:weak}).
+
+\textit{Which mass it is.} The rate is that at which the condensate takes up the spin, and the relation gives the mass that comes from it. Particles that differ only in spins which take no part in the exchange have the same rate and the same mass. A field that couples to these other spins separates their masses afterwards and leaves the rate as it is. The three heavy neutrinos show this. All of them have the rate $\Gamma$ and the mass $\mu_0$ at $M_3$, and the light field then shifts the three masses by a few parts in a million against each other (chapter \ch{matter}). The excess of matter needs this difference. The relation is thus one for the common mass and not for each mass that is measured.
+
+\textit{A test with two families.} Write the mass matrix at the end of the common exchange as $\mu_0 I$ in the three family directions. Let a later interaction give the correction $\delta M$ in a basis in which this correction is symmetric. The squared masses to first order are the eigenvalues of
+\[
+ M^\dagger M=\mu_0^2 I+\mu_0(\delta M+\delta M^\dagger)
+            +O(\|\delta M\|^2).
+\]
+Denote the eigenvalues of the Hermitian part of $\delta M$ by $\delta m_i$. In the relative phase of two relativistic waves of energy $E$ much larger than their masses the common term cancels, leaving the frequency $\mu_0(\delta m_i-\delta m_j)/E$ to this order. The exchange of the condensate timed the common term. Thus a change that is negligible in the determination of $\Gamma$ can give the entire frequency of a comparison between families. Chapter \ch{matter} uses the difference of the energies, and chapter \ch{darkenergy} uses the rate of the light mass exchange itself.
+
+\textit{Normalization from detailed balance.} The rate at which the last bond forms is the rate at which it is lost (Corollary~\ref{cor:vacuum}). The energy of a pair of condensed spins without its bonds is zero, and the vacuum with this number of spins has the energy $\rho$ before and none after the exchanges (Sec.~\ref{sec:alone}). Three gauge bosons belong to the three rotations of the exchange. The form of $V_1$ is that of a weakly coupled gauge boson, and the relation does not contain the coupling.
+
+\textit{The patch.} A ball of the radius $1/M$ in which three vector multiplets are massless has the same energy density. It is $\frac9{16}T$ in the volume of the ball, with $T=M/2\pi$, by the trace anomaly of the fields (chapter \ch{scales}), and Eq.~(\ref{eq:HM}) is the recursion (\ref{eq:recursion}). The two calculations have only the three rotations in common. One is for massless fields in a ball and contains no mass, and the other is for massive fields in an infinite space and contains no radius. Together they say that $1/M$ is the radius of the regions in which the fields of the vacuum are massless before the exchanges.
+
+\textit{Three rotations.} The number three is also that of the exchange itself. By $P=\frac12+2\,\s_a\cdot\s_b$ the energy $\frac12\Delta(1+P)$ of an exchange above its lowest state is
+\begin{equation}
+ \tfrac12\Delta\,(S_1^2+S_2^2+S_3^2),\qquad \mathbf S=\s_a+\s_b , \label{eq:squares}
+\end{equation}
+one square for each rotation of the two spins and nothing else. For uncorrelated spins each is $\frac14\Delta$, and together they are the $f\Delta=\frac34\Delta$ of Proposition~\ref{prop:time}. The patch above has $\frac3{16}T$ for each of them.
+
+\textit{The number of gauge bosons does not enter.} Corollary~\ref{cor:mass} has three gauge bosons. By the Lemma the relation belongs to each particle by itself, however many others the same exchange ends. The internal states could still give a factor, and they do not. All bonded spins are in one internal state, and the vacuum contains nothing of the others. A gauge boson that turns this state into another one, $c$, can be taken up only by a bonded spin, which is in $c$ afterwards, and given off again. The rotations of the other states among each other leave the vacuum as it is. A history of one quantum therefore contains the state of the vacuum and $c$ and no third one, and it is that of a doublet, whatever the number of internal states is. An exchange that replaces a bonded spin breaks its bonds for every $c$ at once, and several gauge bosons that are at rest are ended each by itself. The first step of the breaking tests it with six gauge bosons (Sec.~\ref{sec:end}).
+
+\textit{The constant from a doublet.} One quantum does not see the number $d$ of the internal states, so that the constant can be calculated for any $d$. Only for a doublet is the energy of the gauge bosons known. The energy of an exchange has three equal parts, one for each rotation of a spin, Eq.~(\ref{eq:squares}), whatever $d$ is. The exchange of two internal states consists of $d^2-1$ rotations. For a doublet these are three as well, and each gauge boson can take over one part. For other numbers this is not possible. If the $2(d-1)$ gauge bosons that change the state have the mass $M$, they and the one that changes the phase would release $\frac13[2(d-1)+4(d-1)^2/d^2]$ times the energy (\ref{eq:rho0}) for ${\cal F}=1$. The factor is 1 for a doublet, 1.93 for three states and 2.75 for four, and no more than the energy of the exchanges can be released. Objects with more than two internal states thus do not get their bonds from the energy of exchanges. Chapter \ch{forces} agrees. An unpaired spin has two internal states, because one couple is at its site. A full site has four, and its bonds cost and free no energy, because three whole pairs are in the state $\ket\Omega$ by themselves.
+
+\textit{The third gauge boson} belongs to the rotation that changes only the phase of the bonded spins. A second gauge field, that of $\BL$ or $Y$, mixes with it, and by Eq.~(\ref{eq:ZR}) its mass then depends on the coupling of this field and on the variance ${\cal F}$. By the Lemma neither changes the relation between $M$ and $H$. The gauge boson of $\BL$ itself has no part in $\rho$. The operator that exchanges the internal states of two spins at different places contains the transport of one doublet to the place of the other, and a phase of the doublets cancels in it. For the condensed $A$ spins the energy leads to three equal masses in the presence of $\BL$ as well (Sec.~\ref{sec:equilibrium}).
+
+\textit{Other fields.} The energy is that of the exchanges alone. The masses of other particles contain the density of the spins, which is the same before and after the exchanges, and not their bonds. The right-handed neutrinos are the condensed spins themselves, and their energy is that of the bonds.
+
+\textit{The first condensate.} The condensate of the $A$ spins is the one for which the rate (\ref{eq:HM}) is $\Gamma$. With the spins that take part in this exchange the gauge bosons have the mass
+\begin{equation}
+ \mu_0=\sqrt{\varsigma\,\MP\Gamma}=\frac{\MP}{\sqrt3\,\varsigma^{22}}=4.27\times10^{10}\ {\rm GeV} . \label{eq:mu0}
+\end{equation}
+The number of condensed spins that gives this mass follows from Eq.~(\ref{eq:MWR}), with the coupling at the scale $\mu_0$ and with the renormalization of the field. In the Landau gauge a field with the quantum numbers of $\nu_R$ changes as
+\begin{equation}
+ \frac{d\ln v_R}{d\ln\mu}=\frac{3\,(3g_R^2+g_{\BL}^2)}{64\pi^2} . \label{eq:gammaR}
+\end{equation}
+Between $1/R_3$ and $\mu_0$ the coupling $\alpha_R$ increases from $1/46.79$ to $1/40.0$, and $v_R^2$ decreases by 15\%. The two changes cancel almost completely, at every scale in between. The mass $\mu_0$ requires the density $n_0=\mu_0^2/(\pi\alpha_R\cdot0.85\,R_3)=1.13\,\nu_0$, which is about one condensed spin for each exchange. A ball of radius $1/\mu_0$ contains
+\begin{equation}
+ N_0=\frac{4\pi n_0}{3\mu_0^3}=4.3\times10^7 \label{eq:k0}
+\end{equation}
+of these spins. In equilibrium their number is larger by the factor $e$ (Sec.~\ref{sec:equilibrium}). They are in singlets and do not count as unpaired spins of the ball.
+
+\textit{The right-handed neutrinos.} An excited state of the vacuum with one broken condensed pair consists of two right-handed neutrinos at rest. Each of them is an unpaired spin that is exchanged with the condensed spins. Let $a$ be this spin and let $c$ and $d$ be in a singlet, with $d$ beyond the region of the exchange. When the exchange of $a$ and $c$ is completed, $a$ is in the singlet with $d$, and $c$ is unpaired with the direction that $a$ had. The condensate takes up one spin and releases another. The rate of this process does not depend on how many spins have condensed.
+
+\begin{lemma}
+Let two blocks contain any odd numbers of condensed spins and have total spin $\frac12$ each. The exchanges of all spins of one block with all spins of the other add up to the exchange of the two total spins and a number.
+\end{lemma}
+
+\begin{proof}
+For $k$ and $k'$ spins with the total spins $\Jv$ and $\Jv'$ the sum is $\frac12kk'+2\,\Jv\cdot\Jv'$, and the exchange of two spins $\frac12$ is $\frac12+2\,\Jv\cdot\Jv'$.
+\end{proof}
+
+With total spin zero the two blocks have no energy, and in their triplet two spins are unpaired and have the energy $2/r$, for all $k$ and $k'$ (Sec.~\ref{sec:energies}). The splitting is therefore $\Delta=\pi\Gamma$ of Corollary~\ref{cor:vacuum} for blocks with many condensed spins as for single ones. By Proposition~\ref{prop:bond} below it is also the same for a spin with many bonds, so that an unpaired spin is taken up at the rate $\Delta/\pi=\Gamma$ in a dilute and in a dense condensate.
+
+The mass follows from this rate by the Lemma after Corollary~\ref{cor:mass}. The state after the exchange is an orthogonal one. The condensed spins of a ball of the radius $1/\mu_0$ are identical fermions in at least $N_0$ different states, so that the released spin is in the state of the neutrino with a probability below $1/N_0$. For $R=\Gamma$ the Lemma gives the mass
+\begin{equation}
+ M_N=\sqrt{\varsigma\,\MP\Gamma}=\mu_0 , \label{eq:MN}
+\end{equation}
+the Majorana mass of the right-handed neutrinos. A right-handed quark that keeps its own spin has to wait for a spin that the condensate releases. Its rate is that at which bonds break, and its mass is $\MR$ (chapter \ch{couplings}). With $N_0$ bonds the last bond is formed as often as it is broken, so that the two rates and the two masses $M_N$ and $\MR$ are equal. In equilibrium bonds break $e$ times as fast (Sec.~\ref{sec:equilibrium}), while an unpaired spin is taken up at the rate $\Gamma$ as before. The factor $\sqrt e$ of that section therefore occurs in $\MR$ and not in $M_N$. The exchange commutes with the rotations of the families, so that the mass is the same for all three.
+
+\textit{The energy of the pair.} The broken pair is a triplet, and in a region of the radius $r$ it lies above the singlet by $2/r$ according to Eq.~(\ref{eq:Hex}). With $2M_N=2\mu_0$ the region has the radius $1/\mu_0$. This is the radius of the regions in which the fields of the vacuum are massless before the exchanges. It is not that of the region in which two given spins are exchanged, which is $2/\pi\Gamma$ and $4\times10^8$ times larger.
+
+\subsection{Bonds in a dense condensate}
+
+It remains to find how many spins condense, since the mass of the right-handed $W$ depends on their number. For this the rate has to be known at which a spin joins a condensate that already contains many. Any two condensed spins are bonded. An additional spin is bonded either to all $n$ spins of the condensate or to none. For $n$ doublets with $T=\frac12n$ the sum of the exchange operators with the additional spin is $\frac12n+2\,\tv\cdot\mathbf T$, which has the eigenvalues $n$ and $-1$.
+
+\begin{proposition}
+\label{prop:bond}
+Let $N_{\rm b}+1$ bonded spins and $N$ other spins, which are equivalent to each other, have the total internal spin zero. In the Hamiltonian $-\ln\rho$ of the bonded spins and one of the others the coupling to each of the bonded spins is
+\begin{equation}
+ w=\frac1{N_{\rm b}+2}\ln\frac{1+(N_{\rm b}+3)/N}{1-(N_{\rm b}+1)/N}\simeq\frac2N . \label{eq:wk}
+\end{equation}
+For $N_{\rm b}\ll N$ it does not depend on $N_{\rm b}$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathbf T$ be the internal spin of the bonded spins, $T=\frac12(N_{\rm b}+1)$. The others have the internal spin $-\mathbf T$ together, so $\langle\mathbf T\cdot\tv\rangle=-T(T+1)/N$ for each of them. The values $\frac12T$ and $-\frac12(T+1)$ of $\mathbf T\cdot\tv$ for the total internal spins $T\pm\frac12$ determine the probabilities of the two multiplets. Per state they are $(1-2T/N)/[2(2T+1)]$ for $T+\frac12$ and $[1+2(T+1)/N]/[2(2T+1)]$ for $T-\frac12$. The sum of the exchange operators with the bonded spins differs by $2T+1=N_{\rm b}+2$ between the two multiplets, and the logarithm of the ratio of the probabilities divided by $N_{\rm b}+2$ is Eq.~(\ref{eq:wk}).
+\end{proof}
+
+The sum over the $N$ other spins is $Nw=2$ for every $N_{\rm b}$. Bonds form by the exchange with one partner at a time. The splitting $\Delta$ of this exchange is thus the same in a dilute and in a dense condensate, and so is the rate $\Gamma$ at which bonds form. This requires that the number $N$ of spins with which a condensed spin can exchange is much larger than the number of its bonds. A region of radius $1/\Gamma$ contains $1.2\times10^{34}$ unpaired spins, and a spin has about $10^8$ bonds.
+
+\subsection{The equilibrium number of condensed spins}
+\label{sec:equilibrium}
+
+With $N_0$ bonds a spin loses one of them at the rate $\Gamma$ at which it forms another. The number of the condensed $A$ spins is not fixed, and to see where it settles the rate for other numbers has to be known. The rate (\ref{eq:HM}) is proportional to $M^2$, and by Eq.~(\ref{eq:MWR}) to the number of condensed spins, to which each contributes the same amount. A condensate of $N_{\rm b}$ spins in a ball of radius $1/\mu_0$ has the rate $\Gamma N_{\rm b}/N_0$. This is the rate at which space would separate the spins, and each condensed spin contributes $\Gamma/N_0$ to it. A bond connects two spins. It breaks at the rate that the condensed spin at its other end contributes, whatever other bonds there are, as shown after Theorem~\ref{th:e}. A spin with $N_{\rm b}$ bonds then loses one of them at the rate $\Gamma N_{\rm b}/N_0$. The proportionality is not needed for the factor $e$ below. If the loss grows with the power $a$ of the number of its own bonds, $\Gamma(N_{\rm b}/N_0)^a$, all logarithms are multiplied by $a$ and vanish at the same number. Bonds form at the rate $\Gamma$. In a stationary state that is invariant under time reversal each process is as frequent as its reverse, $p_{N_{\rm b}-1}\Gamma=p_{N_{\rm b}}\,\Gamma N_{\rm b}/N_0$ for the probabilities $p_{N_{\rm b}}$ of $N_{\rm b}$ bonds, so that
+\begin{equation}
+ \frac{p_{N_{\rm b}}}{p_{N_{\rm b}-1}}=\frac{N_0}{N_{\rm b}},\qquad\frac{p_{N_{\rm b}}}{p_0}=\frac{N_0^{N_{\rm b}}}{N_{\rm b}!} . \label{eq:balance}
+\end{equation}
+This is a Poisson distribution, the distribution of the number of quanta in a coherent state. Its maximum is at $N_{\rm b}=N_0$, but by the preceding section an additional spin has either $N_{\rm b}$ bonds to a condensate of $N_{\rm b}$ spins or none, so that $p_{N_{\rm b}}$ has to be compared with $p_0$. The spin is in the condensate if this is the more probable of the two, $p_{N_{\rm b}}>p_0$.
+
+The ratios (\ref{eq:balance}) do not require that bonds form and break one at a time. If several do so at once, each of these processes is as frequent as its reverse as well, and the probabilities stay the same.
+
+\begin{theorem}
+\label{th:e}
+An additional spin is more probably bonded to all $N_{\rm b}$ condensed spins than to none as long as $N_0^{N_{\rm b}}>N_{\rm b}!$. The mean number of condensed spins increases to $e\,N_0$, up to corrections of relative order $\ln N_0/N_0$. The relative weight of a condensate of $N_{\rm b}$ spins is $W(N_{\rm b})=\prod_{m\le N_{\rm b}}N_0^m/m!$, with
+\begin{equation}
+ -\ln W(N_{\rm b})=\frac{N_{\rm b}^2}2\Bigl(\ln\frac{N_{\rm b}}{N_0}-\frac32\Bigr) \label{eq:W}
+\end{equation}
+for large $N_{\rm b}$. This has the form of the one-loop effective potential of gauge bosons with the mass $M^2=\mu_0^2\,N_{\rm b}/N_0$, renormalized such that its second derivative with respect to $N_{\rm b}$ vanishes at $N_{\rm b}=N_0$.
+\end{theorem}
+
+\begin{proof}
+By Stirling's formula $\ln(N_0^{N_{\rm b}}/N_{\rm b}!)=-N_{\rm b}\ln(N_{\rm b}/N_0)+N_{\rm b}$, which is zero at $N_{\rm b}=e\,N_0$, and its integral over $N_{\rm b}$ is Eq.~(\ref{eq:W}) with the opposite sign. The one-loop potential of fields whose squared masses are proportional to $N_{\rm b}$ has the form $c_1N_{\rm b}^2\ln N_{\rm b}+c_2N_{\rm b}^2$ if there is no other term of the same order, with $c_1>0$ for gauge bosons \cite{coleman}. The second derivative $2c_1\ln N_{\rm b}+3c_1+2c_2$ vanishes at $N_0$ for $c_2=-c_1\ln N_0-\frac32c_1$.
+\end{proof}
+
+\textit{Example.} For $N_0=12$ the ratio $N_0^{N_{\rm b}}/N_{\rm b}!$ is 2.24 at $N_{\rm b}=29$ and 0.89 at $N_{\rm b}=30$, so the increase stops at $30=2.5\,N_0$. For $N_0=1000$ it stops at $2.71\,N_0$, and for $N_0=4.3\times10^7$ at $e\,N_0$ to a relative accuracy of $10^{-6}$.
+
+\textit{The weight of the last bond.} In a stationary state that is invariant under time reversal the weight of a state does not depend on the way in which it was reached. The weight of the condensate is thus a function $W(N_{\rm b})$ of its size, and with $V=-\ln W$ a spin that joins changes it by
+\begin{equation}
+ V'(N_{\rm b})=V'(0)+\sum_{k\le N_{\rm b}}V''(k) . \label{eq:telescope}
+\end{equation}
+The term $V''(k)$ belongs to two spins with respect to each other in a condensate of $k$ spins. It is the last bond of a spin with $k$ bonds. $V'(0)$ is zero, because a closed pair costs nothing, and $V''(N_0)$ is zero by the proof of Corollary~\ref{cor:mass}. For the loops of gauge bosons with $M^2\propto N_{\rm b}$ the second derivative is a multiple $a$ of $\ln(k/N_0)$. The $k$-th bond then has the weight $(N_0/k)^a$, whatever the size of the condensate is in the end. This is a loss in proportion to a power of the number of the spin's own bonds, and every power gives the factor $e$. No bond has to break in the settled condensate for this, so that the energy $2/R_3$ of a changed state does not matter. If instead all bonds of a spin had the same weight $N_0/N_{\rm b}$, it would be $V'=N_{\rm b}\ln(N_{\rm b}/N_0)$, and two spins would not be in balance at $N_0$.
+
+\textit{The energy of the settled condensate.} The condensate reaches its lowest energy in two steps. In the first the spins that are there form their bonds. Their number is $N_0$, and they give off the energy density $\rho$. In the second the condensate takes up more spins until it has $e\,N_0$. With $M^2\propto N_{\rm b}$ and $c=-\frac32$ the three gauge bosons of Eq.~(\ref{eq:V1}) give
+\begin{equation}
+ \frac{V(N_{\rm b})}\rho=-\frac23\,\frac{N_{\rm b}^2}{N_0^2}\Bigl(\frac32-\ln\frac{N_{\rm b}}{N_0}\Bigr),\qquad V(N_0)=-\rho,\quad V(e\,N_0)=-\frac{e^2}3\,\rho=-2.46\,\rho . \label{eq:settled}
+\end{equation}
+In all the vacuum gives off $(2.05\times10^{10}\ {\rm GeV})^4$, and chapter \ch{matter} uses this energy. A vacuum is empty when none of its exchanges is open and no spin is left to be taken up. Its energy density is then zero, up to the constant of chapter \ch{darkenergy}. For the condensed $A$ spins this is the settled condensate with $e\,N_0$ spins, and before its formation the vacuum has $2.46\,\rho$. We take the rate $\Gamma$ from the first step, in which the number of spins is given. It is the clock of the exchange and not the rate of expansion of a space with the energy of both steps. For the last spins, which give the $W$ its mass, the number cannot change, and there is only the first step (Sec.~\ref{sec:weak}).
+
+\textit{The rate at which a bond breaks.} The factor $e$ shows in the quarks. Their coupling matrices contain the ratio $N_{\rm b}/N_0$, once in the term of the charm quark and twice in those of the up and the down quark (chapter \ch{quarks}). In lowest order the ratio of the masses of the charm and the strange quark is $4N_{\rm b}/N_0=10.9$, and 11.7 is measured.
+
+The second derivative of the potential is the interaction between two condensed spins. It vanishes at the value for which the last bond of a spin is formed as often as it is broken. The quartic coupling of the order parameter is thus zero at the scale $\mu_0$, and the condensate has the value at which the loops of the gauge bosons are balanced, as in the mechanism of Coleman and Weinberg [Fig.~\ref{fig:potential}(a)]. No mass term of the order parameter occurs, because a pair of condensed spins is in a singlet, and in a large region an additional pair costs no energy other than that of its bonds. The density of the condensed spins is $n=e\,n_0=3.1\,\nu_0$. It is the mean density, which determines the modulus of the order parameter. The factor $e$ does not depend on the number of gauge bosons or on their couplings.
+
+\textit{The same result from the energy.} The number of condensed spins also follows from the energy of the gauge bosons, without a law for the bonds beyond $N_0$. By Corollary~\ref{cor:mass} a gauge boson of the mass $M$ contributes
+\begin{equation}
+ V_1(M)=\frac{3M^4}{64\pi^2}\Bigl[\ln\frac{M^2}{\mu_0^2}-\frac32\Bigr] . \label{eq:VM}
+\end{equation}
+The function is the same for all three, because waves much shorter than $1/\mu_0$ do not know the condensate. Two quantities of the condensate are not fixed, the number $N_{\rm b}$ and the variance ${\cal F}$ of Eq.~(\ref{eq:ZR}). The first determines the mass of $W_R^\pm$, and the second then that of $Z_R$. The energy is lowest if both masses are at the minimum of $V_1$, at $\ln(M^2/\mu_0^2)=1$,
+\begin{equation}
+ \MR=\sqrt e\,\mu_0,\qquad M_{Z_R}=\MR . \label{eq:equal}
+\end{equation}
+The energy that belongs to a change of the number of condensed spins does not enter here. Equation~(\ref{eq:ZR}) uses $\Delta_3$ for it. Another value $\Delta'$ multiplies the mass matrix (\ref{eq:neutral}) by $\Delta_3/\Delta'$, and the lowest energy then belongs to another variance $\cal F$ with the same mass. The value ${\cal F}=0.48$ depends on $\Delta_3$, and $M_{Z_R}$ does not. The measured gauge couplings give $\MR=7.1(6)\times10^{10}$ GeV (chapter \ch{couplings}), in agreement with Eq.~(\ref{eq:equal}) and with the value $7.05\times10^{10}$ GeV below.
+
+Equation~(\ref{eq:equal}) is Theorem~\ref{th:e} again. In a ball of the radius $1/\mu_0$, with $T=\mu_0/2\pi$, the energy (\ref{eq:VM}) of one gauge boson is $\frac14T$ times the potential (\ref{eq:W}) in units of $N_0^2$, and $\frac14T$ is the energy of one entry of a horizon (chapter \ch{gravity}). At $N_{\rm b}=N_0$ the potential is $-\frac34$ in these units, and the three gauge bosons have released $3\cdot\frac14\cdot\frac34\,T=\frac9{16}T$.
+
+\textit{The loops of the right-handed neutrinos do not change this.} An unpaired spin is taken up at the rate $\Gamma$, however many spins have condensed. By the first Lemma of Sec.~\ref{sec:mass} a neutrino has the energy $(k^2+\mu_0^2)^{1/2}$ for every number $N_{\rm b}$, and the part of it that has been taken up is $\mu_0^2/(k^2+\mu_0^2)$. The energy of its loops is then the same for every $N_{\rm b}$. It contributes to neither derivative in Eq.~(\ref{eq:telescope}), and the number of bonds is $e\,N_0$ exactly.
+
+\textit{Radiative correction to $\MR/\mu_0$.} The next order changes the logarithm of the potential, $V\propto M^4[\,b\,l+\frac12\delta\,l^2+c\,]$ with $l=\ln(M^2/\mu_0^2)$. The factor $b$ has no effect. The condition that the second derivative with respect to $N_{\rm b}$ vanishes at $N_0$ gives $c=-\frac32b$ for $\delta=0$, and the minimum is at $l=1$ for every $b$. The square of the logarithm exists because couplings run. The product $\alpha_Rv_R^2$ of $W_R$ is almost constant, but the ratio $g_{\BL}^2/g_R^2$ in the mass of $Z_R$ is not, which gives $\delta=0.0042$ and a ratio $\MR/\mu_0$ that is smaller by $\frac14\delta=0.10\%$. The deviation of $M^2$ from the proportionality to $N_{\rm b}$ adds 0.01\% in the Landau gauge and up to 0.1\% in others. The ratio is protected because the condition on the last bond contains the same factor $b$ as the minimum. This holds for the mass of $Z_R$ as well, whose energy is the same function. The relation (\ref{eq:HM}) between the rate and the mass is protected by the first Lemma of Sec.~\ref{sec:mass}.
+
+\textit{The loops of the neutrinos add nothing to the mass of the gauge bosons either.} By the first Lemma of Sec.~\ref{sec:mass} a gauge boson has no mass from its interactions, and its mass follows from the rate at which it is ended. A $W_R$ has one unit of internal spin. When it is ended, one condensed spin is turned from $v$ into the orthogonal state, and its bonds are broken. This holds for every way in which it can happen. If the $W_R$ first becomes a neutrino and an electron, and the condensate takes up the neutrino, the electron is left in the place of a condensed spin, as without the pair in between. The loops of the neutrinos are thus one of the ways in which a bond breaks. All ways together have the rate $\Gamma$ at $N_0$, because this rate is fixed by the balance of the last bond and not by adding up the ways.
+
+The state (\ref{eq:bcs}) shows the same. It is exactly the lowest state of a field with a Majorana mass, with $x_\ell=\frac12(1-k_\ell/E_\ell)$ at the wave number $k_\ell$ and $E_\ell=(k_\ell^2+M_N^2)^{1/2}$. The pairs in the loops are thus condensed pairs, in modes that are rarely filled. The generators of SU(2)$_R$ give zero on a state without condensed pairs, and with them they turn every condensed spin with the same amplitude, whatever its wave number is. The rate is therefore proportional to the number $N_{\rm b}$ of all condensed spins, and $M^2=\mu_0^2N_{\rm b}/N_0$ without another term. The energy of a turned spin does not enter, because the mass depends on the rate alone. In a field theory it does. There the two spins of such a pair have the energies of free quanta, together $k_\ell+E_\ell$, and with a constant $M_N$ the loops up to $1/R_3$ would add 8\% of $\mu_0^2$ for every number of bonds. The quarks allow at most $0.002\,\mu_0^2$. In Eq.~(\ref{eq:massmatrix}) the turned spins of all pairs have the same energy $2/R_3$. The mass $M_N=\mu_0$ is the common mass of the neutrinos at rest, and no correction has to be added to it.
+
+\begin{figure*}
+\includegraphics[width=.96\textwidth]{fig_potential}
+\caption{(a) The effective potential (\ref{eq:W}) in units of $N_0^2$ as a function of the mass $M=\mu_0\sqrt{N_{\rm b}/N_0}$ of the gauge bosons. The points are $-\ln W(N_{\rm b})$ for $N_0=100$ and every 20th $N_{\rm b}$ from the products of Eq.~(\ref{eq:balance}). They deviate from the curve because $N_0$ is finite. The minimum is at $M=\sqrt e\,\mu_0$. (b) Contours of the potential (\ref{eq:two}) for the condensates of the two species, with the loops of the third family of quarks for $\zeta=1.41$ and with $c=\frac32$, in units of $9\mu_0^4/64\pi^2$. The energy is negative in the shaded regions. At the two minima one species is condensed, the $A$ spins (blue dot) or the $B$ spins (red dot), with $U=-3.69$. A ridge separates them from the region of large equal numbers, where the energy falls without a minimum.}
+\label{fig:potential}
+\end{figure*}
+
+With $M^2\propto n$ the mass of the right-handed $W$ is
+\begin{equation}
+ \MR=\sqrt e\,\mu_0=\sqrt{\frac e3}\,\frac{\MP}{\varsigma^{22}}=7.05\times10^{10}\ {\rm GeV} . \label{eq:result1}
+\end{equation}
+There are 1.5 condensed spins per section of level 4, compared with $\frac12$ at the end of the level. A section had a single unpaired spin at first, and the number can increase because it is not fixed. It changes by pairs, and the state (\ref{eq:bcs}) contains additional pairs as well as missing ones (Sec.~\ref{sec:pairs}).
+
+\textit{Rates and coupling.} The masses follow from rates and contain no gauge coupling. The coupling determines how many condensed spins belong to them. With $n=e\,n_0$ Eq.~(\ref{eq:vev}) gives $v_R=\sqrt{nR_3}=2.7\times10^{11}$ GeV for the field normalized at $1/R_3$, and $v_R=2\MR/g_R=2.5\times10^{11}$ GeV at the scale $\MR$, where $\alpha_R=1/40.3$ with three families and one light bidoublet. The coupling of the condensate to the neutrinos, $\sqrt2\,M_N/v_R=0.24$, is not included in Eq.~(\ref{eq:gammaR}). It would reduce $n_0$ by 0.3\% or less.
+
+\subsection{Condensation of a single species}
+\label{sec:species}
+
+The argument holds in the same way for the $B$ spins, whose condensate consists of pairs of left-handed neutrinos and breaks SU(2)$_L$. Let $y_A=n_A/n_0$ and $y_B=n_B/n_0$, with $y_B\le y_A$. The spins of the second species have an energy that those of the first do not have. In a vacuum of condensed $A$ spins, $B$ spins that are in all blocks with the same amplitude are an expectation value of the bidoublet field $h$ that replaces one species by the other (Sec.~\ref{sec:higgs}), and two $B$ spins in the place of two $A$ spins are two replaced spins in $h$. By Eq.~(\ref{eq:vev}) $v_h^2=n_BR_3$, so that $M_{W_L}^2=\mu_0^2y_B$, and the quarks of the third family get the mass
+\begin{equation}
+ m_q^2=\zeta M_{W_L}^2,\qquad\zeta=\frac{2\yq^2}{g^2} , \label{eq:zeta}
+\end{equation}
+where $\yq$ is their coupling to $h$. The three gauge bosons of each triplet have equal masses by Eq.~(\ref{eq:equal}). Their nine states and the 24 states of the two quarks give, in units of $9\mu_0^4/64\pi^2$,
+\begin{align}
+ U={}&y_A^2\bigl(\ln y_A-\tfrac32\bigr)+y_B^2\bigl(\ln y_B-\tfrac32\bigr)\nonumber\\
+ &-\tfrac83\,\zeta^2\,y_B^2\bigl[\ln(\zeta y_B)-c\,\bigr] , \label{eq:two}
+\end{align}
+with a finite part $c$ that the loops alone do not determine.
+
+The number $\zeta$ is not free. At $M_3$ the coupling of the quarks is $\yq=g/\sqrt2$ and $\zeta=1$, and at $\MR$ the evolution gives $\zeta=1.40$ (chapter \ch{couplings}). The part of $U$ that depends on $y_B$ is $-(\frac83\zeta^2-1)\,y_B^2\ln y_B$, up to a multiple of $y_B^2$. For $\zeta>\sqrt{3/8}=0.61$ it increases with the first $B$ spins, has a maximum, and then falls without a limit. Its only minimum is at $y_B=0$, whatever $c$ is. If both species begin together, $y_A=y_B$, the energy increases as well for $\zeta>\sqrt3/2=0.87$. There is thus no vacuum in which both species condense. In every vacuum one species is condensed, with $n=e\,n_0$, and the number of unpaired spins of the other is as small as possible [Fig.~\ref{fig:potential}(b)]. The left-right symmetry is broken spontaneously \cite{senjanovic}. The force of the condensed species is called right-handed, and its spins are called $A$.
+
+\textit{The maximum of the energy.} The energy of $B$ spins with the same amplitude in all blocks is $\frac14\lambda_Hv_h^4$ with the quartic coupling of the Higgs field. Chapter \ch{couplings} calculates it from its value at $M_3$ and finds that the energy has its maximum near $v_h=\MR$. Beyond it the energy falls until $v_h$ is close to $M_3$, and no second minimum lies in between. At $M_3$ the quartic coupling vanishes.
+
+The vacuum with one condensate is therefore not the state of lowest energy, and its lifetime is much longer than the age of the universe (chapter \ch{couplings}). That the region observed today is in this vacuum has a reason in its history. The plasma brings $h$ back to zero after inflation, the condensate forms in it, and the heat makes no bubbles in which $h$ is large. At $2.3\times10^{10}$ GeV the maximum is at $1.9\times10^{11}$ GeV (chapter \ch{couplings}). The vacuum by itself begins at zero as well. As long as SU(2)$_L$ is not broken, the sign $z_L$ of a region shows whether one spin in it has been replaced, so that the mean value of $h^\dagger(x)\,h(y)$ goes to zero with the distance (Sec.~\ref{sec:real}). From there the energy increases with the first $B$ spins in all blocks.
+
+The exchange of $A$ and $B$ maps one vacuum into the other and leaves their energies equal. We take the same species to have condensed throughout the observable region. Where the choices differ a domain wall forms. Chapter \ch{matter} calculates its tension, the energy bias needed to remove a network of such walls, and the conditions for the choice to be correlated before condensation.
+
+\section{The Higgs field}
+\label{sec:higgs}
+
+The vacuum contains unpaired spins of two species. The replacement of one by the other is an excitation of this vacuum, and it has the quantum numbers of the Higgs doublet.
+
+\subsection{The replacement of an $A$ by a $B$ spin}
+
+If the unpaired $A$ spin of a block leaves and a $B$ spin takes its place, the block has one unpaired spin as before. In terms of Table~\ref{tab:spins} a right-handed neutrino is replaced by a left-handed one. The operator has the quantum numbers $(1,2,2)$ with $\BL=0$, those of a scalar bidoublet. No spin has to be moved to a state of higher energy inside a site, in contrast to the three bidoublets $\Xi_i$ of chapters \ch{forces} and \ch{families}, whose mass is $2/R_3$.
+
+By Theorem~\ref{th:higgs} a single replacement leads to 16 states with the energy $3/r$. They are the first waves of a massless scalar field [Fig.~\ref{fig:condensate}(b)]. The total $A$ spin of a region is the generator that shifts it, and a rotation of the $A$ spins by the angle $\omega$ moves every point of the three-sphere by $\frac12r\omega$ (chapter \ch{gravity}). For a wave with $-\nabla^2=k^2$ therefore
+\begin{equation}
+ \Jv_A^2=\Jv_B^2=\tfrac14\,r^2k^2 . \label{eq:wave}
+\end{equation}
+On a three-sphere $k^2=(w^2-1)/r^2$, with $w^2$ modes for each $w=1,2,\dots$ The constant mode has total spin zero, as the states with even $p$ have. The lowest modes that are not constant are the four with $w=2$. They have $k^2=3/r^2$ and transform as $(\frac12,\frac12)$ under the rotations of $A$ and $B$, as one unpaired spin of each species does. Four modes times four components of the bidoublet are the 16 states.
+
+The energy of a wave of the field can be calculated on its own. A wave with the frequency $\omega$ of a doublet with $|h|^2=\frac12v_h^2$ has the energy density $\omega^2v_h^2$, one half of it from the change in time. For the blocks of level 3 one replaced spin has $v_h^2V=R_3$ in the volume $V$ by Eq.~(\ref{eq:vev}). Its energy is thus $R_3\omega^2=R_3(k^2+m^2)$ for a field with the mass $m$. In a region of the radius $R_3$ this is $3/R_3$ for $m=0$, the energy of the theorem. One replaced spin is not one quantum of the field. A quantum of the frequency $\omega$ has the energy $\omega$ and thus $1/R_3\omega$ replaced spins on the average more than the vacuum, 0.58 for the first wave. The state with one replaced spin therefore has the quantum numbers of the first wave and its mean energy, and not a definite number of quanta. If several spins are replaced in this way, the spins that are left are not correlated, and their energies add. The replaced spins thus have no interaction in these waves either.
+
+\begin{proposition}
+\label{prop:light}
+At the scale $M_3=1/R_3$ the field $h$ that replaces an unpaired $A$ by an unpaired $B$ spin has no mass, no quartic coupling, $\lambda_H=0$, and no coupling to the curvature of space, except for the contributions of loops.
+\end{proposition}
+
+\begin{proof}
+The lowest state with $p-2m'$ contains $m'$ singlet pairs of replaced spins in the constant mode of $h$. A mass term would add an energy proportional to $m'$ and a quartic coupling one proportional to $m'^2$. By Theorem~\ref{th:higgs}(a) the energy is zero for all $m'$, and both are absent. The curvature ${\cal R}$ is a scalar, and the only term without derivatives of $h$ in which it can occur together with two factors $h$ is $\frac12\xi{\cal R}h^2$. In a region of the radius $r$ at rest ${\cal R}=6/r^2$, and the term acts as a mass with the square $6\xi/r^2$. The theorem holds for every $r$, and therefore $\xi=0$. For the conformal coupling, $\xi=\frac16$, each quantum of the constant mode would have the energy $1/r$. The energy of a single replaced spin in part (b) agrees with $\xi=0$. With $\xi=\frac16$ it would be $4/R_3$ in place of $3/R_3$. The theorem holds for the blocks of every level. Those that level 3 leaves, in patches of the radius $R_3$, are the first that contain sites with definite numbers of spins (chapter \ch{forces}), so the condition holds at $M_3$.
+\end{proof}
+
+In the field theory of chapter \ch{families} the potential of a bidoublet is the sum of the squares of the $D$ terms of SU(2)$_L$, SU(2)$_R$ and U(1)$_X$. For the real field found below $h^\dagger h$ is a multiple of the unit matrix, and the $D$ terms $\tr h^\dagger\sigma^ah$ of the two SU(2) groups vanish. The $D$ term of U(1)$_X$ alone would leave $\frac14g^2(H^\dagger H)^2$ for the Higgs doublet $H$. (In this section $H$ is the doublet and not the expansion rate.) In a region of blocks such a term is an energy proportional to the square of the number of replaced spins, and by Theorem~\ref{th:higgs}(a) there is none. The potential of chapter \ch{families} belongs to the fields $\Xi_i$, which change the spins of one site. For the light field, which replaces the unpaired spins of blocks, only the strength of the Yukawa coupling is taken from the parent theory (chapter \ch{couplings}). Four quanta of $h$ thus interact only by the exchange of gauge bosons.
+
+\subsection{A real bidoublet, and the violation of $X+F$}
+\label{sec:real}
+
+A complex bidoublet has eight real components and would have 32 states. It would also have a conserved charge $X$, which counts the unpaired $A$ spins. The replacement $A\to B$ takes $p$ to $p-1$ and the reverse one takes $p$ to $p+1$, and the 16 states of Theorem~\ref{th:higgs}(b) in the two cases differ only in $p$. Whether they are different states depends on whether $p$ has a definite value in the vacuum.
+
+A block of Table~\ref{tab:spins} has the charge $X=3$ if its unpaired spin is an $A$ spin and $X=1$ if it is a $B$ spin. The charge of the region is $X=n_{\rm b}+2p$. An operator $D$ that replaces two unpaired $A$ spins by two unpaired $B$ spins, each pair in a singlet of the spins and of the internal states, has $X=-4$ and $F=0$ and commutes with rotations and with the gauge group. Nothing outside distinguishes the two states that it connects. Both have the energy zero by part (a) of the theorem, no spin, and no charge of a force, and the signs $z_L$ and $z_R$ of Eq.~(\ref{eq:signs}) are the same, because the numbers of spins change by two. Only $X$ is different, and below $M_3$ no force belongs to this charge (chapter \ch{forces}).
+
+Let $D(x)$ act on two blocks at $x$. Compare the state in which two blocks at $y$ have $A$ spins and two blocks at $x$ have $B$ spins, each pair in both singlets, with the state in which $x$ and $y$ are interchanged. The pairs in $\Phi$ are equivalent, and nothing records the difference, so that both have the same amplitude, whatever the distance is. Before the condensation both species are equally frequent, and the vacuum distinguishes no internal state (chapter \ch{forces}). In a large region two given blocks then both have $A$ spins with the probability $\frac14$, and these are in the singlet of the spins and in that of the internal states with the probability $\frac14$ each. Hence
+\begin{equation}
+ \langle D^\dagger(x)\,D(y)\rangle=\Bigl(\tfrac14\cdot\tfrac14\cdot\tfrac14\Bigr)^2=\tfrac1{4096} \label{eq:D}
+\end{equation}
+at every distance. If all sites of one type had one internal state already then, as they have in the condensate, the factor of the internal states would be absent and the number $\frac1{256}$.
+
+A single replacement has no such order before the spins condense. It changes $z_L$ and $z_R$ of the region in which it takes place, and as long as SU(2)$_L$ and SU(2)$_R$ are not broken these signs can be read on the surface of the region (Sec.~\ref{sec:charges}). An $A$ spin at $x$ with a $B$ spin at $y$ and the reverse are therefore told apart, and the mean value of $h^\dagger(x)\,h(y)$ goes to zero with the distance. If all assignments of the two species to the blocks had the same amplitude, it would be $\frac18$ at every distance, and SU(2)$_L$ would be broken at $10^{16}$ GeV.
+
+The vacuum thus has long-range order with four units of the charge $X$. Above $M_3$, where the numbers of spins of a site are not definite, the parent theory contains the gauge field of $X$ (chapters \ch{forces} and \ch{families}). As in a superconductor, the long-range order gives it a mass of the order of $M_3$, and the Goldstone boson is its longitudinal component. No light field is left. In the gauge in which the phase of $D$ is zero the vacuum is the superposition
+\begin{equation}
+ \ket{{\cal V}_0}=\sum_{p\ {\rm even}}c_p\,\ket p \label{eq:omega0}
+\end{equation}
+with $c_{p-2}/c_p>0$.
+
+In this vacuum the two replacements are one operation. Let the blocks at $x$ and at $y$ contain two $A$ or two $B$ spins in both singlets, with equal amplitudes. If the $A$ spin at $x$ is replaced by a $B$ spin, the first state becomes one with a $B$ spin at $x$ and an $A$ spin at $y$. If the $B$ spin at $y$ is replaced by an $A$ spin, the second state becomes the same one. The two spins of a singlet are opposite, and so are their internal states. Let $\Theta_{ba}$ replace an $A$ spin with the internal state $a$ by a $B$ spin with the internal state $b$, and let $\Theta^*_{ba}$ do the reverse. Then
+\begin{equation}
+ \Theta(x)\,\ket{{\cal V}_0}=\varepsilon\,\Theta^*(y)\,\varepsilon^{\rm T}\,\ket{{\cal V}_0} , \label{eq:same}
+\end{equation}
+where $\varepsilon$ is the antisymmetric $2\times2$ matrix. For waves that are long compared with the distance of $x$ and $y$ the combination $\Theta-\varepsilon\,\Theta^*\varepsilon^{\rm T}$ therefore gives zero, and one field with four real components is left. When one species condenses, the order (\ref{eq:D}) decreases. The violation of $X$ remains. It is generated at $M_3$, when the blocks are formed, and the strengths of the fields are those of level 3 (chapter \ch{forces}).
+
+\begin{proposition}
+\label{prop:real}
+The field $h$ is one bidoublet with four real components,
+\begin{equation}
+ h=\varepsilon\,h^*\varepsilon^{\rm T} , \label{eq:real}
+\end{equation}
+as in Eq.~(\ref{eq:same}). This is one Higgs doublet $H$ of the Standard Model, $h=(\tilde H,H)$. Below $M_3$ the charge $X$ is conserved modulo 4, and $X+F$ is violated by four units. This violation does not change the sum $Q$ of the gauge charge and of the change of $N_A-N_B$ by the quanta (chapter \ch{forces}).
+\end{proposition}
+
+For a complex bidoublet $\Theta$ the operators $D$ and $D^\dagger$ correspond to the term
+\begin{equation}
+ {\cal L}_D=\mu_D^2\,\det\Theta+{\rm H.c.} , \label{eq:det}
+\end{equation}
+in which $\det\Theta$ has $X=-4$ and $F=0$, as $D$ has, and is invariant under the Pati-Salam group. With $\Theta=(h+ih')/\sqrt2$ in terms of two real bidoublets and real $\mu_D^2$ it is $\frac12\mu_D^2\tr(h^\dagger h-h'^\dagger h')$, and it separates their masses. With $h$ massless $h'$ has the mass $\sqrt2\,\mu_D$, of the order of the scale $M_3$ at which the numbers of spins of the sites become definite and the first such blocks are formed. Below this scale one real field is left, and a condensate at $\mu_0$ does not bring $h'$ back.
+
+This answers the question of chapter \ch{families}. The sum $X+F$ is zero for the pairs of right-handed neutrinos, and it would remain a symmetry down to the weak scale. The long-range order (\ref{eq:D}) violates it by four units at $10^{16}$ GeV. The operator $D$ changes the gauge charge and the numbers of spins together and has $Q=0$, so the projection on the fields with $Q=0$, from which chapter \ch{families} obtains the three families, is not affected. What remains is generated by $e^{i\pi(X+F)/2}$. It is $-1$ on $\Psi$ and on $h$ and $+1$ on $\Psi^c$, which is the transformation $-1$ in SU(2)$_L$. The expectation value of $h$ therefore breaks no global symmetry, and there is neither an axion nor a domain wall connected with $X+F$. With $\Psi^c\,\Theta\Psi$ also $\Psi^c\,\varepsilon\Theta^*\varepsilon^{\rm T}\,\Psi$ is allowed, and the symmetries allow Yukawa couplings of the light field to fermions with $T_{3R}=\frac12$ and $-\frac12$. The exchanges act on the families through the permutations of the four spins that define them (chapter \ch{forces}), which are a discrete group. The couplings therefore also violate the global SU(3) of the families (chapter \ch{couplings}).
+
+\section{The electroweak scale}
+\label{sec:weak}
+
+The spins of the second species do not condense. They find partners within volumes that grow, and a single one is left in each closed section. Its density determines the mass of the $W$.
+
+\subsection{The last unpaired spin}
+
+In the vacuum in which the $A$ spins are condensed the $B$ spins are left. By chapter \ch{singlet} a record that puts the $A$ spins of two pairs in a singlet puts their $B$ spins in a singlet as well. The condensate contains no such record. Its exchanges are completed, every pair of $A$ spins is in it with the same amplitude, and nothing records which two of them are partners (Sec.~\ref{sec:condensate}). The $B$ spins are therefore still free, with at most one in each section of level 4. The condensed $A$ spins are in singlets and have one internal state. They count as a species with total spin zero.
+
+The number of unpaired $B$ spins becomes as small as possible (Sec.~\ref{sec:species}), and the horizon limits it as at every level of chapter \ch{scales}. The energy of every patch at the end of level 4 is $\frac9{16}T_4$, with $T_4=1/2\pi R_4$, whether its unpaired spin is an $A$ or a $B$ spin or whether it has none. With this energy density the section on which the spins are at rest closes at the radius $(3/8\pi G\rho)^{1/2}=R_5$. This is the step (\ref{eq:recursion}), $R_5=\varsigma^{16}R_4$, or $1/R_5=3.22\times10^7$ GeV. Within each of the two patches of the section the $B$ spins form singlets, and one is left if their number is odd, $z_L=-1$. The $A$ spins are condensed, and $z_R$ does not matter. Each patch is odd with the probability $\frac12$ by the Lemma of Sec.~\ref{sec:charges}, which holds for a ball in flat space and does not need an expansion at level 5. On the average one unpaired $B$ spin is left in the section, which is one of level 5, with the volume $2\pi^2R_5^3$ of $\varsigma^{48}=8.5\times10^{17}$ sections of level 4. The space of the universe need not have had such a section. The last $B$ spins are a factor of the state that is not correlated with the rest, and their number and their rate are those of the vacuum that contains this factor alone (Lemma on several exchanges). In that vacuum the step from level 4 to level 5 is made as every other one. The parity of the number cannot change later, because the exchange interactions and the operator $D$ change it by an even number. The exchange interaction with other blocks moves the spin without changing the state, so it is in all blocks with the same amplitude, and the field is homogeneous.
+
+\textit{The last level.} A sixth level cannot follow, because it could not keep the condensate. Its scale would be $M_6=M_5^2/(\varsigma\MP)=3.6\times10^{-5}$ GeV, and the pairs that enter a level have the density $M_6/G$ (chapter \ch{scales}). Each of them brings one $A$ spin. The condensate needs $n_A=e\,n_0=3.1\,\nu_0$ of these per unit volume, which is $4\times10^5$ times as many. The old spins are diluted as space grows and do not help. However much of the energy of level 5 drives the expansion, growing space would thus lose the vacuum of condensed $A$ spins in which the $B$ spins are counted. At level 5 the density $M_5/G$ would still be $2\times10^6$ times what is needed. The sections on which the last $B$ spins are at rest are therefore those of level 5.
+
+In terms of the field $h$ a single unpaired $B$ spin in a vacuum of $A$ spins is an expectation value. A block by itself has no superpositions of an odd and an even number of $B$ spins, and the phase of the expectation value is defined relative to other regions, by $\langle h^\dagger(x)h(y)\rangle\to{\rm const}\ne0$. One spin with the same amplitude in all blocks has this property. The replacement of a $\nu_R$ by a $\nu_L$ changes $T_{3L}$ by $\frac12$, $T_{3R}$ by $-\frac12$ and $\BL$ by zero, so the expectation value has $Q_{\rm em}=0$. The generator (\ref{eq:Q}) vanishes on both states of Table~\ref{tab:spins}, and it is the only combination of $T_{3L}$ and $Y$ that does. The unbroken group is SU(3)$_c\,\times\,$U(1)$_{\rm em}$. The photon couples neither to the condensed $A$ spins nor to the last $B$ spin, and it remains massless.
+
+\subsection{The mass of the $W$}
+
+The last $B$ spin can be exchanged with a $B$ spin of a singlet. Proposition~\ref{prop:time} requires that nothing acts on only one of the two spins. The exchange interaction with its partner does this to a spin of a singlet if the partner is within the horizon, and it is absent if the partner is beyond (chapters \ch{expansion} and \ch{scales}). Every horizon divides couples, so there are spins of both kinds. If the partner is within the horizon all three spins are in one region and have equal couplings. Their energy depends on their total spin alone, which is $\frac12$, so that their state does not change and there is no exchange. An exchange with a spin whose partner is beyond the horizon is completed, and it is the one that counts here. The unpaired spin is uncorrelated with each of the two, so $\langle\s_a\cdot\s_b\rangle=0$, $\langle P\rangle=\frac12$, and the probability of $P=1$ is
+\begin{equation}
+ f=\tfrac12\bigl(1+\tfrac12\bigr)=\tfrac34 . \label{eq:f}
+\end{equation}
+There is one such exchange per section of level 5, $n=1/2\pi^2R_5^3$. In the vacuum by itself the exchange energy of these spins is all of the energy density, $\gamma=1$ (Sec.~\ref{sec:alone}). By Corollary~\ref{cor:vacuum} the rate is
+\begin{equation}
+ \Gamma_5=\frac{8\pi^2}3\cdot\frac34\cdot\frac G{2\pi^2R_5^3}=\frac G{R_5^3}=\frac{3\,\Gamma}{\varsigma^{48}} , \label{eq:Gamma5}
+\end{equation}
+which is $2.24\times10^{-16}$ GeV. The factor 3 is the product of 2 for the density, one spin per section instead of one pair of spins for two sections, and $\frac32$ for $f$. By the Lemma of Sec.~\ref{sec:mass} the relation between rate and mass is the same for every particle. The parity of the last $B$ spins keeps one of them in the section, and more of them would raise the energy through the loops of the quarks (Sec.~\ref{sec:species}). Their number does not grow by the factor $e$ as in the condensate. The mass of the $W$ is the one to which Eq.~(\ref{eq:HM}) assigns this rate,
+\begin{equation}
+ M_W=\sqrt{\varsigma\,\MP\Gamma_5}=\frac{\MP}{\varsigma^{46}}=80.361\ {\rm GeV} . \label{eq:MW}
+\end{equation}
+The measured mass is $80.3625\pm0.0077$ GeV \cite{pdg}. The Planck mass is the only measured quantity in Eq.~(\ref{eq:MW}). Its uncertainty contributes 0.001 GeV.
+
+\textit{The energy of the last spin.} All other spins of a section are in singlets, the $A$ spins in those of the condensate and the $B$ spins in couples, and they have no energy. No unpaired $A$ spins are left with which the last spins could form whole pairs, and the last spins of different sections are not correlated. Each of them is alone. In a region of the radius $r$ it has the energy $3/2r$, with its own zero-point energy (Sec.~\ref{sec:energies}). For $\Delta=2/r$ this is $\frac34\Delta$, the energy $f\Delta$ of the exchange. The energy of the exchange is thus that of the unpaired spin by itself, and the spin of the singlet, which has none, contributes nothing.
+
+\textit{Other exchanges} do not change the state. If two last spins are exchanged with each other, only their partners change. These are condensed, and nothing records which of the condensed $A$ spins they are. A last spin is in all blocks with the same amplitude, so that its exchange with a condensed spin, which takes it from one block to another, changes nothing either. This leaves the exchange with a spin of a singlet.
+
+\textit{Which fields release the energy.} The $W^+$ and the $W^-$ have two thirds of the energy of the exchanges, as two of three gauge bosons with equal parts (Corollary~\ref{cor:mass}). The top quark and the Higgs boson have no part in it, because their masses depend on the density of the last spins and not on their bonds. If the number of equal parts is left free, the measured mass gives $3.000(1)$.
+
+\textit{Higher orders.} By the first Lemma of Sec.~\ref{sec:mass} the gauge coupling does not correct Eq.~(\ref{eq:MW}). In units of $\alpha_L=1/29.5$ the relative difference between the measured mass and Eq.~(\ref{eq:MW}) is $0.0004(28)$. The energy of the patch contains no coupling either. It is the coefficient of an anomaly, and the interaction of the unpaired spins does not run (chapter \ch{scales}). The coupling enters the relation between the mass and the number of the spins, Eq.~(\ref{eq:vev}).
+
+\textit{The mass at the resonance.} The rate calculation calls for the energy at which the exchange is complete. For an unstable $W$ we can identify that energy by following the phase $\delta(E)$ of the resonant amplitude. In the exchange channel of chapter \ch{couplings},
+\[
+ a=\tfrac12(1-e^{2i\delta}),\qquad
+ |a|^2=\operatorname{Re}a=\sin^2\delta .
+\]
+At $\delta=\pi/2$ the exchange has unit probability. In the Breit-Wigner convention with an energy-dependent width used for the measured mass, the inverse propagator is proportional to
+\[
+ M_W^2-s-i\,s\,\Gamma_W/M_W,\qquad s=E^2 .
+\]
+Its real part vanishes at $E=M_W$ for any positive width. We identify the mass in Eq.~(\ref{eq:MW}) with this parameter.
+
+Setting the full expression to zero gives the complex pole of the same line shape,
+\[
+ s_{\rm p}=\frac{M_W^2}{1+i\Gamma_W/M_W},\qquad
+ \sqrt{\operatorname{Re}s_{\rm p}}=
+ \frac{M_W}{\sqrt{1+\Gamma_W^2/M_W^2}} .
+\]
+For $\Gamma_W=2.085$ GeV this second mass is 27 MeV lower, 3.5 times the experimental error. The shift depends on the width and hence on the coupling. The energy of complete exchange is independent of the width, as required by the first Lemma of Sec.~\ref{sec:mass}. Chapter \ch{leptons} compares this prescription with those for the fermion masses.
+
+\textit{The history.} In the history of the universe the expansion rate has the value $\Gamma_5$ when the radiation has cooled to 13 GeV and has almost all of the energy. The Higgs field gets its expectation value earlier, at about 160 GeV \cite{donofrio}, when the expansion rate is 160 times larger. Neither of the two temperatures enters the mass. Above 160 GeV the plasma keeps the field at zero. When the plasma has cooled, the field has the value of the vacuum, and this is the value that is calculated here.
+
+There is no factor $\sqrt e$, because all other $B$ spins of a section of level 5 are in singlets, and one last spin per section remains.
+
+\textit{The expectation value.} Equation~(\ref{eq:vev}) gives for one spin per section of level 5
+\begin{equation}
+ v_L=\sqrt{\frac{R_3}{2\pi^2R_5^3}}=\frac{\MP}{\sqrt2\,\pi \varsigma^{43}}=238.7\ {\rm GeV} . \label{eq:v}
+\end{equation}
+This is the value for a field normalized at the scale $1/R_3$. The measured value, from the Fermi constant, is 246.2 GeV, 3.1\% larger. With the measured coupling $\alpha_L=1/29.5$ the mass $\frac12g_Lv_L$ is 77.9 GeV, and it agrees with Eq.~(\ref{eq:MW}) if the renormalization of the field between the two scales increases $v_L$ by 3.2\%. The loops of the light fields increase it by 3 to 4\% (chapter \ch{couplings}). The expectation value contains the density of the unpaired spins and no rate, so it tests this density alone.
+
+\textit{The neutral bosons.} The expectation value of a real bidoublet is invariant under common rotations of SU(2)$_L$ and SU(2)$_R$. The mass matrix of $W_{3L}$ and the gauge boson of $Y$ is
+\begin{equation}
+ \frac{v_L^2}4\begin{pmatrix}g_L^2&-g_Lg_Y\\-g_Lg_Y&g_Y^2\end{pmatrix} , \label{eq:Z}
+\end{equation}
+which is Eq.~(\ref{eq:massmatrix}) with ${\cal F}=1$. Because the field is real, the last spin is with equal probability a $B$ in the place of an $A$ spin, with $(T_{3L},Y)=(\frac12,-\frac12)$, and the reverse. The mean charges vanish, and the variance of the number $\pm1$ is one. The photon is the massless combination, and $M_Z=M_W/\cos\theta_W$ at tree level. For $\sin^2\theta_W=0.2312$ this is 91.65 GeV. The measured value of 91.19 GeV differs by 0.5\%, which is the size of the loop corrections.
+
+\subsection{The end of the sequence of levels}
+\label{sec:end}
+
+A level ends with unpaired spins, and their energy drives the next expansion as long as they are free (chapter \ch{scales}). This section shows that it does so after level 3 but not after level 4.
+
+By themselves the unpaired spins find partners slowly. Their correlations do not depend on distance, and for such spins the rate is $\frac13H\sigma^2$, where $\sigma$ is the radius of the horizon over that of the frames of the spins that have found partners, which is zero at first (chapter \ch{expansion}). The gauge forces do not need coupled pairs to begin with. They act between any two charged spins, and they are faster if two spins meet often enough. Two spins with opposite charges annihilate when they meet, and their energy goes to quanta that move away. It is then the energy of radiation, which the expansion dilutes, and no further level follows.
+
+\textit{The number of meetings.} After level $k$ there is one unpaired spin in the volume $2\pi^2R_k^3$. The energy $\frac9{16}T_k$ of each patch, with the volume $\frac43\pi R_k^3$, amounts to
+\begin{equation}
+ \epsilon_k=\frac{27}{64\,R_k} \label{eq:epsk}
+\end{equation}
+for each spin. In a given volume the energy of many spins is proportional to the power $\frac43$ of their number, because the sections of the others become larger when some are gone. For each spin that disappears the energy $\frac43\epsilon_k=9/16R_k$ is thus set free. The quanta of two spins carry away at least the energy $2\epsilon_k$ of the two themselves, and at most all that is set free, $\frac83\epsilon_k$. The energy $1/2R_k$ that a spin costs in a patch (chapter \ch{spacetime}) lies between the two. One quarter of the spins are of the same species as a given one and have the opposite charges. Two such spins annihilate into the fermions of the three families or into gauge quanta. Far above the masses the cross section is $K\pi\alpha^2/s$, where $s$ is the square of the total energy in the center of mass, and with the energy $\epsilon_k$ of each spin the mean of cross section and relative velocity is $K\pi\alpha^2/2\epsilon_k^2$. The fermions alone give
+\begin{equation}
+ K=\frac43\,\Bigl(\frac94+\frac{\alpha_{\BL}^2}{2\,\alpha_R^2}\Bigr) , \label{eq:K}
+\end{equation}
+where $\alpha_{\BL}$ belongs to the generator $\frac12(\BL)$. This is 4.5 at $1/R_3$, and the gauge quanta increase it to 7 or 8. The energy of the unpaired spins sets the expansion rate as soon as this rate has decreased to $1/R_{k+1}=3/(2n_kR_k)$. In the time $R_{k+1}$ that is available until then each spin meets a partner
+\begin{equation}
+ {\cal N}_k=\frac{(64/27)^2}{24\pi}\,K\alpha^2n_k=0.075\,K\alpha^2n_k \label{eq:meet}
+\end{equation}
+times, or $\frac9{16}$ of this number if the quanta receive all of the energy that is set free. The radius has canceled, and the dimension $n_k$ of the horizon is left. It is squared at each level, up to a factor, while the coupling changes little. Table~\ref{tab:meet} lists the result.
+
+\textit{Encounter rate.} Three properties of the unpaired spins allow us to use the collision rate of a dilute gas. (i) They are in a product state, so their places are not correlated, and the density of the possible partners at the place of a spin is the mean density. It remains so, because a spin meets only $4\times10^{-4}$ partners or less in the time in which light crosses its section. (ii) The quanta move away. In a closed space of the radius $R_k$ they would return, and the spins would not be used up. The space of a patch continues beyond its horizon, and the quanta return at the earliest after the time $\pi R_{k+1}$, when the next level has begun or the spins are gone. Until then the rate is that of Fermi's rule, of second order in $\alpha$. (iii) At a distance the gauge fields act in first order in $\alpha$, but this does not bring spins together. By the first Lemma of Sec.~\ref{sec:condensate} the sites of all unpaired spins of a kind are in one internal state $v$, whatever the state of the spins is. The interaction $\tv_a\cdot\tv_b$ is a number there. It changes the phase, and nothing is left for it to complete.
+
+\textit{When a level follows.} An unpaired spin is the end of a chain, and the other spin of its pair is elsewhere. Such spins are in a product state, and each section that contains one has a clock and an energy of its own (chapter \ch{scales}). The law of chapter \ch{expansion} for whole free pairs, whose energy is quadratic in their share, does not apply to them. If only the part $s$ of the spins is left, the section with one spin has the radius $R_ks^{-1/3}$ in the place of $R_k$. The density of the spins stays constant while space expands, up to the meetings. The energy (\ref{eq:epsk}) of a spin is proportional to $s^{1/3}$, the cross section to $s^{-2/3}$, and the energy density to $s^{4/3}$. With the time in units of $R_{k+1}$ the meetings give $ds/dt=-{\cal N}_ks^{4/3}$, and hence
+\begin{equation}
+ s^{-1/3}=1+\tfrac13{\cal N}_kt . \label{eq:section}
+\end{equation}
+The radius of the section with one unpaired spin grows in proportion to the time, and the energy density decreases as its inverse fourth power.
+
+\begin{proposition}
+\label{prop:end}
+Let the unpaired spins contribute $s^{4/3}$ to $H^2$, with $s$ from Eq.~(\ref{eq:section}), beside radiation or matter, and let the energy that they lose become radiation or matter, respectively. With radiation their part of all energy is never larger than $9/4{\cal N}^2$, with matter never larger than $81/64{\cal N}^2$, and at late times it decreases as $t^{-2}$. The expansion accelerates at some time only if
+\begin{equation}
+ {\cal N}<1.31\ \text{(radiation)},\qquad{\cal N}<1.48\ \text{(matter)} . \label{eq:limit}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+With $q=4$ for radiation and 3 for matter Einstein's equations give $dH/dt=-\frac q2(H^2-s^{4/3})\ge-\frac q2H^2$, because the unpaired spins by themselves have the pressure of a constant energy density. Hence $H\ge2/qt$, and the part $s^{4/3}/H^2$ is at most $\frac14q^2t^2(1+\frac13{\cal N}t)^{-4}$. This is largest at ${\cal N}t=3$, where it has the values given. The expansion accelerates when the part exceeds $\frac12$ with radiation and $\frac13$ with matter. The limits (\ref{eq:limit}) follow from the numerical solution.
+\end{proof}
+
+For small ${\cal N}$ the spins by themselves would expand space by about $3/{\cal N}$ $e$-folds. After levels 2 and 3 the number of meetings is far below the limit, and after levels 4 and 5 far above it. The sequence ends with the first level whose horizon has a dimension above $1.31/(0.075\,K\alpha^2)\approx4900$, or 15\,000 at the other end of the range.
+
+\begin{table}
+\caption{How often an unpaired spin meets a partner through the gauge forces before the energy of the unpaired spins sets the expansion rate, Eq.~(\ref{eq:meet}). The first value is for annihilation into fermions if the quanta receive all of the energy that is set free, the second includes the gauge quanta, with the energy of the two spins alone. The spins of the levels 0 and 1 have no charges.}
+\label{tab:meet}
+\begin{ruledtabular}
+\begin{tabular}{clccl}
+Level & $n_k$ & $1/\alpha$ & ${\cal N}_k$ & What follows \\
+\colrule
+2 & 46.8 & 46.8 & 0.004 to 0.012 & level 3 \\
+3 & 1459 & 46.4 & 0.1 to 0.4 & level 4, inflation \\
+4 & $1.4\times10^6$ & 42.9 & 130 to 400 & no expansion \\
+5 & $1.3\times10^{12}$ & 36.0 & more than $10^8$ & no expansion \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{After level 3} most of the spins are still free when their energy takes over. The space that enters from then on consists of free pairs, apart from the few couples that the meetings have formed, with which inflation begins. Without couples there are no sites and no charges (chapter \ch{forces}), so the gauge forces have almost nothing to act on. Inflation follows. The number is 3 to 10 times smaller than the limit (\ref{eq:limit}), the smallest margin in the table.
+
+The meetings do not change the rate of this inflation. When its energy has taken over, new space brings the free pairs of level 4, which are $10^4$ times as many as the spins that level 3 has left. The part $\lambda$ with a partner decreases within an $e$-fold from a value between 0.2 and 0.5 to about $5\times10^{-5}$, Eq.~(\ref{eq:start}), and the rate $\mu(1-\lambda)$ reaches $\mu$.
+
+\textit{After level 4} the spins of both species have partners within one percent of the time $R_5$. They release their energy long before space could expand on account of it. The meetings do not make the condensate of the $A$ spins, since such a pair is neutral and the spins of the two are parallel. It forms later, in the plasma (chapter \ch{matter}). No inflation of level 5 takes place. The data agree with this. The amplitude of the perturbations requires that the observed modes left the horizon 51.6(4) $e$-folds before the end of inflation, and the history without a further inflation gives 51.9 (chapter \ch{inflation}). The condensate does not need spins that have stayed unpaired until then. Its number of spins is not fixed. It changes by pairs, until the last bond breaks as often as it forms (Theorem~\ref{th:e}), and the condensate has 3.1 spins for each one that level 4 has left. The density (\ref{eq:n0}) enters the rate $\Gamma$, which belongs to the vacuum by itself, and there it is the same at all times (Sec.~\ref{sec:alone}). The meetings take away the energy of the spins and leave this number as it is.
+
+\textit{After level 5} the number exceeds one by eight orders of magnitude. The last spins cannot keep their energy. The meetings end when the weak force becomes short-ranged, at 160~GeV, with one open spin in a section of 1~$\mu$m or less. This rest finds partners by itself from the age of $3\times10^{-8}$~s on, when the frames of the others fit into the horizon, and the last spins do not drive the expansion today (chapter \ch{darkenergy}).
+
+\textit{How the energy goes away.} After level 4 the unpaired spins never have more than $1.4\times10^{-4}$ of all energy, and after level 5 no more than $2\times10^{-16}$. Their energy decreases as $t^{-4}$ and falls behind that of the radiation and the matter around them, which decreases as $t^{-2}$. This is because the energy of a spin belongs to the section that contains it alone.
+
+\textit{The scales and the history.} The radii $R_k$ do not contain these meetings. They belong to the vacuum by itself (Sec.~\ref{sec:alone}), in which a spin has the energy of its section at all times. A meeting is an event in the history of the universe, as the temperature of a plasma is. After level 4 this is evident. The energy is gone long before the time $R_5$, no expansion with the rate $1/R_5$ ever takes place, and the mass of the $W$ nevertheless contains the complete energy $\frac9{16}T_4$, to $10^{-4}$. The same holds for $R_4$ and the meetings after level 3. The history decides whether a level is an inflation of space, and the vacuum decides its scale.
+
+\textit{Energy and coupling.} An exchange needs a strong enough interaction and enough energy. At the rate $1/R_5$ the energy would allow an exchange in the time $\pi/\Delta=\Gamma/H^2$, the fraction $\Gamma R_5=2\times10^{-6}$ of the expansion time, and the coupling limits the exchanges. In the vacuum by itself, at the rate $\Gamma$, it is the reverse. A spin meets others $10^8$ times in the time $1/\Gamma$, and the energy decides whether an exchange is completed. The scales (\ref{eq:Gamma}) and (\ref{eq:Gamma5}) therefore do not contain the coupling.
+
+\textit{The mass of the $W$ from the coupling.} The number of condensed $A$ spins adjusts itself to the rate, but the number of the last $B$ spins is fixed, one for each section. The rate and Eq.~(\ref{eq:vev}) thus determine the mass of the $W$ in two ways. They agree if
+\begin{equation}
+ \alpha_L\,n_2\,\Bigl(\frac v{v_L}\Bigr)^{\!2}=\frac{27}{16}=1.69 \label{eq:relation}
+\end{equation}
+at the scale $M_W$. With the measured coupling this is the case for $v/v_L=1.032$, and the loops of chapter \ch{couplings} increase $v$ by 3 to 4\%. Equation~(\ref{eq:relation}) relates the coupling at the lowest scale to a number of spin states at the highest ones.
+
+\textit{Lemma (Equality of the rates).} If the number of the bonded spins is fixed, each exchange that takes one of them out of its bonds puts the other spin into the same bonds. Bonds then break and form in one event and at one rate, that of the exchange, whatever the strength of the force is. \textit{Proof.} Let $a$ be the last spin of a section, and let $b$ and $c$ be in a singlet. After the exchange of $a$ and $b$ the spin $a$ is in the singlet with $c$, and $b$ is unpaired and has everything that distinguished $a$, its internal state and with it all bonds. No other event can break a bond, since the number of the last spins is the smallest that the sign $z_L$ allows and cannot change. The state before the exchange and the one after it differ by the names of two spins. They have the same weight, and the balance on which Corollary~\ref{cor:mass} rests holds for every coupling. $\square$
+
+For the condensed $A$ spins bonds break and form in events of their own, because their number is free. The two rates are equal at $N_0$, and the number settles at $e\,N_0$ (Theorem~\ref{th:e}). In both cases the mass belongs to the rate by Corollary~\ref{cor:mass} and to the density by Eq.~(\ref{eq:MWR}) or (\ref{eq:vev}). For $\nu$ bonded spins to each exchange the two together are
+\[
+ \nu\,\alpha\,n_2=\tfrac94\,f ,
+\]
+where $\alpha$ contains the renormalization of the field. The density and with it the scale have canceled. For the $A$ spins $f=\frac12$ and $\alpha n_2=0.994$ at $\mu_0$, and their number adjusts to $\nu=1.13$. For the last spin $f=\frac34$ and $\nu=1$. Only one strength is then possible. The state is given first, and its Hamiltonian follows from it (chapter \ch{time}). The strength of a force is a part of the Hamiltonian, and a vacuum with one bonded spin in each section has the strength (\ref{eq:relation}).
+
+\textit{The light fields.} The strength at $M_W$ follows from that at $1/R_3$ by the loops of the light fields, so that Eq.~(\ref{eq:relation}) also restricts these fields. With four families the loops would give the $W$ a mass of nearly 100~GeV, with two families a little more than 70~GeV, and without a heavy family about 60~GeV, since the strength $\alpha n_2(v/v_L)^2$ would then stay at 1. (In Eq.~(\ref{eq:relation}) the number $n_2$ stands for the ratio of $R_3$ to the Planck length and not for a coupling.)
+
+\textit{The first step of the breaking follows the same rule.} The first bonds are those of the full sites, which are all in the lepton state from the beginning of level 4 on (chapter \ch{forces}). Their number is fixed as that of the last $B$ spins is, one site for each frame of level 2. Space takes the sites away from each other at the rate $0.972/R_4$ and brings new ones, which have the lepton state by themselves, so that bonds break and form at this rate. A site behaves as one spin in this, although it has three pairs of both species. Its bonds break and form once while its pairs are replaced, and the exchanges of the force do not break them (chapter \ch{forces}). By the first Lemma of Sec.~\ref{sec:mass} the six vectors of SU(4) that break them have the mass
+\begin{equation}
+ m_X=\Bigl(\varsigma\,\MP\,\frac{0.972}{R_4}\Bigr)^{1/2}=\frac{0.986}{R_3}=2.92\times10^{16}\ {\rm GeV} . \label{eq:mxrate}
+\end{equation}
+In loops it is $0.966/R_3$, and the measured couplings require $0.95(2)/R_3$ (chapter \ch{couplings}). In each of the three steps of Table~\ref{tab:breaking} the mass thus belongs to the rate of the vacuum in which the bonds first exist. Only the condensed $A$ spins have a number that is free, and only their gauge bosons have the factor $\sqrt e$. This step has six gauge bosons and tests that their number does not enter (Sec.~\ref{sec:mass}). The energy of a patch does not contain the internal states of the sites, and level 4 keeps it when the bonds exist.
+
+\textit{Response to the force.} For the $W$ the strength of the force gives an independent determination of the mass. For the six vectors a rotation of the internal state of a site costs no energy in the force. The alternative of using the energy of the exchanged spins would split the three colors (chapter \ch{forces}), in conflict with SU(3)$_c$.
+
+\begin{table*}
+\caption{The breaking of the gauge symmetry. The scale is $1/R_3$ for level 3 and the mass of the charged gauge boson for the levels 4 and 5.}
+\label{tab:breaking}
+\begin{ruledtabular}
+\begin{tabular}{cllcc}
+Level & What breaks the symmetry & Unbroken group & Massless gauge bosons & Scale (GeV) \\
+\colrule
+ & & SU(4)$\,\times\,$SU(2)$_L\,\times\,$SU(2)$_R$ & 21 & \\
+3 & lepton state of the sites & SU(3)$_c\,\times\,$SU(2)$_L\,\times\,$SU(2)$_R\,\times\,$U(1)$_{\BL}$ & 15 & $3.0\times10^{16}$ \\
+4 & pairs of right-handed neutrinos & SU(3)$_c\,\times\,$SU(2)$_L\,\times\,$U(1)$_Y$ & 12 & $7.05\times10^{10}$ \\
+5 & one $B$ spin per section & SU(3)$_c\,\times\,$U(1)$_{\rm em}$ & 9 & 80.361 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{The vacuum after both transitions}
+\label{sec:after}
+
+Table~\ref{tab:breaking} lists the three steps, which are those proposed by Mohapatra and Pati \cite{mohapatrapati}. The weak scale is small because one spin belongs to the volume of $\varsigma^{48}$ sections of level 4, without a cancellation of large terms in a potential. This determines the density of the spins that break the symmetry. The same count answers what radiative corrections do to the mass term of $h$. The state is given first and its Hamiltonian follows from it (chapter \ch{time}). The state is stationary at the expectation value $v$ of the count, so that the derivative of its energy vanishes there with all loops included, and all mass terms together are $-\lambda_Hv^2$. They are the multiplier that belongs to the given number of the last spins, as a chemical potential belongs to a given number of particles, and not a parameter of the theory.
+
+\textit{The coupled fraction at the onset of inflation.} Level 3 leaves unpaired spins with the density $1/2\pi^2R_3^3$, which stays constant while space expands (chapter \ch{scales}). They are the first free spins of level 4. In the time $R_4$ before their energy sets the expansion rate each of them meets a partner ${\cal N}=0.13$ to 0.41 times through the gauge forces and forms a singlet. The meetings do not stop at once when the expansion begins. A spin has a charge as long as a couple is beside it, and the couples of level 3 are diluted as $\alpha^{-3}$ with the scale factor $\alpha$, in units of its value at rest. Write $u=t/R_4$ and let $f=383/405$ be the share of the energy that remains with one light fermion (chapter \ch{scales}). The expansion from rest obeys
+\[
+  \left(\frac{d\alpha}{du}\right)^2=f\alpha^2+\frac{1-f}{\alpha^2}-1 .
+\]
+Thus $y=\alpha^2$ satisfies $y''=4fy-2$, with $y(0)=1$ and $y'(0)=0$. This gives
+\[
+  \alpha^2=1+\frac{2f-1}{f}\sinh^2(\sqrt f\,u) .
+\]
+The extra time for the meetings is therefore
+\begin{equation}
+ \int_0^\infty\!\alpha^{-3}\,dt=0.826\,R_4\quad\text{or}\quad\int_0^\infty\!\alpha^{-6}\,dt=0.562\,R_4 , \label{eq:extra}
+\end{equation}
+if one of the two spins needs a couple beside it, or both. The partners become fewer as the free spins do, and the section that holds one spin becomes larger, so that after $x$ expected meetings a share $w=1-(1+\frac13x)^{-3}$ has a partner. The expected number $x$ is thus between $1.562$ and $1.826$ times the number before expansion. This gives $w=0.177$ to $0.485$.
+
+\textit{The first $e$-fold.} At rest the spins of level 3 are the only pairs of level 4. New space brings the density $\mu/G$ of all pairs, and with it the spins of level 3 in the density that they have (chapter \ch{scales}). Write $v=G/(4\pi^2R_3^3\mu)$ for the initial pair density in units of $\mu/G$. After $\tau$ $e$-folds the density of the pairs in these units is $1-(1-v)e^{-3\tau}$, while that of the coupled ones remains $wv$ to first order in $wv$. The coupled fraction decreases from $w$ and approaches
+\begin{equation}
+ \lambda_0=\frac{w}{4\pi^2R_3^3}\,\frac G\mu=1.5\times10^{-4}\,w \label{eq:start}
+\end{equation}
+from above, up to 5\% after one $e$-fold. This gives $2.64\times10^{-5}$ to $7.25\times10^{-5}$. The mean drift gives a duration of $3/\lambda_0=4.14\times10^4$ to $1.13\times10^5$ $e$-folds.
+
+That new space has the same composition as the space that is there is what the end of inflation rests on. It follows in chapter \ch{expansion}: free pairs enter only until they carry the energy of space, and after that both kinds enter in the ratio that is there. If only free pairs entered, dilution alone would leave an average of at most 0.39 couples per patch after six $e$-folds. In a patch left without couples no free pair finds a partner (chapter \ch{expansion}). The number of couples is small, and the statement that the space of level 4 contains no sites holds up to this fraction.
+
+The gauge forces thus have a part in the size of the Universe. They are too weak at $1/R_3$ to bring all spins together, since the number of meetings is below the limit 1.3, and therefore inflation takes place. They are strong enough to bring some of them together, and therefore it ends.
+
+\textit{Loops change neither the number of the last spins nor their energy.} Whether a patch has a last spin is the value of its sign $z_L$ (Sec.~\ref{sec:charges}). The loops are quanta that are made and absorbed again. Inside the patch they do not change the sign, and neither do the exchanges by which the other spins find partners. The quanta that cross the surface of the patch are those from which the Lemma of Sec.~\ref{sec:charges} obtains the two signs with equal probability, and their interactions change only the exponent, which is at least of the order $10^6$. The energy of a last spin is that of a massless particle with one unpaired spin, $3/2r$. By the first Lemma of Sec.~\ref{sec:mass} no interaction changes it, and the condensate contains no $B$ spin with which the last one could be exchanged. The loops thus give the last spin no energy, for the same reason for which they give a left-handed neutrino no mass. In a field theory with a cutoff at $M_3$ this energy would be a mass term of $h$ of the order $10^{-3}M_3^2$, and the small weak scale would be the result of a cancellation. What the loops do change is the normalization of the field, from 239 to 246 GeV (chapter \ch{couplings}), and the interaction $\lambda_H$ of the last spins with each other.
+
+The first two steps leave topological defects. The breaking of SU(4) to SU(3)$_c\,\times\,$U(1)$_{\BL}$ allows magnetic monopoles with masses of the order $1/(\alpha R_3)\sim10^{18}$ GeV. They are diluted by the inflation that follows at level 4. The condensate of right-handed neutrinos has $\BL=-2$. In the group SU(2)$_R\,\times\,$U(1)$_{\BL}$ this allows strings with a flux of half a unit, which are stable because of the exact matter parity \cite{kibble}. Going once around the string, the phase of the condensate turns by $2\pi$, and the field inside is that of $Z_R$. A string in which $W_R$ carries the flux is about twice as heavy, because the energy per unit length is $\mu=\pi M^2/q^2$ times a number near 1, and $q^2$ is $g_R^2+g_{\BL}^2$ for $Z_R$ but $g_R^2$ for $W_R$, with the same mass $M=\MR$. In the core the pairs are broken, which costs $2\mu_0$ per pair. With this as the mass of the radial excitation the number is 1.08, and $G\mu=1.7\times10^{-16}$. The condensate forms after inflation, so these strings are not diluted. The electroweak step has no defects of its own.
+
+The condensate predicts Majorana masses of the neutrinos and neutrinoless double beta decay, no proton decay, no neutron-antineutron oscillations, and no axion. The masses $M_N$ and $\MR$ are not accessible in the laboratory. They enter the light neutrino masses (chapter \ch{leptons}), the running of the couplings (chapter \ch{couplings}), and the generation of matter (chapter \ch{matter}).
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_strings}
+\caption{Gravitational waves from the strings of the condensate, as energy per logarithmic interval of frequency in units of the critical density. The dotted part is weaker if the loops have cusps. For comparison, the noise of one channel of LISA \cite{robson} and the waves from binaries of black holes and from white dwarfs in other galaxies \cite{dimitriou}.}
+\label{fig:strings}
+\end{figure}
+
+\textit{Gravitational waves of the strings.} A string is $3\times10^{-27}$~m thick, and one meter of it has the mass $2.4\times10^{11}$~kg. The long strings are some 2.4~Gpc apart today, so that a few hundred of them, each as long as the Hubble radius, cross the region that we see. They bend light by only $10^{-9}$ arcseconds, and no telescope will show one.
+
+Their gravitational waves are stronger. Strings that cross exchange their ends and cut off loops, and a loop vibrates and radiates until nothing is left of it. The number of loops comes from the simulations of Ref.~\cite{bos}, which are a tenth of the age of the Universe long at their birth, and the power $50\,G\mu^2$ of a loop with cusps, whose harmonics decrease as $n^{-4/3}$. Figure~\ref{fig:strings} has the result. The waves reach their maximum, $h^2\Omega=1.5\times10^{-12}$, at 0.01~Hz. Above it they become weaker very slowly, to $1.2\times10^{-12}$ at 0.1~Hz and $0.9\times10^{-12}$ at 1~Hz, because every age of the hot Universe has contributed about the same. The loops that disappear now were born ten hours after the beginning. At these frequencies the waves of the strings carry about $7\times10^4$ times the energy of those from inflation.
+
+LISA would detect the strings at 110 times the noise of its instrument in four years, and still at a tension 11 times smaller. It is not alone with them, however. The white dwarfs of other galaxies are five times louder at 0.01~Hz, and an analysis with all known kinds of binaries finds that LISA by itself measures the tension only above $7\times10^{-15}$ \cite{dimitriou}. The place to look is between 0.1 and 1~Hz. The white dwarfs have merged before they reach these frequencies, and the binaries of black holes and neutron stars are to be recognized one by one and subtracted. A detector for this band would see the scale of $10^{10}$~GeV directly, for which there is no other way. What it should find is a spectrum that is almost flat, with about this height.
+
+The signal that the pulsar timing arrays have found at periods of years \cite{nanograv} is $4\times10^9$ times stronger than what the strings produce there. It has to come from something else, most likely from pairs of heavy black holes.
+
+\section{Worked examples}
+\label{sec:examples}
+
+\subsection{From the Planck mass to the \texorpdfstring{$W$}{W}}
+
+Take $\varsigma=2.36327$ and $\MP=1.22089\times10^{19}$ GeV. The radius $R_4$ is $\varsigma^{15}=4.006\times10^5$ Planck lengths. The rate (\ref{eq:Gamma}) is $\MP/3\varsigma^{45}$ with $\varsigma^{45}=6.4286\times10^{16}$, which is 63.31 GeV. The mass that belongs to it is $(\varsigma\,\MP\Gamma)^{1/2}=4.27\times10^{10}$ GeV, and the factor $\sqrt e=1.649$ gives $\MR=7.05\times10^{10}$ GeV. For the last spin the radius is $\varsigma^{31}$ Planck lengths, the rate $\MP/\varsigma^{93}=2.24\times10^{-16}$ GeV, and the mass $\MP/\varsigma^{46}$ with $\varsigma^{46}=1.51925\times10^{17}$, which is 80.36 GeV.
+
+If the energy of a patch at the end of level 4 were larger by 1\%, the radius $R_5$ would be smaller by 0.5\% and the mass of the $W$ larger by 0.75\%, or 0.6 GeV. The agreement with the measured mass within its error of $10^{-4}$ therefore confirms the value $\frac9{16}$ for this step.
+
+\section{Comparison with other work}
+\label{sec:compare}
+
+\textit{Symmetry breaking by a condensate of fermions.} That the vacuum is a superconductor whose pairs give the gauge bosons their masses is an old idea. Bardeen, Hill and Lindner obtained the Higgs field as a bound state of top quarks \cite{bhl}, and Antusch, Kersten, Lindner and Ratz studied a condensate of neutrinos that breaks the electroweak symmetry \cite{antuschcond}. Akhmedov, Lindner, Schnapka and Valle broke the left-right symmetry in a theory without elementary scalar fields \cite{akhmedov}. These models need a new interaction between four fermions that is strong enough to form the pairs, and its strength determines the scale. Barenboim asked whether gravity can bind right-handed neutrinos \cite{barenboim}. Here the binding interaction is the exchange interaction of the spins. It has no free strength, and Newton's constant enters through the expansion, which limits the time for the exchange.
+
+\textit{The scale from a logarithm.} In the mechanism of Coleman and Weinberg \cite{coleman} the scale of the minimum replaces a dimensionless coupling as the free parameter. The potential of Theorem~\ref{th:e} has the same form, but its scale $\mu_0$ is calculated from the rate $\Gamma$. If the quartic coupling is defined by the second derivative with respect to the square of the field, the factor $\sqrt e$ between the scale at which it vanishes and the minimum is the same in both.
+
+\textit{The left-right symmetric theories.} The breaking in three steps and the assignment of the fields are those of Pati, Salam, Mohapatra and Senjanovi\'c \cite{mohapatrapati,senjanovic,mohapatrasenjanovic}. In these theories the first two steps are due to scalar fields whose potential has free parameters, and the bidoublet is complex and contains two Higgs doublets. Here the field is real, which leaves one doublet and no additional light scalar particles. In the model of Hall and Harigaya \cite{hall18} the quartic coupling of the Higgs field vanishes at the scale at which SU(2)$_R$ is broken, because of a symmetry that exchanges the Higgs doublet with a doublet of SU(2)$_R$. Here it vanishes at $1/R_3$, because the energy of the blocks does not depend on the number of replaced spins (Proposition~\ref{prop:light}). Chapter \ch{couplings} compares the consequences for the two masses.
+
+\textit{The weak scale.} In the Standard Model the mass of the $W$ is a free parameter. Its small ratio to the Planck mass is usually regarded as a question about the stability of a small number under radiative corrections. This chapter gives a value for the ratio. It is stable, because loops change neither the number nor the energy of the spins that set it (Sec.~\ref{sec:after}).
+
+\section{Summary}
+
+The two symmetry breakings start from the same population of unpaired spins left by inflation (Table~\ref{tab:steps}). Those of one species form singlets with each other through the exchange interaction. All condensed pairs have the same internal state, that of two right-handed neutrinos, and reduce the left-right symmetry below $M_3$ to that of the Standard Model.
+
+The scale $\mu_0=4.27\times10^{10}$ GeV of this condensate follows from the exchange that the spins of the vacuum complete against the expansion that their own energy causes. It is the slowest one that is completed, and the only one for which old and new pairs are alike. In this vacuum the last bond of a spin is formed as often as it is broken. The energy that the gauge bosons release when they get their mass is then fixed, and with Einstein's equation it relates the mass to the rate. The number of condensed spins follows from detailed balance or from the energy of the gauge bosons, with the same result $\MR=\sqrt e\,\mu_0$.
+
+The gauge forces pair the remaining spins of level 4 several hundred times faster than their energy could drive a further expansion. Expansion requires fewer than about 1.4 encounters per spin in the available time. There is no further inflation. In the vacuum by itself the second species undergoes one further round of pairing. One spin remains in each closed section and breaks electroweak symmetry, with $M_W=\MP/\varsigma^{46}$. The field that replaces one species by the other is the Higgs doublet. It is real because the vacuum has long-range order with four units of the axial charge, which also violates $X+F$ and removes the axion. The density of unpaired spins and the energy $\frac9{16}T$ of a patch at the end of level 4 (chapter \ch{scales}) determine the vacuum masses independently of the matter and radiation densities at condensation.
+
+\begin{table*}
+\caption{The right-handed condensate and the mass of the right-handed $W$. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.255\textwidth}>{\raggedright\arraybackslash}p{.685\textwidth}}
+Result & Rests on \\
+\colrule
+Density of the unpaired spins, Eq.~(\ref{eq:n0}) & two patches for each closed section (\ch{scales}) \\
+State of the condensate, Theorems~\ref{th:higgs} and \ref{th:state} & energies of unpaired spins (\ch{expansion}); charges of the sites (\ch{forces}) \\
+Rate $\Gamma$, Eq.~(\ref{eq:Gamma}) & the vacuum by itself, whose energy is that of its exchanges \\
+Mass that belongs to a rate, Eq.~(\ref{eq:HM}); $M_N$, Eq.~(\ref{eq:MN}) & balance of the last bond; energy of a gauge boson at one loop \\
+Number $e\,N_0$ of condensed spins, Theorem~\ref{th:e} & detailed balance of the bonds (\ch{time}) \\
+Light Higgs field, Propositions~\ref{prop:light} and \ref{prop:real} & Theorem~\ref{th:higgs} for the blocks of level 3 \\
+Mass of the $W$, Eq.~(\ref{eq:MW}) & the radius $R_5$ and one unpaired spin for each section (\ch{scales}); the same rate and mass \\
+End of the sequence of levels, Eq.~(\ref{eq:meet}) & meetings of the unpaired spins through the gauge forces \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Chapter \ch{couplings} finds from the light real bidoublet (Propositions~\ref{prop:light} and \ref{prop:real}) and from the condensate how the heaviest family couples to the Higgs field. It uses the scale $\MR$ and Proposition~\ref{prop:time}, and it calculates the change of $v_L$ in Eq.~(\ref{eq:v}) by the renormalization of the field. Chapter \ch{leptons} uses $M_N=\mu_0$, $\Gamma$, and the exchange of a neutrino with a condensed spin. Chapter \ch{quarks} uses the two rates of Theorem~\ref{th:e}. Chapter \ch{matter} uses the two vacua, the time at which the condensate forms in the plasma, and the change of $\BL$ by two units.
+
+\appendix
+
+\section{Finite systems and convergence}
+
+\textit{Spectra and charges.} The norms of the states obtained by acting with the conformal generators give the energies of Sec.~\ref{sec:energies}. For the radial modes of Sec.~\ref{sec:charges} we use a massless field in a ball of radius 10 to 80 lattice spacings. The spin calculations use three and five pairs for Sec.~\ref{sec:freeze}, two to four sites for Sec.~\ref{sec:condensate}, and blocks of one, three and five spins for the second lemma of Sec.~\ref{sec:mass}. Random symmetric matrices $\Lambda$ give examples of Theorem~\ref{th:state}. For the mass matrix (\ref{eq:massmatrix}) we use the generators of SU(4)$\,\times\,$SU(2)$_R$ in the representation $(4,2)$ at $\mathcal F=0$, $\frac12$, 1 and 2. The Planck mass sets the unit of energy.
+
+\textit{Time dependence.} Four spins suffice to follow a complete exchange. For Proposition~\ref{prop:time} the first two have identical couplings, with either a fixed or a decreasing splitting. For Corollary~\ref{cor:vacuum} we follow the exchange both at constant expansion rate and from a section initially at rest. With equal couplings the direct evolution includes up to eight spins. Random distributions of splittings probe the bound in part (c), and randomly chosen events probe the map between sections. In part (d) we retain four of six pairs in $\Phi$, vary the interactions of the remaining spins and compare the four states of two pairs at sites.
+
+\textit{Bond energies.} For two pairs of modes the full occupation basis gives the states obtained by acting on (\ref{eq:bcs}) with a right-handed $W$. One state gains a pair and the other loses one. In Proposition~\ref{prop:bond} the total-spin-zero subspace of up to eight spins gives the reduced density matrix for $N_{\rm b}+1$ bonded spins and one additional spin. The splitting of its logarithm agrees with Eq.~(\ref{eq:wk}). The stationary solution of the rate equations gives the distribution (\ref{eq:balance}). For $N_0=500$, 2000 and 8000 the difference between the finite products and Eq.~(\ref{eq:W}), in units of $N_0^2$, decreases from 0.03 to 0.003.
+
+\textit{Four blocks.} For Theorem~\ref{th:higgs} we take $p=0,\dots,4$ and include every allowed total spin. For Eq.~(\ref{eq:D}) we evaluate the probability that two specified spins form a singlet in a state of up to six spins with total spin zero. A record of the signs in two regions removes the order of a single replacement but preserves that of $D$. In four blocks one can follow this distinction for all 16 replacements in Eq.~(\ref{eq:same}).
+
+\begin{thebibliography}{99}
+\bibitem{bcs} J. Bardeen, L. N. Cooper, and J. R. Schrieffer, Theory of superconductivity, Phys. Rev. \textbf{108}, 1175 (1957).
+\bibitem{bloch} C. Bloch and A. Messiah, The canonical form of an antisymmetric tensor and its application to the theory of superconductivity, Nucl. Phys. \textbf{39}, 95 (1962).
+\bibitem{yang} C. N. Yang, Concept of off-diagonal long-range order and the quantum phases of liquid He and of superconductors, Rev. Mod. Phys. \textbf{34}, 694 (1962).
+\bibitem{mohapatrasenjanovic} R. N. Mohapatra and G. Senjanovi\'c, Neutrino mass and spontaneous parity nonconservation, Phys. Rev. Lett. \textbf{44}, 912 (1980).
+\bibitem{krauss} L. M. Krauss and F. Wilczek, Discrete gauge symmetry in continuum theories, Phys. Rev. Lett. \textbf{62}, 1221 (1989).
+\bibitem{casini} H. Casini, M. Huerta, and R. C. Myers, Towards a derivation of holographic entanglement entropy, J. High Energy Phys. \textbf{05} (2011) 036, \arx{1102.0440}.
+\bibitem{london} F. London and H. London, The electromagnetic equations of the supraconductor, Proc. R. Soc. London A \textbf{149}, 71 (1935).
+\bibitem{margolus} N. Margolus and L. B. Levitin, The maximum speed of dynamical evolution, Physica D \textbf{120}, 188 (1998), \arx{quant-ph/9710043}.
+\bibitem{coleman} S. Coleman and E. Weinberg, Radiative corrections as the origin of spontaneous symmetry breaking, Phys. Rev. D \textbf{7}, 1888 (1973).
+\bibitem{senjanovic} G. Senjanovi\'c and R. N. Mohapatra, Exact left-right symmetry and spontaneous violation of parity, Phys. Rev. D \textbf{12}, 1502 (1975).
+\bibitem{pdg} F. Takahashi \textit{et al.} (Particle Data Group), Review of particle physics, Int. J. Mod. Phys. A \textbf{41}, 2630011 (2026).
+\bibitem{donofrio} M. D'Onofrio and K. Rummukainen, Standard model cross-over on the lattice, Phys. Rev. D \textbf{93}, 025003 (2016), \arx{1508.07161}.
+\bibitem{mohapatrapati} R. N. Mohapatra and J. C. Pati, Left-right gauge symmetry and an ``isoconjugate'' model of $CP$ violation, Phys. Rev. D \textbf{11}, 566 (1975).
+\bibitem{kibble} T. W. B. Kibble, G. Lazarides, and Q. Shafi, Walls bounded by strings, Phys. Rev. D \textbf{26}, 435 (1982).
+\bibitem{bhl} W. A. Bardeen, C. T. Hill, and M. Lindner, Minimal dynamical symmetry breaking of the standard model, Phys. Rev. D \textbf{41}, 1647 (1990).
+\bibitem{antuschcond} S. Antusch, J. Kersten, M. Lindner, and M. Ratz, Dynamical electroweak symmetry breaking by a neutrino condensate, Nucl. Phys. B \textbf{658}, 203 (2003), \arx{hep-ph/0211385}.
+\bibitem{akhmedov} E. K. Akhmedov, M. Lindner, E. Schnapka, and J. W. F. Valle, Dynamical left-right symmetry breaking, Phys. Rev. D \textbf{53}, 2752 (1996), \arx{hep-ph/9509255}.
+\bibitem{barenboim} G. Barenboim, Gravity triggered neutrino condensates, Phys. Rev. D \textbf{82}, 093014 (2010), \arx{1009.2504}.
+\bibitem{hall18} L. J. Hall and K. Harigaya, Implications of Higgs discovery for the strong $CP$ problem and unification, J. High Energy Phys. \textbf{10} (2018) 130, \arx{1803.08119}.
+\bibitem{robson} T. Robson, N. J. Cornish, and C. Liu, The construction and use of LISA sensitivity curves, Class. Quantum Grav. \textbf{36}, 105011 (2019), \arx{1803.01944}.
+\bibitem{dimitriou} A. Dimitriou, D. G. Figueroa, P. Simakachorn, I. Stomberg, and B. Zaldivar, Cosmic string gravitational wave backgrounds at LISA: II. Reconstruction of conventional signals over astrophysical foregrounds, \arx{2607.15219}.
+\bibitem{bos} J. J. Blanco-Pillado, K. D. Olum, and B. Shlaer, The number of cosmic string loops, Phys. Rev. D \textbf{89}, 023512 (2014), \arx{1309.6637}.
+\bibitem{nanograv} G. Agazie \textit{et al.} (NANOGrav Collaboration), The NANOGrav 15 yr data set: Evidence for a gravitational-wave background, Astrophys. J. Lett. \textbf{951}, L8 (2023), \arx{2306.16213}.
+
+\end{thebibliography}
+\end{document}

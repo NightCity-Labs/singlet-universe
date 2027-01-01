@@ -1,0 +1,1066 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\sv}{\mathbf s}
+\newcommand{\Jv}{\mathbf J}
+\newcommand{\Ar}{{\cal A}}
+\newcommand{\Rm}{R_\mu}
+\newcommand{\rs}{r_{\rm s}}
+\newcommand{\rt}{r_{\rm e}}
+\newcommand{\te}{\tau_{\rm e}}
+\newcommand{\SH}{S_{\rm H}}
+\newcommand{\Srad}{S_{\rm rad}}
+\newcommand{\tl}{t_{\rm L}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\cR}{{\cal R}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{Black holes}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+This chapter follows the spins on both sides of the horizon of a black hole, from the emission of Hawking radiation to the end of the collapse in the interior. The horizon entropy $\SH=\Ar/4G$ counts the degrees of freedom involved in heat exchange. The capacity of the interior to store entanglement is a different quantity and grows with its volume. Space consists of frames, its smallest parts, and the interior can accommodate the partners of all Hawking quanta until the hole itself is almost as small as a frame. The entropy of the radiation then increases, the global state remains pure and an infalling observer encounters the short-distance vacuum at the horizon. In the contracting interior the finite density of spins bounds the size of a causal patch, and the collapse ends before the singularity. A wave that can pass every step of the volume turns at the last one. The reflection gives an isotropic pressure impulse. It reverses the mean contraction rate and preserves the shear. For wide spheres the resulting geometry is locally flat to leading order. In a nonrotating hole, successive contractions bring the spheres down to the size of one frame. Free pairs then enter and drive the expansion of a new space. Sufficient angular momentum instead keeps the spheres large enough for the interior to continue with coupled pairs alone.
+\end{abstract}
+
+\maketitle
+
+\section{Black holes and the information paradox}
+\label{sec:question}
+
+A black hole has a horizon from outside and a space of its own inside, and it is the place where quantum mechanics and gravity have been hardest to reconcile. Chapter \ch{gravity} described a horizon by the spins on its two sides, and chapter \ch{expansion} showed how pairs of spins form space. This chapter brings the two together and asks what happens to the information that falls into a black hole and what takes the place of the singularity in its interior.
+
+The difficulty with the information is known as the information paradox. A black hole that forms from matter in a pure state and evaporates leaves radiation that is thermal in Hawking's calculation \cite{hawking75,hawking76}. Page \cite{page93} showed what follows if the evolution seen from outside is unitary and the black hole has $e^{\SH}$ states, with $\SH=\Ar/4G$. The entropy of the radiation then cannot exceed $\SH$ and has to decrease from about the middle of the evaporation. Almheiri, Marolf, Polchinski and Sully \cite{amps} showed that this leads to a conflict. A quantum emitted late would have to be entangled with the early radiation and also with its partner behind the horizon, which quantum mechanics does not allow. The purity of the radiation, effective field theory outside the horizon and the vacuum at the horizon of an old black hole cannot all hold.
+
+The argument rests on the number of states of a black hole, and here this number can be calculated. There are two different counts. The states that can exchange heat across the horizon belong to the boundary of the interior (chapter \ch{gravity}). The states behind the horizon that can be entangled with the radiation belong to its volume, and their number follows from the density of the pairs (chapter \ch{expansion}). The difference between the two counts grows during evaporation. The entries of the horizon describe transitions of the total spin of the interior (chapter \ch{gravity}). Their number decreases with the area. States of the individual pairs can remain distinct even at fixed total spin. As Rovelli \cite{rovelli} argued, the interior can retain states from earlier times while the horizon shrinks.
+
+The interior is not a part of the space outside. Position and distance are defined by the couples that connect the frames (chapter \ch{gravity}), and between the two sides there are only the $\Ar/3G$ couples that the horizon divides. The metric outside follows from the state of the exterior spins, and no evolution of the interior changes this state. The area of the horizon therefore sets no limit to the volume behind it. In the interior the radius $r$ is a time coordinate. A surface of constant $r$ is a tube, with an axis whose length increases with the age of the black hole and with spheres of the area $4\pi r^2$ as its sections. The spheres contract. The volume is largest at $r=\frac34\rs$ \cite{christodoulou}. For one solar mass and an age of $10^{10}$ years it is $3.4\times10^{33}$~m$^3$, the cube of the distance between the Earth and the Sun, behind a horizon with the radius 3~km. Spaces of this kind are known as bags of gold \cite{marolf09}. They are a difficulty if $\SH$ counts all states of a black hole. Here $\SH$ counts the entries, and it does not limit the states of the interior.
+
+The partners inside can therefore purify the radiation even at late times. For a hole that is still large compared with a frame, the radiation entropy can continue to increase while an observer crossing the horizon encounters the vacuum.
+
+The finite density of the pairs also changes the end of the interior. In general relativity it is a singularity. Here a region cannot be smaller than one frame of space, and the collapse ends before the singularity. We follow a reversal driven by pressure equal in the three directions. For wide spheres it leads first to flat space, and the spheres fall again. In a hole without rotation the spheres have the radius of about one frame after a few turns of this kind, and the interior goes on as a new space that expands as our own did. In a hole that rotates they stay wide. The interior then opens and contracts in turn, and no such expansion begins until the hole has almost evaporated (Sec.~\ref{sec:rotating}).
+
+Sections~\ref{sec:vacuum} and \ref{sec:model} describe the state at the horizon and count the states of the interior. Section~\ref{sec:radiation} follows the entropy of the radiation, and Sec.~\ref{sec:horizon} an observer who falls in. Sections~\ref{sec:interior} and \ref{sec:after} follow the interior to the end of the collapse and beyond, and Sec.~\ref{sec:rotating} treats holes that rotate.
+
+\subsection*{The argument in brief}
+
+\textit{Two numbers.} The horizon has one entry for each area $G$, and each entry has the entropy $\frac14$ (chapter \ch{gravity}). The interior contains pairs with the constant density $\mu/G$, where $1/\mu$ is the radius of a frame (chapter \ch{expansion}). The entropy of the horizon and the number of pairs inside, on a surface of constant time of observers who fall from rest at infinity, are
+\[
+ \SH=\frac\Ar{4G},\qquad N=\frac43\,\mu\rs\,\SH .
+\]
+The second number is larger by $\frac43$ of the ratio of the radius of the hole to that of a frame, $6\times10^{32}$ for the mass of the Sun. On other surfaces it is larger still (Secs.~\ref{sec:model} and \ref{sec:radiation}).
+
+\textit{The horizon.} The state is the vacuum at short distances on both sides. A quantum that is emitted has its partner inside, and strong subadditivity then excludes that it is entangled with the earlier radiation. The entropy of the radiation increases, and an observer who falls in finds nothing at the horizon (Secs.~\ref{sec:vacuum} and \ref{sec:horizon}).
+
+\textit{The end of the collapse.} A region has at most three entries for each of its pairs. For volume $V$ and area $\Ar$ the bound $\Ar/G\le3\mu V/G$ gives $3V/\Ar\ge1/\mu$. If the Schwarzschild solution went on to its singularity, an observer with proper time $\tau$ left would have $3V/\Ar=\frac32\tau$. Below $\tau=2/(3\mu)$ this violates the bound, and the solution has to end before (Sec.~\ref{sec:interior}).
+
+\textit{The turn.} We take the reaction at the end of the contraction to act on the volume alone. The field equations then reverse the mean rate of contraction without changing the differences between the directions. At the time $\te$ before the singularity of the solution without an end, the rates along the axis and across it become
+\[
+  \frac1\te\,\bigl(\tfrac13,-\tfrac23,-\tfrac23\bigr)\;\to\;\frac1\te\,(1,0,0) .
+\]
+Before the turn this is the interior of the black hole and after it flat space, in which observers at rest move apart along one axis (Sec.~\ref{sec:turn}).
+
+\textit{The next falls.} All pairs of the interior have partners, and the turn frees none of them. The pairs that join have partners as well and carry no energy. Space behind the turn is then the inside of a smaller hole, whose spheres start from rest and fall. With such turns alone an observer has at most the time
+\[
+ \Bigl(\sqrt3+\frac\pi6\Bigr)\,r
+\]
+left, where $r$ is the radius of the spheres at rest, and the bound cannot hold until the end of it (Sec.~\ref{sec:falls}).
+
+\textit{The new space.} At the last turn the pairs that join are therefore free. The spheres have the radius of about one frame then, after three or four turns with coupled pairs for the mass of the Sun. The energy of the free pairs opens the spheres, and after a few $e$-folds space expands in all directions at the rate $\mu$ (Sec.~\ref{sec:newspace}).
+
+\subsection*{Other resolutions of the paradox}
+
+Of the four conditions that enter the information paradox, two can be tested locally. The observer outside measures the radiation and the observer crossing the horizon probes the vacuum. Both recover the semiclassical answers in the large-hole limit. At the opposite limit the smallest black hole consists of one frame, has a mass of about 4 g and returns its energy at one temperature.
+
+The Page and firewall arguments \cite{page93,amps} bound the entropy of the interior by $\Ar/4G$. A volume count of the interior states \cite{rovelli} gives a much larger bound. In the island prescription \cite{penington,aemm}, part of the interior is encoded in the radiation and the radiation entropy decreases. Here the interior and exterior are separate systems. The end of collapse also differs from models with a limiting curvature \cite{fmm89}. The spin density sets a minimum size for a causal patch, and an isotropic pressure impulse permits a reversal without negative energy.
+
+\section{The vacuum, the frame and the horizon}
+\label{sec:used}
+
+The chapter uses the following results. We set $\hbar=c=k_B=1$ and use the signature $(-+++)$ and $\rs=2GM$ for a black hole of mass $M$ without charge and angular momentum. Section~\ref{sec:rotation} describes one that rotates. A pair consists of one $A$ and one $B$ spin. A singlet consists of two spins of the same species.
+
+\textit{The state (chapters \ch{singlet} and \ch{time}).} The closed system of all pairs is in the pure state $\Phi$, and the number of pairs is unlimited. The state conditioned on an outcome is $(X\otimes1)\Phi$ up to normalization, where $X$ is a linear combination of permutations of the $A$ spins. It is a state vector for every $X$. States in which some spins are more strongly correlated than others are of this kind.
+
+\textit{Points and fields (chapter \ch{spacetime}).} The overlap of the states of two points is the two-point function of massless fields in flat space, regularized by a shift of the time difference.
+
+\textit{Horizons (chapter \ch{gravity}).} The exterior of a horizon acts on the interior through the turns of its spins, three for each spin, and each turn is an $\cN=4$ vector multiplet. In the mean the number of the turns is that of the transitions between the states of the total spin, up to one. In equilibrium at the temperature $T$ of the horizon an entry has the energy $\frac14T$ and the entropy $\frac14$. Space consists of frames that are connected by singlets across their surfaces. Each pair of a frame has its partner in a neighboring frame. The number of entries is $n^2=1+3q$, where $q$ is the number of couples that the surface divides and $n=2J+1$ the dimension of the total spin, which is the same for both species. It is one for each area $G$, and Einstein's equation follows with Newton's constant $G$. A frame is the smallest part of space, and the smallest length of the fields is its radius over $\sqrt\pi$.
+
+\textit{The expansion of space (chapter \ch{expansion}).} The density of the pairs is constant while space expands, and the radius of a frame is the inverse of the density of its pairs in units of $G$. Both are needed for the number of pairs in the interior (Sec.~\ref{sec:density}). Space that is in the state $\Phi$ consists of free pairs and expands at a constant rate, which is $\mu$ of Eq.~(\ref{eq:mu}). This is needed for what follows the Schwarzschild interior (Sec.~\ref{sec:after}). For numerical examples we take the value of $\mu$ from chapter \ch{scales} and one massless neutrino from chapter \ch{leptons}.
+
+\section{The vacuum at the horizon}
+\label{sec:vacuum}
+
+At a horizon nothing special happens to the spins at short distances. This section shows that their state is the vacuum on both sides, that the density of the pairs is the same and that the state as a whole is pure.
+
+\subsection{The state on both sides of the horizon}
+
+The two-point function of chapter \ch{spacetime} has no singularity when one of the two points crosses a null surface. For an accelerated observer it is periodic in imaginary time with the period $1/T$, where $T$ is the temperature of the horizon in chapter \ch{gravity}. Let $b$ be an outgoing mode of frequency $\omega$ outside the null surface and $\tilde b$ its partner inside. In these modes the same state is \cite{hawking75,unruh76}
+\begin{equation}
+ \ket{\psi}\propto\sum_ke^{-k\omega/2T}\ket k_b\ket k_{\tilde b} , \label{eq:pair}
+\end{equation}
+with $k=0,1,2,\dots$ for bosons and $k=0,1$ for fermions. The correlation between the two sides and the temperature of the exterior are thus two properties of one two-point function.
+
+The metric of a black hole alone does not determine that the fields are in this state at the horizon. In the state that is empty for static observers $b$ and $\tilde b$ are not correlated, and it has the same metric except near the horizon. The state follows from the collapse. Before it the two-point function at short distances is that of the vacuum, and the evolution of free fields preserves its form at short distances \cite{fsw}, also at points inside the horizon. Interactions can be added to such a state order by order in perturbation theory \cite{hollandswald}. At short distances the state is then the flat vacuum of the interacting fields, and for an accelerated observer this vacuum has the same temperature $T$ whatever the interactions are \cite{bisognano}. For a black hole that forms by collapse the state is therefore the vacuum at distances $d\ll\rs$ on both sides, with corrections of the order $(d/\rs)^2$. The argument is one about fields and holds for distances $d$ that are large compared with the radius $\Rm$ of a frame. The smallest length changes the two-point function by terms of the order $(\Rm/d)^2$. In the frame of an observer who falls in, the state changes on the time scale $\rs$, which is long compared with $\Rm$.
+
+\subsection{The density of the pairs}
+\label{sec:density}
+
+Let $\nu$ be the number of pairs in a unit of volume, in the rest frame of a freely falling observer. Consider a ball around a point of the horizon with a radius $d$ between $\Rm$ and $\rs$. It contains parts of both sides, and the state in it is one homogeneous vacuum up to terms of the order $(d/\rs)^2$. In units of $\Rm$ the density is a number that belongs to this state. It is therefore the same on both sides of the horizon. The same argument applies to a ball around any other point, and a chain of overlapping balls extends the result into the interior, as far as the radius of curvature is large compared with $\Rm$. The density is finite because a frame has a finite number of pairs [Eq.~(\ref{eq:mu})].
+
+The volume of a part of the interior changes with time. A constant density requires that pairs join it or leave it. The boundary of a subsystem is not a property of the closed system (chapter \ch{spacetime}), and the unlimited number of pairs of the closed system is a reservoir for every region. In the vacuum each pair has a partner, and the state is a product of couples. If pairs join in couples, with one singlet of two $A$ spins and one of two $B$ spins, all other correlations are unchanged. By chapter \ch{singlet} a couple is a separate factor, and the state of all other pairs does not depend on it. The same holds if couples leave. By chapter \ch{expansion} the density is constant while space expands, and in a contraction as well.
+
+\subsection{Purity of the state}
+\label{sec:pure}
+
+The state $\Phi$ is a vector, and so is every conditional state $(X\otimes1)\Phi$. The state of all pairs with a given history is thus pure before, during and after the evaporation of a black hole. A complete spacelike surface with a finite volume contains a finite number of the pairs. The state on it is pure if these are not correlated with the others, and this is the case if pairs join and leave in singlets. The statement holds for the $A$ and the $B$ spins together. The interior of a horizon is the set of all pairs behind it with both of their spins, and the Hilbert space is the product of that of the pairs inside and that of the pairs outside. The closed system consists of nothing but the pairs, so that whatever can be measured on one side of the horizon is a relation of the spins on this side. Photons and neutrinos are subsystems (chapter \ch{spacetime}). A gravitational wave is a change of the metric, and the metric in a region consists of the overlaps and the numbers of entries of the spins in it (chapter \ch{gravity}). A mode on one side with a wavelength that is long compared with $\Rm$ is therefore an operator on the spins of this side. The addition of singlets is an isometry of the Hilbert space, and neither the addition nor the removal of singlets on one side changes an entropy.
+
+\section{The states of the horizon and of the interior}
+\label{sec:model}
+
+The entropy of the horizon and the number of states behind it are calculated separately in this section. The first is proportional to the area, the second to the volume.
+
+\subsection{Entries and frames}
+
+By chapter \ch{gravity} the number of entries of a horizon is the square of the dimension $n$ of the total spin, which is the same for the $A$ and the $B$ spins, and each entry has the area $G$,
+\begin{equation}
+ n^2=\frac\Ar G . \label{eq:entries}
+\end{equation}
+The frames of the vacuum have a radius $\Rm$ that determines the density of the pairs (chapter \ch{expansion}),
+\begin{equation}
+ \Rm=\frac1\mu,\qquad\nu=\frac\mu G . \label{eq:mu}
+\end{equation}
+The length $1/\mu$ is the only parameter of this chapter. It is the radius of a frame in the space of today (chapter \ch{expansion}), and chapter \ch{scales} calculates it, $1/\mu=R_4/0.972=6.66\times10^{-30}$ m. This value is used in the numerical examples. The distance $\nu^{-1/3}$ between neighboring pairs is much smaller than $\Rm$, and it is $\Rm$ that sets the corrections to field theory. For every black hole with a semiclassical horizon $\mu\rs\gg1$.
+
+\subsection{Energy and entropy of the horizon}
+
+The energy $\frac14T$ of an entry was calculated in the static patch of de Sitter space. A black hole has the same Rindler geometry near its horizon, and the state on the scale $\Rm$ is the same at both horizons. The entries are independent, and an entry has the same energy in units of $T$ and the entropy $\frac14$. Hence
+\begin{equation}
+ \SH=\frac{n^2}4=\frac\Ar{4G} . \label{eq:SH}
+\end{equation}
+For the black hole $\SH=4\pi GM^2$ with the Hawking temperature $T=1/(8\pi GM)$, and the first law $dM=T\,d\SH=\frac14T\,d(n^2)$ holds. The energies of the entries add up to $T\SH=\frac12M$, in agreement with Smarr's formula $M=2T\SH$ (chapter \ch{gravity}). When a quantum of energy $\omega$ is emitted, $\SH$ decreases by $\omega/T$ and $n^2$ by $4\omega/T$. $\SH$ is thus the thermodynamic entropy of the fields that couple exterior and interior, and it governs the exchange of heat at the horizon.
+
+\subsection{States of the interior}
+
+The surfaces of constant time of observers who fall from rest at infinity are flat, and their part inside the horizon has the volume $\frac43\pi\rs^3$. It contains
+\begin{equation}
+ N=\frac43\pi\rs^3\,\nu=\frac43\,\mu\rs\,\SH \label{eq:N}
+\end{equation}
+pairs. The logarithm of the dimension of their Hilbert space is $2N\ln2=1.85\,\mu\rs\,\SH$. It exceeds $\SH$ for $\mu\rs>0.54$, which includes every black hole with $\mu\rs\gg1$. On surfaces of maximal volume the number is larger and grows with the age of the black hole, since their volume increases by $3\sqrt3\,\pi G^2M^2$ per unit of advanced time \cite{christodoulou}.
+
+This count takes every pair as distinguishable from the others. It does not depend on this. If the pairs of a frame are identical and only the frames are told apart, a frame of $K=\frac13n^2$ pairs has $\frac16(K+1)(K+2)(K+3)$ states, with the logarithm 80 instead of $2K\ln2=9.9\times10^{11}$. The interior that forms during the emission of a part of the radiation still has more states than this part, by the factor $7\times10^2\,(\mu\rs)^2$ (Sec.~\ref{sec:purify}).
+
+The entries act on the spins within a distance of about $\Rm$ from the horizon. These spins fall inward, and spins from outside take their place. In the frame of the infalling observers pairs cross the horizon at the rate $4\pi\rs^2\nu$, so that the entries act on new spins after a time of order $\Rm$. The logarithm of the number of states of the spins that cross in a given time is larger than the entropy radiated in this time (Sec.~\ref{sec:radiation}) by a factor of about $600\,\mu\rs\,\SH$. The spins coupled to the exterior at a given time are therefore an open system. Neither $\SH$ nor the entropy $2q\ln2=1.8\,\SH$ of the spins with a partner outside bounds the entanglement between the exterior and the spins that have already fallen in.
+
+\subsection{The horizon of a rotating black hole}
+\label{sec:rotation}
+
+By chapter \ch{gravity} the curvature of empty space consists of two parts, the tides that turn the $A$ spins and those that turn the $B$ spins, and neither contains the other. Outside a black hole at rest both are those of the mass $M$ at the center. A black hole with the angular momentum $J=Ma$ differs in the place of this center. For the $A$ spins it is displaced along the axis by the imaginary length $ia$ and for the $B$ spins by $-ia$. At a point with the distances
+\begin{equation}
+ r_A=r+ia\cos\theta,\qquad r_B=r-ia\cos\theta \label{eq:shift}
+\end{equation}
+from the two centers the largest components of the tides are $2GM/r_A^3$ and $2GM/r_B^3$. Newman and Janis found that the solution of Kerr follows from that of Schwarzschild by such a displacement \cite{newmanjanis}. In the vacuum the two species do not interact, and each can have a center of its own. The metric is
+\begin{equation}
+ ds^2=-dt^2+d\mathbf x^2+\Bigl(\frac{GM}{r_A}+\frac{GM}{r_B}\Bigr)(dt+\mathbf k\cdot d\mathbf x)^2 , \label{eq:kerr}
+\end{equation}
+where the unit vector $\mathbf k$ is the direction that belongs to the product of the projections $\frac12(1+\mathbf n_A\cdot\boldsymbol\sigma)$ and $\frac12(1+\mathbf n_B\cdot\boldsymbol\sigma)$ of a spin on the directions $\mathbf n_{A,B}$ from the two centers. This is the form in which Kerr wrote his solution \cite{kerr}. The number of entries, their energy and their entropy are those of Eq.~(\ref{eq:SH}) with the area of this horizon. Section~\ref{sec:rotating} describes the interior, which ends before the second horizon.
+
+\section{The entropy of the radiation}
+\label{sec:radiation}
+
+Each quantum of the radiation is entangled with its partner in the interior. This leaves no room for entanglement with the earlier radiation, and the entropy of the radiation increases as long as the hole is wide.
+
+\subsection{Bounds on the entropy}
+
+Outside the horizon a part of the wave $b$ is reflected by the potential barrier of the black hole and falls in. Let $b_1,b_2,\dots$ be the outgoing wave packets in the order of emission. Each $b_j$ is entangled with modes $C_j$ in the interior, which are its partner and the reflected part of the wave. The state of $b_jC_j$ is pure in the vacuum. For a state that differs from the vacuum we write
+\begin{equation}
+ S(b_jC_j)\le\varepsilon_j . \label{eq:eps}
+\end{equation}
+Here $\varepsilon_j$ is of order $(\Rm/\rs)\ln(\rs/\Rm)$ (Appendix~\ref{app:pair}), which is about $4\times10^{-31}$ for a black hole of one solar mass.
+
+The modes $b_j$ are operators on exterior spins and the modes $C_j$ on interior spins. Let $R$ be the radiation emitted before $b$, and $C$ the interior modes entangled with $b$. The entries act within a distance of about $\Rm$ from the horizon, so that $S(R)$ does not change after the emission. Strong subadditivity \cite{lieb} is
+\begin{equation}
+ S(Rb)+S(bC)\ge S(R)+S(C) , \label{eq:ssa}
+\end{equation}
+and $S(C)\ge S(b)-S(bC)$ by the triangle inequality \cite{araki}. With the subadditivity of $S(Rb)$ this gives
+\begin{equation}
+ S(R)+S(b)-2\varepsilon\le S(Rb)\le S(R)+S(b) . \label{eq:step}
+\end{equation}
+Mathur \cite{mathur} used this inequality to show that small corrections to the vacuum do not change Hawking's result. Applied to all wave packets in turn, it gives
+\begin{equation}
+ \sum_jS(b_j)-2\sum_j\varepsilon_j\le\Srad\le\sum_jS(b_j) . \label{eq:sum}
+\end{equation}
+Each quantum increases the entropy of the radiation if $\varepsilon_j<\frac12S(b_j)$. If $\Srad$ is to decrease with $\SH$ in the second half of the evaporation, it has to decrease by $S(b)/\beta$ for each quantum, where $\beta$ is the ratio defined in the next section. By Eq.~(\ref{eq:step}) this requires on average $\varepsilon\ge\frac12(1+1/\beta)\,S(b)=0.81\,S(b)$, which is a correction of order one for each pair.
+
+\subsection{Crossing of the entropies}
+
+We neglect the corrections $\varepsilon_j$. The entropy of the radiation is then the sum of the entropies of the wave packets. Let $\beta=-d\Srad/d\SH$ be the ratio of the entropy emitted to the entropy lost by the horizon. For a fixed set of massless fields, the transmission probabilities depend on frequency and mass through $\omega/T$ alone. The power is proportional to $M^{-2}$ and the entropy flux to $M^{-1}$. Thus $\beta$ is constant over this interval and
+\begin{equation}
+ \Srad=\beta\,(S_0-\SH) , \label{eq:Srad}
+\end{equation}
+where $S_0$ is the initial entropy of the black hole. The mass decreases from its initial value $M_0$ as $M=M_0(1-t/\tl)^{1/3}$, with the lifetime $\tl$. The two entropies are equal when $\SH=\beta S_0/(1+\beta)$, at the time
+\begin{equation}
+ \frac{t_1}{\tl}=1-\left(\frac\beta{1+\beta}\right)^{3/2} , \label{eq:cross}
+\end{equation}
+and at the end the entropy of the radiation is $\beta S_0$ [Fig.~\ref{fig:evaporation}(b)].
+
+We have calculated $\beta$ from the greybody factors of the potential barrier (Appendix~\ref{app:rates}). The results are listed in Table~\ref{tab:beta}. At one solar mass, neutrinos appreciably heavier than $10^{-11}$~eV are thermally suppressed. The measured mass differences allow at most one such species, and in chapter \ch{leptons} one neutrino is massless. With it $\beta=1.591$, and the entropy of the radiation exceeds $\SH$ after 0.519 of the lifetime. For photons and gravitons alone $\beta=1.485$ and the crossing is at 0.538, in agreement with Page \cite{page13}. For a unitary evolution of the exterior this is the time at which the entropy of the radiation is largest. Here the entropy continues to increase and reaches $\beta S_0$. The sum $\Srad+\SH$ increases at all times, as the generalized second law requires.
+
+\textit{When another species begins to escape.} The hole heats up as it loses mass. A channel that opens late can change the instantaneous spectrum appreciably while contributing very little to the total entropy. To see the weighting, put $u=M/M_0$ and write $-dM/dt=\alpha(u)/(G^2M^2)$. Since $\SH=u^2S_0$, the elapsed time and the entropy emitted are
+\begin{align*}
+ \frac{t(u)}{G^2M_0^3}&=\int_u^1\frac{v^2\,dv}{\alpha(v)},\\
+ \frac{\Srad(u)}{S_0}&=2\int_u^1 v\,\beta(v)\,dv .
+\end{align*}
+The crossing occurs when the second integral, including the factor two, equals $u^2$. Below a mass fraction $u$ only the fraction $u^2$ of the initial horizon entropy remains available. For a hole of one solar mass the two massive neutrinos change the integrated entropy in units of $S_0$ by about $-1.3\times10^{-18}$. For a hole of $10^{15}$~kg, emission of electrons and positrons changes it by $-0.00132$. Both effects leave the total entropies quoted in the worked examples unchanged at their stated precision (Appendix~\ref{app:rates}).
+
+\begin{table}
+\caption{Evaporation of a black hole into the massless particles listed. $\beta$ is the ratio of the entropy of the radiation to the entropy lost by the horizon, $M_1$ and $t_1$ are the mass and the time at which the two entropies are equal, and $\tl$ is the lifetime. Neutrinos have two helicity states each. The last line applies to black holes whose temperature is much larger than the masses of the neutrinos and smaller than that of the electron.}
+\label{tab:beta}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Emitted particles & $\beta$ & $M_1/M_0$ & $t_1/\tl$ & $\tl/(G^2M_0^3)$ \\
+\colrule
+Photons, gravitons & 1.485 & 0.773 & 0.538 & 8895 \\
+\quad and one neutrino & 1.591 & 0.784 & 0.519 & 2794 \\
+\quad and three neutrinos & 1.619 & 0.786 & 0.514 & 1178 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}
+\includegraphics[width=.94\textwidth]{fig_evaporation}
+\caption{(a) Conformal diagram of the formation and evaporation of a black hole (schematic). The quanta of the radiation and their partners (arrows) are on different sides of the horizon (dashed). The collapse ends at the radius $\rt$ (red). The space that follows approaches de Sitter space (Sec.~\ref{sec:after}), whose future infinity is the double line if the expansion at this rate does not end. The dotted lines are the boundaries of the diagram after the evaporation. (b) Entropy of the horizon and entropy of the radiation for the emission of photons, gravitons and one massless neutrino, in units of the initial entropy $S_0$ of the horizon. The dot marks the crossing at 0.519 of the lifetime $\tl$. The dashed line, drawn slightly below $\SH$, is the entropy of the radiation after the crossing if the evolution of the exterior is unitary and the black hole has $e^{\SH}$ states \cite{page93,page13}.}
+\label{fig:evaporation}
+\end{figure*}
+
+\section{An observer who falls through the horizon}
+\label{sec:horizon}
+
+An observer who falls through the horizon measures modes that extend over both sides of it. Let $b$ and $\tilde b$ be bosonic modes with the mean occupation number $N_\omega=1/(e^{\omega/T}-1)$. The corresponding annihilation operator of an infalling observer is
+\begin{equation}
+ c=\sqrt{N_\omega+1}\;b-\sqrt{N_\omega}\;\tilde b^\dagger , \label{eq:mode}
+\end{equation}
+and the number of quanta in this mode is
+\begin{equation}
+ \langle c^\dagger c\rangle=2N_\omega(N_\omega+1)-2\sqrt{N_\omega(N_\omega+1)}\;\text{Re}\,\langle b\,\tilde b\rangle . \label{eq:firewall}
+\end{equation}
+In the state (\ref{eq:pair}) $\langle b\tilde b\rangle=\sqrt{N_\omega(N_\omega+1)}$, and the number vanishes at every frequency. Without the correlation between $b$ and $\tilde b$ it is $2N_\omega(N_\omega+1)$, or 1.8 for $\omega=T$. This holds for all modes down to the shortest wavelengths, and the energy density at the horizon is then that of a firewall \cite{amps}.
+
+The argument for the firewall is that a late quantum $b$ is entangled with the early radiation $R$. Here their mutual information is bounded by Eq.~(\ref{eq:step}),
+\begin{equation}
+ I(b:R)=S(b)+S(R)-S(Rb)\le2\varepsilon . \label{eq:mutual}
+\end{equation}
+Up to this bound the late quanta are uncorrelated with the early radiation. The trace distance between $\rho_{Rb}$ and $\rho_R\otimes\rho_b$ is at most $\sqrt\varepsilon$ by Pinsker's inequality. The partner of $b$ cannot be reconstructed from $R$, since this requires $I(b:R)=2S(b)$, and no operation on $R$ increases the mutual information. The number of quanta that an infalling observer finds in the mode $c$ is of order $\Rm/\rs$ and depends on the age of the black hole only through $\rs$.
+
+\section{The end of the Schwarzschild interior}
+\label{sec:interior}
+
+In general relativity the spheres inside a black hole contract to a singularity. The density of the pairs does not allow this, because a region cannot have more entries than its pairs supply.
+
+\subsection{A bound on causal patches}
+\label{sec:bound}
+
+The regions of interest are causal patches, the parts of space from which light reaches an observer. In de Sitter space this is the static patch of chapter \ch{gravity}. Let a region contain $N$ pairs. In the vacuum the correlation $c_{ab}$ of two spins is the probability that they are partners. It is not negative, $\sum_bc_{ab}=1$, and by the sum rule of chapter \ch{singlet}
+\begin{equation}
+ n^2=1+3\!\!\sum_{a\,\text{in},\;b\,\text{out}}\!\!c_{ab}\le1+3N . \label{eq:sumrule}
+\end{equation}
+The bound is saturated if all partners are outside. This is the case for a single frame.
+
+\textit{The area and the entries of a region.} The area of a surface is the number of the entries through it, three for every couple that it divides (chapter \ch{gravity}). For a closed surface these are not only the entries of the spins inside. A couple can pass through the region with both of its ends outside. The surface then divides it twice, and
+\begin{equation}
+ \frac\Ar G=(n^2-1)+6\,q_{\rm t} , \label{eq:through}
+\end{equation}
+with the number $q_{\rm t}$ of these couples, for every convex region and every distribution of the partners. In flat space a ball of the radius of a frame already has many of them, and a smaller one has mostly these.
+
+\textit{Proposition 1.} For the metric that an observer can find $q_{\rm t}$ is zero for the causal patch of this observer. The patch as a whole has $n^2=\Ar/G$ entries, up to one.
+
+\textit{Proof.} The metric in a region consists of the overlaps and of the numbers of the entries of the spins in it (chapter \ch{gravity}). It is a function of the state of the pairs of the patch. A couple with both ends outside is a separate factor of the state of the whole and does not occur in this state. No signal from its ends reaches the observer later, by the definition of the patch. The entries that the observer finds on the boundary thus all belong to spins of the patch, and each of them is found at one place of it. $\square$
+
+Couples that pass through a causal patch with both ends outside are thus no part of the metric that its observer can find. A ball in flat space is different. Its surroundings can be reached, and the couples that pass through it are counted.
+
+For a patch of volume $V$ both conditions hold only if $\Ar/G\le3\nu V$, or
+\begin{equation}
+ \frac{3V}\Ar\ge\Rm=\frac1\mu . \label{eq:bound}
+\end{equation}
+For a ball the left-hand side is its radius, and for any convex region $4V/\Ar$ is the mean chord length \cite{cauchy}. A causal patch cannot be smaller than a frame. This agrees with chapter \ch{gravity}, where a frame is the smallest part of space, because its parts cannot be shifted against each other. The volume of a patch is measured on the homogeneous surface orthogonal to the world lines of the falling observers.
+
+\subsection{Causal patch near the singularity}
+
+For $r\ll\rs$ the interior of the Schwarzschild metric is homogeneous on spacelike surfaces of constant $r$. With the proper time $\tau=\frac23r^{3/2}\rs^{-1/2}$ to the singularity it is the vacuum solution of Kasner with the exponents $-\frac13$, $\frac23$ and $\frac23$,
+\begin{equation}
+ ds^2=-d\tau^2+\tau^{-2/3}dx^2+\tau^{4/3}(dy^2+dz^2) , \label{eq:kasner}
+\end{equation}
+after rescaling $x$, $y$ and $z$. The causal patch of an observer at $x=y=z=0$ at the time $\tau$ consists of the points from which light reaches the observer before the singularity. Along $x$ it extends to the proper distance $\frac34\tau$, and along $y$ and $z$ to $3\tau$. Let $V(\tau)$ be its volume and $\Ar(\tau)$ the area of its boundary, the event horizon of the observer. By dimensional analysis $V\propto\tau^3$. The volume element of Eq.~(\ref{eq:kasner}) is $\tau\,dx\,dy\,dz$, so the coordinate volume of the patch is $V/\tau$. Its boundary moves outward at the speed of light with increasing $\tau$, which gives
+\begin{equation}
+ \Ar=\tau\,\frac{d}{d\tau}\frac V\tau=\frac{2V}\tau . \label{eq:AV}
+\end{equation}
+The volume is $V=34.0\,\tau^3$ (Appendix~\ref{app:patch}).
+
+For a solution that goes on to the singularity Eq.~(\ref{eq:AV}) gives $3V/\Ar=\frac32\tau$. The bound would be violated from the time $2/3\mu$ on, so that no solution goes on to the singularity.
+
+\textit{The limiting turn for wide spheres.} The bound holds for the patch that an observer has. This patch consists of the points from which light will reach the observer, and it depends on what follows. Behind the turn space is the inside of a smaller hole, whose spheres begin at rest with the radius $\rt$ (Sec.~\ref{sec:after}). For wide spheres an observer has enough time there to receive light from all around them. The patch then is a layer that contains whole spheres, of the thickness $2w$ along $x$, and $3V/\Ar=3w$. For a turn at the time $\te$ before the singularity of the old solution, and $\te\ll\rt$,
+\begin{align}
+ w(\te)&=\te\left(\ln\frac{2\rt}\te-\frac12\right), \nonumber\\
+ w(\tau)&=\frac34\,\tau+\frac C{\tau^{1/3}},\quad C=\te^{4/3}\left(\ln\frac{2\rt}\te-\frac54\right) , \label{eq:layerw}
+\end{align}
+the second for the times $\tau>\te$ before the turn. It is smallest at $\tau^{4/3}=\frac49C$, where $w=3\tau$. The bound $w\ge1/3\mu$ thus holds at all times if this is not later than $\tau=1/9\mu$, which gives for the latest turn in this approximation
+\begin{equation}
+ (\mu\te)^{4/3}\left(\ln\frac{2\rt}\te-\frac54\right)=\frac1{4\cdot9^{1/3}},\qquad\rt=\Bigl(\frac94\,\te^2\rs\Bigr)^{1/3} . \label{eq:end}
+\end{equation}
+For the mass of the Sun the limiting solution in this approximation has $\te=0.018/\mu$ and the spheres have the radius $6.8\times10^9/\mu$. The difference between the two times is important. The patch is narrowest at $\tau=1/(9\mu)$, well \emph{before} the turn. At this earlier time all its pairs have partners outside. At the turn itself the patch has grown in thickness again. The curvature scalar $R_{\alpha\beta\gamma\delta}R^{\alpha\beta\gamma\delta}=12\,\rs^2/r^6$ on the incoming side has the value $64/(27\te^4)$ in the Kasner approximation, about $2\times10^7\,\mu^4$.
+
+\textit{The time of the turn.} The coefficient $C$ in Eq.~(\ref{eq:layerw}) contains the distance that light can cover after the turn. For the wide spheres here it increases with $\te$, so a somewhat earlier turn also passes the test on the incoming side. Changing the subsequent falls changes $C$ as well. In the numerical examples we take the latest turn allowed by the layer calculation for the specified continuation. The small fluctuations of the number of entries at a given cut describe the precision of the count. Section~\ref{sec:turn} gives a rule for the last allowed step and relates the incident phase to the pressure at reflection.
+
+If free pairs joined at this turn, space would expand at the rate $\mu$ behind it, the patch would be a region of the size of one frame, and the bound would be reached at $\te=0.381/\mu$ for every mass (Appendix~\ref{app:patch}). Section~\ref{sec:falls} shows that they do not.
+
+\textit{Before the end.} For $n^2=\Ar/G$ the number of entries is $3\Rm\Ar/3V$ for each pair in the patch, and it reaches 3 when the patch is smallest. The vacuum provides this number only for regions that are large compared with a frame. For balls with the radius $4\Rm$, $2\Rm$ and $\Rm$ its fields give 99, 97 and 90\% of $\Ar/G$ (chapter \ch{gravity}). The rest of the area belongs to couples that pass through the ball. For a causal patch there are none, and when it is smallest all its pairs have their partners outside.
+
+\textit{Einstein's equation at the end.} For a curvature that varies from place to place Einstein's equation has corrections of the relative order $(\Rm/{\cal L})^2$ for a radius of curvature ${\cal L}$, because the contacts of a frame take the mean over it. In homogeneous space there is nothing to take a mean over, and the equation holds for every rate of change (chapter \ch{gravity}). The interior is homogeneous along $x$, and all places of a sphere are equivalent.
+
+\textit{Narrow spheres.} At the last turns a sphere consists of a few frames. The equation holds there as well. Let $N$ equivalent frames lie around the sphere in layers of the height $h$. They form a polyhedron with $N$ corners, and by symmetry a contact lies halfway between its two frames. Two sums over the contacts enter the action (chapter \ch{gravity}). The first is the rapidity times the change of the area. With the distances $d_{ij}$ of neighbors and the lengths $s_{ij}$ of their contacts on the sphere
+\begin{equation}
+ \sum d_{ij}s_{ij}=2\Ar_{\rm s},\qquad\sum_i\varepsilon_i=4\pi \label{eq:polyhedron}
+\end{equation}
+for every polyhedron with the surface $\Ar_{\rm s}$. With the first relation the sum is that of a smooth sphere of this surface, $V[2H_r\,\delta\ln L+2(H_r+H_x)\,\delta\ln r]$ for the length $L$ along $x$ and $\Ar_{\rm s}=4\pi r^2$, in units of $1/8\pi G$. The second sum is the length times the missing angle. The angles $\varepsilon_i$ that are missing at the corners always add up to $4\pi$, because the curvature of a sphere is a topological number. The action contains neither $N$ nor the size of the frames, and Einstein's equation has no correction. The smallest number of frames is three, which form a triangle with two sides. With the volume $4\pi/3\mu^3$ of a frame, and frames that are as high as they are wide, this is a sphere with $r=0.79/\mu$.
+
+\section{After the Schwarzschild interior}
+\label{sec:after}
+
+The bound says that the contraction ends, and this section describes what follows. The contraction is reversed, the spheres fall again, and at the last of these turns free pairs enter and a new space begins to expand.
+
+\subsection{The reversal of the contraction}
+\label{sec:turn}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_interior}
+\caption{The interior of a hole with $\rs=10^3/\mu$, as a function of the proper time $t'$ of an observer at rest in it, counted from the first turn. (a) The radius $r$ of the spheres. At the first turn (dot) pairs with partners join, and the spheres fall again from the radius $2.7/\mu$ (black). At the last turn free pairs join, and the spheres open (green), shown for three of the radii at which this can happen. The dashed line is the Schwarzschild solution up to the singularity. (b) The ratio $3V/\Ar$ of the causal patch of the observer, in units of the radius $1/\mu$ of a frame, for the last turn at $r=1/\mu$. It is never smaller than 1.}
+\label{fig:interior}
+\end{figure}
+
+Two volumes enter the turn. Let $U$ be the volume between a fixed set of falling world lines, and let $V$ be the volume of the causal patch. Write $\Theta$ for the sum of the three rates of expansion, positive for increasing volume. In proper time increasing toward the future,
+\begin{equation}
+ \dot U=\Theta U,\qquad \dot V=\Theta V-\Ar .
+ \label{eq:twochanges}
+\end{equation}
+The boundary of the causal patch moves inward at the speed of light. A reversal of the motion of the frames changes the sign of $\dot U$. The light crossing the boundary still contributes to $\dot V$.
+
+\textit{Proposition 2.} Put $X=\tfrac12\sum_\alpha(a^\dagger_\alpha b^\dagger_\alpha+a_\alpha b_\alpha)$ and $n=1+\tfrac12\sum_\alpha(a^\dagger_\alpha a_\alpha+b^\dagger_\alpha b_\alpha)$ for the two polarizations of chapter \ch{expansion}. For a generator $g(t)X$, write $s=\int_0^t g(t')dt'$. In a normalized state of finite mean number,
+\begin{equation}
+ \langle n\rangle=\alpha\,e^s+\beta\,e^{-s},
+ \qquad \alpha,\beta>0 . \label{eq:unitary}
+\end{equation}
+A contracting branch reverses if $s$ increases through $\tfrac12\ln(\beta/\alpha)$.
+
+\textit{Proof.} With $Y=i[X,n]$ the commutators give $i[X,Y]=n$, so that $d^2n/ds^2=n$. The two coefficients are half the initial means of $n\pm Y$. These operators are $\frac14\sum_\alpha(c_\alpha^\dagger c_\alpha+c_\alpha c_\alpha^\dagger)$ with the two choices $c_\alpha=a_\alpha\pm ib^\dagger_\alpha$. They are positive, and no normalizable state has mean zero. $\square$
+
+The calculation describes a reversal in the oscillator number. A couple added in a singlet can change the number of pairs of a region while leaving its total spin fixed. Also the flux in Eq.~(\ref{eq:twochanges}) changes how many pairs belong to a patch. To follow the volume of the falling frames we must say what happens at the end of their contraction.
+
+\textit{The rule at the end.} Use the following description for a fall in the vacuum of couples. The frames contract freely to an endpoint, with a single outgoing state for each incident state and no storage of pairs there. The change acts on the volume alone at a fixed record of the fall. One can see how this works in steps of one couple. Let $j\ge0$ count the remaining steps above the endpoint in a marked volume. Away from the endpoint the two motions are
+\[
+ \begin{split}
+ \ket{j,-}&\longmapsto\ket{j-1,-}\quad(j>0),\\
+ \ket{j,+}&\longmapsto\ket{j+1,+}\quad(j\ge0).
+ \end{split}
+\]
+Just one input and one output are left. Unitarity sends $\ket{0,-}$ to $\ket{0,+}$ up to a phase. The count of the causal patch restricts the allowed endpoints of this motion, and we use the latest of them (Sec.~\ref{sec:bound}).
+
+\textit{The pressure and the time.} Let $h_i$ be the rates along three orthogonal directions, $H=\Theta/3$ their mean, and $6s^2=\sum_i(h_i-H)^2$ from here on. For a spatially flat homogeneous vacuum with shear, or with an energy density $u$, the constraint is
+\begin{equation}
+ H^2=s^2+\frac{8\pi G}3\,u . \label{eq:shear}
+\end{equation}
+Let the metric be continuous at the change and denote the jump of any quantity by brackets. An action $-\lambda U$ for the transition, with $\lambda>0$ fixed for this fall, gives an integrated pressure $-\lambda$ in each direction by variation of the volume. The time derivatives of the rates in the spatial components of Einstein's equation are $\dot h_i-\dot\Theta$. Integrating across the change gives
+\[
+ [h_i]-[\Theta]=-8\pi G\lambda .
+\]
+Thus $h_i-H$ is unchanged. The energy density is zero on both sides, and the intrinsic curvature is continuous, so that $\Theta_+^2=\Theta_-^2$ even for curved sections. A nonzero impulse excludes the unchanged root. Taking the sum of the three equations now gives
+\begin{equation}
+ \Theta_+=-\Theta_-,\qquad -\Theta_-=6\pi G\lambda .
+ \label{eq:turntime}
+\end{equation}
+In the absence of the impulse the vacuum equation $\dot\Theta=-\sum_i h_i^2$ would keep a contracting region contracting.
+
+The time of the turn and the strength of the reaction determine each other. In the Schwarzschild solution let $v=-\dot r>0$. The length along the axis is proportional to $v$ and $r(1+v^2)=\rs$. Thus $\Theta=(1-3v^2)/(2rv)$. On the contracting part $v>1/\sqrt3$ the quantity $-\Theta=(3v^3+2v-1/v)/(2\rs)$ increases strictly from zero to infinity. There is just one crossing of Eq.~(\ref{eq:turntime}). With the latest time, Eq.~(\ref{eq:end}), this equation gives $\lambda$.
+
+The strength can differ from one hole to another if something records the difference. Let $Q$ carry the information about the fall, and take $\lambda=\lambda(Q)$. Varying the action $-\lambda(Q)U$ now gives the change $-U\,d\lambda/dQ$ in the momentum of the record as well. Since $N_U=\mu U/G$ pairs belong to the volume, the phase at the transition is
+\[
+ e^{-i\vartheta(Q)N_U},\qquad
+ \vartheta(Q)=G\lambda(Q)/\mu=-\Theta_-/(6\pi\mu).
+\]
+\textit{The phase of the reflected wave.} We can calculate the impulse without giving the last step a strength. Keep the record of the fall fixed. For an incoming wave with coefficients $e^{ikj}$ the shift has eigenvalue $e^{ik}$. In the outgoing channel the same eigenvalue requires coefficients proportional to $e^{-ikj}$. If the last step has phase $\delta$, the outgoing coefficient at zero is $e^{i(\delta-k)}$ times the incoming one. The slope of the phase has reversed for every $\delta$.
+
+To read this slope, vary only the volume of the marked frames. The canonical form of chapter \ch{gravity} has $K^a{}_a=-\Theta$ and $\delta g_{ab}=(2/3)g_{ab}\,\delta U/U$. Its volume part is
+\begin{equation}
+ p_U\,\delta U=-\frac{\Theta}{12\pi G}\,\delta U,
+ \qquad
+ k=p_U\,\frac{2G}{\mu}=-\frac{\Theta}{6\pi\mu}.
+ \label{eq:turnphase}
+\end{equation}
+Indeed, contracting $K^c{}_c g^{ab}-K^{ab}$ with $g_{ab}$ gives $-2\Theta$, and a step of one couple changes $N_U$ by two. Apply this relation to a packet with well defined incident phase gradient. Reflection gives $[p_U]=-2p_U^-$ and leaves the momenta of the shape unchanged. Thus the action $-\lambda U$ above, to first order about this volume, has
+\[
+ \lambda=2p_U^-=-\Theta_-/(6\pi G).
+\]
+The jump calculated from the spins agrees with the jump in the field equations. The phase of two neighboring counts changes by $-2k$. A measurement on integer counts gives this phase modulo $2\pi$. We follow the incident gradient continuously from weak contraction and take the outgoing branch with the same vacuum constraint.
+
+\textit{Where the last step falls.} The single channel rule can be applied to a specified family of continuations. Keep every free step for which a continuation in this family still satisfies the patch bound along the entire fall. Reflect at the last such step. This prescription makes an endpoint out of the bound. The test is on $V$ and $\Ar$, the step on $U$.
+
+For the wide layer let $x=\mu\te$, $s=\mu\rs$ and
+\[
+ F_s(x)=x^{4/3}\left[\ln\!\left(2(9s/(4x))^{1/3}\right)-\tfrac54\right].
+\]
+The allowed side of Eq.~(\ref{eq:end}) has $F_s(x)\ge 1/(4\cdot9^{1/3})$. With $B$ the square bracket, $F'_s(x)=x^{1/3}(4B-1)/3>0$ for the wide spheres considered here. As contraction proceeds $x$ decreases. There is just one last admissible value in this range. In the continuum approximation it is the root of Eq.~(\ref{eq:end}). The phase gradient there is $1/(6\pi x)$ in the Kasner limit. For a solar mass this gives about $3.00$ radians per couple.
+
+\textit{Why the last step.} If every step of the volume passes a part of the wave, however small, one fall and rise without storage carries all of it to the last count, and the turn is there. This follows from unitarity (Appendix~\ref{app:laststep}). A step that reflects with certainty would end the fall before.
+
+\textit{The last step from the incoming state.} For two consecutive wide falls the time of the turn can be calculated from the incoming state once a condition on the two minima is given. Use the layer of Eq.~(\ref{eq:layerw}) and let each fall reach its limiting width $b=1/(3\mu)$ at an interior minimum. The two minima are separated by a reflection. We can find its position from a record made before the first minimum.
+
+On either Schwarzschild arc write $v=-\dot r$ and $R=r(1+v^2)$, constant on that arc. The intrinsic curvature of the spheres gives $1/r^2$ and the transverse rate gives $-v/r$. Both belong to the incoming geometry. Along the axis the length between falling observers is proportional to $v$, and $dt/dv=2R/(1+v^2)^2$. Hence the proper half width of the layer obeys $\dot w=(\dot v/v)w-1$. Integrating gives
+\begin{align}
+ w&=v[R\,I(v)+D],\nonumber\\
+ I(v)&=\ln(1+v^{-2})-\frac1{1+v^2}.
+ \label{eq:layerintegral}
+\end{align}
+All dependence on the later path of light is in the constant $D$. At a minimum with $w=b$ the speed $c$ and the constant are fixed by
+\begin{equation}
+ \frac{2Rc}{(1+c^2)^2}=b,\quad c>\frac1{\sqrt3},
+ \qquad D_R=\frac bc-R\,I(c).
+ \label{eq:layerminimum}
+\end{equation}
+The larger root is required since $d^2w/dv^2=2R(3v^2-1)/[v(1+v^2)^3]$. Also $D_R/R=2/(1+c^2)^2-I(c)$ decreases to zero on this branch. Write $W_R(v)=v[R\,I(v)+D_R]$.
+
+At a proposed reflection the outgoing speed is $u=1/(3v)$ by Eq.~(\ref{eq:kick}) below. Its arc has radius $R'=R(1+u^2)/(1+v^2)$. The half width is continuous. The last step therefore falls at
+\begin{equation}
+ W_R(v)=W_{R'}(u),\qquad v>c .
+ \label{eq:layermatch}
+\end{equation}
+Every quantity in this equation can be calculated from the incoming $r$ and $v$. The left side increases beyond $c$. The right side decreases for wide falls. Indeed $u$ and $R'$ both decrease, and at fixed $R'$ the derivative with respect to $u$ is positive for $u<1/10$ since $I(u)>2/(1+u^2)^2$ and $D_{R'}>0$. At fixed $u$ the derivative with respect to $R'$ is $u[I(u)-I(c')]$, positive for $u<c'$, where $c'$ is the larger root on the next arc. Thus a crossing in this range is unique. For large $c$ put $v=zc$ with $1\le z\le\sqrt{\ln c}$. Using $I(c)\simeq1/(2c^4)$ gives the leading widths in units of $b$ as $3z/4+1/(4z^3)$ and $\ln(3zc)/(3z^3)$ respectively. Their order reverses between the two ends of this interval. A later reflection would give an incoming width less than $b$ at $c$.
+
+To apply this test to the spins, record $R$ and the marked volume $U_0$ at one speed $v_0>1/\sqrt3$ before the minimum. The volume at any later speed on this arc is
+\[
+ U(v)=U_0\frac{v}{v_0}\left(\frac{1+v_0^2}{1+v^2}\right)^2 .
+\]
+It decreases strictly. Thus Eq.~(\ref{eq:layermatch}) fixes a count $\mu U(v)/G$ from the record alone. Keep the last count of the incident parity at or above this value. This supplies the endpoint of the shift of one couple without measuring the momentum at each step. For orthogonal records the shifts act on separate spaces, and their direct sum is unitary.
+
+For one solar mass the matching gives $\mu\rt=6.78\times10^9$ and $k=3.003$. For $\mu R=10^6$ it gives $\mu\rt=19.80$ and $k=0.903$. The condition on the next fall can be tested. If its integration constant exceeds $D_{R'}$ by $\Delta D$, the incoming constant at the same proposed reflection increases by just $(u/v)\Delta D=\Delta D/(3v^2)$. For $\mu R=10^6$, adding the value of $D_{R'}$ at the original crossing and finding the new crossing reduces $\rt$ by $0.013\%$. A direct integration of the light paths between the two minima gives the same test. For $\mu R=10^6$ the second fall is not a limiting one. Its spheres would reach the limiting layer only at $0.83/\mu$, below the radius $q_*/\mu$ of Eq.~(\ref{eq:lastarc}), so that free pairs join earlier, near $1.69/\mu$. With this turn $\mu\rt$ is 19.795 in place of 19.798.
+
+\textit{The rates after the turn.} In the Kasner limit the incoming rates are $-p_i/\te$, so that $\Theta_-=-1/\te$. Keeping their deviations from the mean fixed gives
+\begin{equation}
+ h_i=\frac{\frac23-p_i}{\te} . \label{eq:turn}
+\end{equation}
+The numbers $\frac23-p_i$ are again exponents of Kasner. Their sum is 1, and so is that of their squares. The integrated pressure is
+\begin{equation}
+ \int\!p\,dt'=-\frac1{6\pi G\,\te} . \label{eq:layer}
+\end{equation}
+The change has negative pressure and no impulse of energy normal to the surface. The two limiting volumes agree and the mean of the two limiting values of $\Theta$ vanishes. A smooth turn described throughout by Eq.~(\ref{eq:shear}) would instead pass through $H=0$ and require $u<0$ there for nonzero shear.
+
+\textit{Flat space.} In the interior of a black hole at rest the exponents are $-\frac13$, $\frac23$ and $\frac23$. The turn takes them into 1, 0 and 0, and with $h_x=1/\te$ the metric becomes
+\begin{equation}
+ ds^2=-dt^2+t^2dx^2+dy^2+dz^2 ,\qquad t\ge\te . \label{eq:milne}
+\end{equation}
+This is flat space, in the coordinates of observers that move apart along one axis. The curvature is gone. The deviations of the rates that made up the tides in the collapse are exactly those of an expansion without tides. Among all exponents only those of a black hole have this property. The spheres come to rest, and the axis goes on to expand.
+
+\textit{Spheres of any size.} The curvature of the spheres, which Eq.~(\ref{eq:milne}) neglects, enters Einstein's equation as $3H^2=3s^2-1/r^2+8\pi Gu$. For $u=0$ and an isotropic turn the rate $\dot r$ of their radius before the turn and after it then obeys
+\begin{equation}
+ \dot r_-\,\dot r_+=\frac13 . \label{eq:kick}
+\end{equation}
+The volume contracts for $\dot r^2>\frac13$, which is $r<\frac34\rs$, and at the end of a wide hole $\dot r_-^2=\rs/\rt-1$ is very large, so that the spheres are nearly at rest behind the turn. The sign of $\dot r$ does not change. Without energy no turn of this kind makes the spheres grow.
+
+\subsection{Repeated contractions}
+\label{sec:falls}
+
+Space behind the turn expands along $x$ and takes up pairs. They could be free, as those with which inflation begins, or have partners. By chapter \ch{expansion} new volume contains both kinds in the ratio that is there, and at the turn all pairs have partners. That the turn does not change this follows from the law for the free share.
+
+\textit{Proposition 3.} A turn frees no pair in the mean motion.
+
+\textit{Proof.} In the time of the frames the free share $h$ obeys $h''+3Hh'=-\mu^2h$ for $h\ll1$ (chapter \ch{expansion}). The turn enters only through $H$. The solution with $h=h'=0$ before the turn has $h=0$ after it, for every $H(t)$ and however fast it changes. The bound (\ref{eq:bound}) counts three entries for a pair of either kind and exerts no force on $h$. $\square$
+
+For the single outgoing channel above, the reverse step adds the same kind of couple that the contraction removed. The number of the states leads to the same result. For an estimate take the area of a patch with free pairs to be $17/\mu^2$ at the turn, and $8\pi r^2$ for a patch with coupled pairs containing whole spheres. Section~\ref{sec:newspace} calculates the free area for a specified fall. If the two alternatives occur with frequencies proportional to $e^S$ with $S=\Ar/4G$, as for a patch in equilibrium (chapter \ch{expansion}), then for $r>0.82/\mu$ the second is larger. For spheres of ten frames it is more frequent by the factor $e^{10^{14}}$.
+
+Space behind the turn therefore has no energy. It is the inside of a hole with the radius $\rs'=\rt(1+\dot r_+^2)$, in which the spheres begin nearly at rest. They fall, the volume contracts from $r=\frac34\rs'$ on, and the contraction ends as the first one did. For the mass of the Sun in the limiting calculation the spheres have the radii $6.8\times10^9$, 300 and 2 frames at the first three turns. The first of these falls takes $2\times10^{-28}$ s and the second $10^{-35}$ s.
+
+\textit{Proposition 4.} In an interior in which all pairs have partners, an observer has at most the time
+\begin{equation}
+ \Bigl(\sqrt3+\frac\pi6\Bigr)\,r=2.26\,r \label{eq:lifetime}
+\end{equation}
+left when the spheres are at rest with the radius $r$, for any number of turns.
+
+\textit{Proof.} The spheres shrink even while the length along the axis grows. We bound the extra time gained when a turn slows their contraction. Put $v=-\dot r$ and $a=1/\sqrt3$. Between turns
+\[
+ r=\frac{R}{1+v^2},\qquad dt=\frac{2R\,dv}{(1+v^2)^2},\qquad -dr=v\,dt ,
+\]
+where $R$ is constant on each arc. From rest at radius $r_0$ the first crossing of $v=a$ takes time $r_0(\pi/6+\sqrt3/4)$ and leaves radius $3r_0/4$.
+
+Consider one cycle from $v=a$ to the next crossing of $a$. A turn at $v=B>a$ reduces the speed to $1/(3B)$ at fixed radius by Eq.~(\ref{eq:kick}). The new constant of the arc is $R'=R\,F(B)$, with
+\[
+ F(v)=\frac{1+1/(9v^2)}{1+v^2}.
+\]
+The time spent in the cycle less $\sqrt3$ times the radius lost is $\int(1-\sqrt3 v)\,dt$. Before the turn the integrand is negative, afterwards positive. In the second part put $v_{\rm after}=1/(3v)$ and reverse the limits. Both integrals now run from $a$ to $B$. The ratio of the positive integrand to the magnitude of the negative one is
+\begin{align*}
+ F(B)\frac{9\sqrt3\,v(1+v^2)^2}{(9v^2+1)^2}
+ &\le \frac{\sqrt3(1+v^2)}{v(9v^2+1)}\\
+ &\le 1 .
+\end{align*}
+The first inequality uses $F(B)\le F(v)$. The second, with $z=\sqrt3 v$, is $(z-1)(3z^2+2z+3)\ge0$. It is strict inside the interval. Each cycle thus takes less time than $\sqrt3$ times the decrease of the radius, with the ratio tending to $\sqrt3$ as $B$ tends to $a$.
+
+The decreases add to at most $3r_0/4$, even in the limit of infinitely many cycles. A last arc without a turn obeys the bound directly since $v\ge a$. Adding the time to the first crossing gives Eq.~(\ref{eq:lifetime}). $\square$
+
+The patch extends along $x$ at most to the distance that light travels in the time that is left, since the lengths along $x$ grow. If this time is $T$, the patch lies between two cross sections at the distance $2T$, and each of its two sides has at least the area of its projection. Hence $V\le\Ar T$ and $3V/\Ar\le3T$, and for $T<1/3\mu$ the bound is violated. It follows that the pairs that join cannot have partners at every turn. If every contraction becomes an expansion, as Proposition~2 finds for the oscillator, pairs have to join, and a pair is either free or has a partner. At one of the turns the pairs that join are then free. For a future with expanding spheres this turn must pass the test below.
+
+\subsection{A new expanding space}
+\label{sec:newspace}
+
+Nothing but free pairs can give the interior a future without an end. The spheres are accelerated by
+\begin{equation}
+ \ddot r=-\frac{1+\dot r^2}{2r}-4\pi G\,p_x\,r , \label{eq:open}
+\end{equation}
+with the pressure $p_x$ along the axis. Couples have no energy, and particles have a positive pressure, which shortens the time. Free pairs have a negative pressure. At one of the turns the pairs that join are therefore free. They have no partners yet, and the volume that is added is in the state $\Phi$ from which chapter \ch{expansion} starts. A horizon in this state has the smallest radius that is possible, $1/\mu$, and by chapter \ch{gravity} its entries have the energy density
+\begin{equation}
+ u_\mu=\frac{3\mu^2}{8\pi G} . \label{eq:rho}
+\end{equation}
+With the pressure $-u_\mu$ the acceleration is outward if $3\mu^2r^2>1+\dot r^2$. The spheres are still falling just after the volume turns. How much further do they fall before they open?
+
+\textit{When the spheres open.} Measure lengths and times in units of $1/\mu$. Write $q=\mu r$, $q_0=\mu\rt$ and use a prime for a derivative with respect to $\mu t$. Let $v$ be the inward speed just before the turn. Contraction requires $v>a=1/\sqrt3$. Just after the impulse the inward speed is $1/(3v)$ by Eq.~(\ref{eq:kick}). For the energy proportional to the free share, $p_x=-u_\mu$ from the beginning. Multiplying Eq.~(\ref{eq:open}) by $2q q'$ gives a first integral,
+\begin{equation}
+ q(q')^2=q^3-q+C,\qquad
+ C=q_0\left(1+\frac1{9v^2}-q_0^2\right).
+ \label{eq:openingintegral}
+\end{equation}
+The spheres open precisely when
+\begin{equation}
+ q_0>a,\qquad C<2a^3 .
+ \label{eq:openingtest}
+\end{equation}
+Indeed, the cubic has its minimum on the positive axis at $a$. The incoming sphere stops at its largest positive root $q_{\min}>a$, where the acceleration is outward. It then grows without limit. At equality the two roots coincide and the sphere takes infinite time to get there. The time from the impulse to the minimum on the opening side is
+\[
+ \mu\Delta t=\int_{q_{\min}}^{q_0}
+       \sqrt{\frac{q}{q^3-q+C}}\,dq .
+\]
+
+The marked volume keeps growing during this motion. Let $L$ be the length along the axis. The other spatial equation is $L''+(q'/q)L'=(3-q''/q)L$. At a zero of $\theta=L'/L+2q'/q$ it gives
+\[
+ \theta'=\frac{4q-9C/2}{q^3}>0
+\]
+by Eq.~(\ref{eq:openingtest}). Since the impulse gives $\theta>0$, there can be no first zero on this branch.
+
+\textit{Which pairs can join.} There is a lower limit on the radius $R$ of the incident Schwarzschild arc, even allowing the impulse to occur anywhere on its contracting part. Put $x=q_0/a$. By Eq.~(\ref{eq:openingtest}),
+\[
+ v^2>\frac{x}{3(x-1)^2(x+2)},\qquad
+ \mu R=q_0(1+v^2).
+\]
+Here $R$ is the Schwarzschild radius of the current fall. The lower bound on $v^2$ falls to $1/3$ at the root $x_*$ of $x_*^3-4x_*+2=0$ above one. Beyond this point contraction itself requires $v^2>1/3$. Up to it the lower bound on $\mu R/a$ is
+\[
+ x+\frac{x^2}{3(x-1)^2(x+2)} .
+\]
+This decreases. The sign of its derivative is that of $3(x-1)^3(x+2)^2-x(x^2+x+4)$, negative since $(x-1)^2(x+2)\le x$ and $x^2+x<5$ for $1<x\le x_*<1.7$. Thus
+\begin{equation}
+ q_*=a x_*\simeq0.96714,\qquad
+ \mu R>\frac43 q_*\simeq1.28952 .
+ \label{eq:lastarc}
+\end{equation}
+
+Suppose now that coupled pairs joined at $q_0\le q_*$. The next arc would have $\mu R'=q_0[1+1/(9v^2)]<4q_*/3$. Every further turn with coupled pairs reduces this number again. No later arc could open. Thus if a turn at or below $q_*$ leads to an expanding space, the pairs that join there must already be free.
+
+The exclusion holds also for a pressure that builds up more slowly on the final arc. During the remaining fall, Eq.~(\ref{eq:open}) gives
+\[
+ q[1+(q')^2-q^2]
+ =C+3\int_q^{q_0} y^2\bigl(1+p_x(y)/u_\mu\bigr)\,dy .
+\]
+If $p_x\ge -u_\mu$, the added term can only reduce the margin $2a^3-C$ available to stop the fall. For instance, let $U$ be the marked volume and $U_0$ its value at the turn. For the energy density $u_\mu(1-U_0/U)^2$, differentiating the energy with respect to $U$ gives $1+p_x/u_\mu=(U_0/U)^2$. The same lower limit on $R$ applies, and the actual requirement is stronger.
+
+\textit{The number of turns.} We compared sequences that obey the bound on the causal patch at every time, with the turns taken late or with extra intervening falls, and with an energy of the free pairs in proportion to their share or to its square. For the mass of the Sun coupled pairs join at three or four turns. For $10^{15}$ kg the number is two or three, for $\mu\rs=10^3$ one or two, and for smaller holes it can be zero. The spheres have the radius of one or two frames then, whatever the mass is. The numerical sequences begin at about $\mu\rs=1.3$ for the first law and $2.5$ for the second. Equation~(\ref{eq:lastarc}) gives the lower limit from the radial motion before imposing the patch bound.
+
+\textit{How free pairs come in.} Proposition 3 describes the mean motion. We estimate the relative frequency of the fluctuation that brings in free pairs by the numbers of states. With the two patch areas estimated above the ratio is
+\begin{equation}
+ \exp\left[\frac1{4G}\left(\frac{17}{\mu^2}-8\pi r^2\right)\right] . \label{eq:chance}
+\end{equation}
+For wide spheres this is zero for all purposes. The areas agree at $q_0=\sqrt{17/(8\pi)}\simeq0.822$. The factor grows to $e^{10^{11}}$ within a fraction of a frame below that radius. The exclusion of a further fall with coupled pairs already holds over this whole range by Eq.~(\ref{eq:lastarc}).
+
+Consider the estimated crossing and the constant pressure. Equation~(\ref{eq:openingtest}) requires $v>0.8772$ to four figures, or $\mu R>1.455$ to the same precision. At $v=0.8$ the initial acceleration is outward and the spheres still fall through $a$. At $v=2$ they open at $q_{\min}=0.799$. For comparison, requiring the minimum to stay at or above the estimate $0.79$ for three frames of equal height and width [Eq.~(\ref{eq:polyhedron})] gives $v\ge1.722$ to four figures, by putting $C\le0.79(1-0.79^2)$.
+
+The light rays give another test. Integration from the turn as in Appendix~\ref{app:patch} gives $3\mu V/\Ar=1.085$ there for $v=2$. At $v=2.5$ the spheres open even sooner, but $3\mu V/\Ar=0.970$ at the turn itself. That history is excluded. Thus the incoming speed enters twice, through the remaining fall of the spheres and through the distance light travels in the expanding space.
+
+\textit{Timing a limiting turn.} We can also start from the incident arc and calculate where a turn just exhausts the patch bound. For example take $\mu R=5.55$, with $R$ held fixed as the trial radius changes. This fixes $v=\sqrt{\mu R/q_0-1}$. With the pressure $-u_\mu$, the equation $3\mu V/\Ar=1$ at the turn has a root between $0.84$ and $0.90$ at
+\begin{equation}
+ q_0\simeq0.86837,\qquad v\simeq2.322,\qquad
+ q_{\min}\simeq0.85376 .
+ \label{eq:lastpatch}
+\end{equation}
+The derivative of the ratio with respect to the trial $q_0$ is about $0.254$ there. A slightly later turn, at a smaller sphere, would violate the bound. A turn at the estimated crossing $\sqrt{17/(8\pi)}$ on this same arc gives $0.991$ and is also too late. Yet at the limiting turn itself a further fall with coupled pairs is already excluded. The free patch has area $16.45/\mu^2$ there, while the coupled estimate is $18.95/\mu^2$. Equating the two estimated areas would miss the time selected by the light rays.
+
+Continuing the light ray calculation to still smaller spheres gives a second root at $q_0\simeq0.75146$. There $q_{\min}\simeq0.73132$. The ratio at the turn has risen to $1.008$ by $q_0=0.74$. The patch test admits this smaller radius, at the turn and before and after it, since light has the time to go around a sphere that stays narrow. The estimate $q_{\min}\ge0.79$ for three frames of equal height and width excludes it. In fact to have the minimum at $0.79$ requires $q_0\simeq0.80671$ on this branch, by Eq.~(\ref{eq:openingintegral}). Thus the narrowest sphere matters separately from the number of entries at the impulse.
+
+\textit{Rotation.} All this holds for a hole without angular momentum. An angular momentum $J$ acts as a core that repels. Spheres at rest with an area below $8\pi GJ$ open and do not fall, so that an interior with coupled pairs has a future without an end and needs no free pairs. Section~\ref{sec:rotating} shows that the spheres come down to one frame only for $J<4\times10^{11}\,\hbar$. The holes of nature have more, from their formation or from the quanta that they take in and give off, until an evaporating hole is lighter than about $10^4$~kg. The new space of this section thus begins in the part of the interior that belongs to the last microseconds of the evaporation, and the numbers for larger masses are those of an ideal hole.
+
+\textit{The expansion.} The following describes the new space for spheres that are wide compared with a frame, where the solution is elementary. For the radius of about one frame, which they have at the last turn, Eq.~(\ref{eq:open}) has to be integrated [Fig.~\ref{fig:interior}(a)]. The limit is the same. If a part of space has the volume $V_0$ at the turn and $V$ later, the density of the energy is $u_\mu(1-V_0/V)$ in the mean. The old space keeps its size and its couples, which carry none, and the new space opens beside it with the full density $u_\mu$. The pressure is $-u_\mu$ in every direction from the beginning. If the pairs were mixed evenly, as during inflation (chapter \ch{expansion}), the density would be $u_\mu(1-V_0/V)^2$. The bounds of Eq.~(\ref{eq:lastarc}) hold for both. The deviations of the rates decrease as $V_0/V$, and with $s=1/3\te$ at the turn, $0.874\,\mu$ in this case, Eq.~(\ref{eq:shear}) is
+\begin{equation}
+ H^2=\mu^2\Bigl(1-\frac{V_0}V\Bigr)+s^2\,\frac{V_0^2}{V^2} . \label{eq:square}
+\end{equation}
+The solution is elementary. With the proper time $t'$ from the turn and $\zeta^2=s^2/\mu^2-\frac14$, $\zeta=0.717$ for a turn at $\te=0.381/\mu$,
+\begin{equation}
+ \frac V{V_0}=\frac12+\zeta\sinh(3\mu t'+\phi),\qquad\sinh\phi=\frac1{2\zeta} , \label{eq:volume}
+\end{equation}
+with $\phi=0.651$. The radius of the spheres and the lengths along $x$ are
+\begin{align}
+ r(t')&=\rt\left(\frac V{V_0}\,e^{\xi-\xi_0}\right)^{1/3},\quad\sinh\xi=\frac1\zeta\Bigl(\frac{s^2}{\mu^2}\frac{V_0}V-\frac12\Bigr) , \label{eq:bounce}\\
+ \frac{L_x(t')}{L_x(0)}&=\frac V{V_0}\,\frac{\rt^2}{r^2} \label{eq:axis}
+\end{align}
+with $\xi_0=\xi(0)$. The spheres start from rest, and both lengths approach $e^{\mu t'}$. After two $e$-folds the mean rate differs from $\mu$ by 0.1\%, and space is an expanding de Sitter space. While the pairs join, small tides appear once more, with at most a ninth of the strength that they had at the end of the collapse, and they decrease as $e^{-3\mu t'}$.
+
+\textit{The bound.} At this turn the causal patch extends to $0.67/\mu$ along $x$ and to $1.40/\mu$ across it. Its volume is $5.64/\mu^3$, that of 1.35 frames, and $3V/\Ar=1/\mu$. In the new space the ratio rises to $1.04/\mu$ and returns to $1/\mu$, and before the turn it is larger (Appendix~\ref{app:patch}). For the narrow spheres the light paths depend on the incoming speed as well [Eq.~(\ref{eq:lastpatch})]. Figure~\ref{fig:interior}(b) gives a trajectory obeying the bound. In the limit each patch is a single frame. This is the smallest radius that a de Sitter space can have, and $H=\mu$ is the largest Hubble rate.
+
+The space after the collapse is thus the beginning of an inflating space, with the rate of our own. Inflation ends when the free pairs have found partners, and how long it lasts depends on the share of the couples with which it began (chapters \ch{expansion} and \ch{condensate}). The singularity is replaced by flat space, a few times in succession, and the density of the pairs and the area of an entry are the same in it as everywhere.
+
+\textit{Regions.} At a turn with the radius $\rt$ at the time $\te$ the part of the interior that corresponds to an interval $dt$ of exterior time has the volume $6\pi\te\rs\,dt$ if it is the first. Each turn with coupled pairs multiplies the lengths along $x$ by $3\dot r_-^2$, and the volume at the next turn is larger by three times the ratio of the two times $\te$. At the last turn there are
+\begin{equation}
+ g\,\mu^2\rs\,dt \label{eq:worlds}
+\end{equation}
+regions with the volume of a causal patch, with $g$ between 20 and 50 for the mass of the Sun and between 2 and 6 for $\mu\rs=10^3$. From then on an observer can receive signals from one such region only, as long as space expands at this rate. If this ends after a finite number of $e$-folds, observers in different regions can receive common signals later. The space is connected and consists of a large number of regions of this kind.
+
+\subsection{Purification of the radiation}
+\label{sec:purify}
+
+The radiation is purified by the part of the interior before the first turn, whatever follows it. The partners of the quanta radiated in the time $dt$ fall into the corresponding part of the interior. On the surfaces of constant $r$ between $\frac34\rs$ and $\rt$ its volume decreases, and at $\rt$ it contains $6\pi\mu\te\,\rs\,dt/G$ pairs, with $\mu\te=0.018$ for the mass of the Sun and larger values for smaller masses. The logarithm of the dimension of their Hilbert space exceeds the entropy radiated in $dt$ by a factor of about $15\,\SH$. If the pairs of a frame are not told apart, the factor is $1.2\times10^{-9}\,\SH=7\times10^2(\mu\rs)^2$. The interior can therefore contain the partner modes at every stage of the evaporation except the last (Sec.~\ref{sec:smallest}). On the surface $r=\rt$ the interior that belongs to the whole lifetime contains $9\pi\mu\te M_0\tl\simeq9\,S_0^2$ pairs. The wavelengths of the partner modes there are at least of order $\rt$, which is much larger than $\Rm$ as long as the hole is wide. The exterior and the surface $r=\rt$ together form a complete spacelike surface, and the state on it is pure (Sec.~\ref{sec:pure}).
+
+The interior continues through the next falls into the new space, and the partners are in this space. There are about $4\times10^{-3}\,G/\rs^2$ quanta for each pair at the first turn and fewer at the later ones, and the state of the new space differs from that of a space without partners by corrections of this order. From the first turn on light travels only half a frame along the axis in all the time that follows, measured by the length at this turn, for the mass of the Sun. Only the part of the interior that corresponds to an interval of this length before the end of the evaporation can therefore be in contact with the exterior region after it.
+
+After the evaporation the exterior contains radiation in a mixed state with the entropy $\beta S_0$. The state of the radiation and the interior together is pure, as it was before the collapse. No remnant is needed to store the partners. The last stage of the evaporation begins when $\rs$ comes to $1/\mu$. The entropy that is left at this stage is the fraction $(\mu\rs)^{-2}$ of $S_0$ for the initial radius $\rs$, or $5\times10^{-66}$ for one solar mass.
+
+\subsection{The smallest black hole}
+\label{sec:smallest}
+
+A horizon of radius $\rs$ has $4\pi\rs^2/G$ entries, and the pairs in the flat space inside it can supply at most $3\nu\,\frac43\pi\rs^3=4\pi\mu\rs^3/G$ of them. They suffice only for $\rs\ge1/\mu$. This count depends on the slice, since other slices contain up to about twice as many pairs. What decides is the number of states, which is calculated below. For less energy than that of a hole of this radius a frame has more states than a black hole. Couples that pass through the region with both ends outside [Eq.~(\ref{eq:through})] do not help. They belong to the state of the exterior alone, and heat that crosses a horizon changes only the entries between its two sides. An expanding spherical interior requires $\mu\rs>4q_*/3$ even at full negative pressure (Sec.~\ref{sec:newspace}), and at $\rs=1/\mu$ no interior is left. At this size the black hole is a single frame in which all entries take up heat. Its mass is $1/2G\mu=4.5$ g, and its entropy is that of the entries of one frame, $\pi/G\mu^2=5.3\times10^{11}$. A smaller horizon does not exist, because no part of a frame can be distinguished (chapter \ch{gravity}).
+
+A frame that contains less energy than this is no black hole. A black hole that loses energy becomes smaller, and its temperature increases. A frame keeps its radius, because no part of it can be distinguished, and it keeps its temperature.
+
+\textit{Proposition 5.} Let a frame in which $k$ of the $K$ pairs are free be surrounded by frames without free pairs. It has the temperature $T=\mu/2\pi$ in the time of the frame for every $k$, and the energy $\frac34kT$.
+
+\textit{Proof.} The state of the spins of a frame is the same whether their partners are in the neighboring frames or are missing. It is that of $K$ pairs with one common rotation (chapter \ch{gravity}). With the state its generator is the same. The free pairs are all in this frame, so that no larger region has a part in their energy, and the correlations of the turns of its spins are thermal at the temperature of a patch of the radius $1/\mu$. Only the correlations with the neighbors distinguish the frames. The entries of a couple are correlated with those of the neighbor and carry no energy, and the three entries of a free pair carry $\frac14T$ each (chapter \ch{gravity}). This energy is exact for every number of pairs (chapter \ch{gravity}, Lemma on frames of few pairs), so that it is $\frac34kT$ down to the last one. $\square$
+
+\textit{A single frame and a uniform region.} Put $u=k/K$. A frame surrounded by coupled neighbors has energy $E_{\rm frame}=\frac34Ku\,\mu/(2\pi)$ by Proposition~5. If every frame of a large region has the same fraction $u$ of free pairs, these pairs share one rotation throughout the region. The horizon then has radius $1/(\mu u)$ and temperature $\mu u/(2\pi)$ (chapter \ch{expansion}). The energy per frame $E_{\rm uniform}$ acquires a second factor of $u$,
+\[
+ E_{\rm uniform}=u\,E_{\rm frame}.
+\]
+The two energies coincide at $u=1$. For $0<u<1$, assigning the smaller energy to the isolated frame would give $E/T=u(3k/4)$ at its own temperature. Its excess entropy $3k/4$ would violate the bound for a region of radius $1/\mu$ found below. The unpaired spin retained by a patch contributes a separate energy (chapter \ch{scales}).
+
+The missing partners thus determine the frame energy. At every $k$, the rate for emitting a quantum of energy $\omega$ is $e^{-\omega/T}$ times the absorption rate. Detailed balance gives the same ratio for the numbers of states at energies $E-\omega$ and $E$. Positivity of the relative entropy with respect to the vacuum bounds the excess entropy of any contents of the region by $E/T$. The known particles at the energy of a full frame would carry only $1/730$ of this entropy.
+
+The energy loss takes a time of order $10^{12}/\mu$, allowing the frame to equilibrate. As in the fixed-radius patch of chapter \ch{scales}, energy $E$ occupies $4E/T$ entries. Each contributes $1/4$ to the entropy, saturating the bound,
+\begin{equation}
+ S=\frac ET=\frac{2\pi E}\mu . \label{eq:smallest}
+\end{equation}
+This is the largest entropy available to energy $E$ inside radius $1/\mu$ \cite{bekenstein81}. Compare it with the black hole entropy $4\pi GE^2$ at the same energy. Their ratio is $1/(\mu\rs)$ with $\rs=2GE$, so the curves meet at $\rs=1/\mu$. Their slopes there are different.
+
+Indeed, the inverse temperature is the derivative of the entropy with respect to energy. At $\rs=1/\mu$ we obtain
+\[
+ \left.\frac{d(4\pi GE^2)}{dE}\right|_{\rs=1/\mu}
+ =\frac{4\pi}{\mu},\qquad
+ \frac{dS_{\rm frame}}{dE}=\frac{2\pi}{\mu}.
+\]
+Energy and entropy are continuous at the transition, while the temperature doubles. The black hole shrinks as it loses energy and obeys $M=2T\SH$. The frame has fixed radius and obeys $E=TS$.
+
+A distant observer measures the same frame temperature. The free pairs have pressure $-u_{\rm en}$ for energy density $u_{\rm en}$. The metric has $g_{tt}=-1+(k/K)\,\mu^2r^2$ inside and $g_{tt}=-1+2GM/r$ outside. At $r=1/\mu$ the values agree since $M=E=k/(2KG\mu)$. The same time coordinate thus has $g_{tt}=-1$ at the center and at infinity.
+
+The emission factor $e^{-2\pi\omega/\mu}$ remains fixed throughout this final stage. At temperature $\mu/(2\pi)=4.7\times10^{12}$ GeV the frame emits about $2\times10^{11}$ quanta of mean energy $10^{13}$ GeV in a time of order $10^{-26}$ s. The most energetic quantum carries about $10^{-5}$ of the Planck mass. An odd number of unpaired spins requires an odd number of the particles of chapter \ch{darkmatter} among the emitted quanta. The frame releases all its energy.
+
+The minimum energy of a black hole gives a threshold of $2.5\times10^{24}$ GeV for a collision. A frame of free pairs also needs many other free pairs elsewhere, as the correlation count below shows [Eq.~(\ref{eq:neck})]. A collision in flat space does not bring them, and at the threshold they have to be present already.
+
+\textit{Filling a frame in one passage.} What is the probability of reaching the last entry at the threshold? We can calculate it for an incident state resolved into contacts.
+
+Work in the fixed-radius sector of Proposition~5. Use the $K$ places of one frame, each of energy $e=3\mu/(8\pi)$ when free, in the large supply limit. Write $E_2=Ke$ for the energy of the full frame. Supply $K$ incoming shares of this energy with distinct destinations. The incoming free pairs carry correlations with a much larger system as in Eq.~(\ref{eq:neck}) below. At each destination leave the share outside or put it in the frame and move the coupled pair out. A change of place exchanges both species. The incident occupations are orthogonal. Their relative phases are kept. They have the same total energy, including the incident part. There is no measurement during the passage.
+
+More explicitly, let $a$ be a bit string of the transferred shares. Embed $|a\rangle$ by adjoining the original state of partners with the corresponding pairs interchanged. Call this isometry $V$. Orthogonality comes from the shares, so overlaps of the different arrangements of partners are allowed. The flip of bit $i$ lifted by $V$ performs the corresponding exchange of partners. These flips commute. They respect total spin when the occupation records are stored in singlet multiplicities.
+
+Take for each transfer the two lines of the contact clock of chapter \ch{gravity}, with gap $\ln3$. Use the even and odd superpositions of the two occupations as its stationary lines. On the fixed energy space the parent state is the image under $V$ of the product of $(I-X_i/2)/2$, where $X_i$ flips bit $i$. Its eigenvalues per share are $1/4,3/4$. The ratio is that of one triplet line to the singlet of that clock. We use the ratio on the two occupation lines, without selecting a magnetic axis. The generator up to a constant is $(\ln3)\sum_i X_i/2$ on the input space.
+
+Start with all the energy incident. For $k$ transferred shares the matrix element of $\sum_i X_i$ to the next symmetric state is $\sqrt{(k+1)(K-k)}$, by counting the possible flips in both directions. Equivalently exponentiate the individual contacts. In modular time $s$, with $\theta=s\ln3/2$, the amplitude on that normalized state and the probability of a full frame are
+\begin{align}
+ c_k&=\sqrt{\binom Kk}(-i\sin\theta)^k\cos^{K-k}\theta,\nonumber\\
+ P_{\rm full}&=\sin^{2K}\theta .
+ \label{eq:onepassage}
+\end{align}
+The probabilities sum to one. The expectation of the transferred energy is $E_2\sin^2\theta$, with the rest still incident. At the boundary the compactness $2GE\mu$ of the energy deposited is $k/K$. In the frame reading above, only the last state reaches unity. A pulse with fewer than $K$ shares cannot do so. At $s=\pi/\ln3$ the specified state transfers all the shares with certainty. If the contacts continue, they transfer them back. The probability refers to a reading at the end of the incident pulse.
+
+There is a sharp sensitivity to the preparation. Let the individual angles be $\pi/2+\delta_i$. Then $P_{\rm full}=\prod_i\cos^2\delta_i$ and for small errors $\ln P_{\rm full}=-\sum_i\delta_i^2+O(\sum_i\delta_i^4)$. A common error $1/\sqrt K$ gives $P_{\rm full}\to e^{-1}$ even though the mean compactness tends to one. The distinction between one missing share and none matters at the threshold.
+
+\textit{The last frame and the new space.} The frame returns its energy to the exterior. Its free pairs have this energy because they are correlated with spins outside the frame, and these spins have to be found. The correlations of a spin with all other spins of its species sum to one. If there are $N_{\rm f}$ free pairs in all, the $k$ in the frame account for
+\begin{equation}
+ 3k\,\frac{N_{\rm f}-k}{N_{\rm f}-1} \label{eq:neck}
+\end{equation}
+entries. For $N_{\rm f}=k>1$ the count vanishes. For $N_{\rm f}\gg k$ it approaches $3k$, the value used in Proposition~5. The frame thus needs a much larger population of free pairs elsewhere on the same spacelike surface.
+
+The state of the complete surface is pure. A couple factors out as a singlet and its spins cannot supply the correlations. This excludes the exterior at rest, which consists of couples. In an expanding exterior the free pairs predate the hole and their correlations with one another already sum to one. In the interior all pairs retain their partners up to the last turn, and the turn itself frees none. The available free pairs are those that enter at and after the last turn. These form the new space (Sec.~\ref{sec:newspace}).
+
+The last frame connects the two spaces through a neck with $3k$ entries on one side and $3(K-k)$ on the other. Spins emitted in a quantum retain their correlations with the new space. Couples with the neighboring frames replace them. The neck closes when the last free pair leaves. The exterior has recovered the energy, while the new space continues to expand independently.
+
+New regions form as long as the hole has an interior with a future and its angular momentum is sufficiently small at this stage (Sec.~\ref{sec:newspace}). For $k<K$ the bound $-g_{tt}\geq1-k/K$ holds everywhere. The frame has no horizon, and no part of it can separate from the exterior.
+
+The new space can accommodate the partners of the last quanta. In a time $1/\mu$ the frame emits entropy $0.6$, while the logarithm of the number of states of just one frame is $80$ even when its pairs are indistinguishable. The correction $\varepsilon$ of Eq.~(\ref{eq:delta}) reaches half the entropy of a mode at the maximum of the thermal spectrum at $\rs\simeq104/\mu$, or 470 g. Most of such a mode is reflected by the potential barrier. With the transmission the same happens at $1.2\times10^3/\mu$ or 5 kg for neutrinos, at $6\times10^3/\mu$ for photons and at $1.1\times10^5/\mu$ or 500 kg for gravitons. Above these sizes the results of Secs.~\ref{sec:radiation} and \ref{sec:horizon} hold. What is emitted below 500 kg is a fraction $6\times10^{-56}$ of the entropy for one solar mass.
+
+A similar transition is expected in string theory, where a black hole that has shrunk to the length of a string becomes a string with the same mass, which decays at a constant temperature \cite{hp}. There the entropy proportional to the energy comes from the number of the states of a string, and here from the entries of one frame.
+
+\section{Rotating black holes}
+\label{sec:rotating}
+\setcounter{proposition}{5}
+
+The holes considered so far were at rest, but every black hole that forms in nature rotates. In general relativity the interior of such a hole, with the angular momentum $J$, has a second horizon at $r_-$, inside the first one at $r_+$. Behind it are a ring with infinite curvature, another exterior and paths that return to their own past.
+
+The number of entries of the second horizon follows from the rotation alone. The areas of the two horizons obey $\mathcal A_+\mathcal A_-=(8\pi GJ)^2$, and their temperatures are inversely proportional to the areas, $T_-/T_+=\mathcal A_+/\mathcal A_-$. The state between them is in equilibrium with the first horizon. It cannot also be in equilibrium with the second one, which has another temperature. For a wave in one dimension the energy density that a falling observer finds at the proper time $\tau$ before the second horizon is
+\begin{equation}
+ -\frac1{48\pi\tau^2}\left(1-\frac{r_-^2}{r_+^2}\right) , \label{eq:inner}
+\end{equation}
+and in three dimensions such a flux has been calculated as well \cite{zilberman}. The state between the horizons is therefore not the vacuum of the second one. This flux alone is still weak at the distance of a frame, $10^{-10}$ of the density that would curve space there. What ends space is what falls in.
+
+Radiation comes into every hole from all sides and at all times. At the second horizon a part of it moves one way along the axis and the rest the other way. Two streams that cross, however weak they are, turn the approach to this horizon into a collapse to a spacelike singularity in front of it \cite{poisson90,hamilton17}. Equation~(\ref{eq:streams}) shows it. The solution ends there. It contains neither the second horizon nor the ring, and nothing has to be known about what could lie behind.
+
+\begin{proposition}
+\label{prop:rotating}
+Let two weak streams cross at the second horizon of a rotating hole. A solution that goes on to its end reaches the bound on causal patches at the proper time $1/\mu$ before the place of this horizon, as long as $r_-$ is larger than $(2GM/\mu^2)^{1/3}$, the radius at which the curvature in the interior of a hole at rest is that of a frame.
+\end{proposition}
+
+\begin{proof}
+Let $\varepsilon$ be the ratio of the energy of the streams to the one that would determine the rates at the time $\tau$ before the horizon. It stays the same on the way, because both grow as $\tau^{-2}$. By Eq.~(\ref{eq:streams}) the spheres begin to shrink when about $e^{-1/\varepsilon}$ of the time is left. For the radiation of today $1/\varepsilon$ is $10^{50}$ in a hole of one solar mass and $10^{31}$ in the one of the galaxy M87, so that the collapse takes less than any length that occurs in space. The end of the solution is thus at the place of the horizon, and the patch of an observer consists of the points from which light reaches the place where the observer meets it. The radius of curvature before it is of order $r_-$, which is $10^{31}$ frames for one solar mass and $J=0.7\,GM^2$. Space is flat on the scale of a patch, and the metric remains continuous up to there \cite{dafermos}. On a flat section the patch at the time $\tau$ is then a ball of radius $\tau$ in front of the end. With $3V/\mathcal A=\tau$ the bound $3V/\mathcal A\ge1/\mu$ of Proposition 1 is saturated at $\tau=1/\mu$. On the homogeneous sections, which bend toward the horizon, $3V/\mathcal A=\frac32\tau$, and it is saturated at $\tau=2/3\mu$.
+\end{proof}
+
+The interior of a rotating black hole is the space between its two horizons, and it ends before the second. The bound excludes a solution that goes on to the second horizon. When it ends depends on what follows, as in a hole at rest. The ring does not exist, and neither does the passage to another exterior. The paths into the past do not exist either, because in the solution of Kerr all of them lead through the ring. The order of time holds inside black holes as it does outside. The time that an observer has in the equatorial plane is at most $\pi GM$ for every rotation, as in a hole at rest. The turn comes within about the last frame before the second horizon, since space is flat on the scale of a patch until then and the fall goes on to the last step that the bound allows (Sec.~\ref{sec:turn}).
+
+\textit{The approach to the second horizon.} Close to this horizon the lengths along the axis shrink as the time $\tau$ that is left, and the spheres keep their size. The exponents of Kasner are $1,0,0$. Of the radiation that falls in from all sides about a fifth moves one way along the axis there and four fifths the other way, for $J=0.7\,GM^2$. A single stream has no effect on the exponents. Two that cross have the energy density $s/8\pi G\,L^2r^2$, where $L$ is a length along the axis. In terms of $\theta$ with $dt=Lr^2d\theta$ the solution is
+\begin{equation}
+ r\propto e^{-k\theta},\qquad\ln L=\frac{k\theta}2+\frac s{4k^2}\,e^{-2k\theta}+\text{const} \label{eq:streams}
+\end{equation}
+as long as the curvature of the spheres does not matter. However weak the streams are, the exponents go from $1,0,0$ over to $-\frac13,\frac23,\frac23$, those of the collapse in a hole at rest. That mass inflation \cite{poisson90} is followed by a collapse to a spacelike singularity in every rotating hole that takes something in has been found with the complete equations as well \cite{hamilton17}. The time that is left is thus finite, the bound excludes the end of it, and the contraction has to turn.
+
+\textit{A turn for any exponents.} The turn of a hole at rest has a general form.
+
+\begin{proposition}
+\label{prop:turn}
+Let the collapse end by an action that is the same in all directions, at a fixed volume and without energy. A collapse with the exponents $p_i$ then becomes an expansion with the exponents $\frac23-p_i$. If new volume is filled with free pairs, the rates are
+\begin{equation}
+ h_i=H+\Bigl(\frac13-p_i\Bigr)\frac{V_0}{\tau_{\rm e}V},\qquad H^2=\mu^2\Bigl(1-\frac{V_0}V\Bigr)+\frac{V_0^2}{9\,\tau_{\rm e}^2V^2} \label{eq:rates}
+\end{equation}
+for all exponents, and $V/V_0=\frac12+\zeta\sinh(3\mu t'+\phi)$ with $\zeta^2=1/9\mu^2\tau_{\rm e}^2-\frac14$ and $\sinh\phi=1/2\zeta$.
+\end{proposition}
+
+\begin{proof}
+The rates before the turn are $-p_i/\tau$, with the mean $-1/3\tau$ and the deviations $(\frac13-p_i)/\tau$. An isotropic action keeps the deviations, and without energy $H^2$ is one sixth of the sum of their squares, so that $H$ can only change its sign. This gives $(\frac23-p_i)/\tau$. Afterwards the deviations decrease as $V_0/V$ and the energy density is $(3\mu^2/8\pi G)(1-V_0/V)$. With these in Einstein's equation the rates follow, and the integral of $\dot V=3HV$ is the volume.
+\end{proof}
+
+\textit{The turn.} The pairs that join have partners, since a turn frees none (Proposition 3). At a turn close to the second horizon the exponents $1,0,0$ become $-\frac13,\frac23,\frac23$ of an expansion (Proposition~\ref{prop:turn}). The spheres grow, the axis contracts, and the streams gain until they stop both. The width that the spheres reach depends on the time of the turn only through a logarithm. It is a few times $r_-/\sqrt\varepsilon$, where $\varepsilon$ is the ratio of the energy of the streams to the one that would determine the expansion. With the energy $\dot M$ that falls in during a unit of time it is about
+\begin{equation}
+ r_1\simeq3\left(\frac{1-J^2/G^2M^4}{2G\dot M}\right)^{1/2}GM . \label{eq:width}
+\end{equation}
+For radiation from all sides $\dot M$ is proportional to $M^2$, and the width is of the order of the radius of curvature that this radiation has outside. For the radiation of today this is $10^{28}$~m for a hole of any mass. The interior of a rotating hole opens into a closed and nearly empty space.
+
+\textit{The next falls.} From the largest width the spheres fall as in a hole at rest. What is different is the angular momentum. It is the same for all spheres, and it acts as a core that repels.
+
+\begin{proposition}
+\label{prop:core}
+Let an empty space be alike along an axis and symmetric about it, and let its spheres be at rest with the area $\Ar$ and the angular momentum $J$. For $\Ar<8\pi GJ$ the spheres open until they have the area $(8\pi GJ)^2/\Ar$, and for $\Ar>8\pi GJ$ they fall to this area, if nothing ends the fall. With turns that come as late as in a hole at rest, no sphere becomes smaller than about
+\begin{equation}
+ r_{\min}=\sqrt{\tfrac32\,\tau_{\rm e}\,r_J},\qquad r_J=\sqrt{2GJ} . \label{eq:rmin}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Space that starts from rest and expands along the axis as $t$ is the neighborhood of a horizon, on the side where the time runs away from it. The space between two horizons of this kind is empty, and their areas have the product $(8\pi GJ)^2$ \cite{ansorg}. This gives the first statement. A fall thus begins with $r_1>r_J$. It ends at the radius $r_J^2/r_1$ of the other horizon or before it, at a turn with the radius $(\frac94\tau_{\rm e}^2r_1)^{1/3}$. The larger of the two is smallest where they are equal, for $r_1=r_J^{3/2}(\frac32\tau_{\rm e})^{-1/2}$, and there it is $r_{\min}$.
+\end{proof}
+
+A sphere that comes to rest inside the core opens again. For the mass of the Sun and $J=0.7\,GM^2$ the core has the radius $r_J=1.7$~km, and no sphere becomes narrower than $3\times10^{15}$ frames across the lines along the axis. The last turn of the hole at rest, at spheres of one frame, is never reached. With streams as weak as in such a hole every fall is followed by a wider opening, because the lengths along the axis grow at each turn and dilute the streams. An interior in which all pairs have partners has no end here. It needs no free pairs, and none come in. The argument applies to rotation and also to charge. In the charged case the interior is homogeneous and the equations can be integrated through all turns, with $\Ar_+\Ar_-=(4\pi GQ^2)^2$. The following shows that the interior does not have to be symmetric.
+
+\textit{The turn in any space.} Let $K_{ij}$ be the rates at which lengths change, on a surface on which their sum $K$ is constant. The turn takes $K_{ij}$ into $K_{ij}-\frac23Kg_{ij}$. The sum changes its sign, and the metric and the differences of the rates stay. With them $K_{ij}K^{ij}-K^2$ and the divergence of $K_{ij}-Kg_{ij}$ are the same as before, so that Einstein's equation for the initial values remains fulfilled in every space. In the form of York \cite{york} the time is $K$ and the variable is the shape of space. A turn sets this time back and changes nothing else. It acts alike in all directions at the second horizon as well. What cannot become smaller is the number of the pairs in a patch. This number has no direction, and the patch is a ball there, with the radius of one frame.
+
+\textit{The least area.} The core can be found without the solution between two horizons.
+
+\begin{proposition}
+\label{prop:least}
+Let an interior be symmetric about an axis, with any shape and with any content of positive energy, and let a closed surface around the axis have the angular momentum $J$. At a turn at which $|K|=1/\tau_{\rm e}$, and at which the curvature of space is small compared with $1/\tau_{\rm e}^2$, its area $\Ar$ and its largest distance $\rho_{\max}$ from the axis, measured as a circumference over $2\pi$, obey
+\begin{equation}
+ \Ar\,\rho_{\max}\ge8\pi\sqrt3\;G|J|\,\tau_{\rm e} . \label{eq:least}
+\end{equation}
+If the circumference grows along the surface no faster than in flat space, $\Ar\ge(8\pi\sqrt{6\pi}\;G|J|\,\tau_{\rm e})^{2/3}$.
+\end{proposition}
+
+\begin{proof}
+The angular momentum is $8\pi GJ=\oint K_{ij}\varphi^in^jd\Ar$, where $\varphi$ is the displacement by a rotation and $n$ the normal. By Einstein's equation $K_{ij}K^{ij}$ is at most $K^2$, up to the curvature of space. The square of the part of $K_{ij}$ without a trace is then at most $\frac23K^2$, and an element between two orthogonal directions is at most $|K|/\sqrt3$. The length of $\varphi$ is the distance $\rho$ from the axis. Hence $8\pi G|J|\le\oint\rho\,d\Ar/\sqrt3\tau_{\rm e}\le\rho_{\max}\Ar/\sqrt3\tau_{\rm e}$. The surface begins on the axis, reaches its largest $\rho$ and comes back. If $\rho$ changes along it by no more than the length of the path, $\Ar\ge2\pi\rho_{\max}^2$, and this gives the second statement.
+\end{proof}
+
+An angular momentum needs a rate, a lever, and an area, and at a turn the rate has a limit. For one solar mass and $J=0.7\,GM^2$ the second statement gives the area of a sphere with a radius of $10^{21}$ frames. It is larger than the one that belongs to Eq.~(\ref{eq:rmin}), because $r_{\min}$ is the width across the lines along the axis. These lines are twisted, and every closed surface is inclined to them. The proposition holds at every turn and for every number of turns. A closed surface with the radius $0.82/\mu$, at the estimated crossing of the two areas, would need a $J$ below 1 to $4\times10^{11}\,\hbar$. Pairs with partners run out of time only if the closed surfaces shrink without a limit (Proposition 4). The angular momentum excludes that the area and the width do so together.
+
+\textit{Deformed spheres.} For a hole at rest that is deformed symmetrically about an axis all solutions are known \cite{geroch,frolov07}. Let the lengths on the spheres at the beginning of a fall be changed by $e^u$ along the meridians and by $e^{-u}$ across them, up to constant factors, where $u(y)$ is any function of $y=\cos\theta$ with the same value at both poles. At the end of the fall the exponents are $-\frac13,\frac23,\frac23$ at every point. The axis is stretched everywhere alike at the turn, and the next fall begins with
+\begin{equation}
+ u'(y)=-u(-y) . \label{eq:mirror}
+\end{equation}
+A deformation of any size neither grows nor fades. After two falls it is what it was.
+
+\textit{Without symmetry.} On a round sphere the waves with the number $\ell$ obey one equation, however they are oriented. A small deformation that is not symmetric about the axis therefore keeps its size as well. A small twist of the lines along the axis obeys a second equation, which can be solved exactly. The shape of the twist and its momentum, the element of $K_{ij}$ between the axis and the sphere, are a canonical pair. For $\ell=1$ the momentum belongs to the angular momentum, and the shape becomes three times smaller in a fall while the volume at the turn grows by the factor three. For $\ell\ge2$ the shape turns into momentum. On spheres of the radius $r$, in units of $|K|$ at the turn, a twist $B$ leaves the momentum $\frac12[\ell(\ell+1)]^{1/2}\,rB$, and a momentum grows by the factor $\frac12\ell(\ell+1)$, as long as both are small. No twist is lost. At the second horizon a deformation that rests at the first one runs along the axis, because the two rotate at different rates. It then acts like the streams of Eq.~(\ref{eq:streams}).
+
+What falls into a hole does not come equally from all sides, but the second horizon rotates under it. For one solar mass and $J=0.7\,GM^2$ this takes 25~$\mu$s, and on the way from the first turn to the width of Eq.~(\ref{eq:width}) light passes along the axis what has fallen in during more than $10^{40}$ rotations. What acts is the mean over the rotations, which is symmetric about the axis. Astrophysical black holes keep pairs with partners, and no new space begins in them before the last moments of their evaporation.
+
+\textit{Large deformations.} One relation holds for a deformation of any size and without any symmetry.
+
+\begin{proposition}
+\label{prop:sphere}
+Let nothing in an interior depend on the place along the axis. Let $L$ be the stretching of the axis, $f$ the twist of the lines along the axis per area, $\sigma^2$ the square of $K_{ij}$ without its trace, and $\rho$ the energy density. On a surface of constant $K$ take the sphere of the lines along the axis, with the distances between the lines and the area $\Ar$ that belongs to them. Then
+\begin{equation}
+ \oint\Bigl(\sigma^2+\tfrac12L^2f^2+2\,|\nabla\ln L|^2+16\pi G\rho\Bigr)d\Ar=8\pi+\tfrac23K^2\Ar . \label{eq:sphere}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Einstein's equation for the initial values is ${}^3\cR+\frac23K^2-\sigma^2=16\pi G\rho$. The curvature of space is ${}^3\cR={}^2\cR-\frac12L^2f^2-2\,\nabla^2L/L$ with the curvature ${}^2\cR$ of this sphere. The integral of ${}^2\cR$ is $8\pi$, and that of $\nabla^2L/L$ is the integral of $|\nabla\ln L|^2$.
+\end{proof}
+
+At a sphere with the radius of a frame the right side is of the order of 30. The twist and its momentum are then small at every place, and not only the angular momentum. Between two turns the equations conserve the volume of phase space, and a turn changes neither the twist nor its momentum. Let the spheres shrink from the radius $r$ to $r'$ while the volume per length of the axis grows by the factor $G_V$. A wave of the twist, shape and momentum together, then has at most the part $G_Vr'/r$ of its phase space left, and the phase space of a wave of the stretching grows by at most $G_V$. For $N$ waves of each kind the interiors that come down to $r'$ are thus at most a part of the order $(G_V^2\,r'/r)^N$. Spheres without twist come from $10^{21}$ frames to one frame in five falls. In all closed spaces that were calculated the volume grows in one fall by a factor of 14 at most. With this the part is $3\times10^{-10}$ for each $N$, and $10^{42}$ waves fit on such a sphere. A strong deformation can take the angular momentum away from the spheres, but it leaves the twist in another form.
+
+A closed space with three unequal axes \cite{bkl} can be followed through all turns. The spaces that have less than a volume $V$ at a turn occupy a finite part of phase space, proportional to $V^2$ up to logarithms. Those that fall below $qV$ are at most a fraction $q^2$ of those below $V$, for any number of falls until a space is as large as before again, since the step from turn to turn can be reversed and there is no more room than $q^2$. The volume thus grows in the mean, by a factor of 1.7 in the first fall and of about 3 in the following ones. What opens a new space is a narrow surface and not a small volume. A surface that halves the space has at least $16\pi$ times the product of the two shorter axes, and the part of the spaces in which it is as small as a frame decreases as $1/V$.
+
+\textit{The holes that open a new space.} The count of states favors free pairs below a radius of about $0.82/\mu$. This requires a core of less than about two frames, or
+\begin{equation}
+ J<4\times10^{11}\,\hbar . \label{eq:jlimit}
+\end{equation}
+No hole in nature is this quiet. The entropy $2\pi GM^2[1+(1-J^2/G^2M^4)^{1/2}]$ alone gives $J$ a spread of $\sqrt{3/2\pi}\,M/M_{\rm P}$ in units of $\hbar$, with the Planck mass $M_{\rm P}$, since a hole takes in and gives off quanta with angular momentum. The limit is met by holes of less than about $10^4$~kg. An evaporating hole passes this mass a few microseconds before its end. The part of the interior that belongs to these microseconds is that of a hole at rest, and there new space begins, in some $10^{36}$ to $10^{39}$ regions. In all other parts of the interior the pairs keep partners.
+
+The condition of Proposition~\ref{prop:rotating} is $J/GM^2>2.6\times10^{-11}$ for one solar mass, and every hole that forms from matter exceeds it by far. This is therefore the general case, and the hole at rest is the exception. The matter of the star itself, which falls in before the second horizon has formed, can meet a spacelike singularity instead. The bound excludes that the collapse goes on to it, for every form of this singularity under the conditions of Proposition~\ref{prop:collapse}.
+
+\begin{proposition}
+\label{prop:collapse}
+Consider the nested causal patches of an observer approaching an endpoint in finite proper time. Label the freely falling observers on an initial section of finite volume and follow them without crossings. Let $J=dV_t/dV_0$ measure the volume change. Suppose the labels that stay in the patch to the end have zero initial volume. If the ratio
+\[
+ B(t)=\frac{\langle J^{-1}\rangle_{\partial P(t)}}
+                {\langle J^{-1}\rangle_{P(t)}}
+\]
+is integrable in time up to the endpoint, the radius $3V/\Ar$ falls below every positive bound before the end. The averages use the instantaneous area and volume, respectively.
+\end{proposition}
+
+\begin{proof}
+The volume $m(t)$ that the surviving labels occupied initially is $\int_{P(t)}J^{-1}dV_t$. Its only change comes from the boundary, moving inward at unit speed in the local rest frame. Hence
+\[
+ -\dot m=\int_{\partial P(t)}J^{-1}d\Ar,\qquad
+ -\frac{d\ln m}{dt}=\frac{\Ar}{V}B(t).
+\]
+If $3V/\Ar\ge1/\mu$ throughout a final interval, $m$ retains at least the fraction $\exp(-3\mu\int B\,dt)>0$ of its value at the start of the interval. This contradicts the loss of all but a set of zero volume. The same argument applies to every positive lower bound.
+\end{proof}
+ Matter that falls into a black hole under these conditions does not reach a singularity.
+
+\section{Worked examples}
+\label{sec:examples}
+
+\subsection{One solar mass}
+
+A black hole with the mass of the Sun has $\rs=2.95$ km, $T=6.2\times10^{-8}$ K and $\SH=1.05\times10^{77}$, so that $n=6.5\times10^{38}$. One more entry requires the energy $1.3\times10^{-12}$ eV. With $\mu\rs=4.4\times10^{32}$ it has $6\times10^{109}$ pairs inside on a flat slice, $6\times10^{32}$ for each unit of $\SH$. Its lifetime is $3.6\times10^{66}$ years. It emits $2.3\times10^{76}$ quanta with the entropy $1.67\times10^{77}$, more than the horizon had at the beginning.
+
+A bosonic mode with $\omega=2.82\,T$, the maximum of the energy in a thermal spectrum, has the mean occupation number 0.063 and the entropy 0.24. The correction $\varepsilon\simeq4\times10^{-31}$ to this entropy is smaller by 30 orders of magnitude. For the limiting layer of Eq.~(\ref{eq:end}) the Schwarzschild solution ends at $\rt=4.5\times10^{-20}$~m, $1.2\times10^{-31}$~m before the singularity. The spheres then fall from this radius to $2\times10^{-27}$~m and to about $1.5\times10^{-29}$~m, and at the last turn they have the radius of about one frame, $7\times10^{-30}$~m. The part of the interior that belongs to one second of exterior time contains there 4 to $10\times10^{71}$ regions of the size of a causal patch. This is the case without rotation. With $J=0.7\,GM^2$ no sphere becomes narrower than $2\times10^{-14}$~m across the lines along the axis, and all pairs keep their partners (Sec.~\ref{sec:rotating}).
+
+\subsection{A small black hole}
+
+A black hole of $10^{15}$ kg has $\rs=1.5\times10^{-12}$ m and the temperature 11 keV, and it emits all three neutrinos. Its lifetime is $2\times10^{20}$ years. The entropy of the horizon decreases from $2.7\times10^{46}$ to zero while that of the radiation rises to $4.3\times10^{46}$. The same layer calculation gives the end of the Schwarzschild solution at $\rt=4.9\times10^{-25}$ m, at $\te=0.028/\mu=1.9\times10^{-31}$ m, where the Kretschmann scalar is $4\times10^6\,\mu^4=1.4\times10^{-16}$ in Planck units. At the second turn the spheres have the radius of nine frames, and there is one turn fewer than for the mass of the Sun.
+
+\subsection{Other causal patches}
+
+The bound (\ref{eq:bound}) applies to every causal patch. For an expanding de Sitter space it is $H\le\mu$. With the value of chapter \ch{scales} this is $3.0\times10^{13}$ GeV, below the limit of $5\times10^{13}$ GeV from the search for primordial gravitational waves \cite{bicep}. In a contracting universe filled with radiation the contraction turns into an expansion at the same rate by the argument of Sec.~\ref{sec:turn}, with the radiation in it. If coupled pairs join, as they do in an interior, the expansion has no end, the patch has no limit, and the bound does not determine the time of the turn. If free pairs joined, space would approach the same de Sitter space. With this future the patch reaches the bound at the rate $1.12\,\mu$, at the time $0.445/\mu$ before the singularity of the solution without an end. The energy density has then 1.26 times the value (\ref{eq:rho}).
+
+\section{Comparison with other work}
+\label{sec:comparison}
+
+\textit{Unitarity and firewalls.} Page's argument \cite{page93} requires $\SH$ to bound the entanglement of the radiation, which would be the case if the exterior always coupled to the same spins. In terms of the postulates of Ref.~\cite{amps}, effective field theory holds outside the horizon (postulate 2) and an infalling observer finds the vacuum (postulate 4). Postulates 1 and 3 do not hold. The evolution from the collapsing matter to the radiation is not unitary, since the radiation is entangled with the interior, and $\SH$, which governs the exchange of heat, is not the logarithm of the dimension of a space of states.
+
+\textit{Remnants and the volume of the interior.} From the vacuum at the horizon Hawking concluded that the radiation is in a mixed state, and Unruh and Wald \cite{unruhwald} argue for accepting it. The objection has been that the partners must either remain in a Planck-size remnant with a large number of states or be lost in a singularity. Here they are in an interior whose number of states grows with its volume and suffices for them up to the end of the Schwarzschild solution. In Ref.~\cite{rovelli} the interior has more than $e^{\SH}$ states as well, and the information leaves it slowly from a long-lived remnant. Here it stays in the interior.
+
+\textit{Islands.} The island formula \cite{penington,aemm,review} leads to the Page curve, with the interior encoded in the radiation at late times. Here the spins of the interior and those of the exterior are different degrees of freedom, and the entropy of the radiation is that of a subsystem in the usual sense.
+
+\textit{Continuation of the interior.} Frolov, Markov and Mukhanov \cite{fmm89,fmm90} joined the two metrics by assuming a limiting curvature, with a de Sitter region that first contracts, and Poisson and Israel \cite{poisson} found a core of constant density at a radius proportional to $\rs^{1/3}$ from the polarization of the vacuum. Here the limit follows from the density of the spins. The pressure in Eq.~(\ref{eq:layer}) turns the collapse into flat space in the Kasner limit. The de Sitter space develops at the last turn, as free pairs join. Barrab\`es and Frolov \cite{barrabes} obtained separate spaces in the model of Ref.~\cite{fmm90} from a transition that begins independently at different places.
+
+\section{Summary}
+\label{sec:summary}
+
+The thermodynamic entropy of a black hole and the number of its interior states are different quantities. $\SH=n^2/4$ is the entropy of the fields that couple the exterior to the interior at a given time. It obeys the laws of thermodynamics and decreases when the black hole radiates. The logarithm of the number of interior states is proportional to the volume. The area of the horizon limits the exchange of heat, and the volume of the interior limits the entanglement. For an observer outside, and for a black hole wider than about a hundred frames, the spectrum of the radiation, its entropy and the vacuum at the horizon are those of Hawking's calculation, up to corrections of order $\ln(\mu\rs)/(\mu\rs)$. The collapse in the interior ends before the singularity. A pressure impulse acting on the volume alone reverses the mean rate and makes the wide interior flat to leading order. The spheres fall again, because the pairs that join have partners, and this repeats until they have the radius of about one frame. Free pairs join then and let the interior expand up to the rate of inflation, because an interior without them would last only for a finite time. With angular momentum the spheres open again before they are so small, and the interior goes on with coupled pairs alone. The smallest black hole is a single frame, with a mass of about 4 g, and it returns its energy at one temperature.
+
+Table~\ref{tab:steps} shows how the results follow from each other. The size bound gives the latest time of a turn, and the limiting layer of Eq.~(\ref{eq:end}) the pressure at the first one. The rate $\mu$ is calculated in chapter \ch{scales}.
+
+\begin{table*}
+\caption{Black hole radiation and interior evolution. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.39\textwidth}>{\raggedright\arraybackslash}p{.55\textwidth}}
+Result & Rests on \\
+\colrule
+Vacuum across the horizon, Eq.~(\ref{eq:pair}) & two-point function (\ch{spacetime}) \\
+Entropy $\Ar/4G$ of the horizon, Eq.~(\ref{eq:SH}) & energy and entropy of an entry (\ch{gravity}) \\
+Entropy of the radiation, no firewall, Eqs.~(\ref{eq:step}), (\ref{eq:Srad}) & pure state of the whole (\ch{singlet}); vacuum at the horizon; strong subadditivity \\
+No patch smaller than a frame, Eq.~(\ref{eq:bound}) & sum rule for the total spin (\ch{singlet}); three entries for each pair \\
+End and turn of the collapse, Eqs.~(\ref{eq:end}), (\ref{eq:kick}) & the patch bound; unitarity; a fall to the last step that the bound allows \\
+A last turn and a new space, Proposition~4, Eq.~(\ref{eq:openingtest}) & the patch bound at all times; free pairs with negative pressure (\ch{expansion}) \\
+No singularity in a rotating hole, Propositions~\ref{prop:rotating} and \ref{prop:least} & the patch bound; conservation of angular momentum \\
+No black hole smaller than a frame, Eq.~(\ref{eq:smallest}) & fixed radius of a frame (\ch{gravity}, \ch{scales}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\appendix
+
+\section{Entropy of a pair}
+\label{app:pair}
+
+The modes $c$ of Eq.~(\ref{eq:mode}) and its counterpart $\tilde c=\sqrt{N_\omega+1}\,\tilde b-\sqrt{N_\omega}\,b^\dagger$ are related to $b$ and $\tilde b$ by a Bogoliubov transformation, which is a unitary operator on the two modes, so that $S(b\tilde b)=S(c\,\tilde c)$. Among all states of two modes with given mean occupation numbers the product of two thermal states has the largest entropy. If both numbers are at most $\delta$,
+\begin{equation}
+ S(b\tilde b)\le\varepsilon=2\left[(1+\delta)\ln(1+\delta)-\delta\ln\delta\right] . \label{eq:delta}
+\end{equation}
+For fermions the bound is $2[-\delta\ln\delta-(1-\delta)\ln(1-\delta)]$. The reflection at the potential barrier is a unitary transformation of the exterior modes. The wave that comes in from infinity is in the vacuum. The outgoing wave packet at infinity is a part of the mode $b$, and the state of this part with the reflected part and $\tilde b$ has the same entropy as that of $b\tilde b$.
+
+The number $\delta$ is the number of quanta that an infalling observer sees, and it has two sources. For a wave packet at the distance $d$ from the horizon the correlation functions in a freely falling frame are those of flat space up to terms of order $(d/\rs)^2$. At short distances the smallest length $\varepsilon_{\rm f}=\Rm/\sqrt\pi$ of the fields changes the correlation functions that a frame resolves by terms of order $(k\varepsilon_{\rm f})^2$ for the wave number $k\simeq1/d$. The relation between frequency and wave number does not change (chapter \ch{gravity}). A mode that starts in the vacuum of the freely falling frame at short wavelengths remains in it while its wavelength increases. Calculations show that this is so even with a modified dispersion relation \cite{unruh95}. During its emission a wave packet passes all distances between $\varepsilon_{\rm f}$ and $\rs$. The later evolution is unitary on the pair, so that its entropy can be evaluated at any one distance. The sum of the two corrections is smallest at $d=\sqrt{\varepsilon_{\rm f}\rs}$, where it is $\delta\simeq2\varepsilon_{\rm f}/\rs$, since the number of quanta is linear in the two-point function. For one solar mass $\delta=2.5\times10^{-33}$ and $\varepsilon=3.9\times10^{-31}$.
+
+\section{Emission rates}
+\label{app:rates}
+
+The mean number of quanta at infinity in a mode with the frequency $\omega$ and the angular momentum $l$ is
+\begin{equation}
+ N_{\omega l}=\frac{\Gamma_l(\omega)}{e^{\omega/T}\mp1} , \label{eq:grey}
+\end{equation}
+with the greybody factor $\Gamma_l$, the transmission probability of the potential barrier. The state of each mode is thermal with this mean number, and the rates at which number, energy and entropy are emitted are
+\begin{equation}
+ \sum_{\rm fields}\sum_{l}2(2l+1)\int_0^\infty\frac{d\omega}{2\pi}\,\{N_{\omega l},\;\omega\,N_{\omega l},\;\sigma(N_{\omega l})\} , \label{eq:ratesum}
+\end{equation}
+where the factor 2 is for the helicities and $\sigma(x)=\pm(1\pm x)\ln(1\pm x)-x\ln x$ for bosons and fermions. For a fixed set of massless fields the energy rate is $\alpha/(G^2M^2)$ with a constant $\alpha$, which gives $\tl=G^2M_0^3/(3\alpha)$ and $\beta=T\,(d\Srad/dt)/(dE/dt)$.
+
+We obtained $\Gamma_l$ by integrating the radial wave equation $\psi''+(\omega^2-U)\psi=0$ in the tortoise coordinate $r_*$ from the horizon, where $\psi=e^{-i\omega r_*}$, to large radii. The potentials are $U=f[l(l+1)/r^2+(1-\lambda^2)\rs/r^3]$ with the helicity $\lambda$, for photons ($|\lambda|=1$, $l\ge1$) and gravitons ($|\lambda|=2$, $l\ge2$), with $f=1-\rs/r$, and for neutrinos $U=w^2+dw/dr_*$ with $w=(l+\frac12)\sqrt f/r$ and $l\ge\frac12$. The sums include the seven lowest values of $l$ for each field and give the constants of Table~\ref{tab:rates}, which agree with those of Page \cite{page76}.
+
+\begin{table}
+\caption{Emission by a black hole for one field with two helicity states: rates of the number of quanta $dN_\gamma/dt$ and of the energy $dE/dt$, mean energy of a quantum, and $\beta$ for the field alone.}
+\label{tab:rates}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Field & $GM\,dN_\gamma/dt$ & $G^2M^2\,dE/dt$ & $\langle\omega\rangle/T$ & $\beta$ \\
+\colrule
+Neutrino & $4.86\times10^{-4}$ & $8.18\times10^{-5}$ & 4.23 & 1.639 \\
+Photon & $1.48\times10^{-4}$ & $3.36\times10^{-5}$ & 5.71 & 1.500 \\
+Graviton & $1.11\times10^{-5}$ & $3.84\times10^{-6}$ & 8.69 & 1.348 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{Mass thresholds.} The energy and entropy rates weight the transmitted modes differently. To evaluate the change in $\beta$ both rates must therefore be integrated with the massive transmission probabilities. Use $x=\omega/T$, $z=m/T$ and sum from $x=z$ upwards. For spin $\frac12$ the two signs of the angular quantum number $\kappa=\pm(l+\frac12)$ each have weight $|\kappa|$ per helicity. With $f=\Gamma_\kappa/(e^x+1)$ the two integrands for $G^2M^2$ times the power and $G^2M^2T$ times the entropy flux are respectively $xf$ and $-f\ln f-(1-f)\ln(1-f)$, both divided by $128\pi^3$. Their massless limits integrated over the modes are $4.092\times10^{-5}$ and $6.707\times10^{-5}$ per helicity.
+
+For clarity, the massive radial calculation can be given in transfer matrix form. In units $\rs=1$ put $e=x/(4\pi)$, $m_*=z/(4\pi)$, $s=\ln(r-1)$ and $q=\kappa^2+m_*^2r^2$. The two first order radial equations for a free spinor give the fundamental matrix
+\begin{align*}
+ \frac{dU}{ds}&=\begin{pmatrix}a&-b\\ b&-a\end{pmatrix}U,\\
+ a&=\sqrt{(1-1/r)q},\qquad
+ b=er+\frac{m_*\kappa(r-1)}{2q}.
+\end{align*}
+Start with the identity close to the horizon. At large radius the positive form for propagation is
+\[
+ Q=\frac1{\sqrt{b^2-a^2}}\begin{pmatrix}b&-a\\-a&b\end{pmatrix}.
+\]
+It reduces to the identity at the horizon. Both $U$ and $Q$ have determinant one. In coordinates normalized by $Q$, the two singular values of the transfer are thus $h$ and $1/h$. Resolving into incident and reflected waves gives incident amplitude of modulus $(h+1/h)/2$ for unit transmitted amplitude. Hence $\Gamma_\kappa=4/[2+\mathrm{tr}(U^{\mathsf T} Q U)]$ in the large radius limit.
+
+For a new species with initial $z_0=m/T_0$ the ratio $z=z_0u$ decreases as the mass decreases. Holding the lighter species fixed and denoting their ratio by $\beta_0$, the change in the integrated entropy in units of $S_0$ is
+\[
+ \frac{2}{z_0^2}\int_0^{z_0} z\,[\beta(z)-\beta_0]\,dz .
+\]
+Here $\beta(z)$ is the ratio for all the species together. For the solar case $T_0=5.32\times10^{-12}$~eV and the two massive neutrinos have masses $8.60$ and $50.1$~meV (chapter \ch{leptons}). For the smaller hole $T_0=10.57$~keV and the first appreciable threshold is $0.511$~MeV with four electron and positron states. Integrating through $z=20$ gives $-0.0013198$ for this threshold with seven angular momenta. With eight and a finer energy grid the result is $-0.0013197$.
+
+\section{The causal patch}
+\label{app:patch}
+
+In the metric (\ref{eq:kasner}) the momenta $k_x$ and $k_y$ of a light ray are conserved. A ray that ends at the origin at $\tau=0$ was at the time $\tau$ at the coordinates
+\begin{equation}
+ x=\int_0^\tau\!\frac{k_x\tau'^{2/3}d\tau'}{K},\qquad y=\int_0^\tau\!\frac{k_y\tau'^{-4/3}d\tau'}{K} , \label{eq:rays}
+\end{equation}
+with $K^2=k_x^2\tau'^{2/3}+k_y^2\tau'^{-4/3}$. For $k_y=0$ the proper distance is $\tau^{-1/3}\cdot\frac34\tau^{4/3}=\frac34\tau$, and for $k_x=0$ it is $\tau^{2/3}\cdot3\tau^{1/3}=3\tau$. The numerical integration over all ratios $k_y/k_x$ gives a surface with the volume $34.01\,\tau^3$ and the area $68.01\,\tau^2$, in agreement with Eq.~(\ref{eq:AV}).
+
+The argument that leads to Eq.~(\ref{eq:AV}) holds for every homogeneous space with a volume element proportional to $\tau^p$ and gives $\Ar=(3-p)V/\tau$. For radiation $p=\frac32$ and $4V/\Ar=\frac83\tau$, as for a ball of the radius $2\tau$.
+
+\textit{Coupled pairs behind the turn.} The interior of a hole whose spheres are at rest with the radius $r$ has the lengths $L=2r\tan\frac\eta2$ along $x$ and the time $dt=r\cos^2\frac\eta2\,d\eta$. Light travels the distance $L\int dt/L=t[\ln(2r/t)-\frac12]$ along $x$ until the end if it starts at the time $t\ll r$ after $\eta=0$. This is $w$ of Eq.~(\ref{eq:layerw}), and with the lengths of the old solution, which are proportional to $\tau^{-1/3}$, the second part of the equation follows. The full integration, with all later turns, gives the first turn at the same radius within 0.1\% for the mass of the Sun and for $10^6$ frames.
+
+\textit{Free pairs behind the turn.} With the space of Sec.~\ref{sec:newspace} as the future of $\te$ we integrated the light rays in the metric with the lengths (\ref{eq:bounce}) and (\ref{eq:axis}) and followed them back into the interior (\ref{eq:kasner}). For a turn at the time $\tau$ before the singularity of the old solution the patch at the turn has $3V/\Ar=1.136/\mu$, $1.071/\mu$ and $1.013/\mu$ for $\mu\tau=\frac23$, 0.5 and 0.4, and $1/\mu$ for $\mu\tau=0.3814$. For the turn at this time the ratio is $1.000/\mu$, $1.036/\mu$ and $1.015/\mu$ at the times $2/\mu$, $0.2/\mu$ and $0.05/\mu$ after it, and $1.27/\mu$, $1.68/\mu$ and $2.40/\mu$ at $0.2/\mu$, $0.5/\mu$ and $1/\mu$ before it. It is never smaller than $1/\mu$.
+
+\textit{Light from the last narrow spheres.} For Eq.~(\ref{eq:lastpatch}) use $1/\mu$ as unit and take the reading at $t_i$. Set $q_i=q(t_i)$, $A=(L(t_i)/L(t))^2$ and $B=(q_i/q(t))^2$. A ray making angle $\alpha$ with the axis there has $N=(A\cos^2\alpha+B\sin^2\alpha)^{-1/2}$ by conservation of the two momenta. Its starting axial distance $x$ and polar angle $\chi$ from the observer's axis are
+\[
+ x=\cos\alpha\int_{t_i}^\infty AN\,dt,\qquad
+ q_i\chi=\sin\alpha\int_{t_i}^\infty BN\,dt .
+\]
+Stop at $\alpha=\pi/2$ or at $\chi=\pi$ if it comes first. Differentiating gives $(-\partial_\alpha x,q_i\partial_\alpha\chi)=(\sin\alpha,\cos\alpha)\int ABN^3\,dt$. Thus both halves together give $d\Ar=4\pi q_i\sin\chi\,d\alpha\int ABN^3\,dt$ and $V=\int x\cos\alpha\,d\Ar$. On the incoming arc use $dt=-dq/\sqrt{\mu R/q-1}$ and $L\propto\sqrt{\mu R/q-1}$. After the turn set $L=1$ initially with $L'=(1+w^2)/(2wq_0)$ for $w=1/(3v)$, from the energy constraint. On the history of Eq.~(\ref{eq:lastpatch}) the ratio $3\mu V/\Ar$ is $1.141$ at the incoming radius $q_i=1.1$, reaches one at the turn and is $1.150$, $1.104$ and $1.003$ at times $0.2,1,3$ after it. Increasing the upper integration time from 16 to 20 and nearly doubling the quadrature order changes the limiting radius by less than $10^{-6}$.
+
+\section{The last step of the volume}
+\label{app:laststep}
+
+\textit{Can the wave turn back early?} There is a way of testing the last step rule without putting the direction of every intermediate step into the motion. Mark a volume on the contracting arc. For the chosen family of continuations, call the deepest allowed count of its parity zero. Include the counts in transit even when a turn there would be forbidden. Let the starting count be $N-1$ in steps of one couple from there. There are $N$ counts and two directions. Allow $m$ internal states at each, with arbitrary coherent mixing. We count steps of the wave, not intervals of proper time.
+
+Send a pulse of one step into the upper end and collect it on its way out. Use the same unitary at every step. Write it in blocks
+\[
+ \begin{pmatrix}A&B\\ C&0\end{pmatrix}
+\]
+with the $2Nm$ states inside listed first. The $m$ incident states enter by $B$ at the upper count in the inward direction. The $m$ emerging ones leave by $C$ from the outward direction there. Include the first inward state at step zero. The amplitude of exit at step $n\ge1$ is $C A^{n-1}B$. Let $d$ be the number of independent states reached by $B,AB,A^2B,\ldots$ together. For an equal mixture of the $m$ incident states the mean step of return is exactly
+\begin{equation}
+ \langle n\rangle=\frac1m\sum_{j\ge0}\operatorname{tr}
+ (A^j BB^\dagger A^{\dagger j})=\frac d m .
+ \label{eq:returndepth}
+\end{equation}
+The summand divided by $m$ is the probability that the pulse is still inside after $j$ steps. As $BB^\dagger=I-AA^\dagger$, the sum through $j=l-1$ telescopes to $I-A^l A^{\dagger l}$ before taking the trace. In the reached space $A^l$ tends to zero. Indeed $A$ is a contraction and an eigenvector with eigenvalue of modulus one is also an eigenvector of $A^\dagger$ and orthogonal to the input by $BB^\dagger=I-AA^\dagger$. It is then orthogonal to the entire reached space. On the space missed by all inputs $A^\dagger$ preserves the norm by the same identity and stays within that space. In finite dimension the restriction is therefore unitary.
+
+If all the states communicate with the incoming ones, the mean is $2N$. A single fall and rise with no waiting gives a latest possible exit at $2N$. A turn at count $j$ would give $2N-2j$. The mean is already the maximum. Thus all earlier exit amplitudes vanish for every incident state. In particular the reflected wave has just one delay and a unitary change of internal state. With the convention of Eq.~(\ref{eq:turnphase}) the phase between the two directions at the upper count is $-(2N-1)k$ apart from this change.
+
+For a local test, at each link let the inputs $(j,-),(j-1,+)$ scatter unitarily into $(j,+),(j-1,-)$. At zero let the two directions join. It suffices that transmission across every link have full rank. An eigenvector trapped inside would vanish on both directions at the upper count since it neither enters nor leaves. Full transmission rank then makes it vanish on the next count and so on. Conversely, when every exit comes at $2N$, the first possible exit after two steps shows that the upper link transmits perfectly. The exit after four steps tests the next link in the same way. All the links transmit perfectly down to the last count. No separate condition on a reflection strength has been used.
+
+The condition that all counts communicate is a physical one. A link that reflects with certainty would cut off the counts below it, and the wave would turn there. What the argument adds is that nothing lies in between. Where every link passes a part of the wave, however small, one fall and rise without storage passes all of it, and the turn is at the last count. At a continuous edge of the allowed interval the last count differs from the limiting volume by less than $2G/\mu$. The same test distinguishes a return with late echoes. With $x_+=\max(x,0)$,
+\[
+ \langle(2N-n)_+\rangle
+ =\frac{2Nm-d}{m}+\langle(n-2N)_+\rangle .
+\]
+For example, with two counts let the upper link reflect with probability $p<1$ on either side. The probability of exit at step 2 is $p$ and that at $4+2j$ is $(1-p)^2 p^j$. The mean is four even when almost every pulse turns early. At $p=1$ the lower count becomes inaccessible and the mean falls to two. The number of states and the late part of the signal together test the timing of the turn.
+
+\section{Radiation and interior trajectories}
+\label{app:checks}
+
+We use the frame length $1/\mu=6.66\times10^{-30}$ m. A random state of eight spins tests that couples factor out and that the correlations of a spin add up to one. The greybody factors are evaluated separately from the rays of Appendix~\ref{app:patch} and the metric identities. For the interior we follow the directional rates through the pressure impulse and determine which pairs can enter after the reversal.
+
+\begin{thebibliography}{99}
+\bibitem{hawking75} S. W. Hawking, Particle creation by black holes, Commun. Math. Phys. \textbf{43}, 199 (1975).
+\bibitem{hawking76} S. W. Hawking, Breakdown of predictability in gravitational collapse, Phys. Rev. D \textbf{14}, 2460 (1976).
+\bibitem{page93} D. N. Page, Information in black hole radiation, Phys. Rev. Lett. \textbf{71}, 3743 (1993), \arx{hep-th/9306083}.
+\bibitem{amps} A. Almheiri, D. Marolf, J. Polchinski, and J. Sully, Black holes: Complementarity or firewalls?, J. High Energy Phys. \textbf{02} (2013) 062, \arx{1207.3123}.
+\bibitem{rovelli} C. Rovelli, Black holes have more states than those defined by the Bekenstein-Hawking entropy: A simple argument, Universe \textbf{11}, 6 (2025), \arx{1710.00218}.
+\bibitem{unruh76} W. G. Unruh, Notes on black-hole evaporation, Phys. Rev. D \textbf{14}, 870 (1976).
+\bibitem{hollandswald} S. Hollands and R. M. Wald, Existence of local covariant time ordered products of quantum fields in curved spacetime, Commun. Math. Phys. \textbf{231}, 309 (2002), \arx{gr-qc/0111108}.
+\bibitem{bisognano} J. J. Bisognano and E. H. Wichmann, On the duality condition for quantum fields, J. Math. Phys. \textbf{17}, 303 (1976).
+\bibitem{fsw} S. A. Fulling, M. Sweeny, and R. M. Wald, Singularity structure of the two-point function in quantum field theory in curved spacetime, Commun. Math. Phys. \textbf{63}, 257 (1978).
+\bibitem{marolf09} D. Marolf, Black holes, AdS, and CFTs, Gen. Relativ. Gravit. \textbf{41}, 903 (2009), \arx{0810.4886}.
+\bibitem{christodoulou} M. Christodoulou and C. Rovelli, How big is a black hole?, Phys. Rev. D \textbf{91}, 064046 (2015), \arx{1411.2854}.
+\bibitem{lieb} E. H. Lieb and M. B. Ruskai, Proof of the strong subadditivity of quantum-mechanical entropy, J. Math. Phys. \textbf{14}, 1938 (1973).
+\bibitem{araki} H. Araki and E. H. Lieb, Entropy inequalities, Commun. Math. Phys. \textbf{18}, 160 (1970).
+\bibitem{mathur} S. D. Mathur, The information paradox: A pedagogical introduction, Class. Quantum Grav. \textbf{26}, 224001 (2009), \arx{0909.1038}.
+\bibitem{page13} D. N. Page, Time dependence of Hawking radiation entropy, J. Cosmol. Astropart. Phys. \textbf{09} (2013) 028, \arx{1301.4995}.
+\bibitem{cauchy} L. A. Santal\'o, \textit{Integral Geometry and Geometric Probability} (Addison-Wesley, Reading, MA, 1976).
+\bibitem{fmm89} V. P. Frolov, M. A. Markov, and V. F. Mukhanov, Through a black hole into a new universe?, Phys. Lett. B \textbf{216}, 272 (1989).
+\bibitem{fmm90} V. P. Frolov, M. A. Markov, and V. F. Mukhanov, Black holes as possible sources of closed and semiclosed worlds, Phys. Rev. D \textbf{41}, 383 (1990).
+\bibitem{poisson} E. Poisson and W. Israel, Structure of the black hole nucleus, Class. Quantum Grav. \textbf{5}, L201 (1988).
+\bibitem{barrabes} C. Barrab\`es and V. P. Frolov, How many new worlds are inside a black hole?, Phys. Rev. D \textbf{53}, 3215 (1996), \arx{hep-th/9511136}.
+\bibitem{bicep} P. A. R. Ade \textit{et al.} (BICEP/Keck Collaboration), Improved constraints on primordial gravitational waves using Planck, WMAP, and BICEP/Keck observations through the 2018 observing season, Phys. Rev. Lett. \textbf{127}, 151301 (2021), \arx{2110.00483}.
+\bibitem{unruhwald} W. G. Unruh and R. M. Wald, Information loss, Rep. Prog. Phys. \textbf{80}, 092002 (2017), \arx{1703.02140}.
+\bibitem{penington} G. Penington, Entanglement wedge reconstruction and the information paradox, J. High Energy Phys. \textbf{09} (2020) 002, \arx{1905.08255}.
+\bibitem{aemm} A. Almheiri, N. Engelhardt, D. Marolf, and H. Maxfield, The entropy of bulk quantum fields and the entanglement wedge of an evaporating black hole, J. High Energy Phys. \textbf{12} (2019) 063, \arx{1905.08762}.
+\bibitem{review} A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian, and A. Tajdini, The entropy of Hawking radiation, Rev. Mod. Phys. \textbf{93}, 035002 (2021), \arx{2006.06872}.
+\bibitem{unruh95} W. G. Unruh, Sonic analogue of black holes and the effects of high frequencies on black hole evaporation, Phys. Rev. D \textbf{51}, 2827 (1995), \arx{gr-qc/9409008}.
+\bibitem{page76} D. N. Page, Particle emission rates from a black hole: Massless particles from an uncharged, nonrotating hole, Phys. Rev. D \textbf{13}, 198 (1976).
+\bibitem{bekenstein81} J. D. Bekenstein, Universal upper bound on the entropy-to-energy ratio for bounded systems, Phys. Rev. D \textbf{23}, 287 (1981).
+\bibitem{hp} G. T. Horowitz and J. Polchinski, A correspondence principle for black holes and strings, Phys. Rev. D \textbf{55}, 6189 (1997), \arx{hep-th/9612146}.
+\bibitem{kerr} R. P. Kerr, Gravitational field of a spinning mass as an example of algebraically special metrics, Phys. Rev. Lett. \textbf{11}, 237 (1963).
+\bibitem{newmanjanis} E. T. Newman and A. I. Janis, Note on the Kerr spinning-particle metric, J. Math. Phys. \textbf{6}, 915 (1965).
+\bibitem{zilberman} N. Zilberman, M. Casals, A. Ori, and A. C. Ottewill, Quantum fluxes at the inner horizon of a spinning black hole, Phys. Rev. Lett. \textbf{129}, 261102 (2022), \arx{2203.08502}.
+\bibitem{poisson90} E. Poisson and W. Israel, Internal structure of black holes, Phys. Rev. D \textbf{41}, 1796 (1990).
+\bibitem{hamilton17} A. J. S. Hamilton, Mass inflation followed by Belinskii-Khalatnikov-Lifshitz collapse inside accreting, rotating black holes, Phys. Rev. D \textbf{96}, 084041 (2017), \arx{1703.01921}.
+\bibitem{dafermos} M. Dafermos and J. Luk, The interior of dynamical vacuum black holes I: The $C^0$-stability of the Kerr Cauchy horizon, Ann. Math. \textbf{202}, 309 (2025), \arx{1710.01722}.
+\bibitem{ansorg} M. Ansorg and J. Hennig, The inner Cauchy horizon of axisymmetric and stationary black holes with surrounding matter, Class. Quantum Grav. \textbf{25}, 222001 (2008), \arx{0810.3998}.
+\bibitem{york} J. W. York, Jr., Role of conformal three-geometry in the dynamics of gravitation, Phys. Rev. Lett. \textbf{28}, 1082 (1972).
+\bibitem{geroch} R. Geroch and J. B. Hartle, Distorted black holes, J. Math. Phys. \textbf{23}, 680 (1982).
+\bibitem{frolov07} V. P. Frolov and A. A. Shoom, Interior of distorted black holes, \arx{0705.1570}.
+\bibitem{bkl} V. A. Belinskii, I. M. Khalatnikov, and E. M. Lifshitz, Oscillatory approach to a singular point in the relativistic cosmology, Adv. Phys. \textbf{19}, 525 (1970).
+
+\end{thebibliography}
+\end{document}

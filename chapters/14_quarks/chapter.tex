@@ -1,0 +1,1224 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\s}{\mathbf s}
+\newcommand{\tv}{\mathbf t}
+\newcommand{\MR}{M_{W_R}}
+\newcommand{\BL}{B\!-\!L}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\proj}[1]{|#1\rangle\langle#1|}
+\newcommand{\MSb}{$\overline{\rm MS}$}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Imag}{Im}
+\newcommand{\nineFamilies}{1}   % 09_gauge_forces th:families
+\newcommand{\elevenReal}{5}     % 11_condensate prop:real
+\newcommand{\twelveColor}{2}     % 12_couplings prop:color
+\newcommand{\twelveYukawa}{1}    % 12_couplings th:yukawa
+\newcommand{\elevenNumber}{3}   % 11_condensate th:e
+\newcommand{\twelveAbove}{1}     % 12_couplings prop:above
+\newcommand{\thirteenPartner}{1} % 13_leptons prop:partner
+\newcommand{\thirteenReturn}{3} % 13_leptons prop:return
+\newcommand{\thirteenOrder}{2} % 13_leptons prop:order
+\newcommand{\thirteenWhich}{III}   % 13_leptons table tab:which
+\newcommand{\thirteenRight}{4}  % 13_leptons prop:right
+\newcommand{\nineteenTold}{V}    % 19_balance table tab:told
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem*{lemma}{Lemma}
+
+\raggedbottom
+\emergencystretch=1em
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{Quark masses and mixing}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+This chapter finds the masses and the mixing of the quarks from the process that gives the charged leptons their masses. A quark differs from a lepton in its color, and color separates two ways of changing chirality that coincide for a lepton. Exchanging two pairs at a site has mean value 1 for a lepton and $-\frac13$ for a quark. The bottom and strange quarks favor different routes to a singlet and select different directions in family space. The same process that gives the electron its mass fixes the part of the quark amplitude that retains its direction. The lost norm bounds the mixing with the first family. If the surroundings of a quark keep no trace of the exchanged spin, the whole lost amplitude returns as mixing. With the charged lepton, gauge, top and Higgs inputs of Appendix~\ref{app:rge} and the finite threshold at $M_3$, the five lighter quark couplings agree with the measured values within $1.0\sigma$. The coherent return at the vertex gives $|V_{us}|=0.22445$, $|V_{cb}|=0.04118$, $|V_{ub}|=0.00378$ and $\gamma=63.42^\circ$. Parity makes the matrices Hermitian at the scale of the condensate, where the strong $CP$ phase vanishes.
+\end{abstract}
+
+\maketitle
+
+\section{The masses and the mixing of the quarks}
+
+The quark sector of the Standard Model contains six masses, three mixing angles and a phase that violates $CP$. All of them are taken from experiment, and their values show a pattern. The masses rise rapidly from family to family, yet the bottom quark and the tau have similar couplings at high energies. The mixing is small, in contrast to that of the leptons. The phase presents a further problem. Weak interactions violate $CP$ through the mixing matrix, while experiments put a stringent upper bound on the corresponding violation in the strong interaction.
+
+Chapter \ch{leptons} obtained the masses of the leptons from the exchange of spins with a vacuum that carries no record of the family. The quarks take part in the same exchange. The only difference between the two is the internal state of the site, which is the color, and this chapter derives the masses and the mixing of the quarks from it.
+
+The four internal states of a site have a simple interpretation. A site has three pairs of spins. In the state of a lepton the three pairs are equivalent, and nothing changes if two of them are exchanged. In the three states of a quark they are not equivalent. The same exchange leads to a different state, and in the mean over the colors it counts $-\frac13$ in place of 1. This number,
+\begin{equation}
+ \kappa=-(\BL)=\begin{cases}1&\text{leptons,}\\-\frac13&\text{quarks,}\end{cases} \label{eq:kappa}
+\end{equation}
+enters each term of the quark mass matrices.
+
+A singlet can form in two ways. The two operators coincide on the lepton state. On the color states they differ, and the lowest energy assigns one route to the bottom quark and the other to the strange quark. The resulting mass eigenstates are rotated relative to the states on which the weak interaction acts.
+
+At high energies parity interchanges left and right, making the two mass matrices Hermitian. Their relative orientation admits a large weak phase even though their determinants are real. This separates weak and strong $CP$ violation without introducing an axion.
+
+The physical strong $CP$ phase in our convention is
+\begin{equation}
+ \bar\theta=\theta_{\rm QCD}-\arg\det(Y_uY_d) , \label{eq:theta}
+\end{equation}
+with $|\bar\theta|$ bounded experimentally by about $10^{-10}$. For the numerical comparison we evolve the matrices with the renormalization group, using the measured top mass and the other inputs of Appendix~\ref{app:rge}. Chapter \ch{comparison} repeats the calculation with the top mass of chapter \ch{couplings} determined together with the other masses.
+
+Section~\ref{sec:terms} contains the matrices, Secs.~\ref{sec:lowest} and \ref{sec:results} the masses and the mixing, and Sec.~\ref{sec:strong} the strong $CP$ phase.
+
+\subsection*{The argument in brief}
+
+\textit{Two ways to change the chirality.} A mass needs a change of the chirality, and the chirality changes when a singlet forms. In chapter \ch{leptons} the transported spin forms it with its partner. The same event can be described as a singlet of two pairs of the site in each species, and since the two pairs can be chosen in three ways, the three contributions are added. For a lepton the two descriptions agree exactly, because nothing in the site records which two pairs they were. For a quark the site does record it, and one process becomes two. The bottom quark takes the first and the strange quark the second (Sec.~\ref{sec:routes}).
+
+\textit{The bottom quark.} The first process is that of the tau, with one difference. Two pairs of the site can be exchanged on the way, and nothing in the vacuum records whether they were. Both cases contribute with equal weight, and the conservation of probability allows only the combination $(1-i\kappa)/\sqrt2$ for each chirality, half an exchange. The coupling is multiplied by the absolute square,
+\[
+ \tfrac12(1+\kappa^2)=\begin{cases}1&\text{tau,}\\[2pt]\frac59&\text{bottom quark}\end{cases}
+\]
+(Proposition~\ref{prop:half}). The second process and the renormalization from $3\times10^{16}$~GeV down to the mass of the $Z$ increase $y_b/y_\tau$ from 0.556 to 1.645, and 1.640 is measured.
+
+\textit{The mixing.} The strange and the charm quark know the two pairs from which they obtained their mass. The three equivalent spins of chapter \ch{leptons} are then no longer equivalent, and the vacuum selects one of the three positions. The mass eigenstates of the quarks are therefore not those of the cyclic order, and the difference between the upper and the lower quarks is the mixing (Sec.~\ref{sec:mixing}).
+
+\textit{The phases.} Half an exchange also gives the matrices a phase. For $\kappa=1$ it rotates the states of the families by $90^\circ$ and for $\kappa=-\frac13$ by $36.9^\circ$. This is the source of the angle $\gamma$ of the unitarity triangle. The products of the amplitudes for the two chiralities are Hermitian. The comparison of the two family indices changes a real symmetric part into another real symmetric part. The matrices are Hermitian, their determinants are real, and the strong $CP$ phase of Eq.~(\ref{eq:theta}) vanishes (Sec.~\ref{sec:strong}).
+
+\textit{The complete matrices.} All fermions go through one process. Its outcome depends on the color and on the direction of the isospin relative to the condensed spins. Theorem~\ref{th:matrices} has the matrices, and Table~\ref{tab:coefficients} their coefficients. Three rules answer the questions that return at every term, which exchange takes place and whether anything records it. They are at the beginning of Sec.~\ref{sec:terms}.
+
+\subsection*{Comparison with the data and with other models}
+
+The measured charged lepton and top quark couplings set the inputs for the five lighter quark couplings and the four mixing parameters. The complete return gives the former within $1.0\sigma$ and the latter within $1.1\sigma$ of the measured values. The mass ratios test the color factor $\kappa=-\frac13$ to one part in a thousand. The angle $\alpha$ probes the relative phase of the amplitudes even when a common change in their magnitude cancels.
+
+In the Froggatt--Nielsen mechanism \cite{froggattnielsen} the masses are powers of a small number multiplied by free coefficients of order one. Models with modular symmetries describe the ten parameters with about ten of their own \cite{yao}. Georgi and Jarlskog \cite{georgijarlskog} related quark and lepton masses by group factors that depend on the choice of fields. Here the factors follow from the color state at the site. Hermiticity makes the strong $CP$ phase vanish at the parity scale without an axion.
+
+\section{Exchange operators and family states}
+\label{sec:used}
+
+\textit{Chapters \ch{singlet} and \ch{time}.} The state $\ket\Phi$ of the universe is invariant under permutations of the whole pairs, so an exchange of two pairs changes nothing in it that could record the exchange. Two ways of reaching the same state are added as amplitudes if nothing distinguishes them, and as probabilities if a record does.
+
+\textit{Chapter \ch{forces}.} A full site has three spins of each species, $A$ and $B$, and each species has total spin $\frac12$. Three spins $\frac12$ have total spin $\frac12$ in two ways, so the site has $2\times2$ internal states, the quartet of SU(4). The exchange of two of the three spins of a species acts on its two states as a reflection $\Pi_j$, a real symmetric matrix with $\Pi_j^2=1$ and $\tr\Pi_j=0$, where $j=1,2,3$ denotes which two of the three spins are exchanged. The index $j$ is called the position of the exchange, and the word pair is used only for an $A$ spin with its $B$ spin. Two of the three pairs are the couple of the site, and the third contains the unpaired spins. Let 0 and 1 denote the states of a species in which two given spins form a singlet and a triplet. The lepton is the state $\ket\Omega=(\ket{00}+\ket{11})/\sqrt2$, and the three colors are the states orthogonal to it. The choice of a basis of the colors at a site is not observable. The numbers of spins of the sites are definite below $M_3=2.97\times10^{16}$~GeV. A quark or a lepton is the transport of a spin $f$ between two sites. Its family is a state with total spin 1 of four more spins, those of the two couples at its ends, which move with it (Theorem~\nineFamilies).
+
+\textit{Chapter \ch{condensate}.} Below $\MR=7.05\times10^{10}$~GeV the vacuum contains a condensate of $A$ spins with $T_{3R}=\frac12$. Two condensed spins in the same internal state are called bonded. One of the $N_{\rm b}$ bonds of a condensed spin breaks at the rate $\Gamma N_{\rm b}/N_0$, and a bond forms at the rate $\Gamma$, where $N_0$ is the number of bonds for which the two rates are equal. In the equilibrium $N_{\rm b}=e\,N_0$ (Theorem~\elevenNumber). The light Higgs field $h$ is a real bidoublet (Proposition~\elevenReal).
+
+\textit{Chapter \ch{couplings}.} A fermion with $T_{3R}=\frac12$ can exchange its spin with a condensed one, which couples one state of the families to the Higgs field. The sum of the couplings $3y_t+3y_b+y_\tau+y_\nu$ is conserved (Theorem~\twelveYukawa). For a quark of momentum $k$ this exchange has the probability $F(k^2)=\MR^2/(k^2+\MR^2)$.
+
+\textit{Chapter \ch{leptons}.} All mass terms other than that of the top quark are transitions by singlets, in which each chirality contributes the projector $\frac12(1-P)$ on the singlet of the transported spin and a partner. The partner is one of the four spins (Proposition~\thirteenPartner), which is called 4 here. The three others, 1, 2 and 3, are equivalent. The charged leptons are the eigenstates of their cyclic permutations. The electron is the state $\ket s$, in which the spins 1, 2 and 3 have total spin $\frac32$, and the muon and the tau are the states $\ket{e_+}$ and $\ket{e_-}$ with opposite cyclic order. The unit of the mass terms is two thirds of the sum of the masses of the charged leptons. In terms of the couplings at $M_3$
+\begin{equation}
+ y_0=\tfrac23\,(y_e+y_\mu+y_\tau) . \label{eq:y0}
+\end{equation}
+The electron obtains its mass from the surroundings, the other spins inside the horizon of the site. The total spin of each species of the surroundings has $n=8\pi$ states. The amplitude of the electron for each chirality is $1/(2n)=1/(16\pi)$ in units of $y_0^{1/2}$. The return of the surroundings to their initial state gives the separate factor $(1-\epsilon^2)^2$ with $\epsilon=1/n$ for the two chiralities, which is contained in $y_0$. The vacuum contains no information on the family, and it is in the state in which the lepton fields have the lowest energy.
+
+\section{Averages over the colors}
+\label{sec:averages}
+
+The outside of a site does not distinguish the colors before and after the emission of a Higgs boson. An operator $O$ on the site that leaves no record in the vacuum therefore acts on a quark through its mean value over the colors,
+\begin{equation}
+ \langle O\rangle=\tfrac13\bigl(\tr O-\bra\Omega O\ket\Omega\bigr) , \label{eq:mean}
+\end{equation}
+and on a lepton through $\bra\Omega O\ket\Omega$.
+
+\begin{proposition}
+\label{prop:averages}
+The following operators on the internal states of a site have mean values that are functions of $\kappa$ alone. \textup{(a)} The exchange of two whole pairs, $\langle\Pi_j\otimes\Pi_j\rangle=\kappa$. \textup{(b)} Half an exchange of two whole pairs, $\langle(1-i\,\Pi_j\otimes\Pi_j)/\sqrt2\rangle=(1-i\kappa)/\sqrt2$, with the absolute square $\frac12(1+\kappa^2)$. \textup{(c)} The formation of singlets by two spins of each species,
+\begin{equation}
+ \bigl\langle\tfrac12(1-\Pi_j)\otimes\tfrac12(1-\Pi_j)\bigr\rangle=\tfrac14(1+\kappa) . \label{eq:quarter}
+\end{equation}
+\textup{(d)} Two such exchanges in succession, $\Pi_i\Pi_j\otimes\Pi_i\Pi_j$ with $i\ne j$, have the mean value 1 for the lepton and zero for a quark.
+\end{proposition}
+
+\begin{proof}
+(a) $\Pi_j\otimes\Pi_j$ is traceless and leaves $\ket\Omega$ invariant (chapter \ch{couplings}, Proposition~\twelveColor). (b) follows from (a). (c) The operators $1\otimes\Pi_j$ and $\Pi_j\otimes1$ are traceless and have the expectation value $\frac12\tr\Pi_j=0$ in $\ket\Omega$. (d) The product is a cyclic permutation, which leaves $\ket\Omega$ invariant. The trace of $\Pi_i\Pi_j$ is $-1$, and Eq.~(\ref{eq:mean}) gives $\frac13(1-1)$.
+\end{proof}
+
+The value of $\kappa$ has a simple meaning. The exchange $\Pi_j\otimes\Pi_j$ is an element of the color group SU(3), a rotation by $180^\circ$ with the eigenvalues 1, $-1$, $-1$. In one basis of three colors, the same for all $j$, it interchanges two of them and changes the sign of all three. One color of three stays, with the sign of an interchange, and this is $-\frac13$.
+
+\section{One process for all fermions}
+\label{sec:one}
+
+Leptons and quarks obtain their masses in the same way. Before the individual terms are calculated, this section describes the process that they have in common.
+
+All mass terms of this chapter and of chapter \ch{leptons} are one operator. It acts on the pairs of a site and on the four spins of the family. The fermion that takes part is one of the four internal states of a full site, which are one multiplet (chapter \ch{forces}), and its isospin is that of its transported spin. The interaction consists of exchanges of spins of one species (chapter \ch{time}). It acts on the spins and does not contain the state in which they are, so that one operator belongs to all of them. Two properties of the fermion then decide what it gives.
+
+\textit{Color.} The exchange of two pairs of the site has the mean value $\kappa$, 1 for a lepton and $-\frac13$ for a quark. The color also decides whether the position is recorded. For $\kappa=1$ nothing records it, the sum over the three positions is taken, and the two ways to form a singlet are one (Proposition~\ref{prop:same}). A quark has one position, for the reason given after Proposition~\ref{prop:together}.
+
+\textit{Isospin.} All condensed spins within the distance $1/\MR$ have one internal state (chapter \ch{couplings}). That they have it is shown in chapter \ch{condensate}, and the massless photon rests on it. A fermion has its isospin along this state, $\tau=2T_{3R}=1$, or against it, $\tau=-1$. This decides three things.
+
+(a) \textit{The end.} An operator on an isospin $\frac12$ that can depend on one direction only is $E_0+\tau E_1$. The part $E_0$ is what there is without a comparison with the condensed spins. Then only the vacuum itself can distinguish the three equivalent spins, and a permanent vacuum can distinguish nothing of them but their cyclic order (chapter \ch{leptons}, Proposition~\thirteenOrder). $E_0$ is thus invariant under the cyclic permutations. A transition ends at an eigenstate of one of the three reflections $R_j$ of Sec.~\ref{sec:families} (chapter \ch{leptons}, Proposition~\thirteenRight). Let the two members of a doublet end at $\frac12(1+\sigma R_j)$ and $\frac12(1+\sigma'R_k)$ with the signs $\sigma$ and $\sigma'$. Then
+\begin{equation}
+ E_0=\tfrac12+\tfrac14(\sigma R_j+\sigma'R_k) , \label{eq:opposite}
+\end{equation}
+and this is invariant only for $k=j$ and $\sigma'=-\sigma$. The two members have the same position and opposite ends. This is exact, and it does not depend on how many spins have condensed. The sign $\sigma$ has no meaning by itself, because $R_j$ changes its sign with the names of the two spins. Its two values are the mirror images, between which the vacuum chooses (Sec.~\ref{sec:pair}). We take $\sigma=1$ for the member along the condensate.
+
+(b) \textit{The condensate.} The $n$ condensed spins have the total isospin $T=\frac12n$. Their mean exchange of the isospin with a fermion,
+\begin{equation}
+ \frac1n\sum_{i=1}^nP_i=\frac12+\frac2n\,\tv\cdot\mathbf T , \label{eq:allornone}
+\end{equation}
+has the two eigenvalues 1 and $-1/n$. A spin is bonded to all of them or to none (chapter \ch{condensate}). The amplitude that leaves the condensate as it is is 1 for a fermion along it and 0 for one against it. Only the first one can be exchanged with a condensed spin, which breaks a bond (Sec.~\ref{sec:bonds}).
+
+(c) \textit{The first family.} The down quark has the process of the electron, with the spin 4 in a singlet. For the up quark part (a) gives the end once more, with the reflections $P_{j4}$ in the place of $R_j$. At the position $j$, which the pair of the site specifies, the lower member ends at $\frac12(1-P_{j4})$. In Eq.~(\ref{eq:opposite}) with these reflections $E_0$ is invariant under the cyclic permutations only if the upper member has the same position and the opposite end, $\frac12(1+P_{j4})$, and the same factor. The spin 4 is in a triplet with the spin $j$ where that of the down quark is in a singlet (Sec.~\ref{sec:firstfamily}). This is also the rule of the neutrino, for which the direct and the exchange term with a condensed spin cancel in the singlet. It rests on the isospin alone, and the color does not enter.
+
+\begin{table}
+\caption{The four kinds of fermions, their two properties, and what follows from them.}
+\label{tab:switches}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+ & $\kappa$ & isospin & end $R_j$ & weight on $\ket s$ \\
+\colrule
+charged leptons & 1 & against & $-1$ & 1 \\
+neutrinos & 1 & along & $+1$ & \\
+lower quarks & $-\frac13$ & against & $-1$ & $\frac12$ \\
+upper quarks & $-\frac13$ & along & $+1$ & $\frac14$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{Quarks and leptons agree.} In chapter \ch{leptons} the transition of a neutrino begins with the spins 1 and 2 in a singlet or a triplet and ends at the eigenstate ${\cal D}=1$. The operator $\cal D$ is $R_1$, and this is the state $\ket{a_u}$ of the upper quarks in Eq.~(\ref{eq:ends}). The ends of the two other positions are different states, so that a common end also fixes the position. It is the pair with which the transition begins and not the couple of which the spin 4 is no part. A neutrino has the position and the end of an upper quark, because the two have the same couples and the sign that the vacuum distinguishes does not depend on the color, by the Lemma of Sec.~\ref{sec:half} (chapter \ch{leptons}). The charged leptons follow from the lower quarks for $\kappa=1$, where the end $R_1=-1$ goes over into the state of the muon (Sec.~\ref{sec:second}).
+
+\textit{The neutrino leaves no trace.} It is the only fermion with the internal state $v$ of the condensed spins, in its isospin and in the site. The spin that goes over to the vacuum in its transition leaves the vacuum the same for each of the four partners. The operator of its transition is therefore the sum over them, which is a number on the families (chapter \ch{leptons}), and no permutation of the three equivalent spins changes it. All these permutations are then unrecorded in the sense of Proposition~\ref{prop:half}(c), and nothing distinguishes one exchange from another, so that none of them can be the single exchange that the Lemma of Sec.~\ref{sec:half} admits. The operator that they form commutes with all permutations, and on the doublet, which is irreducible, it is a number. A neutrino is not rotated by half an exchange, and it keeps its end. A quark is rotated because its exchange belongs to one position.
+
+\textit{The strengths.} What remains are the numbers of equal cases. An exchange that nothing records has two cases, with the amplitude $1/\sqrt2$ for each. The condensate has $e$ blocks for each one at which bonds break as fast as they form, with the amplitude $\sqrt e$. The electron is found in each state of the doublet with the probability $1/(24\pi)$. With complete coherent return the corresponding mixing amplitude is $1/\sqrt{24\pi}$ to leading order. If each number is taken from the quantity that depends on it most, the data give 2.002(7) from $m_b/m_s$, 2.714(7) from $m_c/m_s$ in place of 2.718 and 74.9(5) from $|V_{us}|$ in place of 75.40.
+
+\section{The mass matrices of the quarks}
+\label{sec:terms}
+
+The matrix of each type of quark is a sum of three terms, which give the third, the second and the first family their masses, and of an element that connects the first family with the others.
+
+Three rules give the coefficients of this section.
+
+\textit{(i) Mean value.} An exchange that acts on the internal state of the site enters through its mean value over the colors, Eq.~(\ref{eq:mean}). For a lepton it is the expectation value in $\ket\Omega$.
+
+\textit{(ii) Events.} A mass term consists of the transitions of the two chiralities. The basis of the colors is free at each place and at each moment (chapter \ch{forces}), and an event contains only the part of an operator that is invariant, its average over the gauge transformations (chapter \ch{couplings}, Proposition~\twelveColor). Operators in the same event have one basis, and the mean value of their product is taken. Operators in different events have their own bases, and each has its own mean value. This is exact and does not depend on the strength of the gauge field between the events. If both transitions are one event, the mean value of the product is $\langle O^\dagger O\rangle$. The basis is free as long as the state $\ket\Omega$ stays what it is, which is the case below $M_3$, where the numbers of spins of the sites are definite.
+
+It remains to say what is one event. Two operators belong to different events if the state between them is a color singlet of the quark and its exterior. If it is not, the state cannot last, and they are one event.
+
+On the first route $f$ forms the singlet with the spin 4, and the site with its color is not touched. The state between the two transitions is a color singlet, and they are two events. An exchange of two pairs of the site has its own mean value in each of them, and the coefficient is $|\langle O\rangle|^2$. On the second route two pairs of the site are in singlets of both species. In a color singlet of the quark and its exterior this has only the probability $\frac14(1+\kappa)$. The singlets form and open again in one event, within which neither the color nor $\BL$ is definite, and their mean value is taken once. An exchange in the same event has no effect, $U^\dagger CU=C$ for the projector $C$ on the singlets. The leptons show that the exchange is outside of this event. For $\kappa=1$ the two routes are one process, and the second one has to end at an eigenstate of the cyclic permutations, which it does only with the exchange (Sec.~\ref{sec:second}). The exchange then acts on the state at which the transition ends. This is a state of the family of an ordinary quark, a color singlet with its exterior, so that the exchange is an event of its own with its own mean value. It occurs once for each chirality, because the transition between the two is recorded and nothing within one chirality is (Sec.~\ref{sec:half}). Without a transition there is no record between an exchange $U$ and its adjoint. The two are then one event with $U^\dagger U=1$, and a quark has no such factor. In the first family an exchange with a pair of the vacuum leaves the quark and its exterior in no color singlet. The two chiralities are one event there, with the mean value of the product (Sec.~\ref{sec:firstfamily}).
+
+\textit{(iii) Lowest energy.} If several possibilities remain, the vacuum is in the one with the lowest energy. The patch with which level 4 begins is in a thermal state, and it is in another vacuum only with a probability below $e^{-1000}$ (chapter \ch{leptons}). The energy of the quark fields has the form $-\tr f(Y)$ with an increasing and strictly convex function $f$. In second order in the couplings virtual quarks and Higgs bosons of all momenta up to $M_3$ lower it with $f(y)\propto y^2$. This does not require an expectation value of the Higgs field. With an expectation value $v=246$~GeV a quark of mass $m$ contributes in addition $-2\sqrt{k^2+m^2}$ for each momentum $k$ and each color, which is $f(y)\propto\sqrt{k^2+v^2y^2/2}$. Let the eigenvalues of two non-negative matrices be added up, beginning with the largest. If the sums for the first matrix are at every step at least as large as those for the second one, its energy is the lower one for every such function $f$.
+
+\subsection{States of the families}
+\label{sec:families}
+
+In the basis of the states $\ket j$ of chapter \ch{leptons}
+\begin{align}
+ \ket s&=\tfrac1{\sqrt3}(1,1,1),\qquad\ket x=\tfrac1{\sqrt2}(1,-1,0),\nonumber\\
+ \ket y&=\tfrac1{\sqrt6}(1,1,-2),\qquad\ket{e_\pm}=\tfrac1{\sqrt2}\bigl(\ket x\pm i\ket y\bigr) , \label{eq:states}
+\end{align}
+and the matrix of the charged leptons is
+\begin{equation}
+ Y_e=y_e\proj s+y_\mu\proj{e_+}+y_\tau\proj{e_-} . \label{eq:Ye}
+\end{equation}
+In $\ket x$ and $\ket y$ the spins 1, 2 and 3 have total spin $\frac12$, with the spins 1 and 2 in a singlet and a triplet. Let $P_1$, $P_2$ and $P_3$ be the exchanges of the spins 1 and 2, 2 and 3, and 3 and 1. On the doublet we define
+\begin{align}
+ P_1&=\proj y-\proj x,\nonumber\\
+ R_1&=\tfrac1{\sqrt3}(P_2-P_3)=\ket y\bra x+\ket x\bra y,\nonumber\\
+ G&=\proj{e_+}-\proj{e_-} , \label{eq:PRG}
+\end{align}
+and $R_2$ and $R_3$ by cyclic permutation. $P_j$, $R_j$ and $G$ anticommute with each other and have the square 1. They act on the doublet as the Pauli matrices act on a spin, and each state of the doublet corresponds to a point on a sphere. $G$, the generator of the cyclic permutations, defines its axis, and $R_1$, $R_2$ and $R_3$ are directions on the equator, $120^\circ$ apart (Fig.~\ref{fig:sphere}). $P_j$ and $R_j$ are the two reflections at a right angle of chapter \ch{leptons}. On $\ket s$ all $P_j$ are 1, and on the doublet $P_1+P_2+P_3=0$. For four spins with total spin 1
+\begin{align}
+ \tfrac12(P_{13}-P_{23})&=-\tfrac{\sqrt3}2\,\bigl(\ket y\bra x+\ket x\bra y\bigr) , \label{eq:third}\\
+ \tfrac12(P_{14}-P_{24})&=\sqrt{\tfrac23}\,(\ket s\bra x+\ket x\bra s)-\tfrac{\ket y\bra x+\ket x\bra y}{\sqrt{12}} , \label{eq:fourth}
+\end{align}
+where $P_{ab}$ exchanges the spins $a$ and $b$.
+
+\subsection{Two ways to form a singlet}
+\label{sec:routes}
+
+The family is the state of the four spins of the two couples at the ends of the quark (Theorem~\nineFamilies). Four spins can be divided into two couples in three ways, and one of the two couples does not contain the spin 4. The spins of this couple are two of the spins 1, 2 and 3. The position $j$ is this pair of spins, in which the singlet forms. It is what quarks and leptons have in common, and not which spin is beside the spin 4. An exchange of its two pairs acts on the family as $P_j$. An exchange of two pairs of the site acts on its internal state as $\Pi_j\otimes\Pi_j$. These are different spins (chapter \ch{forces}), and the two exchanges can take place separately or as one. On the first route below only the pairs of the site are exchanged, because an exchange in the family is recorded there (Proposition~\ref{prop:half}). On the second route they take place as one, as the operator $U_j$ of Sec.~\ref{sec:half}, because only the exchange of both is not recorded there (Proposition~\ref{prop:together}). The other couple, which contains the spin 4, takes part in the masses of the first family (Sec.~\ref{sec:firstfamily}).
+
+\begin{proposition}
+\label{prop:same}
+\textup{(a)} On the space of the families the projector on the singlet of $f$ and its partner is half the sum of the projectors on the singlets of the couple at the three positions,
+\begin{equation}
+ \tfrac12(1-P_{f4})=\tfrac12\sum_{j=1}^3Q_j,\qquad Q_j=\tfrac12(1-P_j) . \label{eq:same}
+\end{equation}
+\textup{(b)} If the two pairs at the position $j$ form a singlet in each species, the mean value is $\frac14(1+\kappa)\,Q_j$. For a lepton the sum over the positions is the operator (\ref{eq:same}), and nothing distinguishes the three positions. \textup{(c)} For a quark the factor is $\frac16$ in place of $\frac12$, and the three positions lead to three different states of the site.
+\end{proposition}
+
+\begin{proof}
+(a) On $\ket s$ both sides vanish. On the doublet the right-hand side is $\frac14(3-\sum_jP_j)=\frac34$, and so is the left-hand side by chapter \ch{leptons}. (b) The site contributes the mean value (\ref{eq:quarter}), which is $\frac12$ for $\kappa=1$. The state $\ket\Omega$ is invariant under all exchanges of pairs. (c) The state $\ket{00}=\frac1{\sqrt2}\ket\Omega+\frac12(\ket{00}-\ket{11})$ is $\ket\Omega$ with probability $\frac12$ and a color state with probability $\frac12$, and this color state is a different one for each position.
+\end{proof}
+
+For a lepton the singlet of $f$ with its partner and the singlets of the couple are thus two descriptions of one process, the process of chapter \ch{leptons}. For a quark they are two processes, which are called the two routes. On the first route $f$ forms a singlet with the spin 4, and nothing records the position. On the second route the couple forms a singlet in each species, and its position is known.
+
+\subsection{Half an exchange}
+\label{sec:half}
+
+An event can leave a change of the state unrecorded. Two such changes in succession are not recorded either, so that they form a group. Nothing then shows which of the cases is the original one. This restricts their number.
+
+\begin{lemma}
+Let the changes that an event leaves unrecorded form a group $G$, and let the event lead from a state to the sum $\sum_{g\in G}c_g\,g$ of the cases. Let the probability be conserved for every state on which the changes are independent of each other. Seen from the case $h$ as the original one the amplitudes are $c_g/c_h$. Let these be, in any order, the amplitudes seen from the first case or those of the reversed process, which are their complex conjugates. Then $G$ has at most two elements, and for two the amplitudes are $1/\sqrt2$ and $\pm i/\sqrt2$.
+\end{lemma}
+
+\begin{proof}
+The product of all $|c_g|/|c_h|$ is the same for every $h$, and the $|c_h|$ are therefore equal. We set $|c_h|=1$ and $c=1$ for the first case. Let $n$ be the number of the cases and $\Sigma$ the sum of their amplitudes. The state on which all changes are 1 keeps its probability, $|\Sigma|^2=n$. Seen from $h$ the sum is $\Sigma/c_h$. This is $\Sigma$ or $\Sigma^*$, so that $c_h$ is 1 or $p=\Sigma/\Sigma^*$. For $p=1$ it follows that $n^2=n$ and $n=1$. Otherwise let $m$ cases have the amplitude 1. A case with $p$ sees 1 in $n-m$ cases and $p^*$ in $m$ cases, which has to be the conjugate of what the first case sees, so that $n=2m$ and
+\begin{equation}
+ m^2\,|1+p|^2=2m,\qquad{\rm Re}\,p=\frac1m-1 . \label{eq:rep}
+\end{equation}
+The conservation of probability also requires $\sum_gc_g^*c_{gh}=0$ for each $h\ne1$. Let $g$ and $gh$ have the same amplitude for $k$ of the $g$. The others lead from 1 to $p$ as often as from $p$ to 1. Hence $k+(2m-k)\,{\rm Re}\,p=0$ and
+\begin{equation}
+ k=\frac{2m(m-1)}{2m-1} . \label{eq:whole}
+\end{equation}
+The number $2m-1$ has no divisor in common with $2m$ or $m-1$. Therefore $k$ is an integer only for $m=1$, and $n=2$.
+\end{proof}
+
+With more than two cases the amplitudes always show which one is the original. An exchange is its own inverse, and with it the group is complete. If the reversed process were not admitted, not even two cases would be possible. Everything that no record separates belongs to one event in this sense. Within one chirality there is thus at most one exchange, and the exchange of two pairs at the site and in the family is one if it is a single change (Proposition~\ref{prop:together}). The transition itself is recorded for every fermion except the neutrino, because the spin that goes over to the vacuum has another internal state than the spins there (chapter \ch{leptons}). The two chiralities therefore have one exchange each.
+
+\begin{proposition}
+\label{prop:half}
+Let $X$ be the exchange of the two pairs of a couple, $X^2=1$. \textup{(a)} It has taken place or not with equal probability, and nothing records which. Each chirality then contains the factor $(1\mp iX)/\sqrt2$, half an exchange, up to a phase. \textup{(b)} On the families of a fermion with the mean value $\kappa$ it is
+\begin{equation}
+ U_j=\tfrac1{\sqrt2}\,(1-i\kappa P_j),\qquad U_j^\dagger U_j=\tfrac12(1+\kappa^2) . \label{eq:U}
+\end{equation}
+\textup{(c)} An exchange is not recorded if it leaves the operator of the transition as it is. On the first route this is the exchange of two pairs of the site alone. It gives each chirality the number $(1\mp i\kappa)/\sqrt2$ and multiplies the mass term by $\frac12(1+\kappa^2)$. On the second route it is the exchange of two pairs of the site together with those of the family, and it takes the state $\ket a$ outside to $U_j\ket a$.
+\end{proposition}
+
+\begin{proof}
+(a) $\ket\Phi$ is invariant under $X$, so that a state of the two pairs and the one with the pairs exchanged occur in it with the same frequency (chapter \ch{singlet}), and nothing in it shows which of the two is the original one. For a quark the part that would show it is not a color singlet (rule (ii)). The two amplitudes are added, $\alpha+\beta X$ with $|\alpha|=|\beta|$. The absolute square is $|\alpha|^2+|\beta|^2+2\,{\rm Re}(\alpha^*\beta)\,X$. It is 1 for every state only if $\alpha^*\beta$ is imaginary. By the Lemma there is no other case. (b) $X$ acts on the site through its mean value $\kappa$ and on the family as $P_j$, with $P_j^2=1$. The upper sign is a convention until Sec.~\ref{sec:second}. (c) On the first route the operator consists of the projector on the singlet of $f$ and the spin 4 and of the operator of the permanent vacuum, which distinguishes the two cyclic orders of the spins 1, 2 and 3. An exchange of pairs of the site commutes with both. An exchange of two of the three spins interchanges the two vacua (chapter \ch{leptons}, Proposition~\thirteenOrder) and is therefore recorded. The second route is the subject of Proposition~\ref{prop:together}.
+\end{proof}
+
+For a lepton the factor on the first route is 1, so the masses of chapter \ch{leptons} stay as they are. For a quark it is $\frac59$. The site has three pairs and hence three exchanges $X_j$ of two of them, and the first route does not record which one has taken place. It does not have to. By the Lemma an event contains none or one of them. A cyclic permutation of the three pairs would bring three or six cases and does not occur. In another basis of the colors the exchange is a combination of the $X_j$, and the operator has the form $a+\sum_jb_jX_j$. The unit operator, the three $X_j$, and the two cyclic permutations are linearly independent on the four internal states, so that the probability is conserved for every state only if each $b_j/a=ir_j$ is imaginary and $r_1r_2+r_2r_3+r_3r_1=0$. The solutions are $r_j\propto1+2\cos(\theta-\frac{2\pi}3j)$ with any angle $\theta$, and for each of them
+\begin{equation}
+ \tfrac13\sum_j\bigl[1+2\cos(\theta-\tfrac{2\pi}3j)\bigr]X_j=g\,X_3\,g^{-1} , \label{eq:onecouple}
+\end{equation}
+where $g$ rotates the internal states of both species by the angle $\theta/4$. This rotation leaves $\ket\Omega$ as it is and is an element of the color group. The basis of the colors is free in each event (rule (ii)). The three exchanges by themselves are different operators. The conservation of probability admits only the combinations (\ref{eq:onecouple}) beside the unit operator, and in the free basis these are one. An event thus knows only two cases, no exchange and one. The state $\ket\Phi$ is invariant under each of the combinations, as it is under $X_3$, because $g$ acts on both members of its pairs, so that Proposition~\ref{prop:half}(a) holds and both cases have the probability $\frac12$. With the probability $|a|^2$ of no exchange a quark keeps $|a|^2+\kappa^2(1-|a|^2)$ for every $\theta$, and $m_b/m_s$ gives $|a|^2=0.499(2)$. The operator (\ref{eq:same}) and the state of the vacuum that distinguishes the two cyclic orders are the same for both, so the first route gives a quark $\frac59y_\mu$ on $\ket{e_+}$ and $\frac59y_\tau$ on $\ket{e_-}$.
+
+\subsection{One route for each state}
+\label{sec:onestate}
+
+\begin{proposition}
+\label{prop:route}
+The doublet has two states, and each of them has its mass from one of the routes. Let the state $i$ have it from the first route with the probability $p_i$ and from the second one with $1-p_i$. \textup{(a)} The energy is lowest if every $p_i$ is 0 or 1. \textup{(b)} For the lower quarks it is lowest if the state with the cyclic order of the tau takes the first route and the other one the second. \textup{(c)} If both states take the first route, the ratio of the two masses is at most $(2+\sqrt3)^2=13.9$ for all vacua that contain no information on the family and that the exchanges of the spins 1, 2 and 3 turn into each other (chapter \ch{leptons}), also if they distinguish the colors.
+\end{proposition}
+
+\begin{proof}
+(a) The coupling matrix is linear in the $p_i$, and $-\tr f$ is strictly concave. (b) With the terms that follow below the eigenvalues on the doublet are 0.863 and 0.017 in units of $y_0$ for this choice, 0.787 and 0.046 if both states take the first route, and 0.186 and zero if both take the second one and end at the same state. The sums, beginning with the largest eigenvalue, are 0.863 and 0.880 against 0.787 and 0.833 or 0.186. Rule (iii) gives the result for every momentum. If the two states are interchanged, no eigenvalue is above 0.12. (c) The four states between the transitions are the doublet with the state $\ket e$ of a family or the state $\ket o$ without one, and the projector on the singlet selects $\ket q=\frac{\sqrt3}2\ket e-\frac12\ket o$ (chapter \ch{leptons}, Proposition~\thirteenReturn). Let $\bar E$ be the operator of the vacuum, multiplied by the number of the vacua and averaged over the colors. In the basis of $\ket e$ and $\ket o$ it consists of $2\times2$ matrices on the doublet, 1, $Z$, $Z^\dagger$ and $D$. The first one is 1 because the vacuum has no record of the family. The mean over the exchanges is 1, so that $\tr Z=0$ and $\tr D=2$, and $\bar E\ge0$. The mass matrix is $\frac34\bra q\bar E\ket q=\frac34[\frac34+\frac14D-\frac{\sqrt3}4(Z+Z^\dagger)]$ with the trace $\frac32$. Let $1\pm d$ be the expectation values of $D$ in its two eigenstates of $\bra q\bar E\ket q$, and $\pm z$ those of $Z$. From $\bar E\ge0$ follows $|z|^2\le1-|d|$. The two eigenvalues of $\bra q\bar E\ket q$ differ by at most $\frac12|d|+\sqrt3\sqrt{1-|d|}\le\sqrt3$. The masses are therefore $\frac34(1\pm x)$ with $|x|\le\frac{\sqrt3}2$. Half an exchange multiplies both by the same number.
+\end{proof}
+
+Part (c) does not use the energy. The strange quark cannot have its mass from the process of the muon. With the leptons as they are, including the contribution of the surroundings, the first route alone gives the ratio 17 of the tau and the muon, and at $M_3$ the ratio of the bottom and the strange quark is about 50.
+
+Below $\MR$ the couplings of the lower quarks are contained in the sum (\ref{eq:sumrule}) and reduce that of the top quark. This does not change the route of the second state. By far the largest part of the energy comes from the momenta above $\MR$, where the full direct coupling $y_1\proj t$ is present for both members of a doublet (Proposition~\ref{prop:own}). There both have the matrix $S$, in which the second route adds $\frac5{108}\bar y_0$ to each state of the doublet, and with it the term $2y_1\cdot\frac5{108}\bar y_0$ to the square. The first route of the second state adds nothing to $\ket t$. In the sum of the squares over both members the second route has 10.2 more than the first one, in units of $y_0^2$.
+
+For the upper quarks the first state has the coupling of the top quark, and for the second one the first route has the size $\frac59y_\mu=0.046\,y_0$ and the second one $0.25\,y_0$. In the state $\ket s$ the first route would give $\frac59y_e$, which is less than the third term below.
+
+\subsection{The first term and the third family}
+\label{sec:first}
+
+The exchange with a condensed spin does not depend on the state of the families, and the coupling is a matrix of rank one in their space (chapter \ch{couplings}). The sum rule for the heaviest family then holds for the matrices, as far as they come from this exchange,
+\begin{equation}
+ 3Y_t+3Y_b+Y_\tau+Y_\nu=4y_1\proj t , \label{eq:sumrule}
+\end{equation}
+with one state $\ket t$, where $y_1$ is the strength of the direct term (chapter \ch{couplings}). The couplings that are induced by the exchange are non-negative. If a sum of non-negative matrices is proportional to a projector, each of them is proportional to the same projector, since in every state orthogonal to $\ket t$ the four expectation values add up to zero. The masses of the bottom quark and the tau come from transitions by singlets, and the form (\ref{eq:sumrule}) with a projector belongs only to the part that comes from the exchange with a condensed spin. The transitions by singlets enter the sum with their expectation values in $\ket t$, and only below $\MR$, where the exchange with the condensed spins is completed and the fermion does not keep its own spin (chapter \ch{couplings}). The sum does not restrict their parts in the other states. Their share is a number, so that the part of the condensed spins stays proportional to $\proj t$.
+
+\begin{proposition}
+\label{prop:top}
+The energy of the vacuum is lowest if $\ket t$ is the state $\ket{e_-}$ of the tau.
+\end{proposition}
+
+\begin{proof}
+The largest part of the energy of second order comes from the momenta between $\MR$ and $M_3$. There both members of a doublet have the direct coupling $y_1\proj t$ in addition to the couplings $Y_q'$ from the singlets (chapter \ch{couplings}, Proposition~\twelveAbove). The part of $\sum_q\tr(y_1\proj t+Y_q')^2$ that depends on $\ket t$ is $2y_1\bra t(Y_u'+Y_d')\ket t$. The terms that are not invariant under the cyclic permutations are opposite for the two members (Sec.~\ref{sec:own}) and cancel in the sum. The rest is diagonal in $\ket s$ and $\ket{e_\pm}$ and positive like $y_1$, since each term is an operator times its adjoint. The energy is therefore lowest in the eigenstate with the largest eigenvalue. This is $\ket{e_-}$ for the quarks by Proposition~\ref{prop:route} and for the leptons by Eq.~(\ref{eq:Ye}).
+\end{proof}
+
+The bottom quark has $T_{3R}=-\frac12$ and cannot be exchanged with a condensed spin. It has the transition by singlets that the tau has, on the first route. By Proposition~\ref{prop:half} the first term of the lower quarks is $r_d\proj{e_-}$ with
+\begin{equation}
+ r_d=\tfrac12(1+\kappa^2)\,y_\tau=\tfrac59\,y_\tau . \label{eq:bottom}
+\end{equation}
+That of the upper quarks is $r_u\proj{e_-}$, where $r_u$ is determined by the coupling of the top quark (chapter \ch{couplings}).
+
+\subsection{The second term and the second family}
+\label{sec:second}
+
+\textit{Direction.} In the event in which the singlets form and open, the spins of the family at the position $j$ are in a singlet, an eigenstate of $P_j$. The state after the transition contains no information on the state before it, and the transition consists of real operators. It therefore ends at one of the eigenstates of $R_j$, the reflection at a right angle to $P_j$ (chapter \ch{leptons}, Proposition~\thirteenRight). For $j=1$ these are $(\ket x\pm\ket y)/\sqrt2$, and in each of them the spins 1 and 2 are in a singlet with probability $\frac12$.
+
+The two members of a doublet have the same position and opposite eigenstates (Sec.~\ref{sec:one}). With $\sigma=1$ the ends are
+\begin{equation}
+ \ket{a_d}=\tfrac1{\sqrt2}(\ket x-\ket y),\qquad\ket{a_u}=\tfrac1{\sqrt2}(\ket x+\ket y) . \label{eq:ends}
+\end{equation}
+
+\textit{Phase.} By Proposition~\ref{prop:half} half an exchange of the couple takes $\ket{a_q}$ to $U_1\ket{a_q}$. For $\kappa=1$ this is a rotation by $90^\circ$, which ends at $\ket{e_+}$ or $\ket{e_-}$. In this limit the two routes become one process, which gives each of the two states of the doublet a mass. The first term of the lower fermion is on $\ket{e_-}$, so the second one is on $\ket{e_+}$, the state of the muon. This fixes the sign of the phase in Eq.~(\ref{eq:U}), which is the same for all fermions. The mirror image, in which $\ket{a_d}$ and $\ket{a_u}$ are interchanged and the phase has the opposite sign, satisfies the same condition. The exchange of the spins 1 and 2 together with complex conjugation takes one into the other. It leaves $\ket{e_\pm}$ and all masses as they are and replaces the mixing matrix by its complex conjugate. The two give the quarks the same energy, and the masses and the moduli of the mixing matrix do not depend on which one is realized. The leptons decide between them (Proposition~\ref{prop:sign}), and Eq.~(\ref{eq:ends}) is the result.
+
+\textit{Size.} The two singlets form and open in one event, and the mean value is that of the projector, $\frac14(1+\kappa)=\frac16$. Neither the color nor $\BL$ is definite until both singlets have opened, so that no quark is on its way between the two chiralities. Both species act on the surroundings in this one event. The factor for their return is then $1-\epsilon^4$, which is 1 up to $2.5\times10^{-6}$, and not the $(1-\epsilon^2)^2$ of two events, which $y_0$ contains (chapter \ch{leptons}, ``The return of the surroundings''). The unit is
+\begin{equation}
+ \bar y_0=\frac{y_0}{(1-\epsilon^2)^2}=1.0032\,y_0 . \label{eq:bare}
+\end{equation}
+The second term is
+\begin{equation}
+ \xi^{n_q}\bar y_0\,\tfrac14(1+\kappa)\,N^{(q)},\qquad N^{(q)}=U_1\proj{a_q}U_1^\dagger , \label{eq:N}
+\end{equation}
+where $\xi^{n_q}$ is the factor from broken bonds (Sec.~\ref{sec:bonds}).
+
+\textit{One rule for the three terms.} The surroundings return once for each event, and rule (ii) says what is one event. On the first route the state between the transitions of the two chiralities is a color singlet. They are two events, as for the tau, and $\frac59y_\tau$ contains the right factor. On the second route and in the first family it is no color singlet (Sec.~\ref{sec:firstfamily}). There the two chiralities are one event, and the units are $\bar y_0$ and
+\begin{equation}
+ \bar y_e=\frac{y_e}{(1-\epsilon^2)^2}=1.0032\,y_e . \label{eq:baree}
+\end{equation}
+
+\subsection{The choice of the position}
+\label{sec:pair}
+
+For the position $j$ the matrix in Eq.~(\ref{eq:N}) is
+\begin{equation}
+ N_j^{(q)}=\frac{1+\kappa^2}4\Bigl[1\mp\frac{1-\kappa^2}{1+\kappa^2}\,R_j\pm\frac{2\kappa}{1+\kappa^2}\,G\Bigr] , \label{eq:Nform}
+\end{equation}
+with the upper sign for $q=d$ and the lower one for $q=u$, where the unit operator is that of the doublet. The rotation is by the angle $2\arctan|\kappa|$ about the axis $P_j$.
+
+\begin{proposition}
+\label{prop:pair}
+\textup{(a)} The matrices $N_1^{(q)}$, $N_2^{(q)}$ and $N_3^{(q)}$ are equal if and only if $|\kappa|=1$. \textup{(b)} Let the three positions have the weights $c_j\ge0$ with $\sum_jc_j\le1$, not all of them zero. The weights are probabilities, because positions that are recorded exclude each other. For $|\kappa|<1$ the energy of the vacuum is lowest if one of the weights is 1.
+\end{proposition}
+
+\begin{proof}
+(a) $G$ is common to the three positions. The distinct matrices $R_1$, $R_2$ and $R_3$ enter with coefficient $1-\kappa^2$, which vanishes precisely for $|\kappa|=1$.
+
+(b) Write $Y(c)=Y^{(0)}+\sum_jc_jK_j$. Here $K_j$ is the second term together with the mixing term of Sec.~\ref{sec:mixing} at position $j$, and $Y^{(0)}$ is the sum of the two remaining terms, invariant under cyclic permutations. The allowed weights form a simplex with four corners, $c=0$ and the three choices $c_j=1$. By rule (iii), $f$ is strictly convex, hence $\tr f(Y)$ is strictly convex in the Hermitian matrix $Y$. Its maximum occurs at a corner. The subtraction from the top coupling in Eq.~(\ref{eq:sumrule}) is linear in the weights, with equal coefficients by cyclic symmetry, so it leaves the corner argument intact.
+
+To compare a single position with $c=0$, consider momenta above $\MR$, which dominate the energy. Selecting a position adds $\frac5{108}\bar y_0$ to both states of the doublet alongside the direct coupling of the heaviest family. This lowers the energy. The three remaining corners are related by cyclic permutations and have equal energy. The same holds for their mirror images (Sec.~\ref{sec:second}).
+\end{proof}
+
+\textit{The record of the position.} The use of probabilities $c_j$ requires mutually exclusive records. The site itself distinguishes two positions only in part. When the singlets form and open, the overlap of different positions relative to a single position is $-\frac18$ (chapter \ch{balance}, Table~\nineteenTold). Sum the three amplitudes with squared moduli adding to 1 and retain only this record. For the first two terms of the lower quarks the lowest energy occurs at equal weights with successive phases differing by $120^\circ$. The cyclic symmetry then survives and the second and third families do not mix, contrary to the observed $|V_{cb}|$.
+
+The mixing is sensitive even to much smaller overlaps. At $-0.01$ the two other positions have a share of 1.4\%, and at $-0.04$ all three shares are equal. A record external to the site must therefore distinguish the positions to about one per cent. The vacuum preserves this record in the couplings by the Lemma on a permanent vacuum (chapter \ch{leptons}).
+
+For $\kappa=1$ the rotation is by $90^\circ$ and ends at an eigenstate of the cyclic permutations, whichever two pairs are exchanged. A lepton keeps no record of the position, the sum over the three is taken as in Eq.~(\ref{eq:same}), and the cyclic symmetry is preserved. The masses of the muon and the tau are then those of chapter \ch{leptons}. For quarks the angle is $36.9^\circ$. The cyclic symmetry is spontaneously broken by the couplings of the quarks, with three degenerate vacua, of which Eq.~(\ref{eq:N}) is the one with $j=1$. For the lower quarks $\tr Y_d^2$ is $0.745\,y_0^2$ for one position and $0.742\,y_0^2$ for equal weights. Above $\MR$ the terms that depend on the position are absent in the coupling matrix $S$ (Sec.~\ref{sec:own}), and with it all weights with the same $\sum_jc_j$ have the same energy.
+
+\textit{The time of the choice.} The observable region today contained about $10^{66}$ causally separate regions at the formation of the condensate (chapter \ch{matter}). If each had made the choice independently, matter and antimatter would cancel. To see why, consider the six degenerate combinations of quark and neutrino states in Proposition~\ref{prop:sign}. Three are related by a common cyclic permutation of the families that leaves the charged leptons unchanged. Their three mirror images have the opposite $CP$ phases and leave antimatter in place of matter (chapter \ch{matter}). Reflection interchanges two spins and complex conjugates the amplitudes. All other couplings are real, so the two signs have exactly the same energy. We take the choice to be shared by the patch before inflation.
+
+\textit{Exchange with a free spin.} At the beginning of level 4 the patch contains one free spin from level 3 per closed section of radius $R_3$ (chapter \ch{scales}). Half are $A$ spins. Each has its own isospin direction and can be exchanged without first breaking a bond. The probability $F$ of chapter \ch{couplings} includes a bond-breaking rate and hence applies to a different process.
+
+Before a state is selected all pairs interact with equal strength (chapter \ch{forces}). In a region of radius $r$ the exchange splitting of two spins is $\Delta=2/r$ (chapter \ch{condensate}). An exchange of the spins carries the internal states of their sites with them (chapter \ch{forces}). For a virtual state of energy $E$ the probability of exchange is
+\[
+ p(E,r)=\frac12\frac{\Delta^2}{\Delta^2+E^2}.
+\]
+For the virtual states in the second-order energy of chapter \ch{leptons}, the probability after counting the available free spins ranges from 1 to 15\%, depending on the radius of the count. Counting the half of a closed section accessible to a patch gives 7\%.
+
+A symmetric pair ends the transition at $\ket{a_u}$ and a singlet at $\ket{a_d}$. For any direction of the free spin, the energy contains the squared parts of $Y_u$ and $Y_d$ odd in $T_{3R}$, weighted by the exchange probability. The nearest competing vacuum is the mirror image of another position. Mixing the two in equal parts reduces the sum of squares by $0.0014\,y_0^2$. For the whole patch the suppression exponent is $9\times10^2$ times the exchange probability. The range above gives exponents from 12 to 135, with 62 for the half section. The gauge forces alone give an exponent below 1.
+
+\textit{The meaning of the exponent.} Compare two ends of a virtual exchange. If both read the same record, the transition has the full energy of that case. If the ends choose independently, the mixture raises the vacuum energy and incurs the suppression just calculated. The exponent is zero even if different groups of spins hold different records, provided each exchange reads just one of them at both ends. We take the first transitions to share one record throughout the patch, formed before inflation with the free spins that level 3 leaves. All six choices of that record have exactly the same energy, the same masses and the same magnitudes of the mixing matrix elements. Each occurs with equal probability.
+
+\textit{Inheritance of the position.} The waves near $M_3$ disappear during level 4 (chapter \ch{forces}). The persistence of the choice as space expands follows from the exchange symmetry of the incoming pairs.
+
+\begin{lemma}
+Let every two transitions in a patch find the same case of the vacuum, and let the pairs that enter with new space be equivalent to those already present (chapters \ch{time} and \ch{expansion}). Transitions with the new pairs then find the same case.
+\end{lemma}
+
+\begin{proof}
+In a transition spins of the fermion go over to the vacuum, and spins of the vacuum take their places. Let $X_1$ and $X_2$ be the sets of pairs that take part in two transitions of the patch, and let $X_3$ be a set that contains new pairs. The vacuum is permanent, so that $X_1$ and $X_2$ give different cases with the probability zero (chapter \ch{leptons}). The pairs that enter are free, like those with which the level begins, and no place distinguishes them. The state does not change if the pairs of $X_2$ are exchanged with those of $X_3$ (chapters \ch{singlet}, \ch{expansion}). The probability that $X_1$ and $X_3$ give different cases is therefore the same, and it is zero. When the new pairs have found their partners the case remains, because it commutes with the interaction of the spins (chapter \ch{leptons}, Lemma on the permanent vacuum).
+\end{proof}
+
+The lemma holds at every step of the expansion, and there is no error that could add up from patch to patch. All space that has come from the first patch has one position and one of its two mirror images, and no walls form. The first patch contains about $5\times10^8$ free spins, so that the case can be found on very many sets of them. This is the record outside of the site that part (b) of the Proposition needs. It is complete. The states of the vacuum for two positions are products over the sets in which the case can be found, and their overlap is the product of the overlaps in each set. With $\frac18$ in each, as in the event itself, three sets reduce it below a percent. If the two cases differed by a part in a million only, $5\times10^6$ sets would be sufficient. The lemma does not apply to numbers. New pairs contain one spin of each species, so that a difference between the numbers of $A$ and $B$ spins is diluted, and new space brings as many unpaired $A$ as $B$ spins. Which species condenses later is therefore not decided by the first patch (chapter \ch{matter}).
+
+A rotation of SU(2)$_L$ transforms an upper into a lower quark and does not act on the full site, to which the position belongs. The two types of quarks therefore have the same position. The position is a property of the couplings and not of a single site, since every full site of the vacuum is in the state $\ket\Omega$, in which the three positions are equivalent. The quarks therefore have the same position everywhere, whichever couple they are beside.
+
+\begin{figure}
+\includegraphics[width=.86\columnwidth]{fig_sphere}
+\caption{Rotation of the eigenstates of $R_j=-1$ (open circles, lower quarks) by $U_j$, for $j=1$ (red), 2 (blue), and 3 (green). Thin lines: $\kappa=1$, for which all three end at $\ket{e_+}$ (square). Thick lines: $\kappa=-\frac13$, a rotation by $37^\circ$ toward $\ket{e_-}$ (cross). Dotted parts are on the far side of the sphere. For the upper quarks the figure is reflected through the center.}
+\label{fig:sphere}
+\end{figure}
+
+\textit{One angle for leptons and quarks.} The masses of the leptons and the second term of the quarks are one construction. A half exchange with the mean value $\kappa$ rotates a state of the doublet by $\beta=2\arctan|\kappa|$ about the axis of the exchanged pair. If $\theta$ is the angle between the state and this axis on the sphere of Fig.~\ref{fig:sphere}, the shares of the two states with a cyclic order are
+\begin{equation}
+ \tfrac12\,(1\pm\sin\beta\,\sin\theta) . \label{eq:angle}
+\end{equation}
+For a lepton $\beta=90^\circ$. A singlet at the pair $j$ is turned by the exchange of another pair, for which $\sin\theta=\frac{\sqrt3}2$ (chapter \ch{leptons}, ``The same matrix as a sum over untold steps''). For the second term of a quark $\sin\beta=\frac35$, and the state $\ket{a_q}$ is perpendicular to the axis of its own pair, so that $\sin\theta=1$ and the shares are $\frac45$ and $\frac15$. The difference is whether the pair is recorded. The singlets at the three pairs leave the site of a lepton in one and the same state, $\ket\Omega$, with equal amplitudes. A lepton therefore cannot distinguish the pair, and its masses are the sum over the three. In a quark they leave three states of the colors with the overlap $-\frac12$, and the pair can be recorded.
+
+The matrix elements of Eq.~(\ref{eq:Nform}) in the states of the muon and the tau are
+\begin{align}
+ \bra{e_+}N^{(d)}\ket{e_+}&=\tfrac14(1+\kappa)^2=\tfrac19=Q_d^2,\nonumber\\
+ \bra{e_-}N^{(d)}\ket{e_-}&=\tfrac14(1-\kappa)^2=\tfrac49=Q_u^2 , \label{eq:weights}
+\end{align}
+and the reverse for $N^{(u)}$, where $Q_u=\frac23$ and $Q_d=-\frac13$ are the electric charges $Q_{\rm em}=T_{3L}+T_{3R}+\frac12(\BL)$. The strange quark thus has the factor $\frac19$ and the charm quark $\frac49$.
+
+\subsection{Broken bonds}
+\label{sec:bonds}
+
+In the transition of the top quark its spin takes the place of the condensed spin, and the number of bonds does not change. A transition by singlets can instead take a spin out of the condensate. It then breaks bonds, and this changes the size of the mass term.
+
+\begin{proposition}
+\label{prop:open}
+An exchange takes a spin of either species out of a condensate of $N_{\rm b}=e\,N_0$ blocks with $\sqrt e$ times the amplitude that it has for $N_0$ blocks. A mass term in which $b$ bonds are broken by the transition of one chirality and restored by that of the other is multiplied by $\xi^b$ with
+\begin{equation}
+ \xi=e^{\frac34(1-\kappa)} , \label{eq:xi}
+\end{equation}
+which is $1$ for a lepton and $e$, the base of the natural logarithms, for a quark. \end{proposition}
+
+\begin{proof}
+The condensed spins are the unpaired spins of neutral blocks, which all have the same internal state and contain a full site in the state $\ket\Omega$ (chapter \ch{condensate}). If one spin of a block is exchanged with a spin of the quark, the part of the state that has changed is orthogonal to the one before. In it the block has lost its bond to the others. Each of the $N_{\rm b}$ blocks can be the changed one, and these states are orthogonal to each other. The amplitude to the normalized state with one changed block is therefore $\sqrt{N_{\rm b}}$ times that for a single block. Its square is proportional to $N_{\rm b}$, like the rate $\Gamma N_{\rm b}/N_0$ at which bonds break in chapter \ch{condensate}. For $N_{\rm b}=N_0$ the amplitude is 1. Bonds break there as fast as they form, at the rate $\Gamma$ of the exchange that the vacuum by itself makes. This exchange is completed exactly once, and the two spins have then changed places for every state in which they were before (chapter \ch{condensate}, Sec.~``Exchanges in expanding space''). For $N_{\rm b}=e\,N_0$ it is $\sqrt e$.
+
+The exchange operator is Hermitian, so the bond is restored with the same amplitude $\sqrt e$, and the product of the two is $e$. The rates give the same number. A generator that satisfies detailed balance becomes symmetric when it is written in terms of the square roots of the probabilities, and its matrix element between two configurations is the geometric mean of the two rates, $(\Gamma\cdot e\Gamma)^{1/2}=\sqrt e\,\Gamma$. By the relation between a rate and a mass (chapter \ch{condensate}) $\xi$ is therefore $\MR^2/M_N^2$. This is $e$ also if a part of $\MR^2$ does not go with the number of the blocks, in which case the number would be up to $2.87\,N_0$. The rates decide, because the number alone is not observable.
+
+The $A$ and the $B$ spins do not differ in this. The state $\ket\Omega$ is invariant under the exchange of two pairs, so that $\Pi_j\otimes1$ and $1\otimes\Pi_j$ take it into the same state. A $B$ spin that is taken out changes the block as an $A$ spin does. That only the unpaired $A$ spins condense plays no role.
+
+A bond is broken only if the exchange changes the state of the site. A lepton has the state $\ket\Omega$ like the blocks. An exchange of two pairs leaves it invariant, and no bond is broken. The three colors are orthogonal to $\ket\Omega$. The outside does not distinguish them, so the factor is the same for all three, and it is $\xi^b$ with the projector on the colors in the exponent,
+\begin{equation}
+ 1-\proj\Omega=\tfrac34(1-\kappa)=\tfrac14\sum_{j=1}^3\bigl(1-\langle\Pi_j\otimes\Pi_j\rangle\bigr) , \label{eq:colorproj}
+\end{equation}
+where the last expression is the sum over the three exchanges of two pairs of the site.
+\end{proof}
+
+The number of broken bonds follows from the spins that are exchanged.
+
+\textit{Bottom and strange quark, none.} Their right-handed spin has $T_{3R}=-\frac12$ and is orthogonal to the condensed spins. An exchange with one of them would turn a lower into an upper quark and change the electric charge. The singlets of the two transitions consist of spins of the site, and a singlet with a spin of the vacuum is formed without taking this spin out of the condensate. Hence $n_d=0$ in Eq.~(\ref{eq:N}).
+
+\textit{Charm quark, one.} The right-handed upper quark has $T_{3R}=\frac12$ like the condensed spins, and an exchange with one of them conserves all charges. In the event of the singlets the spins 1 and 2 at the position $j$ are in a singlet. An exchange of the condensed spin $o$ with them has a part that is even and a part that is odd under the interchange of 1 and 2. The even part contains only the total spin of the two, which is zero, and does nothing. The odd part is proportional to $P_{o1}-P_{o2}$ and takes the singlet into a triplet. The upper quark can thus open the singlet that the lower one forms. The rule (iii) decides that it does, because the exchange increases the second term by the factor $\xi>1$ and lowers the energy. This occurs in one species only. With 0 and 1 for the singlet and the triplet of the two spins of a species, a color state in which they are not in singlets of both species is orthogonal to $\ket{00}$ and to $\ket\Omega$. It is therefore orthogonal to $\ket{11}$ as well and contains only $\ket{01}$ and $\ket{10}$. The singlet of one species is opened, one spin is exchanged with the condensate, and one bond is broken. The operator that opens the singlet, $(P_{o1}-P_{o2})/\sqrt3$ with $o$ for the outside spin, has the square 1 on the states of total spin $\frac12$. The norm is conserved, so the factor $\frac14(1+\kappa)$ is unchanged, and $n_u=1$. The exchange with the condensed spin is a part of the event of the singlets, although it is $4\times10^5$ times slower.
+
+\textit{Lemma on the two scales.} Let the singlet of the spins 1 and 2 of the family form at the distance $1/M_3$. Then the exchange with a condensed spin finds this singlet at every later time, and for a quark at rest it is completed. The amplitude of the whole transition is the product of the two, whatever the ratio of the two scales is.
+
+\textit{Proof.} After the singlet has formed the quark has a color again, and what is left is its family, the state of four spins that move with it (chapter \ch{forces}). Between the two scales it meets the gauge fields, which act on the internal states of the site and commute with the exchanges of the spins of the family, and spins of other blocks, which act on its total spin alone. Neither changes the singlet of 1 and 2. It ends in one of two ways, by the transition of the other chirality or by an exchange with a spin that acts on 1 and 2 differently, and the condensed spin is such a one. This exchange is completed with the probability $F(k^2)=\MR^2/(k^2+\MR^2)$ at the momentum $k$ (chapter \ch{couplings}). It is $6\times10^{-12}$ at $1/R_3$ and 1 for a quark at rest, whose two transitions are separated by the inverse of its mass. No record is made in between, since a bond is open until the reverse transition has closed it, and an event ends only when nothing is open (chapter \ch{balance}). The amplitudes of steps that nothing records are multiplied, and the unitary operators of the steps between them drop out. $\square$
+
+An event is thus defined by what is recorded and not by its duration. At momenta above $\MR$ the same quark has the matrix $S$, which contains no broken bond (Sec.~\ref{sec:own}). For the up and the down quark the two spins of a pair are exchanged with the condensate in the same way.
+
+\textit{First family, two.} The mass arises from an exchange with a pair of the vacuum, at the position $j$, as for the electron. The exchange of one species alone takes the lepton to a state orthogonal to it, because $\bra\Omega\Pi_j\otimes1\ket\Omega=\frac12\tr\Pi_j=0$. This state is one of color, and $\BL$ would change from $-1$ to $\frac13$. Below $M_3$ no process does this. The exchange of a whole pair, $\Pi_j\otimes\Pi_j$, leaves $\ket\Omega$ invariant and conserves $\BL$. The electron therefore obtains its mass by the exchange of a whole pair, and the up and the down quark obtain theirs by the same process. The condensed spin of a block carries the isospin, and the pairs of its full site carry none. The charm quark is exchanged with the condensed spin itself, for which its isospin matters. Here a pair of the full site is exchanged, and this is possible for both types of quarks. It consists of an exchange of the $A$ spin and one of the $B$ spin. An exchange acts within one species, and it is the same with every block of the condensate, because the blocks are equivalent. Each of the two is thus made with any of the $N_{\rm b}$ blocks, and nothing requires that it is the same block for both. A lepton does require it. Each of its chiralities is an event by itself, at whose end the site and the block are in the state $\ket\Omega$ again, and this is so only if both spins come from one block. No bond is broken then. The two chiralities of a quark are one event, within which neither the color nor $\BL$ is definite (Sec.~\ref{sec:firstfamily}). The part of the state in which each exchange has changed something contains $N_{\rm b}^2$ pairs of changed blocks, and only $N_{\rm b}$ in which the two are the same. Each spin therefore breaks a bond of its own.
+
+\subsection{The mixing with the first family}
+\label{sec:mixing}
+
+The first two terms do not connect the state $\ket s$ of the electron with the two other states. For the charged leptons there is no such connection at all, because $\ket s$ and the doublet belong to different eigenvalues of the cyclic permutations. For the quarks the vacuum has selected a position, and the connection can exist. The connection consists of a single element. The same probabilities that give the electron its mass bound the size of that element. We take the bound to be saturated.
+
+\textit{The electron and the doublet.} In $\ket s$ the spins 1, 2 and 3 are parallel, and no two of them form a singlet. The electron closes because one of the three takes the place of the spin 4 as the partner (chapter \ch{leptons}, ``The surroundings''). For one chirality the expectation value of the projector on the singlet is $K_e=1/(2n)$.
+
+\begin{proposition}
+\label{prop:share}
+With the surroundings the electron is found in each state of the doublet, and with it in the singlet at each of the three positions, with the probability
+\begin{equation}
+ p=\tfrac23\,K_e=\frac1{3n}=\frac1{24\pi} . \label{eq:share}
+\end{equation}
+Each of these states is found in $\ket s$ with the same probability.
+\end{proposition}
+
+\begin{proof}
+Each of the three spins $j$ takes the place of the spin 4 with the probability $q=1/(4n)$, and $f$ forms a singlet with it with the probability $\frac23$, which is $K_e=3\cdot\frac23\,q$ (chapter \ch{leptons}). The exchange of the two spins takes $\ket s$ into the state $\ket{s_j}$ that is symmetric in the three spins other than $j$. Let $\ket{s_4}=\ket s$. On the families the exchange of $f$ with the spin $x$ is $-\frac12+\frac32\proj{s_x}$, and the four exchanges add up to zero (chapter \ch{leptons}), which gives $\sum_x\proj{s_x}=\frac43$. A state $\ket v$ of the doublet is orthogonal to $\ket{s_4}$ and is found with the probability $q\sum_j|\langle v|s_j\rangle|^2=\frac43q=p$. An exchange is its own inverse, and $\ket v$ is found in $\ket s$ with the same probability.
+\end{proof}
+
+This is how the electron obtains its mass. The exchange turns it into one of the two other families, and these can close. The trace of $K$ does not change, so that the doublet loses what the electron gains. The mean of $K$ over the muon and the tau is $\frac34(1-p)$, which is the value $\frac14(3-1/n)$ of chapter \ch{leptons}.
+
+\textit{Which element.} Let $\ket{x_j}$ be the singlet at the position $j$ and $\ket{t_j}$ the normalized state into which it opens, $R_j=\ket{t_j}\bra{x_j}+\ket{x_j}\bra{t_j}$. Without the surroundings $\ket{t_1}$ is $\ket y$, as in Eq.~(\ref{eq:PRG}).
+
+\begin{proposition}
+\label{prop:pattern}
+\textup{(a)} Of all parts of the coupling matrices only the reflection $R_j$ can connect $\ket s$ with the doublet. \textup{(b)} The only element is the one between $\ket{x_j}$ and $\ket s$. It has opposite signs for the two types of quarks, and its coefficient is that of $R_j$ in Eq.~(\ref{eq:Nform}), $\mp\frac14(1-\kappa^2)$.
+\end{proposition}
+
+\begin{proof}
+(a) An operator that is invariant under the cyclic permutations does not connect $\ket s$ with the doublet. The first and the third term are invariant. Of the second term, Eq.~(\ref{eq:Nform}), two parts are. The unit operator is what the vacuum does without a comparison with the condensed spins (Sec.~\ref{sec:one}), and $G$ is the order of the three spins, the only thing that the permanent vacuum distinguishes. The surroundings treat the three spins alike, so both parts stay invariant when they act. The position enters through $R_j$ alone. (b) A singlet changes its sign when its two spins are exchanged. The states into which it opens are triplets of these two spins and do not change, and neither does $\ket s$. $R_j$ connects $\ket{x_j}$ with such states and no two of them with each other.
+\end{proof}
+
+Half an exchange gives the second term an imaginary part, the one with $G$. In $\ket s$ the three spins are parallel and have no order. The mixing with the first family therefore has no imaginary part.
+
+\textit{The size.} We first calculate the mean amplitude for the singlet to open as before. To find the mixing we must also follow the part orthogonal to that opening.
+
+\begin{lemma}
+Let the vacuum hold the position 1, and let its two spins, 1 and 2, be in a singlet. The partner is then the spin 3 with the probability $q=1/(4n)$ and the spin 4 with $1-q$. The spins 1 and 2 are not the partner.
+\end{lemma}
+
+\begin{proof}
+The site does not distinguish the four spins, and each of them is compared with the vacuum with the probability $\frac14$. The vacuum accepts the spin 4 with certainty and another spin with the probability $1/n$ (chapter \ch{leptons}). A spin that is not accepted leaves the spin 4 as the partner. For a lepton each of the three others is thus the partner with the probability $\frac14\cdot\frac1n=q$ and the spin 4 with $1-3q$. These are the probabilities of chapter \ch{leptons}, with $K_e=3q\cdot\frac23$. For a quark the vacuum also holds the position. The position is a division of the four spins into two couples, here $\{1,2\}$ and $\{3,4\}$, and the singlet is that of the couple without the partner (Sec.~\ref{sec:routes}). With the spin 3 or 4 as the partner this is the couple of the spins 1 and 2, which is closed. With the spin 1 or 2 as the partner it is the couple of the spins 3 and 4. The four spins have total spin 1, so that these two are in a triplet when the spins 1 and 2 are in a singlet, and $\frac12(1-P_{34})\ket x=0$. A spin of the closed pair is therefore never accepted, and its share remains with the spin 4.
+\end{proof}
+
+The share remains there for the reason for which it does so in a lepton. The vacuum compares one spin at a time, and what it does with the spin 3 does not depend on the others. In $\ket s$ no two of the spins 1, 2 and 3 are in a singlet, so that no position is recorded, and all three take the place of the partner. This is Proposition~\ref{prop:share}.
+
+\textit{The returned amplitude.} A quark mass has two family indices. A coupling $Y$ to the Higgs field creates a pair with amplitude $Y_{ij}$ for the families $i,j$. Before the two separate, the state of their family labels is proportional to
+\[
+ |Y\rangle\!\rangle=\sum_{ij}Y_{ij}\ket i\otimes\ket j,
+ \qquad \|\,|Y\rangle\!\rangle\,\|^2
+       =\operatorname{tr}(Y^\dagger Y).
+\]
+The two spins that carry the angular momentum can be left out of this comparison. For orthogonal real axes write $[x,y]=(\ket x\ket y+\ket y\ket x)/\sqrt2$. At the position $12|34$ the symmetric states odd under interchange of 1 and 2 have just two directions,
+\[
+ r=[x,y],\qquad v=[x,s].
+\]
+The first is the real reflection $R_1$ of Eq.~(\ref{eq:PRG}) divided by $\sqrt2$ in the pair notation. Only this part of the incident matrix depends on the position.
+
+For the accepted comparison, exchange the matched labels of the two ends. Give the same weight to each of the four permutations which are the identity or the interchange of two disjoint pairs, and call their mean $B_0$. Each acts on both indices. This is a projector, since these permutations form a group. Subtract the projector on $|I\rangle\!\rangle/\sqrt3$ to obtain $B$. The three pairings are permuted by relabeling the spins. Their two independent differences are the range of $B$. We use the reflection $I-2B$ on acceptance and the identity on rejection. Thus the differences of pairings change sign and the cyclic part of the source stays unchanged.
+
+There is a direct way to make this reflection. Write $K=\sum_{i<j}P_{ij}\otimes P_{ij}$ for the six exchanges of the same two labels at both ends. In a basis of the three axes of the pairings, the three double interchanges are diagonal with two minus signs each. Averaging over them and the identity retains just the diagonal tensors. Their trace is the invariant $I$, leaving the two traceless diagonal directions for $B$. The six exchanges act on the diagonal as the three transpositions of the axes, each twice. Thus $K$ gives 6 on the trace and zero on the two differences. On an off-diagonal tensor with axes $i,j$, the exchanges that move only one of the two axes cancel in pairs by their opposite signs. The two which interchange $i,j$ give twice the transposed tensor. Hence the other eigenvalues are $2$ and $-2$, and
+\[
+ \exp[-i\pi(K-6I)/2]=I-2B .
+\]
+This construction fixes the sign relative to rejection.
+
+In the $r,v$ plane one can see the negative direction directly. In the four positions of the reversed spin choose
+\[
+ \begin{gathered}x=(1,-1,0,0)/\sqrt2,\quad y=(1,1,-2,0)/\sqrt6,\\ s=(-1,-1,-1,3)/\sqrt{12}.\end{gathered}
+\]
+The interchange $(12)(34)$ changes the sign of $x$. To be invariant under it the other index must be odd under $(34)$. It must therefore be the singlet of 3 and 4,
+\[
+ z=(0,0,-1,1)/\sqrt2=(y+\sqrt2\,s)/\sqrt3 .
+\]
+The other two double interchanges exchange $x$ and $z$ up to equal signs. Hence $B$ has just one direction in this plane,
+\[
+ m=[x,z]=(r+\sqrt2\,v)/\sqrt3 .
+\]
+It follows that $(I-2B)r=r/3-\sqrt8\,v/3$. These are exactly the two coefficients in Eq.~(\ref{eq:openedbyfour}). The comparison has identified the partner of the changed component.
+
+\textit{The return of the record.} Let $\ket0$ be the incident state of the surroundings and $J$ the test that accepts the spin 3. Its probability is $q$. On the two directions that enter we can write $J=\proj\alpha$ with $\ket\alpha=\sqrt q\ket0+\sqrt{1-q}\ket1$. The exchange on the pair and record together is $F=I-2B\otimes J$. Put $t=q/3=p/4$. The direction $m\otimes\ket\alpha$ has projection $\sqrt t$ along $r\otimes\ket0$. Let $l$ be its remaining part divided by $\sqrt{1-t}$. Then
+\begin{equation}
+ \begin{split}
+ F(r\otimes\ket0)&=a\,r\otimes\ket0-b\,l,\\
+ a&=1-2t,\qquad b=2\sqrt{t(1-t)} .
+ \end{split}
+ \label{eq:pairreturn}
+\end{equation}
+The elastic element $a$ is the mean of the exchange in the incident state. Conservation of probability alone leaves the amplitude $b$ in $l$, which still contains a record in the surroundings.
+
+\textit{The return.} The exchanges among the spins 1, 2 and 3 single out the spin 4. Comparing them with the exchange of the pairings gives the two family labels an evolution of their own (Appendix~\ref{app:return}). Its density matrix is proportional to $1-\frac{16}{27}\proj k$ with
+\begin{equation}
+ k=\sqrt t\;r+\sqrt{1-t}\;v . \label{eq:returning}
+\end{equation}
+We take the evolution to end when the relative phase has reached $\pi$. This is the only phase apart from zero at which the coupling matrices stay Hermitian. The evolution is then the reflection $1-2\proj k$. On the two family labels this is
+\[
+ {\cal S}\big|_{r,v}=
+ \begin{pmatrix}a&-b\\-b&-a\end{pmatrix}.
+\]
+The amplitude $a$ has stayed, and $b$ has gone to the symmetric pair $v$ with the sign of the exchange with the spin 4. The surroundings are as they were. The vertex makes this comparison if the surroundings keep no trace of which spin was the partner and of their own size.
+
+This evolution acts on the real symmetric part $R_1$ of the second term and on its cyclic images. The diagonal terms, $G$, and the ends $\ket{a_q}$ before the half exchange stay as they are. The three cyclic images of $r$ sum to zero and have mutual scalar products $-1/2$, and those of $v$ have the same ones, so that one evolution serves for all three positions.
+
+In field language let $Y_f^0$ be the source obtained from the separate paths, with $f=d,u$. In the local coupling the matrix is replaced by
+\[
+ (Y_f)_{ij}=\sum_{kl}{\cal S}_{ij,kl}(Y_f^0)_{kl}.
+\]
+The operation acts while both labels are present. The color and the gauge contractions are unchanged. This distinction matters. If we simply project $F$ back on the original surroundings, the coefficient of $v$ has magnitude $b\langle v,0|l\rangle=\sqrt8\,q/3$. At the same $q$ this gives $|V_{us}|=0.0192$. The large mixing measures the return of that component to the two families.
+
+\textit{Separate and joint returns.} An alternative is to act separately on each transition and take their scalar products as in chapter \ch{balance}. If the first family uses the three site exchanges $X_j=\Pi_j\otimes\Pi_j$, and the second uses the two singlets $E=\ket{00}\bra{00}$, the color overlap is limited. In the mean over quark colors the $X_j$ are orthonormal, and $\sqrt6 E$ has norm one. Indeed, the color state is $(I-\proj\Omega)/3$ and $X_j\ket\Omega=\ket\Omega$. The three scalar products with $\sqrt6 E$ are
+\[
+ \frac{\sqrt6}3\Big((\Pi_j)_{00}^2-\frac12\Big)
+       =\frac1{\sqrt6}\,(1,-1/2,-1/2)_j .
+\]
+Their squared sum is $1/4$. Thus even the best linear combination has overlap at most $1/2$. In contrast, the completed matrices below require $|Y_{+s}|/\sqrt{Y_{++}Y_{ss}}$ equal to 0.579 for the lower quarks and 0.675 for the upper ones, with $+$ denoting $e_+$. The common color sum by itself cannot give this mixing. The comparison acts on the amplitude after that sum.
+
+\begin{proposition}
+\label{prop:size}
+With complete coherent return in Eq.~(\ref{eq:pairreturn}), \textup{(a)} the element of $R_1$ between $\ket x$ and $\ket y$ is multiplied by the mean value $1-\frac12p$. \textup{(b)} The singlet opens into
+\begin{equation}
+ \ket{t_1}=\bigl(1-\tfrac p2\bigr)\ket y-\sqrt{p-\tfrac{p^2}4}\;\ket s , \label{eq:opened}
+\end{equation}
+with the sign of $\ket s$ in Eq.~(\ref{eq:openedbyfour}). The magnitude of the new element is $\sqrt p\,[1-p/8+O(p^2)]$.
+\end{proposition}
+
+\begin{proof}
+(a) At the position 1 the spins 1 and 2 form the singlet. With the spin 4 as the partner the spin 3 opens it, and by Eq.~(\ref{eq:third}) $(P_{23}-P_{13})\ket x/\sqrt3=\ket y$. If the spin 3 has taken the place of the partner, the singlet of the spins 1 and 2 is as before, and the spin 4 opens it. By Eq.~(\ref{eq:fourth})
+\begin{equation}
+ \tfrac1{\sqrt3}(P_{24}-P_{14})\ket x=\tfrac13\ket y-\tfrac{2\sqrt2}3\ket s . \label{eq:openedbyfour}
+\end{equation}
+The mean amplitude is $a=(1-q)+q/3=1-p/2$.
+
+(b) To keep track of the partner, write $\ket h=\sqrt{1-q}\ket{4}+\sqrt q\ket{3}$ for a record with two orthogonal labels. Its orthogonal state is $\ket{h_\perp}=\sqrt{1-q}\ket{3}-\sqrt q\ket{4}$. In Eq.~(\ref{eq:pairreturn}) these are $\ket0=\ket h$ and $\ket1=\ket{h_\perp}$, so that $\ket\alpha=\ket3$. The opening with spin 4 is $P_{34}\ket y$. Suppressing the common index $x$ of the symmetric pair and writing the record first gives the state before return,
+\begin{align*}
+ \ket T&=\sqrt{1-q}\ket{4,y}+\sqrt q\ket{3}P_{34}\ket y\\
+       &=a\ket{h,y}-d\ket{h,s}
+         -2\sqrt{q(1-q)}\ket{h_\perp}C_{34}\ket y ,
+\end{align*}
+where $d=2\sqrt2\,q/3$ and $C_{34}=(1-P_{34})/2$ projects onto the singlet of spins 3 and 4. Thus the part left in a different record lies in one singlet direction. Its weight is $4q(1-q)/3$, since $\bra yC_{34}\ket y=1/3$. Projecting onto the original record gives only $d=0.009378$ in magnitude along $\ket s$.
+
+For any return that keeps $a$, the magnitude of the amplitude along $\ket{h,s}$ is at most
+\[
+ b=\sqrt{1-a^2}=\sqrt{d^2+4q(1-q)/3}=0.114974 .
+\]
+Equality requires the whole component orthogonal to $\ket{h,y}$ to end along $\ket{h,s}$. The operation above gives this equality with the sign of Eq.~(\ref{eq:openedbyfour}). Since $b^2=4t(1-t)=p-p^2/4$, its action on the symmetric pair gives Eq.~(\ref{eq:opened}).
+\end{proof}
+
+The opening is then turned by $6.6^\circ$. Conservation of the total norm also allows a smaller returned amplitude $\eta b$, $0\leq\eta\leq1$, with weight $(1-\eta^2)b^2$ outside the two returned states. The evolution of Appendix~\ref{app:return} has $\eta=1$ for both types of quarks.
+
+\textit{The energy at fixed coefficients.} Reversing the sign of $\ket s$ takes the matrix with $\eta$ to that with $-\eta$, since this is the only link to $\ket s$. The two have the same eigenvalues. The matrix at any intermediate $\eta$ is the weighted mean of those at $+1$ and $-1$, with weights $(1\pm\eta)/2$. By the strict convexity in rule (iii), $-\tr f(Y_q)$ is lowest at the two ends. The energy thus favors complete return.
+
+\textit{Sequences of exchanges.} With direct projection alone, $\eta=d/b=0.08157$ and $|V_{us}|=0.019215$ at $M_Z$. With explicit spins, surroundings that return to their state, and both half exchanges the family has
+\begin{equation}
+ \tfrac12(1+\kappa^2)\,\sqrt{\tfrac23}\;\frac1n=\frac{0.4536}n , \label{eq:event}
+\end{equation}
+and $|V_{us}|$ would be 0.163. Up to four steps in every order, with the return of the color and the exterior of the quark, give 36 different values, and the one next to the data is $2.8\sigma$ away. An exchange with the spin 4 also connects $\ket x$ with $\ket y$, with $-0.35$ of its element to $\ket s$ [Eq.~(\ref{eq:fourth})]. The data have 0.00(6) for this share, and with it $\chi^2$ would be above 42. Complete coherent return ties the two elements together.
+
+The mixing term is a part of the same transition as the second term. It has the same factor $\frac14(1+\kappa)$ for the singlets of the site and the same factor $\xi^{n_q}$ for the broken bonds, because the exchange with the surroundings leaves the internal state of the site as it is. It is
+\begin{gather}
+ \pm\xi^{n_q}\ell\,\bar y_0\bigl(\ket x\bra s+\ket s\bra x\bigr),\nonumber\\
+ \ell=\tfrac14(1+\kappa)\,\tfrac14(1-\kappa^2)\,\sqrt{p-p^2/4} , \label{eq:link}
+\end{gather}
+with the upper sign for the lower quarks. For $\kappa=1$ it vanishes. For $\kappa=-1/3$ this gives $\ell=\sqrt{p-p^2/4}/27=0.00425828$.
+
+\textit{The Cabibbo angle and the mass of the electron.} The electron closes with the spins that take the place of its partner, which gives $K_e=\frac32p$. The same exchange weakens the original opening by $\frac12p$. The mixing amplitude is $\sqrt p$ to leading order. In lowest order (Sec.~\ref{sec:lowest})
+\begin{equation}
+ |V_{us}|=\frac5{2\sqrt2}\,\sqrt p=\frac5{2\sqrt3}\,\Bigl(\frac{m_e}{m_0}\Bigr)^{1/4} , \label{eq:VusElectron}
+\end{equation}
+with the unit $m_0=\frac23(m_e+m_\mu+m_\tau)$ of chapter \ch{leptons} and the masses in the site. The two have one origin.
+
+\textit{The diagonal.} The complete matrices have positive eigenvalues, so an element between two states requires a product of their diagonal elements that is at least its square. Between $\ket s$ and the state of the second family the mixing requires at least $1.25\,y_e$ on $\ket s$ for the lower and $0.85\,y_e$ for the upper quarks. The process in which the surroundings act in both chiralities is that of the electron. It is the third term, with $3.69\,\bar y_e$ and $1.85\,\bar y_e$ (Sec.~\ref{sec:firstfamily}).
+
+\textit{The leptons.} For the charged leptons the three positions are added, and $\ket{x_1}+\ket{x_2}+\ket{x_3}=0$. The matrix of chapter \ch{leptons} stays as it is. A neutrino closes with the same strength in every family and does so without the surroundings (chapter \ch{leptons}), so that they have nothing to add to $\ket s$.
+
+\textit{The two elements in the matrices.} With $a=1-p/2$ and $b=\sqrt{p-p^2/4}$ the comparison changes two elements together. With the inputs and evolution of Sec.~\ref{sec:results} the result at $M_Z$ is
+\[
+ \begin{split}
+ |V_{us}|&=0.224450,\qquad |V_{cb}|=0.041184,\\
+ |V_{ub}|&=0.003776,\qquad J=3.0400\times10^{-5},\\
+ (\alpha,\beta,\gamma)&=(93.15,23.43,63.42)^\circ .
+ \end{split}
+\]
+For the twelve quantities of Sec.~\ref{sec:results} the sum of squared pulls is $15.49$. Expanding both amplitudes to the first nonzero order, $a=1$ and $b=\sqrt p$, changes $|V_{us}|$ from $0.2244502$ to $0.2250181$ and gives a sum of $13.01$ with the same finite threshold at $M_3$. The comparison table uses the complete return. The numerical matrices in Eq.~(\ref{eq:numbers}) illustrate the leading approximation.
+
+With complete return and $q$ free the data give $1/q=99.9(3)$, compared with $4n=32\pi=100.53$. Keeping the prescribed $q$ and complete return, but calculating the inputs together with chapters \ch{couplings} and \ch{leptons}, gives $|V_{us}|=0.224449$ (chapter \ch{comparison}).
+
+\textit{Varying the leading matrix.} The following variations use the leading amplitudes and the mass-independent part of the high threshold. If $p$ is a free parameter, the data give $1/p=75.2(3)$, with $3n=24\pi=75.40$. The numbers $3(n\pm1)$ of surroundings with one spin more or less are excluded. If the amplitude is free for each type of quark, it is 1.003(5) times $\sqrt p$ for the lower and 0.999(10) times for the upper quarks. The elements that Proposition~\ref{prop:pattern} excludes are small in the data as well. In units of the mixing the one between $\ket y$ and $\ket s$ is 0.039(15) if it has the same sign for the two types and 0.029(11) if it has opposite signs. The preference for this extra element is driven by the direct measurement of $\alpha$ (Sec.~\ref{sec:results}). An imaginary one is 0.004(4) and 0.002(2). A further term on $\ket s$ is 0.00(2) and $-0.01(2)$ of the coupling of the electron for the two types.
+
+\subsection{The third term and the first family}
+\label{sec:firstfamily}
+
+In the state $\ket s$ the spins 1, 2 and 3 are equivalent, and their exchanges do not change it. All $Q_j$ vanish, and a singlet can form only in the couple that contains the spin 4. The mass term arises from an exchange with a pair of the vacuum, as for the electron, whose coupling $y_e$ is the unit. The scalar product of the spin 4 with the total spin of the three others is
+\begin{equation}
+ \s_4\cdot(\s_1+\s_2+\s_3)=\tfrac12\bigl(2-\tfrac34-\tfrac{15}4\bigr)=-\tfrac54 . \label{eq:scalar}
+\end{equation}
+With each of them, $j$, it forms a singlet with probability $\frac23$ and a triplet with probability $\frac13$. The sum of the three singlet projectors $C_j$ is 2 on $\ket s$.
+
+The three partners are equivalent, and the transition of one chirality contributes $\sum_jC_j$ with a common factor. The electron fixes this factor. It has the same process with the state $\ket\Omega$ of the site, and its coupling is the unit $y_e$. The transition of one chirality has to be 1 for it, so that the factor is $\frac12$. The transition thus contributes $\frac12\sum_jC_j$ and the exchange of a pair of the vacuum with the pair of the site at $j$. The transition of the other chirality contributes the same with $i$. Between the two transitions the quark and its exterior are in no color singlet. The color is a state of the three pairs of the site together, and after the exchange one of them is at another place. The block of the vacuum that has it has lost its bonds (Proposition~\ref{prop:open}). A mass is an amplitude between two states in the same vacuum, so that the pair has to return. A transition contains no second exchange (Sec.~\ref{sec:half}), and the pair returns with the transition of the other chirality. By rule (ii) the two are one event, and the mean value of the product is taken. An electron has nothing to return. The pair that it gets is like the one that it gives, and three whole pairs with total spin $\frac12$ are always in the state $\ket\Omega$ (chapter \ch{forces}). Its chiralities are two events, which gives the same number here and the factor $1/n$ for each of them in chapter \ch{leptons}. The factor of the mass term is
+\begin{equation}
+ w=\tfrac14\sum_{ij}\bra sC_iC_j\ket s\,\bigl\langle\Pi_i\Pi_j\otimes\Pi_i\Pi_j\bigr\rangle . \label{eq:w}
+\end{equation}
+For the electron all mean values are 1, and $w=1$ as required. For quarks the mean value is $\delta_{ij}$ by Proposition~\ref{prop:averages}(d) and $\Pi_j^2=1$. This is the lower quark. For the upper quark the projectors on the triplet take the place of the $C_j$, because the two members of a doublet have the same position and opposite ends [Sec.~\ref{sec:one}, part (c)], and
+\begin{equation}
+ w_d=\tfrac14\cdot3\cdot\tfrac23=\tfrac12,\qquad w_u=\tfrac14\cdot3\cdot\tfrac13=\tfrac14 . \label{eq:wq}
+\end{equation}
+The surroundings return once for both chiralities, so that the unit is $\bar y_e$ [Eq.~(\ref{eq:baree})], and the third term is $w_q\,\xi^2\,\bar y_e\proj s$. The down quark is heavier than the up quark because the spin 4 is in a singlet with each of the three others with probability $\frac23$ and in a triplet with probability $\frac13$.
+
+\subsection{The complete matrices}
+\label{sec:complete}
+
+\begin{theorem}
+\label{th:matrices}
+The coupling matrices of the quarks at the scale $M_3$ are
+\begin{align}
+ Y_q={}&r_q\proj{e_-}+w_q\,\xi^2\,\bar y_e\proj s\nonumber\\
+ &+\xi^{n_q}\bar y_0\Bigl[\tfrac14(1+\kappa)\,N^{(q)}\pm\ell\,\bigl(\ket x\bra s+\ket s\bra x\bigr)\Bigr] , \label{eq:Yq}
+\end{align}
+with the upper sign for $q=d$ and the lower one for $q=u$ and the coefficients of Table~\ref{tab:coefficients}. In $N^{(q)}$ of Eq.~(\ref{eq:Nform}) multiply $R_1$ alone by $a=1-p/2$. They are Hermitian, and apart from $r_u$, which belongs to the top quark (chapter \ch{couplings}), they contain no further number.
+\end{theorem}
+
+\begin{table*}
+\caption{Coefficients of the matrices (\ref{eq:Yq}) as functions of $\kappa=-(\BL)$, and their values for quarks. The mixing term uses $\ell=0.00425828$. The lepton couplings are those at $M_3$. The number of factors $\xi$ in the second term is $n_d=0$ and $n_u=1$.}
+\label{tab:coefficients}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{0.25\textwidth}>{\raggedright}p{0.33\textwidth}>{\raggedright}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}}
+Term & Coefficient & Lower quarks & Upper quarks \\
+\colrule
+First, on $\ket{e_-}$ & $r_d=\frac12(1+\kappa^2)\,y_\tau$, $r_u$ from $y_t$ & $\frac59\,y_\tau$ & $60.7\,y_0$ \\[2pt]
+Second, $N^{(q)}$ of Eq.~(\ref{eq:N}) & $\frac14(1+\kappa)\,\xi^{n_q}\,\bar y_0$, $\xi=\exp[\frac34(1-\kappa)]$ & $\frac16\,\bar y_0$ & $\frac16\,\xi\,\bar y_0$, $\xi=2.718$ \\[2pt]
+Mixing of $\ket s$ and $\ket x$ & $\pm\ell\,\xi^{n_q}\bar y_0$, Eq.~(\ref{eq:link}) & $0.00426\,\bar y_0$ & $-0.00426\,\xi\,\bar y_0$ \\[2pt]
+Third, on $\ket s$ & $w_q\,\xi^2\,\bar y_e$, $w_d=\frac12$, $w_u=\frac14$ & $3.69\,\bar y_e$ & $1.85\,\bar y_e$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{proof}
+The source has the terms of Eqs.~(\ref{eq:bottom}), (\ref{eq:N}) and (\ref{eq:wq}). The comparison replaces $R_1$ by $aR_1-b(\ket x\bra s+\ket s\bra x)$ in Eq.~(\ref{eq:Nform}). The two signs of the coefficient of $R_1$ then give the signs of Eq.~(\ref{eq:link}). The source is Hermitian and the change is real and symmetric.
+\end{proof}
+
+\textit{The scale.} The coefficients are amplitudes of the site, and by the rule of chapter \ch{leptons} such amplitudes hold at $M_3=1/R_3$, below which the states of the sites are definite. The transitions by singlets do not need the condensate. They are parts of the common matrix $S$ of both types of quarks above $\MR$ (Sec.~\ref{sec:own}) and are renormalized with it. The first term of the upper quark arises at $\MR$, where the exchange with the condensed spins sets in, and the factors $\xi$ and the parts that differ between the two types of quarks begin there as well. The loops of the Higgs field above $\MR$ then cancel in $S$, with $1+1$ from the two wave functions and $-2$ from the vertex. If $Y_d$ were given at $M_3$ as a separate coupling and $S$ occurred on internal lines alone, the term $(1-2)S^2/16\pi^2$ on the side of the left-handed quarks would remain. In the leading logarithm it would increase $y_b$ by 1.5\% and give $m_b/m_s=55.0$, which the data exclude.
+
+With the lepton couplings of Appendix~\ref{app:rge}, for which $y_\tau=1.416\,y_0$ and $y_e=3.96\times10^{-4}\,y_0$, the matrices to first order in the opening angle in the basis $(\ket s,\ket{e_+},\ket{e_-})$ are
+\begin{align}
+ \frac{Y_d}{y_0}&=\begin{pmatrix}0.00147&0.00303&0.00303\\0.00303&0.01858&0.03715\,i\\0.00303&-0.03715\,i&0.861\end{pmatrix},\nonumber\\
+ \frac{Y_u}{y_0}&=\begin{pmatrix}0.00073&-0.00822&-0.00822\\-0.00822&0.20199&-0.10100\,i\\-0.00822&0.10100\,i&60.8\end{pmatrix} . \label{eq:numbers}
+\end{align}
+At $\MR$ they are multiplied by the factor 1.191, with the lepton couplings at $\MR$, and $r_u$ is chosen so that the largest eigenvalue of $Y_u$ is $y_t(\MR)=0.514$.
+
+\subsection{The sign of the \texorpdfstring{$CP$}{CP} phase}
+\label{sec:sign}
+
+The matrices of the quarks have three positions and a mirror image for each, six vacua that have the same energy as long as the quarks are considered alone. The matrix of the neutrinos has three positions and their mirror images as well, with $\delta=270^\circ$ and $90^\circ$ (chapter \ch{leptons}). The heavy vectors of the site that convert a quark into a lepton connect the two.
+
+\begin{proposition}
+\label{prop:sign}
+The energy is lowest if the $CP$ phases of the quarks and the leptons have the signs $\gamma>0$ and $\delta=270^\circ$ or both the opposite ones.
+\end{proposition}
+
+\begin{proof}
+A fermion loop with two vertices of the Higgs field changes its energy if a vector is exchanged between its two lines. The lines are a particle and an antiparticle in a singlet of the gauge group, and the exchange is attractive. For the same reason the exchange of gluons increases a Yukawa coupling toward low momenta. The energy decreases in proportion to the trace of the product of the coupling matrices at the two vertices. If the vector converts quarks into leptons, the family stays the same and the trace is
+\begin{equation}
+ \tr\bigl(Y_uY_\nu^\dagger+Y_dY_e^\dagger\bigr) , \label{eq:ql}
+\end{equation}
+where $Y_\nu$ is the Dirac matrix of the neutrinos. The matrix $Y_e$ is invariant under the cyclic permutations and the mirror image, and the second part is the same for all six vacua. So is the contribution of the top quark to the first part. A common cyclic permutation of the quarks and the neutrinos changes nothing, so that only their relative position enters. The rest of the first part is 0.306, 0.174 and 0.145 for the three positions, in units of $y_0$ and the unit of $Y_\nu$, and 0.272, 0.243 and 0.111 for their mirror images, if the neutrinos have $\delta=270^\circ$. The largest value belongs to Eq.~(\ref{eq:numbers}), with $\gamma=63^\circ$. Complex conjugation of all matrices gives the other case. The matrices $Y_u$ and $Y_\nu$ are those at momenta below $\MR$, where the exchange with the condensate takes place. Above it the quarks have the cyclic matrix $S$, which does not distinguish the six vacua.
+\end{proof}
+
+\textit{The relative sign.} For given quarks one of the six states of the neutrinos has the lowest energy. The neutrinos make their choice in the same patch as the quarks. The free spins that level 3 has left have the internal state of a neutrino, and the exchange with them, on which $Y_\nu$ rests, takes place with the probability given in Sec.~\ref{sec:pair}. With one record in the patch it takes one state of the neutrinos. The exponent of at least 270 is again the one against a state in which the two ends of an exchange find the case independently. The energy alone does not make it certain which one this is relative to the quarks. Without a condensate the factor $\xi$ is absent. The values in the proof are then 0.113, 0.064 and 0.053, and 0.041, 0.100 and 0.089 for the mirror images. The exchange of the heavy vector is a part of $(1.7\text{ to }2.9)\times10^{-3}$ of the loop, and the exponent between the lowest state and the next one is only 0.2 to 4. The signs of Proposition~\ref{prop:sign} would have a probability between 0.5 and 0.98 in this estimate, and 0.7 to 0.85 with the 7\% of Sec.~\ref{sec:pair}.
+
+The energy does not have to decide it, because the neutrinos and the upper quarks have the same position and the same end (Sec.~\ref{sec:one}). In chapter \ch{leptons} the end ${\cal D}=1$ belongs to the spin 2 beside the spin 4, and the end ${\cal D}=-1$ to the mirror image with the spin 1 beside it. For quarks with the ends of Eq.~(\ref{eq:ends}) only the first one is left. It is the state with 0.306, the lowest of the six, so that the process and the energy agree.
+
+Matter is by convention what has $\gamma>0$, as it is measured. The neutrinos then have $\delta=270^\circ$ and not $90^\circ$. This holds in each of the two vacua. In the mirror image both phases have the opposite sign, and what is matter there has $\gamma>0$ and $\delta=270^\circ$ as well. The sign of $\delta$ therefore does not depend on what other regions have chosen. The same energy agrees with the final state of the neutrinos, which chapter \ch{leptons} finds from their couples. The state with the opposite end has a smaller trace. The largest part is that of the top quark, 50.1 for the realized state and 43.4 for the other one, and the largest value of the rest is 0.306 and 0.215.
+
+\section{Masses and mixing to lowest order}
+\label{sec:lowest}
+
+Let the couplings of the third family be large and the mixing term small. The second family then has the component of the second term along $\ket{e_+}$, and with Eq.~(\ref{eq:weights})
+\begin{equation}
+ y_s=\tfrac16\,Q_d^2\,\bar y_0=\tfrac1{54}\,\bar y_0,\qquad y_c=\tfrac16\,Q_u^2\,\xi\,\bar y_0=\tfrac{2\xi}{27}\,\bar y_0 . \label{eq:secondfamily}
+\end{equation}
+The couplings of the first family are reduced by the mixing with the second,
+\begin{equation}
+ y_d=\tfrac12\xi^2\bar y_e-27\,\ell^2\bar y_0,\qquad y_u=\tfrac14\xi^2\bar y_e-\tfrac{27}4\,\xi\,\ell^2\bar y_0 , \label{eq:firstfamily}
+\end{equation}
+and $y_b=\frac59\,y_\tau$. At this order $m_c/m_s=4\xi=10.9$, $m_u/m_d=0.41$, and the ratio $(y_\mu/y_s)(y_d/y_e)$, which hardly depends on the energy, is 11.0. The measured value is $10.58\pm0.11$ \cite{antusch13run,ahs}.
+
+The mixing term has the real elements $\pm\ell\xi^{n_q}\bar y_0/\sqrt2$ between $\ket s$ and $\ket{e_\pm}$, and the second term the imaginary elements
+\begin{equation}
+ \tfrac16\,\xi^{n_q}\bra{e_+}N^{(q)}\ket{e_-}=\pm\tfrac i{24}(1-\kappa^2)\,\xi^{n_q}=\pm\tfrac i{27}\,\xi^{n_q} . \label{eq:imaginary}
+\end{equation}
+The rotations of the first two families, $\theta_d=6\ell/(\sqrt2Q_d^2)$ and $\theta_u=-6\ell/(\sqrt2Q_u^2)$, have opposite signs, and
+\begin{equation}
+ |V_{us}|=\frac{6\ell}{\sqrt2}\Bigl(\frac1{Q_d^2}+\frac1{Q_u^2}\Bigr)=\frac5{8\sqrt{3\pi}}=0.204 . \label{eq:Vus}
+\end{equation}
+The elements (\ref{eq:imaginary}) also have opposite signs for the two types of quarks, so that their contributions add,
+\begin{equation}
+ |V_{cb}|=\frac{2m_s}{m_b}+\frac{m_c}{2m_t} . \label{eq:Vcb}
+\end{equation}
+If $1/m_t$ is neglected, the remaining elements are
+\begin{align}
+ V_{ub}&=\frac{\ell\bar y_0}{\sqrt2\,y_b}\Bigl[1+i\,\frac{1+\kappa}{1-\kappa}\Bigr],\nonumber\\
+ V_{td}&=-\frac{\ell\bar y_0}{\sqrt2\,y_b}\Bigl[1+i\,\frac{1-\kappa}{1+\kappa}\Bigr] . \label{eq:Vub}
+\end{align}
+
+\begin{proposition}
+\label{prop:triangle}
+At this order the unitarity triangle has a right angle for every $\kappa$ between $-1$ and $1$,
+\begin{equation}
+ \alpha=90^\circ,\qquad\tan\gamma=\frac{1-\kappa}{1+\kappa}=\frac{Q_u}{|Q_d|}=2 . \label{eq:angles}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The two imaginary parts in Eq.~(\ref{eq:Vub}) are reciprocal, because $N^{(q)}$ projects on a single state and the roles of $\ket{e_+}$ and $\ket{e_-}$ are interchanged between the two types of quarks. The product $V_{ub}V_{td}$ is therefore imaginary. The apex of the triangle is
+\begin{equation}
+ \bar\rho+i\bar\eta=\frac{(1+\kappa)^2+i(1-\kappa^2)}{2(1+\kappa^2)}=\frac{1+2i}5 , \label{eq:apex}
+\end{equation}
+which lies on the circle with the base as its diameter.
+\end{proof}
+
+The angle $\gamma=63.4^\circ$ is a function of $\kappa$ alone, and the ratio of the two sides at the right angle is that of the quark charges. $CP$ is violated because the first term is on the complex state $\ket{e_-}$, one of the two cyclic orders, while the states $\ket{a_q}$ are real. For $\kappa=0$ the operator (\ref{eq:U}) has no phase and $\gamma=45^\circ$. Half an exchange changes the angle to $\arctan2$.
+
+\section{Comparison with experiment}
+\label{sec:results}
+
+\begin{table}
+\caption{Quark masses and mixing with the complete return of Eq.~(\ref{eq:opened}). The right-handed threshold is varied separately in Appendix~\ref{app:rge}. The Yukawa couplings are \MSb\ couplings of the Standard Model at $M_Z$ \cite{ahs}. The mass ratios are from lattice QCD \cite{lattice}, converted to ratios of couplings at $M_Z$ as described in Appendix~\ref{app:rge}. The mixing parameters are those of the global fit and, for $\gamma$, $\sin2\beta$ and $\alpha$, of the direct measurements \cite{pdg}. The last row holds at $M_3$. The pulls contain the experimental uncertainties alone.}
+\label{tab:results}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & Calculated & Measured & Pull \\
+\colrule
+$y_t$ & input & 0.967(4) & \\
+$10^2\,y_b$ & 1.635 & 1.630(9) & $+0.5$ \\
+$10^3\,y_c$ & 3.550 & 3.56(6) & $-0.2$ \\
+$10^4\,y_s$ & 3.022 & 3.06(4) & $-1.0$ \\
+$10^5\,y_d$ & 1.531 & 1.54(2) & $-0.4$ \\
+$10^6\,y_u$ & 6.98 & 7.04(15) & $-0.4$ \\[2pt]
+$m_b/m_s$ & 54.10 & 54.07(12) & $+0.3$ \\
+$m_c/m_s$ & 11.75 & 11.73(3) & $+0.6$ \\
+$2m_s/(m_u+m_d)$ & 27.11 & 27.22(8) & $-1.4$ \\
+$m_u/m_d$ & 0.456 & 0.453(13) & $+0.2$ \\[2pt]
+$|V_{us}|$ & 0.22445 & 0.2252(7) & $-1.1$ \\
+$|V_{cb}|$ & 0.041184 & $0.0419^{+0.0008}_{-0.0007}$ & $-1.0$ \\
+$|V_{ub}|$ & 0.003776 & 0.00376(9) & $+0.2$ \\
+$\gamma$ & $63.42^\circ$ & $66.4^{+2.7}_{-2.8}{}^\circ$ & $-1.1$ \\
+$\sin2\beta$ & 0.730 & 0.710(11) & $+1.8$ \\
+$\alpha$ & $93.15^\circ$ & $84.1^{+3.7}_{-3.0}{}^\circ$ & $+2.4$ \\[2pt]
+$(y_\mu/y_s)(y_d/y_e)$ & 10.68 & 10.58(11) & $+0.9$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The matrices are evolved with the two-loop renormalization-group equations of the Standard Model between $M_Z$ and $\MR$. Between $\MR$ and $M_3$ the quark couplings change relative to the lepton couplings by the factor 1.196, and the threshold corrections at $M_3$ of chapter \ch{couplings} take away 0.46\% (Appendix~\ref{app:rge}). The input consists of the gauge couplings, the Higgs quartic and the couplings of the charged leptons and the top quark. The threshold corrections at $\MR$ are 0.2\% or less for the ratios and the mixing (Appendix~\ref{app:rge}) and are not contained in the tables.
+
+Table~\ref{tab:results} and Fig.~\ref{fig:results}(a) show the effect of keeping the third family in the diagonalization. In the limit of a heavy bottom quark the two light rotations give $|V_{us}|=0.204$ at leading order. With the finite bottom mass the leading matrix gives $0.2250$. Restoring the norm of the return changes this to $0.22445$. These are two different corrections. The first changes the directions of the light eigenvectors, the second the amplitudes from which the matrix is built. The Jarlskog invariant \cite{jarlskog} at $M_Z$ is $J=3.04\times10^{-5}$, compared with $3.16^{+0.13}_{-0.11}\times10^{-5}$.
+
+At the scale $M_3$ the matrices give $y_\tau/y_b=1.64$, $y_\mu/y_s=4.76$ and $y_d/y_e=2.25$. The second term increases $y_b$ by 10\% relative to the lowest order. The combination $(y_\mu/y_s)(y_d/y_e)$ is 10.68 and agrees with the measured value within $0.9\sigma$.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig_results}
+\caption{(a) Calculated minus measured values of Table~\ref{tab:results} in units of the experimental uncertainty. (b) Unitarity triangle. Open square: lowest order, Eq.~(\ref{eq:apex}). Cross: full matrices. Ellipse: $1\sigma$ region of the global fit \cite{pdg}. The bands are the direct measurements of $\gamma$ (green), $\beta$ (red) and $\alpha$ (blue), and the dotted semicircle is $\alpha=90^\circ$. The inset enlarges the region of the apex.}
+\label{fig:results}
+\end{figure*}
+
+The angle $\alpha=93.15^\circ$ is $2.45$ quoted errors above the direct central value. The global fit, which uses other measurements, gives $91^\circ$. The calculated apex is $(\bar\rho,\bar\eta)=(0.178,0.356)$ [Fig.~\ref{fig:results}(b)]. The twelve quantities used to compare matrices are $y_b$, $y_c$, the four mass ratios, three moduli $|V_{ij}|$ and the three angles. For these we sum the squared residuals divided by their individual variances, using the unrounded mixing data and $\beta=(22.60\pm0.45)^\circ$. The result is $\chi^2=15.49$. The twelve quantities measure nine parameters. The sum serves to compare different matrices on the same data. The separate comparison of chapter \ch{comparison} uses the five light Yukawa couplings and four mixing parameters. Reversing both the end and the phase gives the mirror matrices, leaving the masses and moduli unchanged.
+
+The common factor between the quark and lepton couplings changes by 0.7\% for a factor of 2 in $M_3$, which cancels in the ratios of the quark couplings and in the mixing. A factor of 2 in $\MR$ changes $m_b/m_s$ and $|V_{cb}|$ by 0.2\%, and the uncertainty of $\alpha_s$ changes the couplings by 0.4\%. With the scales $6.2\times10^{10}$ and $2.9\times10^{16}$~GeV, at which the gauge couplings meet with higher loops (chapter \ch{couplings}), all values of Table~\ref{tab:results} stay within 0.1\%.
+
+\begin{table}
+\caption{Value of each fixed coefficient obtained from the twelve quantities if it alone is a free parameter. The uncertainties are those of the data.}
+\label{tab:free}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Coefficient & Value used & From the data \\
+\colrule
+$\kappa$ in all places except $\xi$ & $-0.3333$ & $-0.3330(3)$ \\
+$\kappa$ in $U_1$ & $-0.3333$ & $-0.3330(4)$ \\
+$r_d/y_\tau$ & 0.5556 & 0.5548(13) \\
+$\frac14(1+\kappa)$ in $Y_q$ and $\ell$ & 0.1667 & 0.1670(3) \\
+$1/q$ in the return & 100.5 & 99.9(3) \\
+$\xi$ & 2.718 & 2.715(2) \\
+$w_d$ & 0.500 & 0.498(1) \\
+$w_u$ & 0.250 & 0.248(1) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+If one of the fixed coefficients is treated as a free parameter, the data return the value found here within $1.8\sigma$ in every case, with uncertainties of a few parts in a thousand or less (Table~\ref{tab:free}). The mean value $\kappa$ of the exchange of two pairs, $-\frac13$, is confirmed to one part in a thousand. Without the mixing term $V_{us}$ and $V_{ub}$ vanish. With $r_d=y_\tau$ the coupling $y_b$ at $M_Z$ would be 0.028, 1.7 times the measured value.
+
+\textit{Which exchange takes place.} In $U_j$ one exchange acts on the internal state of the site and on the family together, with the same sign for both types of quarks.
+
+The conservation of color restricts the reason. A rotation of the colors, and with it the exchange at the site alone, leaves the family as it is (chapter \ch{forces}), so that the color and the family belong to different spins.
+
+\begin{proposition}
+\label{prop:both}
+Let the state of a quark and its exterior be a color singlet, and let $p$ be the expectation value of an exchange of two spins of the family, including its effect on the exterior. \textup{(a)} The exchange at the site alone has the expectation value $\kappa$ for every state of the exterior. \textup{(b)} If the exchange of the two spins does not act on colors, the exchange at both places has the value $\kappa p$. \textup{(c)} If the pairs that carry the family also contain the color that forms the singlet with that of the quark, their exchange alone has the value $\kappa$, and 1 for a lepton. Half of it is $U_j$, without an exchange at the site.
+\end{proposition}
+
+\begin{proof}
+The state is $\frac1{\sqrt3}\sum_c\ket c\ket{E_c}$, and the $\ket{E_c}$ form one irreducible representation. (a) The site contributes $\frac13\tr(\Pi_j\otimes\Pi_j)$ over the colors, which is $\kappa$. (b) By Schur's lemma an operator without color has the matrix elements $p\,\delta_{cc'}$ between the $\ket{E_c}$. (c) The exchange acts on the $\ket{E_c}$ as the complex conjugate of the rotation in (a), whose trace is real. A lepton has no color.
+\end{proof}
+
+A record in the exterior can therefore not be the reason for an exchange at both places, since that exchange never leaves a weaker record than the one of the family alone. In case (c) no second exchange is needed. The coefficient $U_j$ and the mean value $\frac16$ of the two singlets then come from the pairs of the family alone. If they contain the color with the probability $w$, $\kappa$ is replaced in $U_j$ by $1-\frac43w$, and Table~\ref{tab:free} gives $w=0.9998(3)$.
+
+Between the two transitions of a mass term this can be the case. In chapter \ch{leptons} all spins but $f$, the four spins of the family, and the unpaired spin $u$ of the vacuum are in singlets. Two spins in a singlet have a single state and cannot contain a color, a single spin has no internal states, and the family has no color. The color opposite to that of a quark is then carried by the block of $u$. It contains a full site, three pairs with four internal states.
+
+\begin{proposition}
+\label{prop:answer}
+Let $u$ be a block of three pairs that carries the color opposite to that of a quark, and let the opposite of its weak doublet be carried by other spins that are not correlated with $u$ and the spins 1, 2 and 3. \textup{(a)} When $f$ has formed the singlet with the spin 4, the three spins of a species in $u$ and the spins 1, 2 and 3 have total spin zero and are not correlated with any other spin of the species. They have $2\times2$ states, the doublet of the families times the two internal states of $u$. \textup{(b)} If these six spins are all in singlets and the spins 1 and 2 form one of them, two spins of $u$ form another one. If $f$ has formed its singlet, the mean value in both species is $\frac14(1+\kappa)\,Q_j$.
+\end{proposition}
+
+\begin{proof}
+(a) The block $u$ enters with its total spin $\frac12$, so that Proposition~\thirteenPartner\ of chapter \ch{leptons} holds as before. In $\ket s$ the spins 1, 2 and 3 have total spin $\frac32$ and the transition does not take place. (b) The spin 3 is left for one spin of $u$, and the two others remain. The projector on the singlet of two spins of $u$ is $\frac12(1-\Pi)$, and Eq.~(\ref{eq:quarter}) gives the mean value.
+\end{proof}
+
+The coefficient $\frac16$ and the projector $Q_j$ of the second route thus belong to one configuration of singlets. The singlet of $f$ with the spin 4 has the probability $\frac34$ on the doublet, and this is not a further factor. By Proposition~\ref{prop:same} it is the sum of the second route over the three positions, for a lepton $\sum_j\frac12Q_j=\frac34$, and with a second factor the same singlet would be counted twice. The coefficient shows this too. Let a factor $f_0$ precede the singlets of the two pairs, and let these have the probability $L$ in $\ket\Omega$. The three colors share the rest, so the coefficient of a quark is $\frac13f_0(1-L)$. The sum over the positions for a lepton is $\frac32f_0L=\frac34$. A quark then has $\frac13(f_0-\frac12)$, which is $\frac16$ for $f_0=1$ and $\frac1{12}$ for $f_0=\frac34$.
+
+\textit{The weak doublet.} The three pairs of the full site have no states left for the opposite of the weak doublet. The block has a second site, and this one carries it. An unpaired spin of the vacuum is the unpaired spin of a block of a full site and a site of type $L$ or $R$ (chapter \ch{condensate}).
+
+\begin{lemma}
+Let $u$ be the unpaired $B$ spin of a block of a full site and a site of type $L$. \textup{(a)} The block has eight internal states, the four of the full site times the doublet of SU(2)$_L$, and with them the opposite of both the color and the weak doublet of a quark. \textup{(b)} The doublet is a state of the three $A$ spins of the site of type $L$. No $B$ spin of the block is correlated with it. \textup{(c)} In each transition the condition of Proposition~\ref{prop:answer} is satisfied for the species that closes, and the mean value remains $\frac14(1+\kappa)\,Q_j$.
+\end{lemma}
+
+\begin{proof}
+(a) The full site has three spins of each species, each with total spin $\frac12$ in two ways. The site of type $L$ lacks a $B$ spin. Its three $A$ spins have total spin $\frac12$ in two ways, and its two $B$ spins are a singlet. The six $A$ spins of the block have total spin zero and the five $B$ spins total spin $\frac12$. This leaves $2\cdot2\cdot2$ states. The two spins of a singlet are opposite, and so are their internal states (chapter \ch{condensate}), so that the quark and the block are a singlet of the color and of the isospin. (b) The two ways to form the total spin $\frac12$ of the three $A$ spins are the doublet. The exchange of two of them is a reflection of the doublet and leaves the states of the full site as they are. The $B$ spins are the same for both states. (c) In the transition of the left-handed quark the $B$ spins close, and they contain nothing of the doublet. The transition of the right-handed quark is the reverse with the species interchanged. The block then has a site of type $R$, whose doublet is a state of its three $B$ spins, and the $A$ spins close. The singlets of two spins of $u$ act on the full site alone, and the mean value over the colors is that of Eq.~(\ref{eq:quarter}).
+\end{proof}
+
+Between the two transitions the site of type $L$ becomes one of type $R$. This is the replacement of a $B$ spin of the vacuum by an $A$ spin, one quantum of the Higgs field, which carries a doublet of each kind (chapter \ch{condensate}). The quark changes from the one doublet to the other at the same time. Its isospin and the opposite one in the block stay opposite, because the expectation value of a real field is invariant under common rotations of both groups. If the same three pairs carried the color and the doublet, the mean value of an exchange would be zero and not $-\frac13$.
+
+The exchange in $U_j$ does not follow from Proposition~\ref{prop:answer}. Once the spin 3 has formed its singlet, the exchange of the two other pairs of $u$ together with that of the spins 1 and 2 leaves the state invariant. An exchange that ends before the singlets form then has no effect on the amplitude at all, although it leaves no record. In $U_j$ the exchange is a separate step. It acts on the quark outside, and its mean value over the colors is taken apart from that of the singlets.
+
+That the second term has this form can be tested without a choice, if the other coefficients have the values found here. The two pairs at the position $j$ are in a singlet or in a triplet, in the family and in each species of the site. These are eight outcomes, and there are 3280 patterns in which some of them are added with equal weights and either sign. Half an exchange of any pairs in the family, in one species, or in several of these at once has 126 forms with the two signs of $i$. It is a separate step or one step with the singlets. This gives 829\,840 combinations for each type of quark. Let the upper quarks have the exchange of the lower ones, and their pattern with singlets and triplets interchanged or signs reversed in any of the three places. Then only the matrices used here and their mirror image agree with the data. With the leading opening their $\chi^2$ is 13.1, and the next one is 3900. The relation between the two patterns is not essential. With the same exchange and any two patterns the next $\chi^2$ is above 1500. In every combination that leads to the matrices used here the exchange acts on the family and on both species at once and is a separate step. If neither the patterns nor the exchanges of the two types were related, the space would be so large that agreement could occur by chance. The test is no independent determination of the other coefficients. If $\xi$, the first and the third terms, and the mixing term are free, other second terms of the upper quarks agree with the data as well.
+
+Most of the combinations are excluded by the leptons. For $\kappa=1$ the second route has to give $\frac12\proj{e_+}$ for each position, since the two routes are then one process. This leaves 10 matrices for a quark. If the exchange also acts on the family and on both species and is a separate step, 5 remain.
+
+\begin{proposition}
+\label{prop:together}
+Let every exchange of whole pairs that is not recorded in the sense of Proposition~\ref{prop:half}(c) have taken place or not with equal amplitudes, and let each of them by itself conserve the probability. \textup{(a)} The operator of the second route is $\sum_jQ_jC_j$, where $C_j$ is the projector on the two singlets of the site at the position $j$. It is changed by an exchange in the family alone and by one at the site alone, and unchanged by both together. The transition therefore has the operator $W$. If the two exchanges were unrecorded separately, it would be $V$,
+\begin{equation}
+ V=\tfrac12\,(1-iP)(1-i\,\Pi\otimes\Pi),\qquad W=\tfrac1{\sqrt2}\,(1-iP\,\Pi\otimes\Pi) . \label{eq:twoways}
+\end{equation}
+For a lepton they differ by a phase. \textup{(b)} On the second route both members of a doublet have the same operator. \textup{(c)} Above $\MR$ the two operators give the same coupling matrix $S$. \textup{(d)} With $V$ on the second route $V_{cb}$ vanishes, and the charm quark has no mass from the second term. \textup{(e)} For a lepton the state of the family after a transition is the same for the three positions with either operator, and for a quark with $V$ as well. With $W$ the states of a quark for two positions $i\ne j$ are different, $|\langle i|j\rangle|^2=\frac12\bigl[1-\frac12\cos^2\beta+\sin^2\beta\bigr]$ with $\sin\beta=2|\kappa|/(1+\kappa^2)$, which is 0.52.
+\end{proposition}
+
+\begin{proof}
+(a) A permutation of the three pairs of the family permutes the $Q_j$, and one of the pairs of the site permutes the $C_j$. The sum is unchanged if and only if both are permuted in the same way, which is the case for 6 of the 36 permutations. At the position $j$ these are 1 and $P\,\Pi\otimes\Pi$, and Proposition~\ref{prop:half}(a) gives $W$. If the two exchanges are unrecorded separately, there are four cases. Proposition~\ref{prop:half}(a) for each of the two gives them the factors $\pm i$. The absolute value 1 for the four combinations of the eigenvalues then requires that the amplitude of both is the product, which is $V$. The sign of $i$ is that of Sec.~\ref{sec:second}. For $\Pi\otimes\Pi=1$ they are $\frac12(1-i)(1-iP)$ and $\frac1{\sqrt2}(1-iP)$. (b) The exchange is an event of its own (rule (ii)), and the exchanged spins have no weak isospin. The group SU(2)$_L$ is unbroken at $\MR$, and an operator on a left-handed doublet that commutes with it is the same for both members. Parity interchanges the chiralities. (c) Above $\MR$ both members have the mean over the two states $\ket{a_u}$ and $\ket{a_d}$ (Proposition~\ref{prop:own}). The sum of their projectors is 1 on the doublet, and $VV^\dagger=WW^\dagger=\frac12(1+\kappa^2)$ in the mean over the colors. (d) $V$ takes $\ket{a_d}$ to $\ket{e_+}$ and $\ket{a_u}$ to $\ket{e_-}$, the state of the top quark. Both matrices are then invariant under the cyclic permutations. (e) By (d) $V$ ends at an eigenstate of the cyclic permutations, which is the same state for each position up to a phase, and so does $W$ for $|\kappa|=1$. $W$ rotates by the angle $\beta=2\arctan|\kappa|$ out of the equator of Fig.~\ref{fig:sphere}, where the directions of two positions are $120^\circ$ apart. The scalar product of the two directions is then $-\frac12\cos^2\beta+\sin^2\beta=0.04$.
+\end{proof}
+
+On the first route only the pairs of the site are exchanged (Proposition~\ref{prop:half}). $V$ is not realized on either route.
+
+A single position does not lead to $W$. The operator $Q_jC_j$ is unchanged by either of the two exchanges. The sum over the positions, which is the operator before the vacuum has chosen one of them, contains which position of the family is which position of the site. The vacuum chooses the position, but not whether the two are the same. This does not need the picture in which the opposite color is carried by a block of the vacuum. It follows from the operator, from the Lemma of Sec.~\ref{sec:half}, by which there is at most one unrecorded exchange, and from the record of the position (Sec.~\ref{sec:pair}).
+
+The vacuum agrees with this. With $W$ the matrices of the quarks are different for the three positions (Proposition~\ref{prop:pair}). With $V$ they are the same by (e), and no property of the vacuum would show the position. If it were not recorded, the complete mass terms of the three positions, each of which ends in the state of the site with which it began, would be added as amplitudes. A definite end $\ket{a_q}$ would not exist, and by Proposition~\ref{prop:same} the sum would be $\frac14(1+\kappa)\sum_jQ_j$, the operator of the first route with the factor $\frac12(1+\kappa)$. This is 1 for a lepton, for which the two are one process, and $\frac13$ for a quark. It would be the first route again and no additional one.
+
+The energy decides only whether the second state of the doublet takes the first or the second route, and it is the second one (Proposition~\ref{prop:route} and the text after it). It does not enter in the choice of $W$, for which it would give no reason. By (c) $V$ and $W$ are equal at the momenta above $\MR$, and below $\MR$ the part $\frac4{54}$ of the strange quark in the state of the top quark, which is contained in the sum (\ref{eq:sumrule}) like the coupling of the bottom quark, would favor $V$.
+
+\textit{Why a quark has a position.} Without a record of the position all six permutations that act alike on the family and on the site leave the operator $\sum_jQ_jC_j$ as it is. An event has at most two unrecorded cases by the Lemma. On the first route this requires no record, because the basis of the colors is free and the exchanges of two pairs are one change in different bases. The three spins of the family have no such freedom. With a record of the position there are two, no exchange and $P\,\Pi\otimes\Pi$. The vacuum therefore has to record the position of a quark on the second route. For a lepton the permutations leave the site as it is, and the sum over the positions is the singlet of $f$ with its partner, its only process. This is why the cyclic symmetry holds for the charged leptons and is broken for the quarks.
+
+The rest follows from this and from what was shown before. A state has its mass from one route, because this has the lowest energy (Proposition~\ref{prop:route}). There is at most one unrecorded exchange for each chirality, and the exchange of the same two pairs at the site and in the family is one, by the Lemma. Within the event in which the singlets form an exchange has no effect (rule (ii)). Positions that are recorded exclude each other, which gives $\sum_jc_j\le1$ in Proposition~\ref{prop:pair}. The sum over the positions is not added to the first route, because it would be a transition without a recorded position. In the third term (Sec.~\ref{sec:firstfamily}) the position is not recorded by the vacuum but held by broken bonds from one transition to the other, and the terms of the three positions are added.
+
+\section{The strong \texorpdfstring{$CP$}{CP} phase}
+\label{sec:strong}
+
+The same matrices determine whether the strong interaction violates $CP$. At the scale of the condensate it does not, because the matrices are Hermitian, and this section estimates the corrections below and above this scale.
+
+\subsection{Vanishing at the left-right scale}
+
+The matrices (\ref{eq:Yq}) are Hermitian, as parity requires \cite{begtsao,ms78}, and all their eigenvalues are positive. Their determinants are therefore real and positive, although the matrices are complex and lead to the phase $\gamma$. The exchange of the species $A$ and $B$ is parity, since the helicity is $\frac12(N_A-N_B)$ (chapter \ch{spacetime}), and the state $\ket\Phi$ of the universe is invariant under it. The angle $\theta_{\rm QCD}$, which is odd under parity, is therefore 0 or $\pi$. The state decides between the two. The angle is defined by the phase $e^{i\nu\theta_{\rm QCD}}$ that the state of the gauge fields obtains in a gauge transformation with the winding number $\nu$ \cite{cdg}. Here a gauge transformation is a change of the basis of the internal spin states at each place (chapter \ch{forces}). It acts as $U$ on the states of one species and as $U^*$ on their record in the other one, and $(U\otimes U^*)\ket\Omega=\ket\Omega$ holds exactly and without a phase for every maximally entangled state. This is so at each place, and hence for every function $U({\bf x})$, whatever its winding number is. The state contains no basis that a transformation could change. The phase is 1, and $\theta_{\rm QCD}=0$. A rotation by the charge $X$ would shift $\theta_{\rm QCD}$ together with the phase of the order parameter $D$ of chapter \ch{condensate}. In the gauge in which $D$ is real $\theta_{\rm QCD}$ is the angle meant here. Hence $\bar\theta$ vanishes. The real Higgs field has a single expectation value, which can be made real by a gauge transformation.
+
+Below $\MR$ the renormalization group multiplies each matrix from the left by a matrix whose determinant is real up to very high order \cite{ellisgaillard,khriplovich}. The finite contribution of the Standard Model was estimated to be of the order of $10^{-16}$ \cite{ellisgaillard}. What remains are the corrections at the scale $\MR$, where parity is broken.
+
+\subsection{The coupling matrix above \texorpdfstring{$\MR$}{MR}}
+\label{sec:own}
+
+Inside a loop the coupling of the quarks above $\MR$ contributes as well. The transitions by singlets use unpaired spins and singlets and not the condensate, so they exist above $\MR$, together with the direct coupling of the heaviest family (chapter \ch{couplings}, Proposition~\twelveAbove). As long as the exchange with the condensed spins is not completed, the strengths of different exchanges add up (chapter \ch{couplings}, Lemma on one spin at a vertex). Let $S$ be the coupling matrix in the space of the families above $\MR$.
+
+\begin{proposition}
+\label{prop:own}
+\textup{(a)} Above $\MR$ both members of a doublet have the same Hermitian matrix $S$. It contains no term that depends on $T_{3R}$ and no factor $\xi$, and it is invariant under the cyclic permutations of the families. \textup{(b)} A right-handed quark of type $q$ and momentum $k$ carries a condensed spin with the probability $F(k^2)$. Its propagation between two vertices with the Higgs field contributes the matrix
+\begin{equation}
+ F(k^2)\,Y_q^2+\bigl[1-F(k^2)\bigr]\,S^2,\qquad F(k^2)=\frac{\MR^2}{k^2+\MR^2} . \label{eq:form}
+\end{equation}
+Products of one $Y_q$ and one $S$ do not occur. A vertex that connects a quark at rest with one of momentum $k$, for example by the emission of a gluon, contains $F(k^2)\,Y_q$ and no term with $S$.
+\end{proposition}
+
+\begin{proof}
+(a) Above $\MR$ the group SU(2)$_R$ is unbroken and $h$ is real, so the matrices of the two members are equal. The interchange of the species is parity and makes $S$ Hermitian. A term that depends on the orientation of the isospin of the quark relative to a spin of the vacuum is odd in $T_{3R}$ below $\MR$, where the vacuum spins have $T_{3R}=\frac12$. The matrix $S$ belongs to a quark that has not been exchanged with a spin of the vacuum. Its isospin has then been compared with nothing, and by the symmetry SU(2)$_R$ the coupling cannot depend on its direction. There are no bonds to be broken without a condensate. All terms of Eq.~(\ref{eq:Yq}) that are not invariant under the cyclic permutations change their sign with $T_{3R}$. Such a term depends on whether the quark is in a singlet or in the symmetric state with a spin of the vacuum, and the quark compares the two by an exchange with this spin. With the operator ${\cal U}=1-a(1-P)$ of chapter \ch{couplings} the amplitude that leaves the vacuum spin as it was depends on its direction $\bf n$ only through $a\,{\bf T}\cdot{\bf n}$. Without an exchange there is no direction. The exchange is completed with the probability $F(k^2)$, the same as for the coupling of the top quark, and all condensed spins within the distance $1/\MR$ have the same direction. If it is completed, the quark has the matrix $Y_q$ of its type, which contains these terms. If it is not, they are absent, and the matrix is $S$. No third case exists in which a quark is compared with a spin of another direction, as long as the distance is large compared with a site. This is the vacuum with the condensate. Before it formed, the unpaired spins were free and had different directions, and a quark was exchanged with them at the momentum $M_3$ (Sec.~\ref{sec:pair}).
+
+(b) If the quark carries a condensed spin, a transition replaces this spin and leaves the condensate as it is. If it carries its own spin, the transition leaves this spin in the vacuum. For a lower quark it has $T_{3R}=-\frac12$ and is orthogonal to the condensed spins. The vacuum is then in a state orthogonal to the first one, with an energy of the order of $\MR$, that of a quantum of $W_R$, and only the reverse transition with the same spin restores it. For an upper quark $T_{3R}$ is the same, but the color is not. The internal state of an unpaired $A$ spin is one of the quartet of SU(4) and one of the doublet (chapter \ch{condensate}). The own spin of a quark has a color, and the condensed spins are leptons. The two cases are thus different states of the vacuum for both types of quarks. The field $h$ and the gauge bosons of SU(3)$_c$ and U(1)$_{\BL}$ do not act on the internal state of the $A$ spins and do not connect them. Their probabilities are added, and both vertices are of the same kind. A quark at rest has $F(0)=1$ and belongs to the first case, and it remains there when it emits a gluon.
+\end{proof}
+
+Above $\MR$ the two members of a quark doublet have the same direct coupling. Below $\MR$ the isospin of the spin left behind excludes that coupling from $Y_d$. The exchange interactions conserve the number of $A$ spins with $T_{3R}=-\frac12$. Gluon exchange therefore cannot restore the original state of the vacuum or transfer the direct coupling to a lower quark at rest, at any order.
+
+The right-handed $W$ boson adds nothing to this. Its exchange between the quark and a condensed spin is an exchange of their isospins. The sum over all scatterings by the condensed spins gives the boson its mass, and the weight $[1-F(k^2)]/k^2=1/(k^2+\MR^2)$ of the second case is its propagator. The action of the condensate through this boson is thus contained in $F(k^2)$. An exchange can move an $A$ spin with $T_{3R}=-\frac12$ from a lower quark to the condensate, but it does not remove it. No number of exchanges turns the coupling of the upper quark into one of the lower quark and leaves the vacuum unchanged.
+
+The largest element of $S$ is the coupling of the heaviest family, 0.47 at $\MR$. By part (a) $S$ is diagonal in the states $\ket s$ and $\ket{e_\pm}$.
+
+\subsection{Corrections at the left-right scale}
+\label{sec:matching}
+
+A correction $\delta Y_q$ of the matrices changes the phase by
+\begin{equation}
+ \delta\bar\theta=-\Imag\sum_{q=u,d}\tr\ln\bigl(1+Y_q^{-1}\delta Y_q\bigr) . \label{eq:dtheta}
+\end{equation}
+We count the loops of $\delta Y_q$. A diagram for $\bar\theta$ itself contains one loop more \cite{hisano}. Each diagram contributes a product of Yukawa matrices along the quark line, multiplied by a coefficient. All other couplings are real, and at zero external momenta the coefficients are real as well, so the phase is determined by the traces of these products with $Y_q^{-1}$. The normalization of the quark fields does not contribute, since their kinetic matrices are Hermitian and positive.
+
+The parts of $Y_u$ and $Y_d$ that are not invariant under the cyclic permutations are proportional to each other. If $\overline Y_{\!q}$ denotes the average over the cyclic permutations,
+\begin{equation}
+ Y_u-\overline Y_{\!u}=-\xi\,\bigl(Y_d-\overline Y_{\!d}\bigr) , \label{eq:noncyclic}
+\end{equation}
+because $N^{(u)}+N^{(d)}$ is a multiple of the unit matrix in the space of $\ket x$ and $\ket y$ and the mixing terms have opposite signs. It follows that $[S^2,Y_u]=-\xi\,[S^2,Y_d]$, and
+\begin{align}
+ \Imag\tr\bigl(Y_d^{-1}S^2Y_u\bigr)&=\frac1{2i}\tr\bigl(Y_d^{-1}[S^2,Y_u]\bigr) \nonumber\\
+ &=-\frac\xi{2i}\tr\bigl(Y_d^{-1}[S^2,Y_d]\bigr)=0 . \label{eq:cyclictrace}
+\end{align}
+The same holds with $Y_u$ and $Y_d$ interchanged.
+
+For Hermitian matrices the complex conjugate of a trace is the trace of the product in the reversed order. The trace is thus real if the reversed product is a cyclic permutation of the original one. This is the case for all products of one or three matrices $Y_u$ and $Y_d$ with $Y_q^{-1}$ (Appendix~\ref{app:traces}), and by Eq.~(\ref{eq:cyclictrace}) the traces with $S^2$ are real as well. These are all corrections of one loop, and all corrections of two loops with at least one gauge boson. They include the exchange of a right-handed $W$ boson, which can transform $u_R$ into $d_R$ on the quark line or produce a correction of $Y_d$ that is proportional to $Y_u$.
+
+Two Higgs bosons lead to products of five matrices. Without a gauge boson the two ends of an internal line of a right-handed quark have the same type $q$ and the same momentum, and the line contributes the Hermitian matrix (\ref{eq:form}). The correction of $Y_q$ is therefore the product of two Hermitian matrices with $Y_q$, and the trace with $Y_q^{-1}$ is real. Products of two one-loop corrections have real traces for the same reasons, and closed quark loops contribute real factors. All corrections from $Y_u$, $Y_d$ and $S^2$ thus cancel through two loops.
+
+At three loops, with two Higgs bosons and one right-handed $W$ boson, products of five matrices occur in other orders. Of the 64 products of $Y_u$ and $Y_d$ with $Y_q^{-1}$, eight have complex traces, with imaginary parts up to $7.8\times10^{-6}$. With $S=0.47\,\proj{e_-}$ the largest one is
+\begin{equation}
+ \bigl|\Imag\tr\bigl(Y_d^{-1}Y_u^2S^2Y_u\bigr)\bigr|=1.7\times10^{-5} , \label{eq:three}
+\end{equation}
+which with the factor $g_R^2/(16\pi^2)^3$ is $1.4\times10^{-12}$. The sum of the 24 diagrams with two Higgs propagators and one right-handed $W$ gives coefficients from 0.7 to 1.3 for the three choices of $F$ (Appendix~\ref{app:traces}). The experimental limit would be reached for a coefficient of 50. For this class of diagrams we estimate
+\begin{equation}
+ |\bar\theta|\sim10^{-12} , \label{eq:size}
+\end{equation}
+and the electric dipole moment of the neutron, $2.4\times10^{-16}\,\bar\theta\;e\,$cm \cite{pospelov}, is $3\times10^{-28}\,e\,$cm for a coefficient of one and $(2\text{ to }4)\times10^{-28}\,e\,$cm for the calculated ones, nearly two orders of magnitude below the experimental limit $1.8\times10^{-26}\,e\,$cm \cite{abel}.
+
+The two loops need a closer look at one diagram. A right-handed $W$ boson from the external $d_R$ can end on the internal line of the right-handed quark, between its two vertices, and turn the isospin there. In the Landau gauge this diagram does not vanish. The quark on this line is an upper one before it takes up the boson and a lower one after it. By Proposition~\ref{prop:own} there are two cases. If the exchange with the condensate is completed, the product is $Y_dY_u^2$, and if not, it is $S^2Y_u$. The trace with $Y_d^{-1}$ is real for both. This requires that all of $Y_d$ is multiplied by the same probability $F$. For the direct coupling it follows from Proposition~\ref{prop:own}. The transitions by singlets leave the own spin of the quark in the vacuum as well. $S^2$ contains the product of the direct coupling and of the singlets, and such a product exists only if both leave the vacuum in the same state. If the own spin and its partner form a singlet of the isospin too, we take the record to be the color.
+
+If a quark above $\MR$ could be compared with a spin of the vacuum without an exchange, the part $D$ of the coupling that is odd in $T_{3R}$ would occur in this diagram. With the direction of the condensate it would give a dipole moment of $(3\text{ to }6)\times10^{-26}\,e\,$cm, which is above the limit, and with a free direction of the spin one of $(2\text{ to }4)\times10^{-27}\,e\,$cm. In the vacuum of today neither occurs. The free spins with which the position was chosen (Sec.~\ref{sec:pair}) do not exist any more. All unpaired $A$ spins are condensed and have one direction within the distance $1/\MR$, and they are exchanged only with the probability $F$. With a common record of the position and for the diagrams considered here, the first surviving contribution to the neutron dipole moment comes from three loops. Its estimated size is $(2\text{ to }4)\times10^{-28}\,e\,$cm.
+
+A single factor $S$ would give the product $Y_d^{-1}Y_u^2S$, whose trace has the imaginary part $7\times10^{-5}$, and with a gluon and a Higgs boson the contributions of two loops would be of the order of $10^{-9}$, above the experimental limit. If two factors $S$ could also include the vertex of the external quark, the product $Y_d^{-1}Y_u^2Y_dS^2$ would contribute at two loops, about $10^{-11}$ for a coefficient of one, which is a tenth of the limit. In the normalization of an external quark the pair $S^2$ does occur, as in the renormalization of $S$ above $\MR$. It is a positive Hermitian factor of the whole matrix and does not change the phase of the determinant. Parity alone is therefore not sufficient. Both properties of Proposition~\ref{prop:own} are needed, that $S$ is cyclic and that it occurs only as $S^2$.
+
+The lepton loop has an additional cancellation. In the two-loop graph the heavy neutrinos have equal masses and the relevant flavor trace is real. Chapter \ch{matter} uses the small splitting of those masses to calculate the matter excess. In the vacuum graph even the term linear in that splitting vanishes (Appendix~\ref{app:leptons}). This explains how the same lepton sector can give a large phase in mixing and a very small one in the quark determinant.
+
+\section{Worked examples}
+\label{sec:examples}
+
+\subsection{Averages for a quark}
+
+For a quark the absolute square in (b) is $\frac12(1+\frac19)=\frac59$, and the mean value in (c) is $\frac16$. For the lepton they are 1 and $\frac12$. With $\Pi_1=\mathrm{diag}(-1,1)$ in the basis of the states 0 and 1 the projector in (c) is $\proj{00}$, whose trace is 1 and whose expectation value in $\ket\Omega$ is $\frac12$, so its mean value over the colors is $\frac13(1-\frac12)=\frac16$.
+
+\subsection{The Cabibbo angle}
+
+To first order in the opening angle the Cabibbo angle is a sum of two rotations. The mixing amplitude is the product of $\frac16$ for the two singlets, $\frac14(1-\frac19)=\frac29$ for the real part of the second term, and $\sqrt p=1/\sqrt{24\pi}=0.115$ for the step between $\ket x$ and $\ket s$, $\ell=0.00427$. The two rotations are $\frac{6\ell}{\sqrt2}\cdot9=0.163$ and $\frac{6\ell}{\sqrt2}\cdot\frac94=0.041$, and their sum is 0.204.
+
+\subsection{The ratio of the bottom and the strange quark}
+
+To lowest order $y_b/y_s=\frac59\cdot54\,y_\tau/\bar y_0=30\cdot1.412=42.4$ at $M_3$. The second term also has the weight $\frac16\cdot\frac49\,\bar y_0=0.074\,y_0$ in the state $\ket{e_-}$, which increases the coupling of the bottom quark from 0.787 to $0.861\,y_0$. The element $\frac i{27}\bar y_0=0.0372\,i\,y_0$ between the second and the third family lowers the strange quark by $0.0372^2/(0.861-0.019)=0.00164$ to $0.01694\,y_0$ and raises the bottom quark by the same amount, so that the ratio is 50.9. The mixing with the first family reduces it to 49.3, and the running of the couplings from $M_3$ to $M_Z$ increases it to 54.2 in this approximation. The complete return gives 54.10, compared with 54.07(12).
+
+\section{Comparison with other work}
+\label{sec:others}
+
+That $\BL$ relates the masses of quarks and leptons is a known idea. In the model of Georgi and Jarlskog \cite{georgijarlskog} the matrices of the down-type quarks and the charged leptons differ by a factor $-3$ in one element, which is the ratio of the charges $\BL$ in the group SU(4) of Pati and Salam \cite{patisalam}. Other factors follow from operators with fields that break the unified group \cite{allanach,antusch09,antusch14}. The combination of such factors that is closest to the measured value of $(y_\mu/y_s)(y_d/y_e)$ gives 10.125 \cite{ahs}. The ratios $y_\tau/y_b=1.64$ and $y_\mu/y_s=4.76$ found here at $M_3$ are close to the factors $\frac32$ and $\frac92$ proposed in Ref.~\cite{antusch09}. They are not such factors themselves, since the lowest order has $\frac95$ and 4.49 and the mixing of the second and the third family changes both.
+
+The Cabibbo angle is numerically close to $\sqrt{m_d/m_s}=0.2251$, the relation of Gatto, Sartori and Tonin \cite{gst}, although $m_d$ does not enter Eq.~(\ref{eq:Vus}). In mass matrices with vanishing 1--3 elements a right angle of the unitarity triangle follows from one imaginary element \cite{masina06,antusch10}. Here the 1--3 elements are as large as the 1--2 elements, and the right angle follows from the form of $N^{(q)}$.
+
+Parity was proposed as the reason for the small strong $CP$ phase in left-right symmetric theories \cite{begtsao,ms78,bm90,bcs91}. With a complex bidoublet the relative phase of its two expectation values contributes to $\bar\theta$ at tree level \cite{maiezza}. In models in which the quark masses arise from the mixing with heavy vectorlike quarks, additional coupling matrices occur in the loops. Hall and Harigaya estimate $\bar\theta\sim10^{-11}$ \cite{hall18}, and de Vries \textit{et al.} find larger values in the model of Babu and Mohapatra \cite{devries}.
+
+\section{Summary}
+\label{sec:summary}
+
+The same singlet transition gives quarks and leptons their masses. In one description the transported spin forms a singlet with its partner. In the other, two pairs of the site form a singlet in each species. On the family states the first operator is half the sum of the second over the three positions. A lepton is invariant under exchange of two pairs at the site. For a quark that exchange has mean value $-(\BL)$, and the two routes become distinct.
+
+The energy is lowest when the bottom quark takes the first route and the strange quark the second. The latter requires a record of the position to distinguish the six permutations. Selecting one of three positions breaks the cyclic symmetry that fixes the charged lepton eigenstates. This is the origin of quark mixing.
+
+The lowest energy has $\delta=270^\circ$ for the neutrinos if $\gamma$ is positive for the quarks, as it is measured. The neutrinos are in this state, because they have the position and the end of the upper quarks.
+
+The coefficients follow from what is not recorded. Nothing records whether two pairs of a couple were exchanged. If probability is conserved, more than two cases would show which one is the original. This leaves one exchange and none with equal probability and a phase of $90^\circ$ between the two cases, half an exchange. It gives the factor $\frac59$ of the bottom quark and the $CP$ phase. The state after a transition does not show the state before, which gives the directions of the second term.
+
+The step that gives the electron its mass leaves the original opening with amplitude $1-\frac12p$, where $p=1/(24\pi)$. If the surroundings keep no trace of the partner, the lost amplitude returns completely on the real symmetric link. For the Cabibbo angle this gives $\sqrt{p-p^2/4}$, or $\sqrt p$ to leading order. The two spins of the closed pair take no part, because the vacuum holds the position. The factors $\xi$ and $\xi^2$ count the bonds of the condensate that a transition breaks.
+
+Together with the couplings of the charged leptons and the top quark the matrices give five masses, three mixing angles and the $CP$ phase of the mixing. At lowest order the ratio of the two shorter sides of the unitarity triangle equals the ratio of the magnitudes of the quark charges. The strong $CP$ phase vanishes at the scale $\MR$, at which parity is broken, because parity makes the matrices Hermitian. It remains small because the coupling above this scale is common to both types of quarks, has the cyclic symmetry and occurs only as a square.
+
+At lowest order the unitarity triangle has a right angle for every $\kappa$. Finite masses and the return of the first family move $\alpha$ to $93.15^\circ$. They give $\gamma=63.42^\circ$ and $\sin2\beta=0.730$. The principal test is the direct measurement of $\alpha$. Reducing its upper error by a factor three at the present central value would put it $7.3$ such errors below the calculated angle. With the two-loop cancellation and for the class of 24 diagrams considered here, the neutron electric dipole estimate is $(2\text{ to }4)\times10^{-28}\,e\,$cm, from three loops.
+
+\begin{table*}
+\caption{Origin of the terms in the quark mass matrices and their phases. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.255\textwidth}>{\raggedright\arraybackslash}p{.685\textwidth}}
+Result & Rests on \\
+\colrule
+Mean values of the exchanges, Proposition~\ref{prop:averages} & internal states of a site (\ch{forces}) \\
+Two routes and half an exchange, Propositions~\ref{prop:same} and \ref{prop:half} & color; no record of the original case; the permanent vacuum (\ch{leptons}) \\
+Third family, Proposition~\ref{prop:top}, Eq.~(\ref{eq:bottom}) & exchange with a condensed spin (\ch{couplings}); lowest energy of the vacuum \\
+Second family, Eqs.~(\ref{eq:U}), (\ref{eq:N}) & one broken bond and the $e\,N_0$ condensed spins (\ch{condensate}) \\
+One position, Proposition~\ref{prop:pair} & lowest energy of the vacuum; one record shared since before inflation \\
+Mixing of the first family, Eq.~(\ref{eq:link}) & the partner of the electron (\ch{leptons}); return of the surroundings \\
+Mass terms of the first family, Eq.~(\ref{eq:wq}) & exchange of a whole pair; the coupling of the electron \\
+Signs of the phases, Proposition~\ref{prop:sign}, and no strong $CP$ phase & Dirac matrix of the neutrinos (\ch{leptons}); parity \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+A site amplitude belongs to the scale $M_3$, and the energy of a dressed state to its mass. The quark and lepton charges separate at $M_3$, so the quark relations apply there. The charged leptons share their gauge field down to rest, so their norm involves pole masses (chapter \ch{leptons}).
+
+Chapters \ch{condensate} to \ch{quarks} have followed the masses of the particles from the $W$ to the quarks. The next question is the history of the universe in which these particles appear. Chapter \ch{inflation} returns to the fourth level of chapter \ch{scales}, the inflation, and uses the light field of chapter \ch{condensate} and the couplings of chapter \ch{couplings} for its end.
+
+\appendix
+
+\section{Renormalization group and data}
+\label{app:rge}
+
+The \MSb\ couplings $g_1$, $g_2$, $g_3$, $y_t$ and $\lambda_H$ at the mass of the top quark are calculated with the formulas of Ref.~\cite{buttazzo} from $M_t=172.60$~GeV, $M_W=80.3625$~GeV, $m_H=125.13$~GeV and $\alpha_s(M_Z)=0.1180$ \cite{pdg}. The couplings of the charged leptons at $M_Z$ are $y_e=2.777\times10^{-6}$, $y_\mu=5.850\times10^{-4}$ and $y_\tau=9.938\times10^{-3}$ \cite{ahs}. The matrices $Y_u$, $Y_d$ and $Y_e$ are evolved with the two-loop equations \cite{machacek,luo}. At $\MR=7.05\times10^{10}$~GeV this gives $g_2=0.562$, $g_3=0.630$, $y_t=0.514$, $y_e=2.810\times10^{-6}$, $y_\mu=5.920\times10^{-4}$ and $y_\tau=1.0056\times10^{-2}$.
+
+Above $\MR$ the coupling of $\BL$ is defined with the generator $\sqrt{3/8}\,(\BL)$ and is given by
+\begin{equation}
+ \frac1{g_{\BL}^2}=\frac52\,\frac1{g_1^2}-\frac32\,\frac1{g_2^2} , \label{eq:gbl}
+\end{equation}
+where $g_1$ is normalized as in SU(5). The gauge couplings obey two-loop equations with three families and one real bidoublet, for which the one-loop coefficients of $\BL$, SU(2)$_L$, SU(2)$_R$ and SU(3) are 4, $-\frac{19}6$, $-\frac{19}6$ and $-7$. At $M_3=2.97\times10^{16}$~GeV the inverse couplings $4\pi/g^2$ are 46.0, 46.2, 46.2 and 46.2. The Yukawa couplings of quarks and leptons differ in the contributions of SU(3) and $\BL$ to their anomalous dimensions, and the ratio of a quark to a lepton coupling increases from $M_3$ to $\MR$ by the factor
+\begin{equation}
+ \exp\int_{\ln\MR}^{\ln M_3}\!\frac{8g_3^2-2g_{\BL}^2}{16\pi^2}\,d\ln\mu=1.189 , \label{eq:factor}
+\end{equation}
+to which the term $108\,g_3^4/(16\pi^2)^2$ of second order adds 0.6\%. In the reference matching the heavy states at $M_3$ change the couplings of quarks and leptons by $2.8\,g^2/16\pi^2$ and $5.5\,g^2/16\pi^2$ (chapter \ch{couplings}). The difference comes from the six vectors and the scheme of the renormalization and does not depend on the masses of the other states. The result in Table~\ref{tab:results} and the simultaneous calculation of chapter \ch{comparison} both retain the six-vector mass in the logarithm. The ratio at this order is
+\[
+ 1-\Bigl(\frac52-6\ln 0.966\Bigr)\frac{g^2}{16\pi^2}=0.995395 .
+\]
+Together with the running this gives a factor 1.191 in the separate calculation. To compare alternative matrices we also use the mass-independent part $1-\frac52g^2/(16\pi^2)$ rounded to 0.9957. With this choice the sums of squared pulls are 13.1 for the leading matrix and 15.54 for complete return, in place of 13.01 and 15.49. The finite threshold at $\MR$ is a separate correction. The contributions of the weak interactions and of the wave function of $h$ are common to quarks and leptons, and those of the coupling $S$ cancel as described in Sec.~\ref{sec:complete}. Only the ratios of the lepton couplings enter the mixing, and they are the same at $\MR$ and $M_3$.
+
+\textit{Corrections at $\MR$.} Two of them could be large for the bottom quark. The first is due to the direct coupling $S$. If the coupling were $S+F(k^2)(Y_d-S)$ on a single line of the right-handed quark, a gluon loop with $F(k^2)=\MR^2/(k^2+\MR^2)$ would change $Y_d$ at $\mu=\MR$ by
+\begin{equation}
+ -\frac43\,\frac{g_3^2}{16\pi^2}\,(Y_d-S)\,(1-6\ln c) , \label{eq:gluonloop}
+\end{equation}
+where $c\MR$ is the scale in $F(k^2)$ and $S$ is a coupling in the \MSb\ scheme. With $S=0.47\,\proj{e_-}$ this is $+21\%$ of $y_b(\MR)=0.0073$ for $c=1$, $-67\%$ for $c=2$ and $+109\%$ for $c=\frac12$. The bottom quark would be the difference of $0.470$ and $0.463$, and a relation for its coupling would have no meaning. The other gauge bosons do not cancel this term, because the contribution of $\BL$ has the same sign and that of SU(2)$_L$ vanishes. By Proposition~\ref{prop:own} the term is absent. The gluon conserves the state of the vacuum spins, and a single factor $S$ changes it.
+
+The second correction is due to the right-handed $W$ boson, which couples to the current $\tilde H^\dagger iD_\mu H$ as well as to $\bar u_R\gamma_\mu d_R$, because $h$ is a doublet of SU(2)$_R$. A $d_R$ can become a $u_R$ by the emission of the boson, the $u_R$ a $Q_L$ by the coupling $Y_u$, and the emitted Higgs field absorbs the boson. This gives a correction of $Y_d$ that is proportional to $Y_u$. In the Landau gauge this diagram vanishes at zero external momenta, for any dependence of $Y_u$ on the momentum of the $u_R$. The vertex of the external Higgs field with the internal one is proportional to the momentum $k$ of the $W$ boson, and the propagator is transverse, $k_\mu D^{\mu\nu}(k)=0$. The contribution of the longitudinal modes of the condensate requires a model of its dynamics. Its natural size, $g_R^2y_t/16\pi^2=1.0\times10^{-3}$, is 14\% of $y_b$. The coupling of the top quark comes from an exchange with a condensed spin, and so does the emission of the boson. Exchanges conserve the number of $A$ spins with $T_{3R}=-\frac12$. The process begins with such a spin in the $d_R$ and would have to end without it in an unchanged vacuum. It is therefore excluded (Sec.~\ref{sec:own}).
+
+The corrections that remain are loops of the Higgs field with the heaviest family. An internal line of a right-handed quark contributes the matrix (\ref{eq:form}). In a loop the part with $F(k^2)$ ends at $\MR$ and the part with $S^2$ begins there. In place of the constant 2 of the \MSb\ scheme, the first part has $\frac12$ in the wave function of a quark, and in the vertex it has $-1$ in place of 0. At $\mu=\MR$ the coupling of the bottom quark to the state $\ket{e_-}$ is then multiplied by
+\begin{equation}
+ 1-\frac1{16\pi^2}\Bigl[\tfrac38\,(2S^2-y_t^2)+\tfrac38\cdot2S^2+(y_t^2-S^2)\Bigr] , \label{eq:higgsloops}
+\end{equation}
+where the three terms are due to the left-handed quark, the right-handed quark, and the vertex. With $S=0.468$ and $y_t=0.514$ this is a decrease by $0.17\%$. Taking $M_N$ as the scale of $F$ would give $0.30\%$. To see what these terms can change, apply the left and right corrections to the two matrices separately and refix the top coupling. The two factors differ, so the masses are the singular values and the mixing uses the left singular vectors. With the return of Eq.~(\ref{eq:opened}) the ratio $m_b/m_s$ changes from $54.10$ to $54.01$, and $|V_{cb}|$ and $|V_{ub}|$ increase by about $0.07\%$. The twelve squared pulls now sum to $15.38$. Table~\ref{tab:results} omits this correction.
+
+The effect on the triangle is small for a simple reason. The leading elements of its heavy column receive the same right factor. This changes their common magnitude and leaves their relative phase unchanged. For the threshold just calculated the shifts in $(\alpha,\beta,\gamma)$ in degrees are $(+0.00481,+0.00006,-0.00487)$. The direct difference in $\alpha$ is about $9^\circ$. Explaining it by a threshold would require an appreciable change of the relative phase.
+
+The loops of the gauge bosons change no ratio of the quarks by more than 0.05\%. In the Landau gauge the diagrams in which the right-handed $W$ or the $Z_R$ connects a quark with the Higgs field vanish. The $Z_R$ between the two quark lines contributes 0.04\% or less, and so do the wave functions. The gluon acts on all quarks alike. A transition by singlets exists above $\MR$ and is renormalized there. If its loops above $\MR$ have the weight $1-F(k^2)$ and those below $F(k^2)$, the two add up to one, and there is no correction. If the whole coupling of a quark at rest had the weight $F(k^2)$, as that of the top quark has, all quark couplings would be lower by the common factor $1-g_3^2/12\pi^2=0.9967$. This changes neither the ratios of the quarks nor the mixing, and it is smaller than the errors of $y_b$ and $y_c$.
+
+The lattice values $m_c/m_s=11.783(25)$ and $m_b/m_s=53.94(12)$ \cite{lattice} are ratios of masses in QCD. The ratios of the Yukawa couplings at $M_Z$ include the photon between 2~GeV and $M_Z$, which acts on the charges $\frac23$ and $-\frac13$ differently and gives the factor 0.9953 for $m_c/m_s$, and the one-loop contribution of the top quark and the $W$ boson to the mass of the bottom quark, which gives the factor 1.0024 for $m_b/m_s$.
+
+\section{Traces of Yukawa matrices}
+\label{app:traces}
+
+A product of Yukawa matrices with $Y_q^{-1}$ has a real trace for all Hermitian matrices if the reversed product is a cyclic permutation of it. For one matrix the products are 1 and $Y_q^{-1}Y_{q'}$, where $q'$ is the other type of quark. For three matrices they are, after cyclic permutation, $Y_q^2$, $Y_{q'}^2$, $Y_uY_d$, $Y_q^{-1}Y_{q'}^3$ and $Y_q^{-1}Y_{q'}Y_qY_{q'}$, and all of them have this property. With the matrix (\ref{eq:form}) of an internal line there are in addition $Y_q^{-1}S^2Y_q$, whose trace is that of $S^2$, and $Y_q^{-1}S^2Y_{q'}$, whose trace is real by Eq.~(\ref{eq:cyclictrace}).
+
+The logarithm in Eq.~(\ref{eq:dtheta}) also contains the products of two one-loop corrections. If both are due to the Higgs field, the trace is that of two Hermitian matrices. If one of them is due to a gauge boson and the other to the Higgs field, the factors $Y_q$ and $Y_q^{-1}$ between them cancel, and a product of three matrices with $Y_q^{-1}$ remains. If both are due to gauge bosons, the products are powers of $Y_q^{-1}Y_{q'}$.
+
+The products of five matrices with complex traces are those with $Y_{q'}^2Y_q^2Y_{q'}$, $Y_{q'}^3Y_qY_{q'}$ and the reversed ones. For $q=d$ the imaginary parts are $1.1\times10^{-7}$ and $7.8\times10^{-6}$, and for $q=u$ $2.1\times10^{-8}$ and $3.1\times10^{-10}$. If the two factors in front are replaced by $S^2$, or the third and the fourth, the largest imaginary part is that of Eq.~(\ref{eq:three}).
+
+\textit{The three loops.} A diagram with two propagators of the Higgs field and one right-handed $W$ boson has five vertices with the Higgs field along the quark line, one of them external. If the product of the matrices ends with $Y_d$, its trace with $Y_d^{-1}$ is real. The $W$ boson therefore begins at the external $d_R$, and the last matrix is $Y_u$. It ends at one of the two internal lines of right-handed quarks or at one of the two propagators of the Higgs field. This gives 24 diagrams that are one-particle irreducible. We have calculated all of them in the Landau gauge at zero external momentum. The sums over the isospins leave two products with a large imaginary part, $Y_u^2S^2Y_u$ and $S^2Y_u^2Y_u$, with $-1.7\times10^{-5}$ and $1.6\times10^{-5}$ for the traces with $Y_d^{-1}$. The products with $Y_uY_d$ in this order do not occur, because the $W$ boson turns the isospin of the internal line in the opposite direction.
+
+Three of the diagrams vanish, those in which one propagator makes a self-energy and the $W$ boson ends at the other one. By Eq.~(\ref{eq:dtheta}) the product of the correction of one loop and that of two loops is subtracted. For the first product this removes the logarithms of the infrared, and nothing is left, with an error of 0.04. The coefficient of the second one is 1.3 if $F$ is taken at the largest momentum at the vertices of a line, 0.8 for the sum of the squares of these momenta and 0.7 with $M_N$ in place of $\MR$. A rule for $F$ that contains the momentum of the right-handed quark alone would leave the self-energies divergent. The three momentum integrals were evaluated numerically. At two loops the same method gives the integral 3 of the diagram that is discussed in Sec.~\ref{sec:matching}, multiplied by the factor $\frac12$ of the isospin.
+
+\section{Lepton loops}
+\label{app:leptons}
+
+The potentially large factor in a correction to $Y_d$ proportional to $Y_u$ is $\tr(Y_d^{-1}Y_u)=106$. In left-right theories the phase of a lepton loop can enter through the scalar potential \cite{kuchimanchi}. Here the light bidoublet is real (chapter \ch{condensate}). Its two columns are related by conjugation and have no independent relative phase. We can test directly which phase the lepton trace supplies.
+
+Write $A=Y_\nu$ for the real symmetric Dirac matrix of chapter \ch{leptons}, $E=Y_e$ for the Hermitian matrix of Eq.~(\ref{eq:Ye}), and $P=\proj s$ for the electron projector. In this basis $s$ is real and $EP=PE=y_e P$. The other two eigenvectors of $E$ are conjugate. Consequently
+\[
+ \operatorname{Re} E^2=y_e^2P+\tfrac12(y_\mu^2+y_\tau^2)(1-P).
+\]
+The same decomposition holds for the common charged-lepton coupling above $\MR$. In chapter \ch{matter} the heavy masses start equal. The one-loop correction to their matrix, in units of the common mass, has the form
+\[
+ D=d_0\,1+aA^2+bP .
+\]
+The two terms that distinguish families come from the neutrino loop and the real part of the charged-lepton square. Only their matrix structure will matter.
+
+For a real function $f$ of the squared mass on the heavy line the phase is proportional to
+\[
+ I\bigl(f((1+D)^2)\bigr),\qquad
+ I(B)=\Imag\tr(E B A).
+\]
+At equal masses $I(1)=0$, since the trace of a product of two Hermitian matrices is real. The first correction vanishes as well. Indeed $I(A^2)=\Imag\tr(EA^3)=0$ and $I(P)=\Imag\tr(EP A)=0$, so $I(D)=0$. This cancellation holds for any real coefficients $d_0,a,b$.
+
+The order of the matrices first matters in $D^2$. The term $P A^2$ still gives a real trace, while $A^2 P$ can contribute. For a smooth loop function at zero external momentum,
+\begin{align*}
+ I\bigl(f((1+D)^2)\bigr)
+   &=\bigl[f'(1)+2f''(1)\bigr]I(D^2)+O(\|D\|^3),\\
+ I(D^2)&=ab\,\Imag\bra s A E A^2\ket s .
+\end{align*}
+Thus one insertion of this radiative splitting in the two-loop graph gives zero at third order. Two insertions can contribute at fourth order. In the plasma the neutrinos propagate nearly on shell, where the small mass differences compete with the decay widths. The smooth vacuum expansion then ceases to describe the production of matter.
+
+\section{The return of the lost amplitude}
+\label{app:return}
+
+Let $R$ project on the symmetric traceless states of the two family labels in the doublet, and $V$ on the symmetric states in which one label is $s$. On one label the projector on $s$ is $\frac13(P_{12}+P_{13}+P_{23})$, so that $V$ is a question about the exchanges of the spins 1, 2 and 3. With $C=R+V$ the complement of $B$ in these states is $N=C-B$. The comparison has three steps.
+
+(i) The exchange of the pairings, $1-2B$, and the exchange $1-2V$ do not commute. Half the difference of their two orders is $A=2(BV-VB)$, with $A^\dagger A=\frac89C$.
+
+(ii) The exchange $1-2V$ is compared with the one that takes place, $F=1-2B\otimes J$. By $\bra0J\ket0=q$ the two agree with the probabilities
+\begin{equation}
+ E=1-C+(1-t)\,R+2t\,V ,\qquad t=\frac q3 . \label{eq:agreement}
+\end{equation}
+If the agreement is recorded with the least change of the state, as the numbers of singlets are (chapter \ch{time}), the state is multiplied by $\sqrt E$.
+
+(iii) The result is compared with the other pairing $N$. Together the three steps have the probability
+\begin{equation}
+ A^\dagger\sqrt E\,N\sqrt E\,A=\tfrac{16}{27}\,P_k , \label{eq:mark}
+\end{equation}
+where $P_k$ projects on the state (\ref{eq:returning}) and on its image at the other axis of the doublet. To see this, take the state $n=(\sqrt2\,r-v)/\sqrt3$ of $N$ in the $r,v$ plane. It is $\sqrt E\,n=\sqrt{\frac23}\,(\sqrt{1-t}\,r-\sqrt t\,v)$, and $A^\dagger$ turns this by a right angle into $\sqrt{\frac{16}{27}}\,k$. The factor 2 in the last term of Eq.~(\ref{eq:agreement}) cancels the one in $n$.
+
+The labels for which the three steps do not all succeed have the density matrix $\rho\propto1-\frac{16}{27}P_k$. By chapter \ch{time} they evolve with $-\ln\rho=\ln\frac{27}{11}\,P_k+{\rm const}$. When the phase has reached $\pi$, this is $1-2P_k$, the matrix ${\cal S}$ of Sec.~\ref{sec:mixing}.
+
+\textit{A trace in the surroundings.} If the record in step (ii) also contains the partner, the same steps give $\frac{16}{27}[V\otimes(1-J)+B\otimes J]$ in place of Eq.~(\ref{eq:mark}). The amplitude that returns with the original surroundings is then $\sqrt8\,q/3$. The $n-1$ blocks around that of the quark contain no such trace if the block of the quark is not correlated with them. The test of the partner acts on them as
+\[
+ \frac1{4n}\Bigl(1+P_+\sum_k\sigma_k\,P_+\Bigr)\ge\frac1{4n} ,
+\]
+where $P_+$ projects on the states that are symmetric in the blocks and $\sigma_k$ is the state of the quark's block at the place $k$. The mean value is $q=1/(4n)$, the smallest one. The operator therefore has this value in the state itself and distinguishes nothing. This holds for a fixed number $n$ of blocks. The size of the surroundings is not fixed, and we take the test to leave no record of it.
+
+\section{Numerical checks}
+
+The mean values of Proposition~\ref{prop:averages} and Eqs.~(\ref{eq:third}), (\ref{eq:fourth}) and (\ref{eq:scalar}) to (\ref{eq:wq}) were tested with explicit spin states, Proposition~\ref{prop:pair} for random weights and momenta, and Proposition~\ref{prop:triangle} with matrices in the limit of heavy third-family quarks. The masses and the mixing were obtained by diagonalization after the numerical solution of the renormalization-group equations. The traces were enumerated for all products of up to five matrices.
+
+\begin{thebibliography}{99}
+\bibitem{antusch13run} S. Antusch and V. Maurer, Running quark and lepton parameters at various scales, J. High Energy Phys. \textbf{11} (2013) 115, \arx{1306.6879}.
+\bibitem{ahs} S. Antusch, K. Hinze, and S. Saad, Updated running quark and lepton parameters at various scales, Phys. Rev. D \textbf{113}, 095011 (2026), \arx{2510.01312}.
+\bibitem{lattice} A. Bazavov \textit{et al.} (Fermilab Lattice, MILC, and TUMQCD Collaborations), Up-, down-, strange-, charm-, and bottom-quark masses from four-flavor lattice QCD, Phys. Rev. D \textbf{98}, 054517 (2018), \arx{1802.04248}.
+\bibitem{pdg} F. Takahashi \textit{et al.} (Particle Data Group), Review of particle physics, Int. J. Mod. Phys. A \textbf{41}, 2630011 (2026).
+\bibitem{jarlskog} C. Jarlskog, Commutator of the quark mass matrices in the standard electroweak model and a measure of maximal $CP$ nonconservation, Phys. Rev. Lett. \textbf{55}, 1039 (1985).
+\bibitem{begtsao} M. A. B. B\'eg and H.-S. Tsao, Strong $P$, $T$ noninvariances in a superweak theory, Phys. Rev. Lett. \textbf{41}, 278 (1978).
+\bibitem{ms78} R. N. Mohapatra and G. Senjanovi\'c, Natural suppression of strong $P$ and $T$ noninvariance, Phys. Lett. B \textbf{79}, 283 (1978).
+\bibitem{cdg} C. G. Callan, R. F. Dashen, and D. J. Gross, The structure of the gauge theory vacuum, Phys. Lett. B \textbf{63}, 334 (1976).
+\bibitem{ellisgaillard} J. Ellis and M. K. Gaillard, Strong and weak $CP$ violation, Nucl. Phys. B \textbf{150}, 141 (1979).
+\bibitem{khriplovich} I. B. Khriplovich and A. I. Vainshtein, Infinite renormalization of $\theta$-term and Jarlskog invariant for $CP$ violation, Nucl. Phys. B \textbf{414}, 27 (1994), \arx{hep-ph/9308334}.
+\bibitem{hisano} J. Hisano, T. Kitahara, N. Osamura, and A. Yamada, Novel loop-diagrammatic approach to QCD $\theta$ parameter and application to the left-right model, J. High Energy Phys. \textbf{03} (2023) 150, \arx{2301.13405}.
+\bibitem{pospelov} M. Pospelov and A. Ritz, Theta-induced electric dipole moment of the neutron via QCD sum rules, Phys. Rev. Lett. \textbf{83}, 2526 (1999), \arx{hep-ph/9904483}.
+\bibitem{abel} C. Abel \textit{et al.}, Measurement of the permanent electric dipole moment of the neutron, Phys. Rev. Lett. \textbf{124}, 081803 (2020), \arx{2001.11966}.
+\bibitem{froggattnielsen} C. D. Froggatt and H. B. Nielsen, Hierarchy of quark masses, Cabibbo angles and $CP$ violation, Nucl. Phys. B \textbf{147}, 277 (1979).
+\bibitem{yao} C.-Y. Yao, J.-N. Lu, and G.-J. Ding, Modular invariant $A_4$ models for quarks and leptons with generalized $CP$ symmetry, \arx{2012.13390}.
+\bibitem{georgijarlskog} H. Georgi and C. Jarlskog, A new lepton-quark mass relation in a unified theory, Phys. Lett. B \textbf{86}, 297 (1979).
+\bibitem{patisalam} J. C. Pati and A. Salam, Lepton number as the fourth color, Phys. Rev. D \textbf{10}, 275 (1974).
+\bibitem{allanach} B. C. Allanach, S. F. King, G. K. Leontaris, and S. Lola, Yukawa textures in string unified models with $\text{SU(4)}\times\text{O(4)}$ symmetry, Phys. Rev. D \textbf{56}, 2632 (1997), \arx{hep-ph/9610517}.
+\bibitem{antusch09} S. Antusch and M. Spinrath, New GUT predictions for quark and lepton mass ratios confronted with phenomenology, Phys. Rev. D \textbf{79}, 095004 (2009), \arx{0902.4644}.
+\bibitem{antusch14} S. Antusch, S. F. King, and M. Spinrath, GUT predictions for quark-lepton Yukawa coupling ratios with messenger masses from non-singlets, Phys. Rev. D \textbf{89}, 055027 (2014), \arx{1311.0877}.
+\bibitem{gst} R. Gatto, G. Sartori, and M. Tonin, Weak self-masses, Cabibbo angle, and broken $\text{SU(2)}\times\text{SU(2)}$, Phys. Lett. B \textbf{28}, 128 (1968).
+\bibitem{masina06} I. Masina and C. A. Savoy, Real and imaginary elements of fermion mass matrices, Nucl. Phys. B \textbf{755}, 1 (2006), \arx{hep-ph/0603101}.
+\bibitem{antusch10} S. Antusch, S. F. King, M. Malinsky, and M. Spinrath, Quark mixing sum rules and the right unitarity triangle, Phys. Rev. D \textbf{81}, 033008 (2010), \arx{0910.5127}.
+\bibitem{bm90} K. S. Babu and R. N. Mohapatra, A solution to the strong $CP$ problem without an axion, Phys. Rev. D \textbf{41}, 1286 (1990).
+\bibitem{bcs91} S. M. Barr, D. Chang, and G. Senjanovi\'c, Strong $CP$ problem and parity, Phys. Rev. Lett. \textbf{67}, 2765 (1991).
+\bibitem{maiezza} A. Maiezza and M. Nemev\v sek, Strong $P$ invariance, neutron electric dipole moment, and minimal left-right parity at LHC, Phys. Rev. D \textbf{90}, 095002 (2014), \arx{1407.3678}.
+\bibitem{hall18} L. J. Hall and K. Harigaya, Implications of Higgs discovery for the strong $CP$ problem and unification, J. High Energy Phys. \textbf{10} (2018) 130, \arx{1803.08119}.
+\bibitem{devries} J. de Vries, P. Draper, and H. H. Patel, Do minimal parity solutions to the strong $CP$ problem work?, \arx{2109.01630}.
+\bibitem{buttazzo} D. Buttazzo, G. Degrassi, P. P. Giardino, G. F. Giudice, F. Sala, A. Salvio, and A. Strumia, Investigating the near-criticality of the Higgs boson, J. High Energy Phys. \textbf{12} (2013) 089, \arx{1307.3536}.
+\bibitem{machacek} M. E. Machacek and M. T. Vaughn, Two-loop renormalization group equations in a general quantum field theory: (II). Yukawa couplings, Nucl. Phys. B \textbf{236}, 221 (1984).
+\bibitem{luo} M. Luo, H. Wang, and Y. Xiao, Two-loop renormalization group equations in general gauge field theories, Phys. Rev. D \textbf{67}, 065019 (2003), \arx{hep-ph/0211440}.
+\bibitem{kuchimanchi} R. Kuchimanchi, Leptonic $CP$ problem in left-right symmetric model, Phys. Rev. D \textbf{91}, 071901 (2015), \arx{1408.6382}.
+\end{thebibliography}
+\end{document}

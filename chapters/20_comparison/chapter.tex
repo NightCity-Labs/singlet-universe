@@ -1,0 +1,501 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,array,graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\MP}{M_{\rm Pl}}
+\newcommand{\MR}{M_{W_R}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\rr}{\raggedright\arraybackslash}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{Comparison with experiment}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+This chapter compares the theory as a whole with experiment. Two measured numbers set the scale and the epoch, the Planck mass and the temperature of the microwave background. The gauge couplings, the masses of the particles, their mixing and the primordial perturbations are then calculated. In the separate calculations, twenty of the 26 quantities agree with experiment within one quoted error and 24 within two. When the intermediate couplings are calculated together, 20 of the 26 values lie within one percent of the measured ones, or 18 of 24 without two that use measured reference values. The solar angle and the $CP$ phase of the neutrinos have the largest differences, 2.6 quoted errors from the best fits. The quark angle $\alpha$ provides a separate comparison. Cosmology tests the same particle spectrum through the matter abundances and the expansion rate of empty space.
+\end{abstract}
+
+\maketitle
+
+\section{The theory and experiment}
+\label{sec:question}
+
+Most of the preceding chapters end with a few numbers that can be compared with a measurement. This chapter brings all of them together and compares the theory as a whole with experiment.
+
+The Standard Model with massive neutrinos describes nearly all experiments of particle physics, with 28 numbers that have to be measured first. A theory that aims to explain it is therefore judged by these numbers, by how many of them it gives and how precisely, and by how much it has to put in. Here the Planck mass converts the scales into units of the laboratory, and the temperature of the microwave background gives the time at which we observe the Universe.
+
+The calculated numbers are connected, because they follow from the same few steps. The mass of the $W$, the gauge couplings and the primordial perturbations all depend on the hierarchy of scales. Varying the initial radius moves several predictions at once. A mass ratio or a mixing angle can isolate an interaction by eliminating that common scale.
+
+For example, the ratio $m_\mu/m_e$ fixes the relative strengths of two exchanges with the vacuum. One of these exchanges opens a singlet in the first quark family. The amplitude for that process enters $|V_{us}|$. A lepton mass ratio and a quark mixing angle therefore test the same matrix element in different environments.
+
+Section~\ref{sec:count} describes the inputs and the quantities that are compared. Section~\ref{sec:numbers} contains the comparison, and Secs.~\ref{sec:statements} and \ref{sec:matter} discuss the particle content, the amounts of matter and the dark energy. Section~\ref{sec:tests} describes the measurements that will test the theory further.
+
+Experimental values are from the Particle Data Group \cite{pdg} except where another source is cited. Table~\ref{tab:results} gives the source chapter for each calculation. The appendix \textit{Relations between observables} works out which changes of scale cancel in the comparisons.
+
+\section{Inputs and observables}
+\label{sec:count}
+
+\subsection{Inputs}
+
+\begin{table}
+\caption{Quantities fixing the units and the epoch. }
+\label{tab:inputs}
+\begin{ruledtabular}
+\begin{tabular}{>{\rr}p{.50\columnwidth}>{\rr}p{.42\columnwidth}}
+Input & Used for \\
+\colrule
+Planck mass $\MP=1.2209\times10^{19}$ GeV & all scales (\ch{scales}, \ch{forces}, \ch{condensate}), the $W$ (\ch{condensate}), the gauge couplings, the top quark, and the Higgs boson (\ch{couplings}), the masses of the leptons and the quarks (\ch{leptons}, \ch{quarks}), inflation (\ch{inflation}), the amounts of matter (\ch{matter}, \ch{darkmatter}), the dark energy (\ch{darkenergy}) \\
+Temperature $2.7255$ K of the microwave background & number of $e$-folds (\ch{inflation}), dark matter today (\ch{darkmatter}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The Planck mass converts a dimensionless scale into GeV. The temperature of the microwave background identifies the time at which to evaluate the cosmological solution. The Fermi constant supplies another way of specifying the weak scale. Given the gauge couplings and the radiative corrections, one can use the mass of the $W$ in its place.
+
+The distinction between an input and a prediction can be made one comparison at a time. For the hierarchy we apply the same exchange law at each step. The ratio $M_W M_{\rm Pl}^2/M_4^3=3/(4\sqrt\pi)$ then has no adjustable parameter, even when the first two patch energies are varied. Giving this ratio an independent value would change the law relating the last two scales.
+
+We use measured intermediate quantities to isolate individual interactions. Chapters \ch{leptons} and \ch{quarks} use measured gauge couplings and the hadronic contribution to vacuum polarization. The quark calculation also uses the charged lepton and top couplings. Chapter \ch{couplings} includes the small couplings of the bottom quark, the tau and the heaviest neutrino in the evolution and specifies the weak-scale conversion. In one evaluation the three measured gauge couplings fix the finite matching terms. In that case the masses provide the comparison with experiment. We report this evaluation separately.
+
+\subsection{The linked calculation}
+\label{sec:joint}
+
+The two boundary values of the quartic coupling in chapter \ch{couplings} fix the common Yukawa correction. The calculated charged masses set the three lepton couplings, which enter the quark matrices. The tau projections of these matrices and of the Dirac neutrino matrix enter the sum for the top. We run the matrices, the gauge couplings and the quartic together and repeat until the electroweak scale and all three charged couplings agree at both ends. The mass of the $W$ from chapter \ch{condensate} sets the low energy unit. We use the exact coefficients for complete coherent return in chapter \ch{quarks}.
+
+\begin{center}
+\begin{tabular}{lrr}
+ & Separate & Together\\
+\hline
+$M_t$ (GeV) & 173.02 & 173.28\\
+$m_H$ (GeV) & 124.77 & 125.34\\
+$\alpha_s(M_Z)$ & 0.11891 & 0.11892\\
+$m_\mu/m_e$ & 206.76828 & 206.76686\\
+$\Delta m^2_{31}$ ($10^{-3}$ eV$^2$) & 2.51 & 2.507\\
+$|V_{us}|$ & 0.224450 & 0.224449\\
+$|V_{cb}|$ & 0.041184 & 0.041170\\
+$|V_{ub}|$ & 0.003776 & 0.003774\\
+\end{tabular}
+\end{center}
+
+In the simultaneous calculation 20 of the 26 central values differ from the reference values in Table~\ref{tab:results} by less than one percent. Two entries, $1/\alpha(M_Z)$ and $\sin^2\theta_W$, use shifts from a measured reference point and do not enter the iteration. Omitting these two gives 18 of 24 below one percent. For example, the difference for $m_\mu/m_e$ is only seven parts per million but is larger than the error assigned in the separate calculation.
+
+Both columns use the full return amplitude. Each evaluates the finite threshold of chapter \ch{quarks} with its own running couplings. Feeding the calculated couplings back into the matrices changes $|V_{us}|$ by less than $10^{-6}$. The solar angle is unchanged. The two-loop evolution gives $m_2=8.590$ and $m_3=50.069$ meV. With the coherent return of the closed pair in chapter \ch{darkenergy} the first of these gives an expansion rate of $56.52$ km/s/Mpc for the dark energy alone.
+
+The low energy conversion uses the interpolation of Alam and Martin \cite{alamjoint} with an overall change of unit. We infer the electromagnetic shift from the two gauge couplings and translate it to the coupling at rest to first order.
+
+\subsection{The 26 comparisons}
+
+The Standard Model with Majorana neutrinos has 28 free parameters. Of these, twenty-four can be compared with measurements in the following groups.
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item the three gauge couplings (3),
+\item the scale of the weak interaction, in the form of $M_W$, and $m_H$ (2),
+\item the masses of six quarks and three charged leptons (9),
+\item four parameters of the quark mixing (4),
+\item two differences of squared neutrino masses, three mixing angles and the phase $\delta$ (6).
+\end{itemize}
+The other four have a different status. The lightest neutrino has zero mass in this model. One Majorana phase then has no observable effect, and the other enters $m_{\beta\beta}$. Chapter \ch{quarks} estimates the radiative contribution to $\bar\theta$. Inflation adds two measured numbers, the amplitude $A_s$ and the spectral index $n_s$ of the primordial perturbations, and one that is not yet measured, the tensor-to-scalar ratio $r$.
+
+We thus compare 26 distinct quantities. Several share input data, so their errors can be correlated. The ratios of the quark masses give useful additional tests because lattice calculations determine them more precisely than the individual masses. The angles $\alpha$ and $\beta$ of the unitarity triangle follow from the four mixing parameters. We display these comparisons separately from the count.
+
+\subsection{The mass definition in each relation}
+\label{sec:known}
+
+One rule connects a calculated relation with a measured mass. A relation for an energy refers to the mass of the particle itself, and a relation for an amplitude refers to the coupling at the scale at which the process takes place. Table~\ref{tab:choices} applies it in five cases, the first two for energies and the other three for amplitudes. The measurements were known when the rule was stated. Tests with future data include the tensor-to-scalar ratio $r$, the effective mass $m_{\beta\beta}$, the mass of the lightest neutrino and $\bar\theta$.
+
+For the $W$, chapter \ch{condensate} identifies complete exchange with a phase shift of $\pi/2$. For the neutrino the heavy intermediate state sets the scale at which its low energy evolution begins. Above $\MR$ the right-handed quarks form unbroken doublets, so that their couplings are parts of one matrix. Chapter \ch{leptons} gives the arguments together. The last column shows how strongly each comparison depends on the rule.
+
+\begin{table*}
+\caption{Mass definitions and matching scales. The last column changes the assignment while keeping the process fixed.}
+\label{tab:choices}
+\begin{ruledtabular}
+\begin{tabular}{>{\rr}p{.48\textwidth}>{\rr}p{.07\textwidth}>{\rr}p{.38\textwidth}}
+The rule in five cases & Ch. & Alternative \\
+\colrule\noalign{\vskip2pt}
+$M_W$ is the Breit-Wigner mass with energy-dependent width & \ch{condensate}, \ch{leptons} & $\sqrt{\mathrm{Re}\,s_{\rm p}}$ is 27 MeV lower, 3.5 times the experimental error \\
+Koide's relation and the mass scale use the pole masses with the tau correction & \ch{leptons} & At one common running scale, Koide gives $m_\tau=1756.6$ MeV for measured $m_e$ and $m_\mu$ \\
+The electron's fraction uses the mass in the site & \ch{leptons} & Both conditions on the pole masses give $m_\mu/m_e=213.2$ \\
+The quark couplings above $\MR$ are parts of a common matrix & \ch{quarks} & A separate $Y_d$ above $\MR$ gives $m_b/m_s=55.0$ in the leading logarithm \\
+The two neutrino transitions form one process at $\mu_0$, giving $m_3=50.1(1)$ meV & \ch{leptons} & Equality with the charged-lepton couplings at $M_3$ gives $m_3=48.4$ meV. The unit at rest gives $m_3=63.4$ meV \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Calculated and measured values}
+\label{sec:numbers}
+
+The results of the preceding chapters are now compared with the measurements, first as a whole and then for each group of quantities.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig_masses}
+\caption{Masses of the particles, calculated (bars) and measured (circles). The masses of the quarks except the top quark are the Yukawa couplings at $M_Z$ times 174 GeV. The largest relative differences are 1.3\%, 0.8\% and 0.6\%, for the strange, the up and the down quark.}
+\label{fig:masses}
+\end{figure}
+
+\begin{table*}
+\caption{Calculated minus measured values in units of the quoted uncertainty. We combine experimental and stated theoretical errors in quadrature. A dot marks a quantity counted once in the comparison. The top and Higgs masses use the reference line integrals and largest eigenvalues of chapter \ch{couplings}, for which the uncertainties were evaluated. Quark observables use the complete return and the finite correction at $M_3$. The Yukawa couplings refer to $M_Z$. The combination $m_H-1.80\,M_t$ and the final three rows use the measured gauge couplings. Their first theoretical error comes from $\alpha_s$.}
+\label{tab:results}
+\begin{ruledtabular}
+\begin{tabular}{llllrl}
+ & Quantity & Calculated & Measured & Difference & Chapter \\
+\colrule
+%alem
+$\bullet$ & Electromagnetic coupling, $1/\alpha(M_Z)$ & $127.91\pm0.06$ & 127.944(14) & $-0.5$ & \ch{couplings} \\
+%s2w
+$\bullet$ & Weak mixing angle, $\sin^2\theta_W(M_Z)$ & $0.2311\pm0.0001$ & 0.2312 & $-1.4$ & \ch{couplings} \\
+%als
+$\bullet$ & Strong coupling, $\alpha_s(M_Z)$ & $0.1189\pm0.0006$ & 0.1180(9) & $+0.8$ & \ch{couplings} \\[3pt]
+%MW
+$\bullet$ & Mass of the $W$, $M_W$ (GeV) & 80.361 & 80.3625(77) & $-0.2$ & \ch{condensate} \\
+%Mt
+$\bullet$ & Mass of the top quark, $M_t$ (GeV) & $173.0\pm0.4$ & 172.60(27) & $+0.9$ & \ch{couplings} \\
+%mH
+$\bullet$ & Mass of the Higgs boson, $m_H$ (GeV) & $124.8\pm0.4$ & 125.13(11) & $-1.0$ & \ch{couplings} \\
+%mix
+ & $m_H-1.80\,M_t$ (GeV) & $-186.1\pm0.6\pm0.2$ & $-185.6(5)$ & $-0.6$ & \ch{couplings} \\[3pt]
+%m0
+$\bullet$ & $\frac23(m_e+m_\mu+m_\tau)$ (MeV) & 1255.41 & 1255.40(6) & $+0.2$ & \ch{leptons} \\
+%mue
+$\bullet$ & $m_\mu/m_e$ & $206.768\pm0.001$ & 206.7683 & $0.0$ & \ch{leptons} \\
+%taumu
+$\bullet$ & $m_\tau/m_\mu$ & 16.8177 & 16.8177(9) & $0.0$ & \ch{leptons} \\[3pt]
+%dm31
+$\bullet$ & $\Delta m^2_{31}$ ($10^{-3}\,{\rm eV}^2$) & $2.51\pm0.01$ & 2.514(15) \cite{nufit} & $-0.2$ & \ch{leptons} \\
+%dm
+$\bullet$ & $\Delta m^2_{21}/\Delta m^2_{31}$ & 0.02944 & 0.02964(33) \cite{nufit} & $-0.6$ & \ch{leptons} \\
+%s12
+$\bullet$ & Solar angle, $\sin^2\theta_{12}$ & 0.3181 & $0.3039^{+0.0054}_{-0.0055}$ \cite{nufit} & $+2.6$ & \ch{leptons} \\
+%s13
+$\bullet$ & Reactor angle, $\sin^2\theta_{13}$ & 0.0223 & $0.0224^{+0.0005}_{-0.0006}$ \cite{nufit} & $-0.2$ & \ch{leptons} \\
+%s23
+$\bullet$ & Atmospheric angle, $\sin^2\theta_{23}$ & 0.5 & $0.480^{+0.076}_{-0.015}$ \cite{nufit} & $+0.3$ & \ch{leptons} \\
+%delta
+$\bullet$ & $CP$ phase $\delta$ & $270^\circ$ & $(207^{+24}_{-38})^\circ$ \cite{nufit} & $+2.6$ & \ch{leptons} \\[3pt]
+%yb
+$\bullet$ & Bottom quark, $10^2\,y_b$ & 1.635 & 1.630(9) \cite{ahs} & $+0.5$ & \ch{quarks} \\
+%yc
+$\bullet$ & Charm quark, $10^3\,y_c$ & 3.550 & 3.56(6) \cite{ahs} & $-0.2$ & \ch{quarks} \\
+%ys
+$\bullet$ & Strange quark, $10^4\,y_s$ & 3.022 & 3.06(4) \cite{ahs} & $-1.0$ & \ch{quarks} \\
+%yd
+$\bullet$ & Down quark, $10^5\,y_d$ & 1.531 & 1.54(2) \cite{ahs} & $-0.4$ & \ch{quarks} \\
+%yu
+$\bullet$ & Up quark, $10^6\,y_u$ & 6.98 & 7.04(15) \cite{ahs} & $-0.4$ & \ch{quarks} \\
+%bs
+ & $m_b/m_s$ & 54.10 & 54.07(12) \cite{lattice} & $+0.3$ & \ch{quarks} \\
+%cs
+ & $m_c/m_s$ & 11.75 & 11.73(3) \cite{lattice} & $+0.6$ & \ch{quarks} \\
+%sl
+ & $2m_s/(m_u+m_d)$ & 27.11 & 27.22(8) \cite{lattice} & $-1.4$ & \ch{quarks} \\
+%ud
+ & $m_u/m_d$ & 0.456 & 0.453(13) \cite{lattice} & $+0.2$ & \ch{quarks} \\[3pt]
+%Vus
+$\bullet$ & $|V_{us}|$ & 0.22445 & 0.2252(7) & $-1.1$ & \ch{quarks} \\
+%Vcb
+$\bullet$ & $|V_{cb}|$ & 0.041184 & $0.0419^{+0.0008}_{-0.0007}$ & $-1.0$ & \ch{quarks} \\
+%Vub
+$\bullet$ & $|V_{ub}|$ & 0.003776 & 0.00376(9) & $+0.2$ & \ch{quarks} \\
+%gamma
+$\bullet$ & Angle $\gamma$ of the unitarity triangle & $63.42^\circ$ & $66.4^{+2.7}_{-2.8}{}^\circ$ & $-1.1$ & \ch{quarks} \\
+%s2b
+ & $\sin2\beta$ & 0.730 & 0.710(11) & $+1.8$ & \ch{quarks} \\
+%alpha
+ & Angle $\alpha$ & $93.15^\circ$ & $84.1^{+3.7}_{-3.0}{}^\circ$ & $+2.4$ & \ch{quarks} \\[3pt]
+%As
+$\bullet$ & Scalar amplitude, $10^9A_s$ & 2.12 & 2.10(3) \cite{planck} & $+0.7$ & \ch{inflation} \\
+%ns
+$\bullet$ & Spectral index, $n_s$ & 0.9642 & 0.9649(42) \cite{planck} & $-0.2$ & \ch{inflation} \\[3pt]
+%M3
+ & Scale of unification ($10^{16}$ GeV) & 2.97 & $2.8\pm0.3\pm0.2$ & $+0.5$ & \ch{scales}, \ch{couplings} \\
+%MWR
+ & Mass of the right-handed $W$ ($10^{10}$ GeV) & 7.05 & $7.1\pm0.4\pm0.5$ & $0.0$ & \ch{condensate}, \ch{couplings} \\
+%inva
+ & Inverse unified coupling, $1/\alpha$ & 46.79 & $46.79\pm0.05\pm0.05$ & $+0.0$ & \ch{forces}, \ch{couplings} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+For the 26 marked quantities in Table~\ref{tab:results}, 20 differences lie within one quoted error, four between one and two, and two above two. The counts use the values before rounding. For example, the strange quark, $|V_{us}|$ and $|V_{cb}|$ have absolute residuals of $0.96$, $1.07$ and $1.02$. Figure~\ref{fig:differences} shows where the differences occur. Figure~\ref{fig:masses} shows the masses over thirteen orders of magnitude.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig_differences}
+\caption{Calculated minus measured values in units of the error, from Table~\ref{tab:results}. Filled symbols are the 26 quantities in the count, and open symbols other results that follow from them. The gray band is one error. For $m_\mu/m_e$ the unit is the theoretical error. The short vertical line at $\sin^2\theta_{12}$ is the comparison with the value of JUNO alone \cite{juno}.}
+\label{fig:differences}
+\end{figure*}
+
+\subsection{Gauge couplings}
+\label{sec:gauge}
+
+Three quantities fix the gauge couplings at the mass of the $Z$ boson. They are the unified coupling $27/(128\pi^2)$, the scale $1/R_3$ and the mass of the right-handed $W$. Of these only the last two require a unit of energy, supplied by the Planck mass.
+
+The most sensitive of the three low-energy tests is the weak mixing angle. The calculation gives $\sin^2\theta_W(M_Z)=0.23107$, compared with $0.23122(4)$. The difference of $0.07\%$ amounts to $1.4$ combined errors. The theoretical uncertainties are about $0.05\%$ for both the weak mixing angle and the electromagnetic coupling, and $0.5\%$ for the strong coupling. Reading the evolution in reverse, the measured couplings give the three high-energy quantities in the last rows of Table~\ref{tab:results}.
+
+\subsection{The \texorpdfstring{$W$}{W}, the top quark, and the Higgs boson}
+
+The mass of the $W$ provides a sensitive test of the energy $aT$ left in a patch at the end of each level. To see the sensitivity, fix the first horizon at its minimum size and use the same coefficient $a$ at each step. The four iterations of chapter \ch{scales} give $M_4=\MP\varsigma^{-15}$ with $\varsigma=\sqrt{\pi/a}$. The condensate then gives
+\[
+ M_W=\frac{M_4^3}{\varsigma\MP^2}
+     =\MP\varsigma^{-46}
+     =\MP\left(\frac a\pi\right)^{23}.
+\]
+Thus a fractional change in $a$ is amplified by a factor of 23 in $M_W$. For $a=9/16$ we have $\varsigma=4\sqrt\pi/3$ and $M_W=80.361$~GeV. The measured $80.3625(77)$~GeV gives $a=0.562500(2)$ on inversion. If the first two energies vary independently, the mass fixes the combination $q_{\rm eff}$ of chapter \ch{scales}.
+
+The energy assigned to a patch and the energy driving inflation count different fermion modes. A fermion wave must supply the energy of three spins. The waves in a patch reach this threshold. In expanding space only a free spin with no partner to lose is exempt from it. Omitting the fermions from the patches of level 4 lowers $M_W$ to $75.4$~GeV. Including all the fermions in the inflating vacuum raises the inflationary rate by $2.8\%$ and gives a scalar amplitude of $2.24\times10^{-9}$, $4.8\sigma$ above the measured value. The geometry of the patch also enters. Treating the patch as a closed space gives $\frac7{16}T$ in the same volume. At level 4 alone this lowers $M_W$ to $66.6$~GeV.
+
+In the separate reference calculation the uncertainties in the top and Higgs masses are correlated. Most of the theoretical errors of $0.2\%$ in $M_t$ and $0.3\%$ in $m_H$ come from the missing states above $1/R_3$. Their leading effect cancels in $m_H-1.80\,M_t$. With measured gauge couplings this combination is $0.5$~GeV below the measured value, a difference of $0.6$ combined errors.
+
+\textit{Other ways through the same calculation.} Chapter \ch{couplings} also solves for both masses from the measured gauge couplings, or from the value of the quartic coupling at the condensate. All results lie between 172.6 and 173.4~GeV for the top quark and between 124.6 and 125.4~GeV for the Higgs boson. The joint calculation of Sec.~\ref{sec:joint} is one of them.
+
+There is a separate test. A shift that treats all four full sites alike cancels from the difference of the inverse color and $B-L$ couplings at $M_3$. With the electroweak inputs and the calculated mass of the six vectors, this difference gives $\alpha_s(M_Z)=0.11927$, about 1.4 experimental errors above $0.1180(9)$ before theoretical errors. Changing the common mixed term cannot change the high scale difference.
+
+\subsection{Charged leptons}
+\label{sec:chargedleptons}
+
+The calculated masses of the three charged leptons agree with their measured values to about one part in $10^5$, the precision of the Planck mass. The common mass scale cancels from $m_\mu/m_e$. Its experimental relative uncertainty is $2\times10^{-8}$, so the accuracy of this comparison is set by higher orders in the electromagnetic correction.
+
+The Higgs loop in the tau mass changes the result at order $2\times10^{-5}$. In chapter \ch{leptons} the loop enters the condition for the electron and drops out of the norm condition. This gives $m_\mu/m_e=206.768(1)$ against the measured $206.7683$. The alternative assignments give $206.760$ and $206.764$.
+
+\subsection{Neutrinos}
+
+The atmospheric splitting measures the absolute scale of the spectrum when the first neutrino is massless. An unpaired spin and the heavy right-handed neutrinos set that scale in chapter \ch{leptons}. The calculated $\Delta m^2_{31}$ agrees with experiment to $0.2\%$. The ratio of the two squared mass differences and the reactor angle agree within their respective uncertainties of $1\%$ and $2.5\%$. The atmospheric angle is compatible with $45^\circ$.
+
+\textit{The electron component.} The strongest discrepancy in the angles can be examined without a mass measurement. The massless eigenstate gives
+\[
+ (1-\sin^2\theta_{12})(1-\sin^2\theta_{13})
+ =|U_{e1}|^2=\frac23 .
+\]
+At the measured reactor value $\sin^2\theta_{13}=0.0224$, the relation gives $\sin^2\theta_{12}=0.3181$. This lies $2.6$ quoted errors above the global fit and $2.3$ above the JUNO value $0.3036(64)$ \cite{juno}. Conversely, fixing the solar angle at its global central value $0.3039$ would require $\sin^2\theta_{13}=0.0423$, nearly twice the measured value. The global fit includes JUNO, so these two discrepancies cannot be counted independently. Varying the reactor angle within its error has little effect on this discrepancy.
+
+\textit{The phase.} For the measured sign of the quark angle $\gamma$, the lower energy selects $\delta=270^\circ$ over $90^\circ$ (chapter \ch{quarks}). The difference from the best fit of $207^\circ$ is 2.6 times the upper error of $24^\circ$. The likelihood is asymmetric. The calculated phase lies within the reported $3\sigma$ interval from $117^\circ$ to $406^\circ$.
+
+\subsection{Quarks}
+
+The five light quark couplings and the four mixing parameters lie within $1.1$ experimental errors of their measured values. They probe different elements of the matrices. The bottom mass mainly measures the large eigenvalue of the lower matrix, while the angle $\alpha$ is particularly sensitive to the relative phase of two small elements.
+
+\textit{The return of the first family.} The amplitude $1-p/2$, with $p=1/(24\pi)$, leaves an orthogonal component of norm $\sqrt{p-p^2/4}$. Part of it still carries a different record of the partner. The second column includes the complete return of chapter \ch{quarks}. Both columns use the finite threshold factor 0.995395 at $M_3$.
+\[
+ \begin{array}{c|cc}
+     & \text{Leading} & \text{Complete}\\ \hline
+ |V_{us}| & 0.2250 & 0.22445\\
+ |V_{cb}| & 0.04146 & 0.041184\\
+ |V_{ub}| & 0.003788 & 0.003776\\
+ \chi^2\ (12\ \text{quantities}) &13.01 &15.49
+ \end{array}
+\]
+The twelve terms include mass ratios and the three angles. The complete result for $|V_{us}|$ lies $1.1$ experimental errors below $0.2252(7)$. Chapter \ch{quarks} also calculates the change from the right-handed threshold. It moves $\alpha$ by about $0.005^\circ$.
+
+\subsection{Inflation}
+
+The fourth level fixes the inflationary scale (chapter \ch{scales}). The coupling of the light field to curvature fixes the reheating time (chapter \ch{condensate}). Together they give a scalar amplitude $A_s$ about $1\%$ above the measured value, a difference of $0.7\sigma$. The spectral index agrees with the Planck result. It lies $1.1\sigma$ below the combined Planck, ACT and SPT value of $0.9679\pm0.0033$. Including the baryon acoustic oscillations measured by DESI raises the central value to $0.9726\pm0.0028$, a difference of $3.0\sigma$ from the calculation \cite{spt}. The microwave and acoustic data differ by $2.8\sigma$ within $\Lambda$CDM.
+
+\section{Particle content and conservation laws}
+\label{sec:statements}
+
+The number of families, the charges and the single Higgs doublet are examples of known features of the spectrum recovered by the theory. The stability of the proton goes further. In many unified theories a gauge boson can turn a quark into an antiquark. Here baryon and lepton number count spins of the sites. The gauge interactions conserve them separately. An electroweak sphaleron transition changes both by three units and preserves $B-L$. The right-handed condensate can change lepton number by two units. This allows neutrinoless double beta decay while leaving the proton stable. Table~\ref{tab:statements} gives the experimental comparisons.
+
+\begin{table*}
+\caption{The particle spectrum and allowed processes. Limits are at 90\% confidence unless specified otherwise.}
+\label{tab:statements}
+\begin{ruledtabular}
+\begin{tabular}{>{\rr}p{.33\textwidth}>{\rr}p{.53\textwidth}>{\rr}p{.07\textwidth}}
+Result & Experiment & Ch. \\
+\colrule
+Three families of quarks and leptons, and not more & $2.9963\pm0.0074$ light neutrino species from the $Z$ resonance \cite{janot}; no quark or lepton of a fourth family found & \ch{forces}, \ch{families} \\
+Gauge group and charges of the Standard Model, with the hypercharges of all particles & as observed & \ch{forces} to \ch{condensate} \\
+One Higgs doublet, and no other light scalar field & one Higgs boson, with $m_H=125.13(11)$ GeV; no second one found & \ch{condensate} \\
+No decay of the proton and no oscillation of neutrons into antineutrons & none found; lifetime above $2.4\times10^{34}$ years for $p\to e^+\pi^0$ \cite{superk}, oscillation time above $4.7\times10^8$ s \cite{nnbar} & \ch{families} \\
+No axion of the strong interaction, and a three-loop estimate of order $10^{-12}$ for $\bar\theta$ & no axion found; electric dipole moment of the neutron below $1.8\times10^{-26}\,e\,$cm \cite{abel}, estimated $(2\text{ to }4)\times10^{-28}\,e\,$cm & \ch{condensate}, \ch{quarks} \\
+Normal order of the neutrino masses, with a massless neutrino & normal order preferred, by $\Delta\chi^2=2.1$ without and up to 14.2 with atmospheric neutrinos \cite{nufit}; the lightest mass is not measured & \ch{leptons} \\
+Dark matter, ordinary matter, and radiation have the same primordial perturbations & no other kind found; at most 3.8\% of the power at $0.05\,{\rm Mpc}^{-1}$ (95\%) \cite{planck} & \ch{inflation} \\
+Neutrinos are their own antiparticles & open; no neutrinoless double beta decay found \cite{kamland} & \ch{condensate}, \ch{leptons} \\
+Below $4\times10^{10}$ GeV only the fields of the Standard Model take part in the gauge interactions & no other particle found & \ch{forces} to \ch{couplings} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Matter and dark energy}
+\label{sec:matter}
+
+\begin{table}
+\caption{Cosmological comparisons from chapters \ch{matter} to \ch{darkenergy}, outside the set of 26.}
+\label{tab:matter}
+\begin{ruledtabular}
+\begin{tabular}{>{\rr}p{.33\columnwidth}>{\rr}p{.27\columnwidth}>{\rr}p{.30\columnwidth}}
+Quantity & Calculated & Measured \\
+\colrule\noalign{\vskip2pt}
+What remains, for $\gamma=+63^\circ$ and $\delta=270^\circ$ & matter & matter \\
+Baryons per entropy & $8.9(5)\times10^{-11}$ & $8.71(6)\times10^{-11}$ \cite{planckvi} \\
+Dark matter, $\Omega h^2$ & 0.120(1) & 0.1200(12) \cite{planckvi} \\
+Vacuum rate $H_\Lambda$ & 56.7(3) km/s/Mpc & 56.9(3) km/s/Mpc \cite{desi} \\
+Upper bound from completion & 120.2(7) km/s/Mpc & --- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{Matter.} Chapter \ch{matter} calculates the excess of matter that the heavy neutrinos leave (Table~\ref{tab:matter}). The relation of its sign to the $CP$ violation of the quarks and the leptons does not depend on which vacuum is realized and agrees with observation. The amount is 1.02(6) of the measured one, without a measured property of the neutrinos. The plasma lags behind equilibrium while the inflaton heats it. Relative to equilibrium without the fast particles, the fast particles alone raise the separate yield by about 9\%. Including the lag as well raises it by 42\% from the same reference. The smaller corrections of chapter \ch{matter} bring the total increase over the reference yield of $6.3\times10^{-11}$ to about $42\%$. In the linked calculation the yield is $6.62$ in units of $10^{-11}$ for a plasma in equilibrium and $8.93$ with the lag of the plasma, an increase of about $35\%$. The amount depends strongly on the ratio of the masses of the right-handed $W$ and the heavy neutrinos, with leading value $\sqrt e$. Chapter \ch{condensate} finds a correction of $-0.10\%$ from the running couplings. Chapter \ch{matter} estimates shifts of order $0.1$ to $0.2\%$ in the ratio and finds that a change of $1\%$ changes the yield by about $12\%$.
+
+\textit{Dark energy.} Completion of the slowest massive exchange gives the upper bound in Table~\ref{tab:matter}. The regional calculation uses a coherent exchange over a region of radius $\sqrt2/m_2$. It uses the exchange phase as a clock for the normal derivative of the vacuum field and the restored contacts to transport the vacuum frame. Under these conditions the density is the fraction $2/9$ of the limiting density. The difference of the constituent frequencies gives its square root, and the returning part of the two massive families gives the same curvature on the section at rest. Chapter \ch{darkenergy} obtains
+\[
+ H_\Lambda=\frac{m_2^2}{\sqrt{8\pi}\,\MP} .
+\]
+The rate depends only on the mass of the second neutrino, which can be obtained in three ways. The calculated mass of chapter \ch{leptons} gives $56.7(3)$~km/s/Mpc. The measured atmospheric splitting with the calculated mass ratio gives the same. The measured solar splitting, with $m_1=0$ and no other calculated input, gives $57.1(5)$. The astronomical number assumes a spatially flat model with constant dark energy.
+
+\textit{The contents of the Universe.} Write $\omega_{\rm m}=\Omega_{\rm m}h^2$, with $H_0=100h$~km/s/Mpc. The rounded separate amounts of ordinary matter, dark matter and neutrinos give $\omega_{\rm m}=0.143$, compared with $0.143$ \cite{planckvi}. In the same flat model, neglecting radiation today and expressing the rates in km/s/Mpc,
+\[
+ H_0=\sqrt{10^4\omega_{\rm m}+H_\Lambda^2}=68.2 .
+\]
+The fit of flat $\Lambda$CDM to DESI and the microwave background gives $68.17(28)$ \cite{desi}.
+
+With the simultaneous particle calculation the mass is $m_2=8.5904$~meV, giving $H_\Lambda=56.52$~km/s/Mpc. The ordinary matter, dark matter and neutrinos contribute 0.02299, 0.11997 and 0.00063. Together these give
+\begin{equation*}
+ H_0=\sqrt{100^2(0.14359)+56.52^2}=68.05\ {\rm km/s/Mpc}.
+\end{equation*}
+
+\textit{Dark matter.} An unpaired spin without charge is stable because the condensate conserves matter parity (chapter \ch{darkmatter}). We take the particle to be an isolated one-particle pole. It counts the energy of the vectors and excludes the light fermion of growing space, which is the odd spin itself. This gives $0.958/(2R_5)=1.54\times10^7$ GeV. With the local Majorana coupling, $F(\mu^2)=1$, inflaton decay gives 1.00(1) of the measured density.
+
+\textit{Both amounts together.} The two amounts come from one decay, and they depend on its rate in opposite directions. Together they ask for 1.00(2) of the rate that follows from the levels, and their ratio is 5.3(3), where 5.36(6) is measured. The dark matter requires that the condensate of the heavy neutrinos is there above about $7\times10^9$~GeV, and its pairs form at $9.2\times10^9$~GeV at the latest (chapter \ch{matter}).
+
+\section{Two angles, the choice of the species and the light field}
+\label{sec:open}
+
+\textit{The solar angle.} The difference of 2.3 to $2.6\sigma$ tests the first column of the mixing matrix, $|U_{e1}|^2=\frac23$. The running of the couplings cannot reduce it.
+
+\textit{The angle $\alpha$ of the quarks.} The direct measurements give $84.1^\circ$ and the complete matrix gives $93.15^\circ$. The global fit, which uses other measurements, gives $91^\circ$. A direct measurement at higher precision can distinguish the two comparisons.
+
+\textit{The species of the condensate.} The matter of today requires that the same species of spins has condensed in the whole region that we observe. The two vacua have equal energies, and the theory does not yet say what made the choice common (chapter \ch{matter}).
+
+\textit{The light field during inflation.} The quartic coupling of the Higgs field is negative at high energies. If the field fluctuated freely during inflation, with the coupling to the curvature that gives the measured amplitude $A_s$, it would leave the region of small values. By chapter \ch{inflation} a value of the field needs as many unpaired spins as it replaces, and there are too few of them. The field stays below $3.5\times10^{11}$ GeV at the end of inflation and returns to small values afterwards (chapter \ch{matter}).
+
+\section{Measurements of the coming years}
+\label{sec:tests}
+
+\begin{table*}
+\caption{Tests that are expected in the coming years. Errors are one standard deviation.}
+\label{tab:tests}
+\begin{ruledtabular}
+\begin{tabular}{>{\rr}p{.13\textwidth}>{\rr}p{.118\textwidth}>{\rr}p{.15\textwidth}>{\rr}p{.5\textwidth}}
+Quantity & Prediction & Data & Experiment \\
+\colrule
+$r$ & 0.0128 & $<0.036$ (95\%) \cite{bicep} & BICEP and SPT, 0.001 by 2034 \cite{bicepnext}; Simons Observatory, 0.0012 by 2035 \cite{so}; LiteBIRD, 0.002, launch 2036 \cite{litebird} \\
+$\sin^2\theta_{12}$ & 0.3181 & 0.3036(64) \cite{juno} & JUNO, about 0.0015 at $0.5\%$ precision after six years \cite{junoprec} \\
+Order of the masses & normal & normal preferred & JUNO, $3\sigma$ after about 6.5 years \cite{junoorder}; DUNE, $5\sigma$ \cite{dune} \\
+$\delta$ & $270^\circ$ & $(207^{+24}_{-38})^\circ$ \cite{nufit} & Hyper-Kamiokande, from 2028, $20^\circ$ after ten years \cite{hyperk,hkstart}; DUNE, $18^\circ$ to $27^\circ$ \cite{dunescience} \\
+$\sum_im_i$ & 58.7 meV & $<64.2$ meV (95\%), in $\Lambda$CDM \cite{desinu} & galaxy surveys with the microwave background, 15 meV, later 7 meV \cite{racco} \\
+$m_{\beta\beta}$ & 3.8 meV & $<28$ to 122 meV \cite{kamland} & LEGEND-1000, limit of 9 to 21 meV \cite{legend}, and nEXO, 4.7 to 20.3 meV \cite{nexo}, after ten years of data \\
+$\alpha$, $\gamma$ of the quarks & $93.15^\circ$, $63.42^\circ$ & $84.1^{+3.7}_{-3.0}{}^\circ$, $66.4^{+2.7}_{-2.8}{}^\circ$ & Belle II, $0.6^\circ$ for $\alpha$ \cite{belle2}; LHCb, $1.5^\circ$ and later $0.35^\circ$ for $\gamma$ \cite{lhcb} \\
+Proton & stable & $>2.4\times10^{34}$ years \cite{superk} & Hyper-Kamiokande, $10^{35}$ years \cite{hkdesign} \\
+Dipole moment of the neutron & $(2\text{ to }4)\times10^{-28}\,e\,$cm & $<1.8\times10^{-26}\,e\,$cm \cite{abel} & n2EDM, $10^{-27}\,e\,$cm \cite{n2edm} \\
+Rotation of the polarization of the microwave background & zero in the homogeneous vacuum & $0.277(57)^\circ$, with the angles of the instruments as reported \cite{eskilt} & BICEP3, $0.055^\circ$ once its absolute angle is known \cite{bicepangle} \\
+Axion & none & none & searches with cavities and in astrophysics \\
+Dark matter & gravity only & no signal \cite{lz} & LZ, XENONnT, and telescopes for its decay or annihilation \\
+Dark energy & constant & DESI and the microwave background prefer a change at $3.1\sigma$ \cite{desi} & DESI and Euclid \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig_tests}
+\caption{Four tests. Blue lines and the blue symbol are the calculated values. (a) Tensor-to-scalar ratio and spectral index. The line is the relation $n_s=1-\sqrt{r/12}-r/4$ of chapter \ch{inflation}, the band the $1\sigma$ range of $n_s$ from Planck \cite{planck}, and the dashed line the present limit on $r$ \cite{bicep}. The bars show the error of $\pm0.0012$ expected from the Simons Observatory \cite{so}. (b) Solar mixing angle in the global fit \cite{nufit}, measured by JUNO \cite{juno}, and with the error expected from JUNO after six years \cite{junoprec} at the present central value (open). (c) Effective mass in neutrinoless double beta decay. The bars are the ranges of the present limit \cite{kamland} and of those expected from LEGEND-1000 \cite{legend} and nEXO \cite{nexo}, which reflect the uncertainty of the nuclear matrix elements. (d) Angle $\alpha$ of the unitarity triangle today \cite{pdg}, and with the final error expected from Belle II \cite{belle2} at the present central value (open).}
+\label{fig:tests}
+\end{figure*}
+
+Table~\ref{tab:tests} lists the measurements expected in the coming years, and Fig.~\ref{fig:tests} shows four of them.
+
+\textit{The solar angle.} The first column of the mixing matrix together with the calculated reactor angle gives $\sin^2\theta_{12}=(17+8\sqrt3)/97$. JUNO projects a relative error below $0.5\%$ after six years of data \cite{junoprec}. At $0.5\%$ and the present central value 0.3036, the absolute error would be 0.001518. The separation from 0.3181 would then be 9.6 projected errors.
+
+\textit{Gravitational waves from inflation.} The value $r=0.0128$ is three times that of the Starobinsky model, and a third of the present limit. The next analysis of the BICEP data is expected to reach an error of 0.005. With the errors expected for 2034 and 2035 the value would be measured with about $11\sigma$ and distinguished from the Starobinsky model with $7\sigma$. Together with $n_s$ it tests the relation $n_s=1-\sqrt{r/12}-r/4$, which contains neither the scale of inflation nor the number of $e$-folds. Varying the reheating history as in chapter \ch{inflation} gives $0.0111\le r\le0.0134$. The joint measurement of $r$ and $n_s$ tests the shape of the potential even when the reheating time is uncertain.
+
+\textit{The $CP$ phase and the order of the neutrino masses.} The theory has the largest possible $CP$ violation in the lepton mixing, for which the discovery is easiest. Hyper-Kamiokande expects a discovery at $5\sigma$ in less than three years of data in this case, if the order of the masses is known \cite{hyperk}. Only the normal order is possible.
+
+\textit{Sum of the neutrino masses.} Since the lightest neutrino is massless, the sum of 58.7 meV is close to the smallest one that the oscillations allow. The limit from DESI and the microwave background, 64.2 meV, is already near to it, and with another statistical method it is 53 meV \cite{desinu}. If the cosmological data continue to prefer smaller values, this concerns the cosmological model, because every order of the masses requires at least this sum.
+
+\textit{Neutrinoless double beta decay.} Because the two contributions add, the effective mass is $3.8$ meV. For light Majorana exchange the inverse half-life is proportional to $G_{0\nu}|\mathcal M_{0\nu}|^2m_{\beta\beta}^2$, where $G_{0\nu}$ is the phase space factor and $\mathcal M_{0\nu}$ the nuclear matrix element in a common convention. Convert the measured half-life of each isotope to a range of effective masses. The test is whether that range contains $3.8$ meV.
+
+\textit{The polarization of the microwave background.} A rotation is reported with $4.8\sigma$ \cite{eskilt}. The theory gives zero rotation in the vacuum. In a Lorentz invariant vacuum the available four-vector is the wave vector $q$. The parity-odd transverse tensor one can construct from it vanishes,
+\[
+ \epsilon_{\mu\nu\rho\sigma}q^\rho q^\sigma=0 .
+\]
+The two helicities therefore have the same dispersion relation. A varying phase in a term $\theta\,{\bf E}\cdot{\bf B}$ supplies a second vector, $\partial_\mu\theta$. The corresponding rotation is $\alpha\Delta\theta/(2\pi)$. The reported $0.277^\circ$ would require the phase to change by about two thirds of a full turn.
+
+There are three possible sources of a phase in the vacuum. The heavy neutrino condensate carries $T_{3R}$ and $B-L$. For either generator the sum of its charge times $Q^2$ over all fermions vanishes. Neither the condensate phase nor its strings rotate the polarization. The Higgs field is real. Varying it changes the magnitudes of the masses while preserving their phases.
+
+The order that breaks the charge $X$ does couple to light (chapter \ch{condensate}). Encircling one of its strings would rotate the polarization by $4\alpha=1.67^\circ$. This order dates from level 3. Inflation removed its strings, and excitations of its phase have energies near $10^{16}$~GeV.
+
+The other differences between vacua are discrete, the position and mirror image of the quarks and the species that condensed. Within a single domain these choices supply no varying phase. The connection of space has no torsion (chapter \ch{gravity}) and inflation excites both helicities equally.
+
+\textit{The unitarity triangle.} The complete return gives $\alpha=93.15^\circ$ and $\gamma=63.42^\circ$. The absolute differences from the direct central values are $9.05^\circ$ and $2.98^\circ$, respectively. Both exceed the projected angular uncertainties at the end of the programs in Table~\ref{tab:tests}.
+
+\textit{Proton decay and strong $CP$.} Conservation of the two spin counts forbids proton decay (chapter \ch{families}). Violation of the axial charge near $1/R_3$ excludes an axion solution of the strong $CP$ problem (chapter \ch{condensate}). The three-loop contribution of chapter \ch{quarks} gives a neutron electric dipole moment of $3\times10^{-28}\,e\,$cm within a factor of 1.5, about sixty times below the present limit. The two-loop term cancels in this calculation.
+
+\textit{Cosmic strings.} The breaking of $B-L$ after inflation leaves strings with $G\mu=1.7\times10^{-16}$, where $\mu$ is the energy per unit length (chapter \ch{condensate}). If their loops lose their energy mainly by gravitational waves, these reach $h^2\Omega=1.5\times10^{-12}$ at 0.01 Hz. The instrument of the space interferometer LISA could detect such strings down to $G\mu\sim10^{-17}$ \cite{lisa}, but binaries of white dwarfs and black holes are louder than the strings at these frequencies. The clearest view of them is between 0.1 and 1 Hz. A launch is planned for 2035 \cite{lisared}.
+
+\textit{Dark matter and dark energy.} A nongravitational interaction attributed to the particle that supplies the dark matter would test the isolation of the odd spin. For dark energy the test is the constancy of the density after subtracting the matter and radiation contributions. For DESI combined with the microwave background the reported preference for evolution is $3.1\sigma$ \cite{desi}. Fits that also include supernovae depend on the sample and its calibration. The priors on the extra parameters matter as well (chapter \ch{darkenergy}).
+
+\textit{Precision at known masses.} From the masses of the electron and the muon both conditions of chapter \ch{leptons} give the tau mass 1776.93~MeV. Without the loop of the Higgs field Koide's relation would give 1776.97~MeV, and a measurement with an error of 0.01 MeV would decide between the two.
+
+\section{Summary}
+\label{sec:summary}
+
+Twenty of the 26 quantities lie within one quoted error, and 24 within two. The solar mixing angle and the leptonic phase give the two largest residuals. The angle $\alpha$ of the quarks supplies a further comparison with the same four mixing parameters. The ordinary and dark matter abundances, evaluated separately, are calculated as 1.02(6) and 1.00(1) of the measured ones.
+
+The solar angle tests the squared overlap $|U_{e1}|^2=2/3$. Its value is unchanged by a rescaling of the neutrino masses. The rate $H_\Lambda$, in contrast, changes quadratically with $m_2$. Together these observations separate a change of the eigenvectors from a change of the eigenvalues. The corresponding test for inflation combines $n_s$ and $r$ to eliminate the time of horizon exit.
+
+\appendix
+
+\section{Residuals and mass conventions}
+\label{app:checks}
+
+\textit{Residuals.} For a calculated value $c$ and a measurement $m$, Table~\ref{tab:results} gives $(c-m)/\sqrt{\sigma_m^2+\sigma_c^2}$. For asymmetric errors we use the experimental uncertainty on the side of $c$. The denominator includes $\sigma_c$ wherever a theoretical uncertainty has been evaluated. In the remaining rows it measures the difference in units of the experimental uncertainty alone. We form the residuals before rounding.
+
+\textit{Masses of Fig.~\ref{fig:masses}.} The masses of the charged leptons follow from the three calculated numbers in Table~\ref{tab:results}. For the five lighter quarks the figure shows $174.1\ {\rm GeV}\cdot y_q(M_Z)$ for the calculated and the measured couplings. The neutrino masses are those of chapter \ch{leptons}, and the measured $m_2$ is calculated from the measured ratio of the mass differences for a massless lightest neutrino.
+
+\textit{Expected errors.} For JUNO we illustrate the six-year projection at $0.5\%$ of the present central value \cite{junoprec}. The errors in the search for gravitational waves are those that the experiments give for $r=0$. The numbers of standard deviations in Sec.~\ref{sec:tests} are the calculated value, or its distance from the alternative, divided by the expected error.
+
+\textit{Counting the differences.} The count in Sec.~\ref{sec:count} uses only the marked rows of Table~\ref{tab:results}. Keeping the full precision until after the count matters for differences close to one quoted error.
+
+\begin{thebibliography}{99}
+\bibitem{alamjoint} Z. Alam and S. P. Martin, The Standard Model at 200 GeV, \arx{2211.08576}.
+\bibitem{pdg} F. Takahashi \textit{et al.} (Particle Data Group), Review of particle physics, Int. J. Mod. Phys. A \textbf{41}, 2630011 (2026).
+\bibitem{nufit} I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFit 7.0: global analysis of three-flavor neutrino oscillations: robustness or fragility of the mass ordering determination, \arx{2612.27390}.
+\bibitem{ahs} S. Antusch, K. Hinze, and S. Saad, Updated running quark and lepton parameters at various scales, Phys. Rev. D \textbf{113}, 095011 (2026), \arx{2510.01312}.
+\bibitem{lattice} A. Bazavov \textit{et al.} (Fermilab Lattice, MILC, and TUMQCD Collaborations), Up-, down-, strange-, charm-, and bottom-quark masses from four-flavor lattice QCD, Phys. Rev. D \textbf{98}, 054517 (2018), \arx{1802.04248}.
+\bibitem{lz} J. Aalbers \textit{et al.} (LUX-ZEPLIN Collaboration), Dark matter search results from 4.2 tonne-years of exposure of the LUX-ZEPLIN (LZ) experiment, Phys. Rev. Lett. \textbf{135}, 011802 (2025), \arx{2410.17036}.
+\bibitem{planckvi} N. Aghanim \textit{et al.} (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. \textbf{641}, A6 (2020), \arx{1807.06209}.
+\bibitem{desi} M. Abdul Karim \textit{et al.} (DESI Collaboration), DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints, Phys. Rev. D \textbf{112}, 083515 (2025), \arx{2503.14738}.
+\bibitem{planck} Y. Akrami \textit{et al.} (Planck Collaboration), Planck 2018 results. X. Constraints on inflation, Astron. Astrophys. \textbf{641}, A10 (2020), \arx{1807.06211}.
+\bibitem{juno} T. Adam \textit{et al.} (JUNO Collaboration), Measurement of neutrino oscillation parameters at JUNO and indication of the neutrino mass ordering, \arx{2609.37895}.
+\bibitem{eskilt} J. R. Eskilt, Cosmic birefringence from a joint analysis of ACT and Planck, \arx{2608.06480}.
+\bibitem{bicepangle} P. A. R. Ade \textit{et al.} (BICEP/Keck Collaboration), BICEP/Keck XVIII: Measurement of BICEP3 polarization angles and consequences for constraining cosmic birefringence and inflation, \arx{2410.12089}.
+\bibitem{spt} E. Camphuis \textit{et al.} (SPT-3G Collaboration), SPT-3G D1: CMB temperature and polarization power spectra and cosmology from 2019 and 2020 observations of the SPT-3G Main field, Phys. Rev. D \textbf{113}, 083504 (2026), \arx{2506.20707}.
+\bibitem{janot} P. Janot and S. Jadach, Improved Bhabha cross section at LEP and the number of light neutrino species, Phys. Lett. B \textbf{803}, 135319 (2020), \arx{1912.02067}.
+\bibitem{superk} A. Takenaka \textit{et al.} (Super-Kamiokande Collaboration), Search for proton decay via $p\to e^+\pi^0$ and $p\to\mu^+\pi^0$ with an enlarged fiducial volume in Super-Kamiokande I--IV, Phys. Rev. D \textbf{102}, 112011 (2020), \arx{2010.16098}.
+\bibitem{nnbar} K. Abe \textit{et al.} (Super-Kamiokande Collaboration), Neutron-antineutron oscillation search using a 0.37 megaton-years exposure of Super-Kamiokande, Phys. Rev. D \textbf{103}, 012008 (2021), \arx{2012.02607}.
+\bibitem{abel} C. Abel \textit{et al.}, Measurement of the permanent electric dipole moment of the neutron, Phys. Rev. Lett. \textbf{124}, 081803 (2020), \arx{2001.11966}.
+\bibitem{kamland} S. Abe \textit{et al.} (KamLAND-Zen Collaboration), Search for Majorana neutrinos with the complete KamLAND-Zen dataset, Phys. Rev. Lett. \textbf{135}, 262501 (2025), \arx{2406.11438}.
+\bibitem{bicep} P. A. R. Ade \textit{et al.} (BICEP/Keck Collaboration), Improved constraints on primordial gravitational waves using Planck, WMAP, and BICEP/Keck observations through the 2018 observing season, Phys. Rev. Lett. \textbf{127}, 151301 (2021), \arx{2110.00483}.
+\bibitem{bicepnext} C. Verg\`es \textit{et al.}, Controlling instrumental systematics for the BICEP inflation survey, \arx{2606.13942}.
+\bibitem{so} I. Abril-Cabezas \textit{et al.} (Simons Observatory), The Simons Observatory: Forecasted constraints on primordial gravitational waves with the expanded array of Small Aperture Telescopes, J. Cosmol. Astropart. Phys. \textbf{04} (2026) 051, \arx{2512.15833}.
+\bibitem{litebird} K. Aizawa \textit{et al.} (LiteBIRD Collaboration), LiteBIRD mission overview after mission reformation, \arx{2607.25285}.
+\bibitem{junoprec} A. Abusleme \textit{et al.} (JUNO Collaboration), Sub-percent precision measurement of neutrino oscillation parameters with JUNO, Chin. Phys. C \textbf{46}, 123001 (2022), \arx{2204.13249}.
+\bibitem{junoorder} A. Abusleme \textit{et al.} (JUNO Collaboration), Potential to identify neutrino mass ordering with reactor antineutrinos at JUNO, Chin. Phys. C \textbf{49}, 033104 (2025), \arx{2405.18008}.
+\bibitem{dune} A. Abed Abud \textit{et al.} (DUNE Collaboration), Low exposure long-baseline neutrino oscillation sensitivity of the DUNE experiment, Phys. Rev. D \textbf{105}, 072006 (2022), \arx{2109.01304}.
+\bibitem{hyperk} Hyper-Kamiokande Collaboration, Sensitivity of the Hyper-Kamiokande experiment to neutrino oscillation parameters using acceleration neutrinos, \arx{2505.15019}.
+\bibitem{hkstart} R. Shinoda, Outer detector of Hyper-Kamiokande, \arx{2605.11580}.
+\bibitem{dunescience} A. Abed Abud \textit{et al.} (DUNE Collaboration), The DUNE science program, \arx{2503.23291}.
+\bibitem{desinu} W. Elbers \textit{et al.} (DESI Collaboration), Constraints on neutrino physics from DESI DR2 BAO and DR1 full shape, \arx{2503.14744}.
+\bibitem{racco} D. Racco, P. Zhang, and H. Zheng, Neutrino masses from large-scale structures: Future sensitivity and theory dependence, Phys. Dark Universe \textbf{47}, 101803 (2025), \arx{2412.04959}.
+\bibitem{legend} N. Abgrall \textit{et al.} (LEGEND Collaboration), LEGEND-1000 preconceptual design report, \arx{2107.11462}.
+\bibitem{nexo} G. Adhikari \textit{et al.} (nEXO Collaboration), nEXO: Neutrinoless double beta decay search beyond $10^{28}$ year half-life sensitivity, J. Phys. G \textbf{49}, 015104 (2022), \arx{2106.16243}.
+\bibitem{belle2} L. Aggarwal \textit{et al.} (Belle II Collaboration), Snowmass white paper: Belle II physics reach and plans for the next decade and beyond, \arx{2207.06307}.
+\bibitem{lhcb} I. Bediaga \textit{et al.} (LHCb Collaboration), Physics case for an LHCb Upgrade II, \arx{1808.08865}.
+\bibitem{hkdesign} Hyper-Kamiokande Proto-Collaboration, Hyper-Kamiokande design report, \arx{1805.04163}.
+\bibitem{n2edm} N. J. Ayres \textit{et al.}, The design of the n2EDM experiment, Eur. Phys. J. C \textbf{81}, 512 (2021), \arx{2101.08730}.
+\bibitem{lisa} P. Auclair \textit{et al.}, Probing the gravitational wave background from cosmic strings with LISA, J. Cosmol. Astropart. Phys. \textbf{04} (2020) 034, \arx{1909.00819}.
+\bibitem{lisared} M. Colpi \textit{et al.}, LISA definition study report, \arx{2402.07571}.
+\end{thebibliography}
+\end{document}

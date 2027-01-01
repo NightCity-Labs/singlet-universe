@@ -1,0 +1,1025 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\up}{u'^\dagger u}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\sigv}{\boldsymbol\sigma}
+\newcommand{\vac}{\ket{\text{vac}}}
+\newcommand{\s}{\mathbf s}
+\newcommand{\Sv}{\mathbf S}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{Spacetime}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+The spins of the Universe have no positions, and yet spacetime is contained in the relations between them. This chapter considers a single subsystem, one whose observable relations, including relative phases, survive the removal of one pair whenever removal is possible. Its state relative to the other pairs specifies a rotation between the two species of spins and a phase conjugate to the total spin. Together they give the four coordinates of a point in spacetime. The overlap of the states of two points is the vacuum two-point function of a massless scalar field. Its singularities determine the light cones and hence the metric up to a conformal factor. Each subsystem is a massless particle. If its boundary divides pairs, some spins are left in excess and give the particle a helicity. The states obey the Klein--Gordon, Weyl and Maxwell equations. Those of integer helicity are bosons and those of half-integer helicity fermions. An exchange of two spins carries at most one unit of helicity.
+\end{abstract}
+
+\maketitle
+
+\section{Space and time from spins without positions}
+
+The preceding chapters gave the parts of the Universe a state, probabilities and a time. They did not say where the parts are. The spins have no positions, and since a permutation of pairs leaves $\Phi$ unchanged, there is no indication in the state that two given pairs are near each other or far apart. This chapter shows that spacetime is nevertheless contained in the relations between the pairs.
+
+Physics usually begins with spacetime. In field theory one specifies a point, evaluates a field there and asks how the field at a second point is correlated with the first. The light cones say which points can influence each other. Here we reverse this construction. We begin with the states of the pairs, which already have overlaps. If these states are taken as the points, the overlap of two states plays the part of the correlation between two points, and its singularities show which points a light ray connects.
+
+A single subsystem has two observable relations to the other pairs. The rotation $g\in\text{SU(2)}$ of its $A$ spins relative to its $B$ spins has three parameters. The phase $\eta$ conjugate to the total spin supplies a fourth coordinate, and by chapter \ch{time} it is the time of the subsystem. Space thus has three dimensions because the rotations of a spin $\frac12$ have three parameters. The four coordinates combine into the matrix $u=e^{i\eta}g$ in U(2). These matrices also parametrize compactified Minkowski space \cite{uhlmann,penrose,segal,kuzenko}, and the action of its conformal group SU(2,2) on the states fixes the transformation of the free fields.
+
+A single subsystem is one particle, and its helicity is found at its boundary. A boundary that cuts a single pair leaves one extra spin. This excess of one species over the other is a helicity of $\pm\frac12$. Cutting two pairs can leave two extra spins of the same species and hence a state of helicity $\pm1$. These states turn out to be massless particles that obey the wave equations of Weyl and Maxwell.
+
+In this chapter the metric is found up to a conformal factor, and apart from one proposition on masses the particles are free. Gravity enters in chapter \ch{gravity} and the gauge forces in chapter \ch{forces}. Sections~\ref{sec:relative} and \ref{sec:sub} find the state of a subsystem relative to the others, and Sec.~\ref{sec:two} finds the light cones and the metric in the overlap of two such states. Sections~\ref{sec:conformal} and \ref{sec:minkowski} contain the conformal symmetry and Minkowski space, and Sec.~\ref{sec:fields} the particles. We use $\hbar=c=1$ and the signature $(-+++)$. The components of $\sigv$ are the Pauli matrices.
+
+\subsection*{The argument in brief}
+
+\textit{A subsystem.} We consider a subsystem $C$ whose pairs are not listed anywhere, so that nothing says how many they are. For a single subsystem we require that to count one pair less with it, when possible, changes no observable relation, including those of the phase. In the limit of large mean size all sizes then have the same amplitude, and relative to the others $C$ is in the state
+\[
+ \ket g_C=\sum_{k=0}^\infty\ket g^{\otimes k} .
+\]
+Its two species have equal total spins $\frac12N$, and every $N$ has the same weight (Proposition~3).
+
+\textit{The point.} The density matrix of the $A$ spins is $e^{-\varepsilon N}$, where $\varepsilon$ is the resolution. By chapter \ch{time} its negative logarithm is the generator of the evolution, which is therefore a phase $e^{i\eta N}$. The rotation $g$ has three parameters and the phase is the fourth. Together they are a matrix
+\[
+ u=e^{i\eta}g\in\text{U(2)} ,
+\]
+the point of $C$, with the time $\eta$ (Sec.~\ref{sec:phase}).
+
+\textit{Light cones.} The overlap of two points is a sum of characters,
+\[
+ \braket{u'}{u}=\sum_{N=0}^\infty\text{tr}\,D^{(N/2)}(\up)=\frac1{\det(1-\up)} .
+\]
+This is the two-point function of a massless field. It is singular where a light ray connects the points, and for neighboring points the determinant is the quadratic form $-d\eta^2+d\Omega_3^2$. There is one time, because the unit matrix enters the determinant with the opposite sign to the three Pauli matrices (Sec.~\ref{sec:two}).
+
+\textit{Energy.} On a three-sphere of radius $R$ the generator of $\eta$ gives the energy
+\[
+ E=\frac1R\Bigl[\tfrac12\,(N_A+N_B)+1\Bigr] ,
+\]
+or $1/2R$ for each spin that is in no singlet with another of its species.
+
+\textit{Particles.} If the boundary of $C$ divides a pair, one species has a spin in excess. The state is again a massless particle, with the helicity $\frac12(N_A-N_B)$. Whole pairs are bosons, because an exchange of two unlisted sets of pairs leaves the state as it is. For the others the light cones decide, and a single spin in excess is a fermion. What passes in an exchange of two spins has at most these two in excess, and its helicity is at most 1 (Sec.~\ref{sec:fields}).
+
+\subsection*{Spacetime in other theories}
+
+In quantum field theory spacetime, its dimension and its symmetry are the starting point, and the fields are chosen. In holographic theories the entanglement of fields on a given spacetime determines the geometry of another space \cite{ryu,vanraamsdonk}. Penrose obtained angles from large spin networks \cite{penrosespin}, and the description of points by matrices also occurs in twistor theory \cite{penrose}. For the pair states, the three spatial coordinates come from the relative rotation of the spins. The superposition of sizes makes the accompanying phase observable and supplies the time coordinate.
+
+The overlap determines which pairs of events can exchange a light signal. It fixes the light cone at each event while leaving a common scale for timelike and spacelike intervals undetermined, which chapter \ch{gravity} finds. The spins transported in an exchange select the scalar, spinor and vector fields that enter the Standard Model.
+
+\section{The singlet and the evolution of its parts}
+\label{sec:used}
+
+The chapter uses the following results of the preceding chapters.
+
+\textit{Chapter \ch{singlet}.} The closed system is in the singlet $\Phi$ of $\text{SU(2)}_A\times\text{SU(2)}_B$ that is invariant under permutations of the pairs. It is the superposition $\int dg\,\ket g\otimes\ket g\otimes\cdots$ of states in which all pairs have the same relative rotation $g$, where
+\begin{equation}
+ \ket g=\frac1{\sqrt2}\sum_{\alpha\beta}g_{\alpha\beta}\,\ket\alpha_A\ket{\tilde\beta}_B,\qquad g\in\text{SU(2)} . \label{eq:g}
+\end{equation}
+Here $\ket1=\ket\uparrow$ and $\ket2=\ket\downarrow$ are the states of the spin $A$, and $\ket{\tilde1}=\ket\downarrow$ and $\ket{\tilde2}=-\ket\uparrow$ are the states of $B$ that accompany them in the singlet $g=1$. A state of $k$ spins $\frac12$ with total spin $J$ and given $J_z$ occurs with the multiplicity
+\begin{equation}
+ m_J(k)=\binom k{\frac k2-J}-\binom k{\frac k2-J-1} . \label{eq:nu}
+\end{equation}
+In this chapter $N$ denotes $2J$, while in chapters \ch{singlet} and \ch{time} it is the number of pairs of the closed system.
+In a state of $k$ pairs that is symmetric under permutations of the pairs, the multiplicity spaces of the $A$ and of the $B$ spins are in a maximally entangled state $\ket{\Omega_J^{(k)}}$.
+
+\textit{Chapter \ch{time}.} A subsystem evolves relative to a clock, and its state alone determines how. The generator is $-\ln\rho$ (Theorem~3 of that chapter). For the spins of one species it is an exchange interaction, and spins that are not correlated do not interact. The probabilities for one system do not depend on what is measured on others (Postulate 1 of chapter \ch{spin}).
+
+\section{A subsystem relative to the other pairs}
+\label{sec:relative}
+
+The position and the time of a subsystem will be relations to the other pairs. This section describes the two relations from which they follow. A direction can be defined if other subsystems are used as a reference, and the number of pairs in a subsystem need not have a definite value.
+
+\subsection{Directions relative to three subsystems}
+\label{sec:directions}
+
+In each term of the integral over $g$ all pairs have the same rotation, and all $g$ have the same weight. A direction can be defined only relative to other pairs. If the directions of each species are given, $M$ pairs that are found in the state $\ket{g_0}^{\otimes M}$ define the rotation of all others, each of its three parameters to about $(2M)^{-1/2}$ (chapter \ch{singlet}). The directions of a species are not given either, and more than one subsystem is needed to define them.
+
+In a conditional state different subsystems can have different rotations. Let the subsystem $i$ have $k_i$ pairs with the rotation $g_i$. Only relative rotations are observable, and the integral over the common rotations $h$ and $h'$ of each species gives the rotation-invariant state
+\begin{equation}
+ \ket\Psi=\int\!dh\,dh'\;\bigotimes_i\ket{h\,g_i\,h'}^{\otimes k_i} . \label{eq:places}
+\end{equation}
+The states $\ket g^{\otimes k}$ span the symmetric states of $k$ pairs, because a homogeneous polynomial in a four-vector that vanishes on the three-sphere is zero. Every rotation-invariant state that is symmetric within each subsystem is therefore a superposition of states (\ref{eq:places}).
+
+Three of the subsystems can be used as a reference frame for the others. Let $\ket{F(h,h')}$ be the product of the states of $i=1,2,3$ in Eq.~(\ref{eq:places}). In terms of unit vectors $g_i$ in $\mathbb R^4$, on which $(h,h')$ acts as a rotation in SO(4),
+\begin{equation}
+ \braket{F(1,1)}{F(h,h')}=\prod_{i=1}^3\bigl(g_i\cdot h\,g_i\,h'\bigr)^{k_i} . \label{eq:frameoverlap}
+\end{equation}
+For $k_i\to\infty$ this vanishes unless $h\,g_i\,h'=\pm g_i$ for each $i$. If no two of the $g_i$ are orthogonal, their scalar products fix the relative signs, and the sign is the same for all three. If the $g_i$ are linearly independent, a rotation in SO(4) that leaves all three unchanged is the identity. The states of the frame are then orthogonal for different $(h,h')$, up to the signs of $h$ and $h'$, which have no effect if the number of all pairs is even. One subsystem leaves a rotation group SO(3) undetermined and two leave the rotations about one axis, so that three are necessary.
+
+Let $O$ be an operator on $M$ other pairs with the rotation $g$, and let ${\cal U}(h,h')$ rotate their $A$ spins by $h$ and their $B$ spins by $h'^{-1}$. The observable $O$ measured relative to the frame is
+\begin{equation}
+ \hat O=\int\!dh\,dh'\;\ket{F(h,h')}\bra{F(h,h')}\otimes{\cal U}\,O\,{\cal U}^\dagger , \label{eq:relative-op}
+\end{equation}
+with the states of the frame normalized to a $\delta$ function in the limit $k_i\to\infty$, which is taken first, at fixed $M$. It is invariant under the rotations of the whole. Since the states of the frame are orthogonal, $\hat O_1\hat O_2=\widehat{O_1O_2}$, and in the state (\ref{eq:places})
+\begin{equation}
+ \langle\hat O\rangle=\bra g^{\otimes M}\,O\,\ket g^{\otimes M} . \label{eq:framestate}
+\end{equation}
+Relative to the frame the other pairs are in the pure state $\ket g^{\otimes M}$, with the same quantum mechanics as if the directions were defined from outside. A common change $g\to l\,g\,r$ of all rotations is a change of the frame.
+
+\textit{Example.} For finite $k_i$ and small changes $\delta g_i$ of the $g_i$ the squared overlap of two states of the frame is $\exp[-\sum_ik_i|\delta g_i|^2]$, and the frame defines the six parameters of $(h,h')$ with an uncertainty of order $k_i^{-1/2}$. For three subsystems of $k$ pairs whose $g_i$ have mutual angles of $60^\circ$ on the three-sphere, the exponent is $-k$ times a quadratic form in the six angles of SO(4) with the eigenvalues $\frac12$, $\frac12$, 1, 2, $\frac52$ and $\frac52$. With 50 pairs each, the squared overlap falls to $1/e$ when the frame is rotated by $11.5^\circ$, $11.5^\circ$, $8.1^\circ$, $5.7^\circ$, $5.1^\circ$ and $5.1^\circ$ in the six planes. A further pair is found in its state $\ket g$ relative to this frame with a probability between 0.957, if $g$ is orthogonal to all $g_i$, and 0.987, if it is the center of the three. For a frame that defines all six angles to $1^\circ$ each subsystem needs 6600 pairs.
+
+\subsection{The undetermined number of pairs}
+\label{sec:number}
+
+The division of the pairs into a subsystem $C$ and the others, $R$, is a choice, and the state of the closed system does not fix the number $k$ of pairs in $C$. A list of the pairs of $C$ would fix this number. We consider a subsystem for which there is no such list. Nothing records which pairs belong to it, and therefore not how many (chapter \ch{singlet}). It is called a single one if, when a pair can be counted less, counting it less cannot be detected by any observation that uses no names. The observations include comparisons with a reference for the phase. First consider the sizes alone.
+
+\textit{The frequencies of the sizes.} Let $p_k$ be the relative frequency of the size $k$. If $C$ is not empty, one of its pairs can be counted with $R$. Nothing says which pairs belong to $C$, so nothing says that this one did, and all relations between the pairs remain what they are. Only the frequencies of the sizes could show the change. For a single subsystem they are the same as before,
+\begin{equation}
+ \frac{p_{k+1}}{1-p_0}=p_k ,\qquad p_k=(1-|\lambda|^2)\,|\lambda|^{2k} ,\quad|\lambda|^2=1-p_0 . \label{eq:sizes}
+\end{equation}
+Each size is related to the next by the same factor. It is smaller than one only because no pair can be taken from an empty subsystem. If a pair of $R$ is counted with $C$, the frequencies are the same only for $p_0=0$. The two changes together select the limit $|\lambda|\to1$, in which all sizes are equally frequent.
+
+\textit{One subsystem and two.} Two subsystems with independent sizes, each with the frequencies (\ref{eq:sizes}), contain together $k$ pairs with the frequency $(1-|\lambda|^2)^2(k+1)|\lambda|^{2k}$. No record of this number exists either, but one pair less changes the frequencies. For $|\lambda|^2=0.98$ the empty set then occurs 1.96 times as often. The two together are no clock, because one more unpaired spin changes their $-\ln\rho_A$ by $-0.49$ at $N=0$, by 0.11 at $N=10$ and by 0.17 at $N=30$ (Sec.~\ref{sec:phase}), and in Sec.~\ref{sec:fields} they are two particles. A part of a single subsystem, on the other hand, is a single one. If each pair of $C$ is counted with the part with the probability $r$, the sizes of the part have the frequencies (\ref{eq:sizes}) with $r|\lambda|^2/[1-(1-r)|\lambda|^2]$ in the place of $|\lambda|^2$.
+
+\textit{The count as a quantum system.} We describe that a pair is counted with $C$ by a value beside its four states, with the projectors $c$ and $1-c$. Since nothing says which pairs are counted with $C$, an exchange of two pairs together with this value changes no relation. A pure state of $M$ pairs is then taken into itself up to a sign. The sign $-1$ requires a different state for each pair, and with $4\cdot2$ states it does not occur for more than eight pairs. The states of $M$ pairs with an unlisted subsystem are therefore symmetric. Ordered by the number $k$ of the pairs in $C$, their space is
+\begin{equation}
+ {\cal H}=\bigoplus_{k=0}^M{\cal H}_C^{(k)}\otimes{\cal H}_R^{(M-k)} , \label{eq:sectors}
+\end{equation}
+with the symmetric states of $k$ pairs in ${\cal H}_C^{(k)}$ and those of $M-k$ pairs in ${\cal H}_R^{(M-k)}$. All sizes are contained in this one space. Let $t$ take a pair that is counted with $C$ into one that is counted with $R$, and be the same in all else. The sum ${\cal W}=\sum_at_a$ over all pairs treats them alike and uses no names. If $\ket{\Psi_k}$ is a symmetric state $\ket\Psi$ of the $M$ pairs with $k$ of them counted with $C$,
+\begin{equation}
+ {\cal W}\ket{\Psi_k}=\sqrt{k(M-k+1)}\,\ket{\Psi_{k-1}} ,\quad{\cal S}={\cal W}({\cal W}^\dagger{\cal W})^{-1/2} . \label{eq:transfer}
+\end{equation}
+The operator ${\cal S}$ takes $\ket{\Psi_k}$ into $\ket{\Psi_{k-1}}$, and $\ket{\Psi_0}$ into zero. The states $\ket{\Psi_k}$ of all $k$ and $\ket\Psi$ span the product
+\begin{equation}
+ \mathbb C^{M+1}\otimes{\cal H}_M\subset{\cal H} , \label{eq:count}
+\end{equation}
+in which ${\cal H}_M$ contains the symmetric states of the $M$ pairs. On this part of ${\cal H}$ the operators ${\cal W}$ and ${\cal S}$ act on the first factor alone and all observables of the spins on the second. The first factor is the count. It is a system with the states $\ket k$, and it is separate from the relations between the pairs. The subsystem $C$ is said not to have interacted if the state is in this part.
+
+The complement is a reference for the number of pairs, as it is for the directions. For $\ket\Psi=\ket g^{\otimes M}$ let an operator $O$ of $C$ change the number of its pairs from $k'$ to $k$. It is measured together with the transfer of the difference to $R$, by
+\begin{equation}
+ \hat O=\sum_{kk'}O_{kk'}\otimes\ket g^{\otimes(M-k)}\bra g^{\otimes(M-k')} . \label{eq:numberframe}
+\end{equation}
+Again $\hat O_1\hat O_2=\widehat{O_1O_2}$. Relative to $R$, therefore, $t+t^\dagger$ is an observable like every other Hermitian matrix. The phase of $t$ is a name, which is the subject of the end of this section. A spin $A$ cannot be turned into a spin $B$ in this way. The transfer moves a whole pair, while a pair of two spins $B$ is not one of the relations.
+
+\textit{Proposition 1.} The operators of $C$ and of $R$ that preserve the numbers of pairs, together with ${\cal W}$ and ${\cal W}^\dagger$, generate all operators on ${\cal H}$. There is no superselection rule for $k$.
+
+\textit{Proof.} The Hermitian matrices on the states of a single pair, with the two values of $c$, are sums of those that preserve $c$ and of products of these with $t$ and $t^\dagger$. The sums over all pairs of such matrices generate the unitary group of a single pair, which acts irreducibly on the symmetric states of $M$ pairs. By Schur's lemma only multiples of the identity commute with all of them, and they generate all operators. $\square$
+
+\textit{Proposition 2.} Let $C$ have had no interaction, and let nothing else be related to its count. Take $M\to\infty$ at fixed probability $r$ that a pair can be removed, $0<r<1$. Then $C$ is single if and only if
+\begin{equation}
+ \ket{\hat\Psi}=\sum_k v_k\ket{\Psi_k},\quad
+ v_{k+1}=\lambda v_k,\quad |\lambda|^2=r . \label{eq:superposition}
+\end{equation}
+One test is sufficient, $|\langle{\cal S}\rangle|^2=r$.
+
+\textit{Proof.} By Eq.~(\ref{eq:count}) and Postulate~2 of chapter \ch{spin} the count is in a pure state $\ket v$, separate from the spins. A change of count has the same phase convention for every pair. We use the shift $\mathcal S$ of Eq.~(\ref{eq:transfer}), which succeeds with certainty for every nonzero size. The different factors of $\mathcal W$ would select the larger sizes. The successful shift leaves the count in $\mathcal S\ket v/\sqrt r$, since $\mathcal S^\dagger{\cal S}=1-\ket0\bra0$.
+
+A comparison with the original preparation gives the probability $|\bra v{\cal S}\ket v|^2/r$ of agreement. Indeed the projector $\ket v\bra v$ belongs to the count alone. With the reference of Eq.~(\ref{eq:numberframe}) this comparison is an observable by Proposition~1. One can first truncate it at any finite size and then take the limit. A common change of the phase convention leaves the probability unchanged. If counting one less changes no relation, the probability must be one. Equality in the Schwarz inequality then gives $\mathcal S\ket v=\lambda\ket v$. Conversely this equality leaves every frequency unchanged after success. In components it is Eq.~(\ref{eq:superposition}), with $|v_0|^2=1-r$. At finite $M$ the last component is missing after the shift. The normalized truncation has a probability $(1-r)r^M/(1-r^{M+1})$ in that component, which tends to zero at fixed $r$. Only afterwards can $r$ tend to one. $\square$
+
+\textit{The role of the relative phases.} The frequencies of the sizes alone do not determine the state. The amplitudes $v_k=\sqrt{1-r}\,r^{k/2}(-1)^{k(k-1)/2}$ give exactly the same frequencies of the sizes. But consecutive amplitudes now have alternating relative signs. Thus $\langle{\cal S}\rangle=\sqrt r(1-r)/(1+r)$, and for large mean size the probability of agreement tends to zero. No list of the pairs is needed to tell the difference. Proposition~4 below uses only the frequencies. The transfer of Eq.~(\ref{eq:eigen}) needs the stronger condition of Proposition~2.
+
+The single subsystem is thus invariant under the removal of a pair. When a pair is added it changes by a part of the norm $|v_0|$, which vanishes for $|\lambda|\to1$. The expectation value of ${\cal S}$ is $\lambda$ in this state and zero in the mixture of the same sizes. For $M\to\infty$ any pairs that are chosen without reference to $C$ all belong to $R$ with a probability that goes to one, so that the subsystem $C$ does not change the state of any finite number of pairs.
+
+If each pair belonged to $C$ by itself, with the same amplitude for all, the state would be an eigenstate of ${\cal W}$ for $M\to\infty$. The operator ${\cal W}$ gives a larger weight to the larger sizes in a superposition, by the factor $\sqrt k$, although nothing has been found out about the size. The sizes would have a Poisson distribution, with a preferred size, and this number would be a property of $C$.
+
+\textit{Example.} A measurement of a spin can define such a subsystem. Let the pairs in the state $\ket s$ belong to $R$ and those in the state $(\sigma_3\otimes1)\ket s$ to $C$. The third component of the spin of all spins $A$, relative to the frame, is then $\frac12({\cal W}+{\cal W}^\dagger)$. If all spins $A$ are found up and all spins $B$ down, $C$ has no definite size, and $k$ occurs with the probability $2^{-M}\binom Mk$. Here the count is a relation of each pair, and the size $\frac M2$ is preferred.
+
+\textit{Several subsystems.} The phase of $t$ is a name, as the rotation $g$ is one for all pairs together, and like $g$ it is a relation between several subsystems. Let there be $n$ single subsystems of the same kind, with $K$ pairs in all. Let nothing else be related to their counts together, and let it make no difference with which of them a pair is counted. By Postulate~2 the counts are in a pure state, a sum of the states $\ket{k_1\dots k_n}$ with amplitudes $v(k_1,\dots,k_n)$. If a pair of $j$ is counted with $i$, the amplitude is multiplied by a fixed factor $\mu_{ij}$, of modulus one because the subsystems are of the same kind. Two such changes are a third, $\mu_{ij}\mu_{jl}=\mu_{il}$, so that $\mu_{ij}$ is the ratio of two phases, one for $i$ and one for $j$. They are absorbed in the names of the transfers $t_i$ and $t_j$, which are chosen once, at one reading of a clock, and kept. What changes afterwards is another phase, the one conjugate to the number of unpaired spins (Sec.~\ref{sec:phase}). It is zero for all subsystems at the reading at which the names are chosen, and what it gains relative to the others is no name. All divisions of the $K$ pairs are reached in this way, and the state is
+\begin{equation}
+ \sum_{k_1+\dots+k_n=K}\ket{k_1\dots k_n}\;\propto\int\!d\theta\;e^{-iK\theta}\bigotimes_{i=1}^n\sum_k\lambda^ke^{ik\theta}\ket k_i . \label{eq:commonphase}
+\end{equation}
+One common name for the phase of all transfers is thus a result. The operator ${\cal S}_i{\cal S}_j^\dagger$, which counts a pair of the subsystem $i$ with $j$, does not contain the phase $\theta$ and is an observable without any choice. Its mean is $K/(K+n-1)$. For $n\to\infty$ with the same mean size this is $|\lambda|^2$, and each subsystem has the frequencies (\ref{eq:sizes}). If the count of each were a mixture of sizes, the mean would be zero. Relative to the others each subsystem is thus in the superposition (\ref{eq:superposition}), and its phase is a relation to them, as its direction is. The number $K$ is not a property. For $n\to\infty$ the states with $K$ and $K+1$ give the same frequencies for any finite number of the subsystems, as it is with the number of all pairs (chapter \ch{singlet}).
+
+\section{The state of a subsystem}
+\label{sec:sub}
+
+A rotation and a phase specify the state of a pair. For a single pair the phase cannot be observed. In a subsystem without a definite size it becomes a relation to other subsystems, and it changes with time.
+
+\subsection{One pair}
+
+The state of a pair is maximally entangled if the reduced density matrix of each spin is proportional to the identity. All such states are obtained from the singlet by a unitary transformation of the spin $A$ \cite{vollbrecht}. With the normalization that will be used below they are
+\begin{equation}
+ \ket{u,1}=\sum_{\alpha\beta}u_{\alpha\beta}\,\ket\alpha_A\ket{\tilde\beta}_B,\qquad u\in\text{U(2)} . \label{eq:pair}
+\end{equation}
+We write
+\begin{equation}
+ u=e^{i\eta}g,\qquad g=\cos\chi-i\sin\chi\;\mathbf n\cdot\sigv . \label{eq:u}
+\end{equation}
+The matrix $g$ rotates the spin $A$ by the angle $2\chi$ about the direction $\mathbf n$. These matrices form a three-sphere, and $\chi$ is the distance from $g=1$ on it.
+
+If a measurement finds the spin $B$ in the state $\sum_\beta w_\beta^*\ket{\tilde\beta}_B$, with $w$ a normalized vector in $\mathbb C^2$, the spin $A$ is left in the state
+\begin{equation}
+ \sum_\beta w_\beta\,{}_B\braket{\tilde\beta}{u,1}=u\,w . \label{eq:conditional}
+\end{equation}
+The matrix $u$ maps each outcome $w$ of a measurement on $B$ to the conditional state $uw$ of $A$, including its phase. For a single pair $\eta$ is a global phase and cannot be observed.
+
+\subsection{All sizes with the same amplitude}
+
+Let $C$ be a subsystem that has not interacted, so that its pairs are equivalent. By Eq.~(\ref{eq:framestate}) and Proposition~2 it is, relative to the frame, in the state
+\begin{equation}
+ \ket g_C=\sum_{k=0}^\infty\ket g^{\otimes k} . \label{eq:gC}
+\end{equation}
+The term $k=0$, in which all pairs belong to the others, has the same amplitude as the rest. This is the limit $\lambda\to1$ of Proposition~2, taken after $M\to\infty$, and it has no finite norm. With the factor $\lambda^k$ the norm is finite, and Secs.~\ref{sec:phase} and \ref{sec:resolution} use it.
+
+For every matrix $u\in\text{U(2)}$ let $\ket{u,N}$ be the state of two spins $\frac N2$, one of each species, with
+\begin{equation}
+ \ket{u,N}=\sum_{mm'}D^{(N/2)}_{mm'}(u)\,\ket{\tfrac N2,m}_A\ket{\tfrac N2,\widetilde{m'}}_B . \label{eq:N}
+\end{equation}
+Here $D^{(j)}$ is the representation of U(2) on the symmetric states of $2j$ spins, and the tilde denotes the states built from $\ket{\tilde1}$ and $\ket{\tilde2}$. The representation is unitary, so $\ket{u,N}$ is maximally entangled. It is normalized such that its $N+1$ Schmidt coefficients are equal to one.
+
+\textit{Proposition 3.} The state (\ref{eq:gC}) is
+\begin{equation}
+ \ket g_C=\sum_{N=0}^\infty\ket{g,N}\otimes\ket{\mu_N},\qquad\braket{\mu_N}{\mu_{N'}}=2\,\delta_{NN'} , \label{eq:sum}
+\end{equation}
+with states $\ket{\mu_N}$ of the multiplicity spaces that do not depend on $g$. The states of the two total spins thus have equal Schmidt coefficients, for every direction and for every $J=\frac12N$. The entanglement of the multiplicity spaces is contained in $\ket{\mu_N}$ and is not counted here. Conversely, if the sizes $k$ have the weights $p_k$ and the norms of the $\ket{\mu_N}$ are equal for all $N$, all $p_k$ are equal.
+
+\textit{Proof.} The $A$ spins of $k$ pairs have the total spin $J$ with the multiplicity (\ref{eq:nu}), and the $B$ spins have the same total spin, so that
+\begin{equation}
+ \ket g^{\otimes k}=2^{-k/2}\sum_J\sqrt{m_J(k)}\;\ket{g,2J}\otimes\ket{\Omega_J^{(k)}} . \label{eq:decomp}
+\end{equation}
+This gives Eq.~(\ref{eq:sum}) with
+\begin{equation}
+ \ket{\mu_N}=\sum_k2^{-k/2}\sqrt{m_{N/2}(k)}\;\ket{\Omega_{N/2}^{(k)}} . \label{eq:mu}
+\end{equation}
+The norm is found from the character of a rotation by the angle $2\theta$ in the product of $k$ spins $\frac12$, which is $(2\cos\theta)^k=\sum_Jm_J(k)\,\chi_J(\theta)$. For $0<q<1$ and $z=q/(1+q^2)$
+\begin{align}
+ \sum_{k=0}^\infty z^k(2\cos\theta)^k&=\frac{1+q^2}{1-2q\cos\theta+q^2} \nonumber\\
+ &=(1+q^2)\sum_{N=0}^\infty q^N\chi_{N/2}(\theta) , \label{eq:genfun}
+\end{align}
+and the coefficients of the characters give
+\begin{equation}
+ \sum_{k=0}^\infty z^k\,m_{N/2}(k)=(1+q^2)\,q^N . \label{eq:coef}
+\end{equation}
+For $q\to1$, where $z=\frac12$, the sum is $\braket{\mu_N}{\mu_N}=2$ for every $N$. For general weights and $f(s)=\sum_kp_ks^k$
+\begin{equation}
+ \braket{\mu_N}{\mu_N}=\frac2\pi\int_0^\pi\!d\theta\,\sin^2\!\theta\;f(\cos\theta)\,\chi_{N/2}(\theta) . \label{eq:conv}
+\end{equation}
+If these are equal for all $N$, all coefficients of $f$ in the characters are fixed, and $f\propto1/(1-s)$. $\square$
+
+\textit{Example.} Two pairs in the state $\ket g^{\otimes2}$ have their $A$ spins in a triplet with probability $\frac34$ and in a singlet with probability $\frac14$. The sizes $k=0$, 2, 4 and 6 contribute $1$, $\frac14$, $\frac18$ and $\frac5{64}$ to the norm of $\ket{\mu_0}$, and $k=1$, 3 and 5 contribute $\frac12$, $\frac14$ and $\frac5{32}$ to that of $\ket{\mu_1}$. Both sums approach 2, with a remainder that decreases as $k^{-1/2}$.
+
+\subsection{Creation and annihilation of pairs}
+
+The number $N$ counts the $A$ spins that are left when the others have formed singlets with each other. The $B$ spins have the same number. These spins are called unpaired. $N$ is thus the number of unpaired spins of each species, as distinguished from the number $k$ of all pairs of $C$. A state with total spin $\frac N2$ is a symmetric state of $N$ spins $\frac12$, so the unpaired spins behave as bosons as far as their spin states are concerned. Schwinger's operators $a^\dagger_\alpha$ and $b^\dagger_\beta$ \cite{schwinger} create a spin $A$ in the state $\ket\alpha$ and a spin $B$ in the state $\ket{\tilde\beta}$, with $[a_\alpha,a^\dagger_\beta]=[b_\alpha,b^\dagger_\beta]=\delta_{\alpha\beta}$. In terms of them
+\begin{equation}
+ \ket{u,N}=\frac1{N!}\Bigl(\sum_{\alpha\beta}a^\dagger_\alpha u_{\alpha\beta}b^\dagger_\beta\Bigr)^{\!N}\ket0 . \label{eq:schwinger}
+\end{equation}
+For $C$ these operators describe the transfer of pairs. The map ${\cal V}\ket{g,N}=\ket{g,N}\otimes\ket{\mu_N}/\sqrt2$ preserves scalar products. Let ${\cal T}_{\alpha\beta}$ remove one pair from $C$ by projecting it on $\ket\alpha_A\ket{\tilde\beta}_B$. The $A$ spin that is removed has either raised or lowered the total spin of the remaining $A$ spins of $C$. The $B$ spin has done the same, because $\ket{\Omega_J^{(k)}}$ is maximally entangled. Therefore
+\begin{equation}
+ {\cal T}_{\alpha\beta}\,{\cal V}=\tfrac1{\sqrt2}\,{\cal V}\left[a_\alpha b_\beta\frac1{\hat N}+\tilde a^\dagger_\alpha\tilde b^\dagger_\beta\frac1{\hat N+2}\right] , \label{eq:remove}
+\end{equation}
+where $\hat N=2J$, the first term is absent for $\hat N=0$, and $\tilde a^\dagger_\alpha=\sum_\gamma\epsilon_{\alpha\gamma}a^\dagger_\gamma$, $\tilde b^\dagger_\beta=\sum_\gamma\epsilon_{\beta\gamma}b^\dagger_\gamma$ with the antisymmetric $\epsilon_{\alpha\beta}$. The operators $a_\alpha b_\beta$ and $a^\dagger_\alpha b^\dagger_\beta$ are, up to factors that depend on $\hat N$, the two parts of the transfer of one pair between $C$ and the others. By Eq.~(\ref{eq:gC}) the states $\ket g_C$ are eigenstates of the transfer,
+\begin{equation}
+ {\cal T}_{\alpha\beta}\,\ket g_C=\tfrac1{\sqrt2}\,g_{\alpha\beta}\,\ket g_C , \label{eq:eigen}
+\end{equation}
+as a coherent state is an eigenstate of the annihilation operator.
+
+\subsection{The phase as time and the points of spacetime}
+\label{sec:phase}
+
+In a superposition of different $N$ the phase conjugate to $N$ is observable, relative to other pairs in such a superposition. This is the situation of a superfluid or a laser \cite{bartlett}. The state of $C$ determines how it changes (chapter \ch{time}).
+
+\textit{The observables of $C$.} The spins of $C$ are equivalent, and an operator on $k$ spins $A$ that is invariant under their permutations acts on their total spin alone. Two pairs whose $A$ spins form a singlet with each other, so that their $B$ spins do as well, can belong to $C$ or to the others. This changes neither the total spins of $C$ nor their relative rotation. A singlet of two spins of one species is found without a frame, and every description agrees on it. A singlet of an $A$ with a $B$ exists only relative to a frame, and its spins are counted. What is left are the number $\hat N=2J$ of unpaired spins and their direction. The unpaired spins are thus a system of their own. The map ${\cal V}$ above takes its states into those of $C$ and preserves scalar products. For sizes with the frequencies (\ref{eq:sizes}) the multiplicity states $\ket{\mu_N}$ contain these weights and are normalized for each $N$. An observable $O$ of the unpaired spins is the observable ${\cal V}O{\cal V}^\dagger$ of $C$, which rearranges the singlets as well if it changes $\hat N$. The states of the unpaired $A$ spins and those of the unpaired $B$ spins are the two factors of the space of this system, and $\rho_A$ is the density matrix on the first. It is the state of the total spin of the $A$ spins. Singlets of like spins are not counted.
+
+\textit{Proposition 4.} Let the sizes of $C$ have the frequencies (\ref{eq:sizes}) with $|\lambda|<1$. Then
+\begin{equation}
+ \rho_A\propto e^{-\varepsilon\hat N},\qquad\cosh\varepsilon=\frac1{|\lambda|^2} , \label{eq:rhoN}
+\end{equation}
+and the $A$ spins of $C$ evolve by $e^{i\eta\hat N}$ with a phase $\eta$ that changes at a constant rate,
+\begin{equation}
+ e^{i\eta\hat N}\ket{g,N}=\ket{u,N},\qquad u=e^{i\eta}g\in\text{U(2)} . \label{eq:phase}
+\end{equation}
+Conversely, $-\ln\rho_A$ is linear in $\hat N$ only for these frequencies.
+
+\textit{Proof.} The total spins of the $A$ and of the $B$ spins are maximally entangled for each $k$ and each $J$, and so are the multiplicity spaces. By Eq.~(\ref{eq:decomp}) each state of the total spin $\frac N2$ has the weight
+\begin{equation}
+ \sum_{k=0}^\infty|\lambda|^{2k}\,2^{-k}m_{N/2}(k)=(1+q^2)\,q^N,\qquad q=e^{-\varepsilon} , \label{eq:weightN}
+\end{equation}
+which is Eq.~(\ref{eq:coef}) for $z=\frac12|\lambda|^2$. By Theorem~3 of chapter \ch{time}, applied to the unpaired $A$ spins as a part, the generator of the evolution is $-\ln\rho_A$, which is $\varepsilon\hat N$ up to a constant. After the modular time $s$ the phase has changed by $-\varepsilon s$. The representation $D^{(N/2)}$ of $e^{i\eta}$ is $e^{i\eta N}$, and this is Eq.~(\ref{eq:phase}). If the sizes have other weights $p_k$ and $\rho_A\propto e^{-\varepsilon\hat N}$, Eq.~(\ref{eq:conv}) fixes all coefficients of $\sum_kp_ks^k$ in the characters, so that $p_k\propto(\cosh\varepsilon)^{-k}$. $\square$
+
+The phase counts the unpaired spins. For one pair it is common to all states. For two pairs the triplet of the two $A$ spins acquires the phase $2\eta$ and the singlet none. This is an exchange interaction between them, as in chapter \ch{time}, and at $\eta=\frac\pi2$ the two spins have exchanged their partners. The $A$ spins evolve relative to a clock that is not correlated with them, and the $A$ spins of another single subsystem are such a clock. The $B$ spins of $C$ are none. The two total spins of $C$ are together in a pure state, and the flow of the $B$ spins that compensates the evolution runs in the opposite direction.
+
+\textit{The point relative to a clock.} The matrix $u$ belongs to the $A$ and the $B$ spins of $C$ together. It changes relative to another subsystem $D$ if both species of $D$ are read. The clock is then the set of the $A$ spins of $D$. The $B$ spins are read with them as a reference and do not change the time. Let $\ket{g_C,N}$ and $\ket{g_D,N'}$ be the states of the two, and let $\varepsilon$ be the same for both. The sum $N+N'$ is then a function of the generator $K_C+K_D$ of the $A$ spins of the two, and its value $K$ is a property that they have together. Let $K$ be recorded outside of $C$ and $D$. The two flows together then change the state by a common phase, so that for every reading of $D$, also of both species, $C$ moves by its own flow when the reading moves by that of the clock. If $D$ is found at the phase $\eta$, in the state $\sum_{N'}(N'+1)^{-1}e^{i\eta N'}\ket{g_D,N'}$, this leaves $C$ in the state
+\begin{equation}
+ \sum_{N=0}^Ke^{i\eta N}\ket{g_C,N}=\sum_{N=0}^K\ket{e^{i\eta}g_C,N} \label{eq:pointclock}
+\end{equation}
+up to a common phase. This is the point $e^{i\eta}g_C$, with the phase of the clock and the sum cut off at $K$. If the two have different $\varepsilon$, the sum $\varepsilon_CN+\varepsilon_DN'$ takes the place of $N+N'$, and the phases advance in the ratio of $\varepsilon_C$ and $\varepsilon_D$. All $N$ of $C$ are related to the clock exactly if $\varepsilon_C$ is a multiple of $\varepsilon_D$. In other cases the clock has to have the smaller steps, and the phase of $C$ has an error of at most $\eta\,\varepsilon_D/2\varepsilon_C$. The phase belongs to the unpaired spins of both species alike. On whole pairs $-\ln\rho_A$, $-\ln\rho_B$ and half of their sum act in the same way. The last form treats the species alike and assigns $\frac12\varepsilon$ to each unpaired spin.
+
+Outside of $C$ and $D$ nothing is correlated with their $A$ spins except through the sum $N+N'$, as long as they have not interacted. An interaction that depends on this sum alone gives a common phase and does not disturb the relation of the two. The interactions of chapter \ch{time}, which record the total spin of one of them, are absent.
+
+\textit{A clock that does not spread.} An evolution $e^{if(\hat N)}$ maps the states of the form (\ref{eq:N}) with one $u$ for all $N$ to states of the same form, up to a common factor, only if $f$ is linear, because $u'=e^{i\eta}g$ is fixed by $N=1$ and $f(N)-f(0)=\eta N$ follows for all others. The evolution of Proposition~4 thus shifts $\eta$ at a constant rate and does not change the form of the state. The reason is that all sizes are related by the same factor. If, for example, all sizes up to 400 pairs had the same amplitude and no larger one occurred, one more spin would raise $-\ln\rho_A$ by 0.042 at $N=0$, by 0.061 at $N=10$ and by 0.081 at $N=20$, and the phase would spread. For a Poisson distribution with a mean of 100 pairs the step would be $-0.68$ at $N=0$, 0.03 at $N=10$ and 0.28 at $N=30$, so that the phase would not even turn in one direction.
+
+\textit{If all spins were counted.} The density matrix of all $A$ spins of $C$, with those in singlets, is $|\lambda|^{2k}2^{-k}$ up to a constant. It depends on $k$ alone, and its flow gives the same phase to every pair, so that all pairs of $C$ remain in one state $\ket{u,1}$ of a pair. The overlap of two such states is
+\begin{equation}
+ \sum_{k=0}^\infty\bigl[|\lambda|^2e^{i(\eta-\eta')}\cos\chi\bigr]^k=\frac1{1-|\lambda|^2e^{i(\eta-\eta')}\cos\chi} , \label{eq:allpairs}
+\end{equation}
+where $\chi$ is the angle between $g$ and $g'$. For $|\lambda|\to1$ it is singular only if the two points are the same, and there are no light cones. The light cones of the next section belong to the unpaired spins.
+
+\textit{A spin that joins.} An $A$ spin $\s$ that is added to $C$ changes the total spin to $J\pm\frac12$ and $\hat N$ to $\hat N\pm1$. The generator of $C$ with this spin is $\varepsilon(\hat N\pm1)$. In terms of the total spin $\Sv_C$ of the $A$ spins of $C$ it is
+\begin{equation}
+ \varepsilon\hat N+\frac{4\varepsilon}{\hat N+1}\left(\Sv_C\cdot\s+\tfrac14\right) , \label{eq:join}
+\end{equation}
+because $\Sv_C\cdot\s$ is $\frac12J$ for $J+\frac12$ and $-\frac12(J+1)$ for $J-\frac12$. The relation of a single spin to $C$ is thus an exchange interaction, with a coupling that falls in inverse proportion to the dimension of the spin $J$. In both cases the phase of $C$ turns in the same direction and at the same rate. The spin itself raises or lowers $-\ln\rho_A$ by one unit $\varepsilon$, depending on whether it joins the symmetric spins or forms a singlet with one of them. In the form that treats the species alike this is $\frac12\varepsilon$, and Sec.~\ref{sec:divided} finds the same sign for the energy, which changes by $\pm1/2R$.
+
+A subsystem is thus a clock whose reading $\eta$ is proportional to the time of its flow. The rate $\varepsilon$ depends on how the sizes are cut off, while $\eta$ does not. Section~\ref{sec:desitter} has the proper time of an observer. The reading has an uncertainty of about $1/\Delta\hat N$ for a spread $\Delta\hat N$. For a given number $k$ of pairs $\hat N$ has the parity of $k$, and $\eta$ is defined modulo $\pi$. Since the state is a superposition of all $k$, it contains both parities, and $\eta$ is defined modulo $2\pi$. In a mixture of the sizes $\eta$ and $\eta+\pi$ could not be distinguished, and every point would have a second light cone.
+
+The subsystem has the states
+\begin{equation}
+ e^{i\eta\hat N}\ket g_C=\sqrt2\,{\cal V}\ket u \label{eq:event}
+\end{equation}
+with
+\begin{equation}
+ \ket u=\sum_{N=0}^\infty\ket{u,N}=\exp\Bigl(\sum_{\alpha\beta}a^\dagger_\alpha u_{\alpha\beta}b^\dagger_\beta\Bigr)\ket0 . \label{eq:state}
+\end{equation}
+Only the phase of $C$ relative to other subsystems is defined, and a common change of $\eta$ is the choice of its origin. The phase distinguishes $C$ from the other pairs, and the change of names in Proposition~2 is one at $\eta=0$. By Eq.~(\ref{eq:remove}) a pair that is taken from $C$ at the phase $\eta$ and leaves $N$ unpaired spins of each species is found in the state $\ket g$ of the other pairs with the probability $\cos^2\eta+\sin^2\eta/(N+1)^2$. The density matrix $\rho_A$ does not change during the evolution, and with it the generator.
+
+\textit{The two ways to close a couple.} The probability just given is the square of a sum of two amplitudes, and Sec.~\ref{sec:two} finds the same two amplitudes in the vacuum of a field. Take two pairs out of a symmetric state of $k$ pairs and close their $A$ spins and their $B$ spins into singlets. Let the initial spin of either species be $J$, and put $d=2J+1$. Between the two removals the dimension can be $d+1$ or $d-1$. We calculate how much of the amplitude of the closing goes each way. Let the phase advance by $\eta$ between the two removals. The evolution $e^{i\eta\hat N}$ then multiplies the two ways by $e^{\pm i\eta}$ relative to the initial spin.
+
+Contract the two $B$ spins with their singlet first. This leaves the intermediate $A$ spin test unchanged. The two pairs were symmetric under interchange, so the two outgoing $A$ spins must now be antisymmetric. They are in their singlet. The remainder has spin $J$. To test the intermediate spin we therefore add one half of a singlet to this $J$, project on either sum and restore the singlet. The result on spin $J$ is half the partial trace of the projector over the spin half. By rotation invariance it is scalar, and its trace is half the dimension of the sum. The two fractions of the closing amplitude are consequently
+\begin{equation}
+ p_\pm=\frac{d\pm1}{2d},\qquad
+ p_+e^{i\eta}+p_-e^{-i\eta}
+   =\cos\eta+\frac{i}{d}\sin\eta .
+ \label{eq:closingways}
+\end{equation}
+The missing lower sum at $d=1$ has zero weight. The squared modulus gives the probability above. If a record of the intermediate spin survives, the two terms end in orthogonal states and the squared amplitudes add instead. Both paths have removed two pairs.
+
+The matrix $u$ is called the point of $C$. The rotation $g$ is its position on a three-sphere, and $\eta$ will be its time. The position is a relation between the $A$ and the $B$ spins. It belongs to a pair, and a single spin has none. The name is justified in the next section, where the overlap of the states of two points gives the light cones of a four-dimensional spacetime. The map ${\cal V}$ leaves out only the entanglement of the multiplicity spaces, which is the same at all points, and from here on we use $\ket u$ for the state of $C$. In quantum optics $\ket u$ is a two-mode squeezed state with two polarizations, in the limit of infinite squeezing. It is thus the state of Einstein, Podolsky and Rosen \cite{epr}. With a factor $e^{-\varepsilon N/2}$ in the state, which is $e^{-\varepsilon N}$ in the overlaps, the norm is finite, and the limit $\varepsilon\to0$ is taken in the results.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig_overlap}
+\caption{(a) The state of a subsystem at the point $u$, here the term in which $N=4$ spins of each species are not in singlets with others of their species. The ellipses mark the $A$ and the $B$ spins, which are in symmetric states. (b) to (d) The modulus of the overlap (\ref{eq:cos}) of $\ket u$ with $\ket{u'=1}$ as a function of the angle $\chi$ and the phase $\eta$ of $u$. The color scale is logarithmic and saturates at 40. Negative $\chi$ stands for the opposite direction $-\mathbf n$. The entanglement entropy between the $A$ and the $B$ spins is $S=2.1$ in (b), 4.4 in (c) and 8.0 in (d). As it grows the overlap concentrates on the light cone $\eta=\pm\chi$ of the point $u'$, which refocuses at the antipodal point of the three-sphere, $\chi=\pi$ and $\eta=\pm\pi$. The dashed lines $|\eta|+|\chi|=\pi$ are the light cone of the point $u=-1$ and the boundary of Minkowski space (Sec.~\ref{sec:minkowski}).}
+\label{fig:overlap}
+\end{figure*}
+
+\section{Light cones and metric}
+\label{sec:two}
+
+Each matrix $u$ has been called a point. This section justifies the name. The overlap of the states of two points contains the light cones of a four-dimensional spacetime, and the light cones determine its metric up to a factor.
+
+\subsection{Overlap of two points}
+
+A comparison of two points asks how much of a spin state can be carried from one to the other without a change. For each fixed size $N$ the overlap is finite. A light ray will be distinguished by a contribution that adds in phase at every size.
+
+The overlap of $\ket{u',N}$ and $\ket{u,N}$ is the trace of $D^{(N/2)}(V)$ with $V=\up$, the character of the spin $\frac N2$. In terms of the eigenvalues $v_1$ and $v_2$ of $V$ it is $\sum_{m=0}^Nv_1^mv_2^{N-m}$, and the sum over $N$ is a product of two geometric series,
+\begin{equation}
+ \braket{u'}{u}=\sum_{N=0}^\infty\text{tr}\,D^{(N/2)}(\up)=\frac1{\det(1-\up)} . \label{eq:F}
+\end{equation}
+For equal phases the sum over $k$ in Eq.~(\ref{eq:gC}) can be carried out directly. It is $\sum_k\cos^k\!\chi=1/(1-\cos\chi)$, which is twice Eq.~(\ref{eq:F}), as Eq.~(\ref{eq:event}) requires.
+
+The eigenvalues are $e^{i(\eta-\eta'\pm\chi)}$, where from now on $\chi$ is the angle between $g$ and $g'$ on the three-sphere, $\cos\chi=\frac12\text{tr}\,g'^\dagger g$. With the factor $e^{-\varepsilon N}$ the overlap becomes
+\begin{equation}
+ \braket{u'}{u}=\frac{e^{i(\eta'-\eta)+\varepsilon}}{2\,[\cos(\eta'-\eta-i\varepsilon)-\cos\chi]} . \label{eq:cos}
+\end{equation}
+Its modulus is shown in Fig.~\ref{fig:overlap}.
+
+This is the two-point function of a massless scalar field. Let $\varphi$ be this field, conformally coupled to the Ricci scalar ${\cal R}$ with the action
+\begin{equation}
+ I=-\frac12\int\!dV\,\Bigl[(\partial\varphi)^2+\tfrac16{\cal R}\varphi^2\Bigr] , \label{eq:scalar}
+\end{equation}
+with the invariant volume element $dV$, on the Einstein static universe $\mathbb R\times S^3$ with the metric $ds^2=-d\eta^2+d\Omega_3^2$, where $d\Omega_3^2$ is the metric of the unit three-sphere. The frequencies of its modes are the integers $1,2,3,\dots$ and its two-point function in the vacuum is \cite{birrell}
+\begin{equation}
+ \langle\varphi(\eta',g')\,\varphi(\eta,g)\rangle=\frac1{8\pi^2\,[\cos(\eta'-\eta-i\varepsilon)-\cos\chi]} . \label{eq:esu}
+\end{equation}
+Apart from the factor $e^{i(\eta'-\eta)}$ the overlap (\ref{eq:cos}) is $4\pi^2$ times this function in the limit $\varepsilon\to0$. The factor is a product of one phase for each point, which we absorb in the definition
+\begin{align}
+ \ket{\eta,g}&=e^{i\eta}\ket u=e^{iH\eta}\ket{u{=}g} , \nonumber\\
+ H&=\tfrac12\left(N_A+N_B\right)+1 , \label{eq:H}
+\end{align}
+where $N_A$ and $N_B$ are the numbers of $A$ and of $B$ spins, as counted by $a^\dagger a$ and $b^\dagger b$. In terms of the dimensions $n_A=N_A+1$ and $n_B=N_B+1$ of the two multiplets $H=\frac12(n_A+n_B)$. The operator $H$ generates the translations of $\eta$, so that $\eta$ is the time. The state $\ket{\eta,g}$ depends on it as the position eigenstates of the Heisenberg picture do.
+
+\textit{Energy of a spin.} Start with $N_A=N_B=N$. The energy in units of the inverse radius of the three-sphere is $N+1$. The two spins $N/2$ have $N+1$ states each. Their products give precisely the $(N+1)^2$ harmonics on $S^3$ of frequency $N+1$ by the Peter--Weyl theorem. Thus the first two levels are the constant mode of frequency one and the four modes of frequency two.
+
+A complete pair raises the energy by one unit. To find the separate contributions of its spins we must also fix the coefficient of $N_A-N_B$, which vanishes on every state of whole pairs. The fundamental generators of the conformal group SU(2,2) are traceless (Sec.~\ref{sec:conformal}). The generator represented by $N_A-N_B$ is proportional to the identity in this four-dimensional representation and is therefore excluded. The same condition fixes the additive 1 in $H$, the zero-point energy of the four oscillators. For a sphere of radius $R$, proper time satisfies $dt=R\,d\eta$. Each unpaired spin of either species thus contributes $1/(2R)$.
+
+The signs of the phases in Eq.~(\ref{eq:H}) distinguish a time translation of the state from a translation of the point of observation. The state evolves by $e^{-iH\eta}$ and its component at level $N+1$ acquires the phase $-(N+1)\eta$. In the vector $\ket{\eta,g}$ for observation at $\eta$ the same component acquires $+(N+1)\eta$. The common phases are respectively $-\eta$ and $+\eta$. This agrees with Proposition~4, where $-\ln\rho_A$ increases with $N$. The lower bound $N\geq0$ gives positive energy, and the factor $e^{-\varepsilon N}$ gives the $i\varepsilon$ prescription in Eq.~(\ref{eq:esu}).
+
+\textit{Particles.} The Hilbert space of the states $\ket u$ is thus the space of one-particle states of the field $\varphi$, and $\ket{\eta,g}$ is $2\pi\,\varphi(\eta,g)\vac$, the state in which the field creates a particle at the point $(\eta,g)$ from its vacuum $\vac$. The whole subsystem is one particle, whatever the number of its pairs is. The state $\ket0$, in which all spins of $C$ are in singlets, is the particle in its lowest mode, with the energy 1. States (\ref{eq:places}) in which several subsystems have different rotations contain several particles at different points. How two particles are exchanged is the subject of Sec.~\ref{sec:several}.
+
+\textit{The vacuum from the two amplitudes.} The same two amplitudes give the size of the fluctuations of a field in its vacuum. To see this, we read the two fractions of Eq.~(\ref{eq:closingways}) in the wave of a real scalar field. On the unit sphere take a real harmonic of frequency $d=N+1$. Let $Q,P$ be its canonical coordinate and momentum, $[Q,P]=i$, and put $c=(Q+iP)/\sqrt2$. These operators belong to a reference oscillator of frequency one, that of the lowest harmonic. For $d=1$ they remove and add a whole subsystem. For the other harmonics they are combinations of the two, and the following equation finds which. The $a,b$ of Eq.~(\ref{eq:schwinger}) act within one subsystem.
+
+For the free wave let the upper path remove one such quantum and the lower path supply its conjugate, with the same final state of the surroundings. This assigns the two opposite changes of phase to opposite changes of occupation. We test it against the vacuum of Eq.~(\ref{eq:esu}). With the common factor $d$ the sum of the two amplitudes gives
+\begin{equation}
+ \begin{split}
+ R_d&=d(p_+c+p_-c^\dagger)=(dQ+iP)/\sqrt2,\\
+ R_d^\dagger R_d&=\tfrac12(P^2+d^2Q^2-d).
+ \end{split}
+ \label{eq:vacrow}
+\end{equation}
+The factor $d$ fixes the coefficient of $P^2$ to $1/2$ for every harmonic. It drops out of the equation $R_d\psi=0$. In the coordinate $Q$ this equation is $\partial_Q\psi=-dQ\psi$. Its normalized solution and variance are
+\[
+ \psi(Q)=(d/\pi)^{1/4}e^{-dQ^2/2},\qquad
+ \langle Q^2\rangle=\frac1{2d}.
+\]
+Taking the product for a finite set of modes and then extending the sum gives the mode weights of Eq.~(\ref{eq:esu}). Thus the same two amplitudes that give the probability of Sec.~\ref{sec:phase} also give the width of the free vacuum.
+
+The result requires that the surroundings do not distinguish the two paths. Let the two states left behind have real overlap $v$. In the square in Eq.~(\ref{eq:vacrow}) this multiplies the terms $c^2$ and $c^{\dagger\,2}$ by $v$. With $a_\pm=dp_\pm$ the squared frequency becomes
+\[
+ (a_+^2+a_-^2)^2-4v^2a_+^2a_-^2
+   =d^2+(1-v^2)(d^2-1)^2/4 .
+\]
+Even a small fixed loss of coherence would change the spacing of the high harmonics. The free wave has no such record.
+
+The points $(\eta,g)$ and $(\eta+\pi,-g)$ have the same matrix $u$, and $\ket{\eta+\pi,-g}=-\ket{\eta,g}$. The group $\text{U(2)}=(S^1\times S^3)/\mathbb Z_2$ is $\mathbb R\times S^3$ with these points identified, and the values of the field at the identified points differ by a sign alone. The field on $\mathbb R\times S^3$ is therefore determined by its values on U(2).
+
+\textit{Two places with one distribution of sizes.} The sizes of a place are distributed in a definite way, and the distribution remains the same when the place exchanges pairs with another one. At a point the squared norm of the term of dimension $d=N+1$ in Eq.~(\ref{eq:state}) is $d$, by Eq.~(\ref{eq:F}). With the cutoff $z=e^{-\varepsilon/2}$ the normalized amplitudes and their mean dimension are
+\begin{equation}
+ u_d=(1-z^2)\sqrt d\,z^{d-1},\qquad
+ \bar d=\sum_{d=1}^\infty d|u_d|^2=\frac{1+z^2}{1-z^2}.
+ \label{eq:sizepacket}
+\end{equation}
+The same distribution occurs when two places exchange pairs. Let their spins close with each other in each species. Both places then have the same $d$. In the relative angle $\chi$ the normalized singlets are the characters $\sin(d\chi)/\sin\chi$. Multiplication by $\cos\chi$ gives half the sum of the neighboring characters, with the term at zero absent.
+
+Suppose a reversible transfer through one step preserves the form of the point, allowing its width and phase to change. Write $w_d$ for the matrix element from $d$ to $d+1$. For any complex $z$ with $0<|z|<1$, a change of normalization and of $z$ changes the amplitude $\sqrt d\,z^{d-1}$ by a fraction affine in $d$. The coefficient of $1/z$ in the action of the transfer divided by this amplitude is $w_{d-1}\sqrt{(d-1)/d}$. It vanishes at $d=1$, so it must be proportional to $d-1$. The reverse step then has a coefficient proportional to $d+1$. With a choice of phase and of the zero of energy the matrix elements of the generator $H_{\rm rel}$ are
+\[
+ (H_{\rm rel})_{dd}=\alpha d,\qquad
+ (H_{\rm rel})_{d+1,d}=-\tfrac12\beta\sqrt{d(d+1)} .
+\]
+Let $\alpha>\beta>0$. For any normalized state of mean dimension $m$ the off-diagonal part in absolute mean is bounded by
+\[
+ \beta\sum_{d\ge1}\sqrt{(d+1)|u_d|^2\,d|u_{d+1}|^2}
+ \ \le\ \beta\sqrt{(m+1)(m-1)} .
+\]
+Equality for the lowest energy requires equal phases and the geometric ratio of $u_d/\sqrt d$ in Eq.~(\ref{eq:sizepacket}). Minimizing $\alpha m-\beta\sqrt{m^2-1}$ gives
+\begin{equation}
+ E_0=\sqrt{\alpha^2-\beta^2},\qquad
+ \bar d=\alpha/E_0,\qquad
+ \frac\beta\alpha=\sqrt{1-\bar d^{-2}} .
+ \label{eq:transferratio}
+\end{equation}
+Thus the width of the point fixes the ratio of the two terms in this motion. Chapter \ch{darkenergy} supplies the clock that gives the rate in seconds. It uses this distribution and compares two ways of returning the state of a place after an exchange.
+
+\subsection{Light rays}
+
+The overlap is singular where $\det(1-\up)=0$, that is, where there is a vector $w$ with
+\begin{equation}
+ u\,w=u'\,w . \label{eq:null}
+\end{equation}
+By Eq.~(\ref{eq:conditional}) this means that some outcome $w$ of a measurement on $B$ leaves $A$ in the same state, with the same phase, for both points. These points have $\eta'-\eta=\pm\chi$ up to multiples of $2\pi$, and are connected by a null geodesic of $\mathbb R\times S^3$. A light ray is the set of points for which one outcome $w$ on $B$ leaves $A$ in the same state $uw$. For given $u$ and $w$ it is
+\begin{equation}
+ u'=u\left[1+(e^{i\theta}-1)(1-ww^\dagger)\right] , \label{eq:ray}
+\end{equation}
+where $\theta$ is the parameter along the ray. The null directions at a point are in one-to-one correspondence with the pure states of a spin $\frac12$, and the celestial sphere is the Bloch sphere.
+
+\textit{Example.} The ray through $u=1$ with $w=(1,0)$ consists of the matrices $u'=\text{diag}(1,e^{i\theta})$, which have $\eta=\theta/2$ and rotate the spin $A$ by the angle $\theta$ about the $z$ axis, $\chi=\theta/2$. The point moves along the $z$ axis with the velocity one. If all $N$ spins $B$ are found in the state $\ket{\tilde1}$, all $N$ spins $A$ are in $\ket\uparrow$ at every point of the ray. For each $N$ this outcome contributes 1 to the overlap with $\ket{u=1}$, and the sum over $N$ diverges. The outcome with $m$ spins $A$ in $\ket\uparrow$ and $N-m$ in $\ket\downarrow$ contributes $e^{i(N-m)\theta}$. At fixed $N$ the overlap is a polynomial in the elements of $\up$ and has no singularity. The light cone is a consequence of the sum over arbitrarily large total spins, and thus over arbitrarily large subsystems.
+
+\subsection{Metric}
+
+For neighboring points $u'=u\,e^{i\omega}$, with $\omega=\omega_0-\boldsymbol\omega\cdot\sigv$, one has $\det(u'-u)=-\det u\,\det\omega$ to lowest order. The quadratic form
+\begin{equation}
+ ds^2=-\det\omega=-\omega_0^2+\boldsymbol\omega^2 \label{eq:metric}
+\end{equation}
+vanishes on the light cone. With $\omega=-iu^\dagger du$ it is the metric $-d\eta^2+d\Omega_3^2$ of $\mathbb R\times S^3$. The overlap determines the light cones and thus the metric up to a conformal factor. There is one time dimension, because the identity matrix enters the determinant with the opposite sign to the three Pauli matrices. The point $u'$ is in the future of $u$ if both eigenvalues of $\omega$ are positive. To lowest order the future of a point is therefore the cone of positive operators on the Hilbert space of a spin $\frac12$. Its boundary, the future light cone, consists of the multiples of the projectors on pure states.
+
+\textit{The states as places.} A place is known by what light does: from each place light reaches some of the others and not the rest. The overlap says this for every two states $u$ and $u'$. No choice is then left except that of a frame. A map of Minkowski space onto itself that preserves which event can influence which is a Lorentz transformation, a shift and a change of scale \cite{zeeman}. In curved spacetime this order determines the topology and the metric up to a factor at each point \cite{hkm,malament}. Small maps that take light rays to light rays have 15 parameters in four dimensions, those of the conformal group of Sec.~\ref{sec:conformal}. The factor is the length, which chapter \ch{gravity} determines.
+
+The four dimensions come from the spin $\frac12$, which was found in chapter \ch{spin}. Pairs of systems with $d$ states each would have maximally entangled states labeled by U($d$) \cite{vollbrecht}, and Eqs.~(\ref{eq:state}) and (\ref{eq:F}) hold for every $d$. There are then $d^2$ coordinates, and the equation of the light cone is of degree $d$ in the coordinate differences. Only for $d=2$ is it quadratic and defines a metric.
+
+\subsection{Resolution of the points}
+\label{sec:resolution}
+
+The state $\ket u$ with equal amplitudes for all sizes specifies a point exactly, and it has no finite norm. At finite $\varepsilon$ the state $\ket u$ has a finite norm and a finite entanglement entropy, and $\varepsilon$ is a resolution. The reduced density matrix of the $A$ spins is proportional to $e^{-\varepsilon N_A}$ (Proposition~4), and the entanglement entropy between the $A$ and the $B$ spins is that of two thermal oscillators,
+\begin{equation}
+ S=2\left[(\bar n+1)\ln(\bar n+1)-\bar n\ln\bar n\right],\qquad\bar n=\frac1{e^\varepsilon-1} . \label{eq:S}
+\end{equation}
+The normalized overlap of two states at the same time is
+\begin{equation}
+ \frac{|\braket{u'}{u}|}{\braket uu}=\left[1+\frac{\sin^2(\chi/2)}{\sinh^2(\varepsilon/2)}\right]^{-1} , \label{eq:resolution}
+\end{equation}
+so that two points are distinguished if their distance is larger than $\varepsilon$ in units of the radius. In terms of the entropy this distance is, for small $\varepsilon$,
+\begin{equation}
+ \varepsilon=e^{1-S/2} . \label{eq:epsS}
+\end{equation}
+For $S=0$ only the state with $N=0$ is left, and all points are the same. Distance is in this sense defined by correlations.
+
+A finite number of pairs gives such a cutoff. By Eq.~(\ref{eq:coef}) the factor $q^N$ with $q=e^{-\varepsilon}$ corresponds to the factor
+\begin{equation}
+ (2z)^k=\frac1{(\cosh\varepsilon)^k}\simeq e^{-k\varepsilon^2/2} \label{eq:cutoff}
+\end{equation}
+for $k$ pairs of $C$, which is the factor $|\lambda|^{2k}$ of Proposition~2. A cutoff at $N\simeq1/\varepsilon$ is thus a cutoff at $k\simeq2/\varepsilon^2$ pairs. The total spin of $k$ independent spins grows as $\sqrt k$, and two points are distinguished at a distance of order $1/\sqrt k$, as for any estimate of a rotation from $k$ independent pairs.
+
+\textit{Example.} To distinguish points at a distance of $10^{-15}$ m on a sphere with a radius of $10^{26}$ m, $\varepsilon=10^{-41}$. This takes $k\simeq2\times10^{82}$ pairs, with a total spin of the order of $10^{41}$ and an entanglement entropy of the total spins of only $S=191$. The entropy of all pairs is $k\ln2=1.4\times10^{82}$. Nearly all of it is in the multiplicity spaces. It is the same at every point and does not contribute to the resolution.
+
+The choice of a cutoff is also the choice of a conformal factor. With the factor $e^{-\varepsilon N}$ the resolution is the same at all points of the unit three-sphere. With the factor $e^{-\varepsilon P^0}$, where $P^0$ is the energy in Minkowski space (Sec.~\ref{sec:minkowski}), the normalized overlap at equal times is $[1+(\mathbf x'-\mathbf x)^2/\varepsilon^2]^{-1}$, and the resolution is the same at all points of flat space. The light cones do not distinguish the two. Chapter \ch{gravity} determines the conformal factor from the entropy and the energy of horizons.
+
+\textit{The evolution is timelike.} The state (\ref{eq:state}) is defined for every matrix in place of $u$, and it has a finite norm if both singular values of the matrix are smaller than one. We write such a matrix as $e^{-\Omega/2}u$ with $u$ in U(2) and a positive matrix $\Omega$. The factor $e^{-\varepsilon N/2}$ is the case $\Omega=\varepsilon$, and the transformations of Sec.~\ref{sec:conformal} lead from it to all others. The $N$ unpaired $A$ spins have the density matrix $D^{(N/2)}(e^{-\Omega})$, so that
+\begin{equation}
+ -\ln\rho_A=a^\dagger\Omega\,a ,\qquad u\to e^{-i\Omega s}u , \label{eq:timelike}
+\end{equation}
+up to a constant, where the second equation is the motion of the point by the flow of its state. Both eigenvalues of $\Omega$ are positive, and by Eq.~(\ref{eq:metric}) the motion is timelike and always goes to the same side of the light cone. For every state with a finite norm the evolution is thus a motion in time, and $\Omega$ is its direction. For small $\Omega$ this direction is a vector of the spacetime. At finite resolution the motion agrees with the transformed one up to a relative error of the order of $\Omega$.
+
+\textit{The proper time of the flow.} Let $\Omega$ be small and $u'=e^{i\omega}u$ a neighboring point with the same $\Omega$. By Eq.~(\ref{eq:F}) the normalized overlap of the two states is
+\begin{equation}
+ \bigl|\det\bigl(1+i\,\Omega^{-1/2}\omega\,\Omega^{-1/2}\bigr)\bigr|^{-1} . \label{eq:nearoverlap}
+\end{equation}
+If the two points are at the same time for an observer who moves with the subsystem, $\text{tr}\,\Omega^{-1}\omega=0$, this is
+\begin{equation}
+ \Bigl[1+\frac{ds^2}{L^2}\Bigr]^{-1} ,\qquad L=\sqrt{\det\Omega} , \label{eq:length}
+\end{equation}
+with the metric (\ref{eq:metric}). The subsystem resolves the length $L$. The motion (\ref{eq:timelike}) during the modular time $s$ is $\omega=-\Omega s$, for which $ds^2=-L^2s^2$. The proper time that passes is
+\begin{equation}
+ \tau=L\,s , \label{eq:propertime}
+\end{equation}
+in every state of motion and for every cutoff. In one unit of modular time a subsystem moves in time by the length that it resolves. The overlap of its state with the one before is then $(1+s^2)^{-1}$, a number that contains no length.
+
+With the generator $-\frac12(\ln\rho_A+\ln\rho_B)$, which treats the species alike, the unpaired spins have the density matrix of a system at the temperature $1/L$, and Eq.~(\ref{eq:propertime}) is the general rule that the unit of modular time is the inverse temperature.
+
+This is the flow of the $A$ spins of $C$ by themselves. Its rate depends on the cutoff, because it leaves out the $B$ spins, with which the $A$ spins are correlated. By Theorem~5 of chapter \ch{time} it is not the flow of a region that contains both, and it is not the time of an observer. Section~\ref{sec:desitter} has the flow of such a region.
+
+\section{Conformal symmetry}
+\label{sec:conformal}
+
+The light cones remain the same under the transformations that take light rays into light rays. For the states of the pairs these transformations mix the operators that create and annihilate spins.
+
+\subsection{Bogoliubov transformations}
+
+The operators $a_\alpha$ and $b^\dagger_\beta$ both lower the difference $N_A-N_B$ by one. The commutators of the four-component operator $Z=(a,b^\dagger)$ define a Hermitian form of signature $(2,2)$,
+\begin{equation}
+ \bigl[Z_i,Z_j^\dagger\bigr]=\Gamma_{ij},\qquad\Gamma=\begin{pmatrix}1&0\\0&-1\end{pmatrix} . \label{eq:Psi}
+\end{equation}
+The linear transformations of $Z$ that preserve them form the group U(2,2) of the matrices with
+\begin{equation}
+ M^\dagger\Gamma M=\Gamma,\qquad M=\begin{pmatrix}{\cal A}&{\cal B}\\{\cal C}&{\cal D}\end{pmatrix} , \label{eq:M}
+\end{equation}
+and are represented by unitary operators $U_M$, with $U_MZ\,U_M^\dagger=M^{-1}Z$. The generators are the bilinear operators $Z^\dagger\Gamma KZ$ with $K$ in the Lie algebra. These are all the Bogoliubov transformations of $a$ and $b$ that preserve $N_A-N_B$.
+
+Among the states with $N_A=N_B$ the state $\ket u$ is, up to a factor, the only one annihilated by the two operators $a-u\,b^\dagger$. The transformed state $U_M\ket u$ also has $N_A=N_B$, because $U_M$ commutes with $N_A-N_B$, and it is annihilated by the transformed operators, which are linear combinations of the two components of $a-u_1b^\dagger$ with another matrix $u_1$ in U(2). It is therefore proportional to $\ket{u_1}$,
+\begin{align}
+ U_M\ket u&=\frac1{\det({\cal C}u+{\cal D})}\,\ket{u_1}, \nonumber\\
+ u_1&=({\cal A}u+{\cal B})({\cal C}u+{\cal D})^{-1} , \label{eq:map}
+\end{align}
+where the phase of $U_M$ is that of the generators in the order written (Appendix~\ref{app:conformal}). As $U_M$ is unitary, the two-point function transforms as that of a primary field of dimension 1,
+\begin{equation}
+ \frac1{\det(1-u_1'^\dagger u_1)}=\frac{\det({\cal C}u'+{\cal D})^*\,\det({\cal C}u+{\cal D})}{\det(1-\up)} , \label{eq:cov}
+\end{equation}
+and light rays are mapped to light rays. The multiples of the identity act trivially on $u$, and SU(2,2) with its 15 parameters is the conformal group of four-dimensional spacetime, in its known action on U(2) \cite{penrose,kuzenko}.
+
+The transformations with ${\cal B}={\cal C}=0$ act as $u\mapsto{\cal A}u{\cal D}^\dagger$. They rotate the $A$ and the $B$ spins and shift the phase, and are the isometries of $\mathbb R\times S^3$. The other eight generators contain $a^\dagger_\alpha b^\dagger_\beta$ and $a_\alpha b_\beta$, which change the number $N$ of unpaired spins of each species. A boost therefore changes this number, and a state with a definite number would single out a frame of reference. The states $\ket u$, in which all numbers have equal weight, are mapped to each other up to a factor. Space can thus consist of discrete pairs and have the symmetry of special relativity at the same time. A lattice has a frame of reference, because its points can be counted. The number of the pairs of a subsystem has no value, and there is nothing to count. The vacuum $\vac$ contains no subsystem at a point and is invariant.
+
+\subsection{Example: an observer in de Sitter space}
+\label{sec:desitter}
+
+De Sitter space with the expansion rate $H_0$ has the metric $(-d\eta^2+d\Omega_3^2)/(H_0\cos\eta)^2$ with $|\eta|<\frac\pi2$ and the same light cones as $\mathbb R\times S^3$. An observer at rest at $\chi=0$ has the proper time $dt=d\eta/(H_0\cos\eta)$. The transformations that translate this time are generated by $H_0K_1$, where
+\begin{align}
+ K_0&=H=\tfrac12\sum_\alpha\bigl(a^\dagger_\alpha a_\alpha+b^\dagger_\alpha b_\alpha\bigr)+1, \nonumber\\
+ K_1&=\tfrac12\sum_\alpha\bigl(a^\dagger_\alpha b^\dagger_\alpha+a_\alpha b_\alpha\bigr) . \label{eq:K}
+\end{align}
+By Eq.~(\ref{eq:map}) $e^{iH_0tK_1}$ acts on $u=e^{i\eta}$ as
+\begin{equation}
+ \delta u=\tfrac i2(1+u^2)\,H_0\,\delta t=i\,u\cos\eta\,H_0\,\delta t , \label{eq:static}
+\end{equation}
+which is $\delta\eta=\cos\eta\,H_0\,\delta t$. From $\eta=0$ the point moves to $\eta=2\arctan\tanh(\frac12H_0t)$ and approaches $\frac\pi2$ for $t\to\infty$. A point away from the observer, at the distance $r=\sin\chi/(H_0\cos\eta)$, moves along the same time translation with the proper time $\sqrt{1-H_0^2r^2}\,dt$. The commutators are $[K_0,K_1]=iK_2$, $[K_1,K_2]=-iK_0$ and $[K_2,K_0]=iK_1$, those of SU(1,1), so that
+\begin{equation}
+ [K_1,[K_1,K_0]]=-K_0 . \label{eq:su11}
+\end{equation}
+The mean of $K_0$ therefore obeys $d^2\langle K_0\rangle/dt^2=H_0^2\,\langle K_0\rangle$. If all spins are in singlets at $t=0$, $\langle K_0\rangle=1$ with zero derivative, and
+\begin{equation}
+ \langle K_0\rangle=\cosh H_0t . \label{eq:cosh}
+\end{equation}
+The mean number of unpaired spins of each species is $\cosh H_0t-1$. By Eq.~(\ref{eq:coef}) the mean number of all pairs of $C$ at given $N$ is $[N(1+q^2)+2q^2]/(1-q^2)\simeq(N+1)/\varepsilon$ with the cutoff of Sec.~\ref{sec:resolution}. It grows as $\cosh H_0t$ as well, and $C$ receives these pairs from the others. Chapters \ch{expansion} and \ch{scales} use this example.
+
+\textit{One time for all clocks.} That $C$ is found at the point $u$ when a clock shows 0 is a relation of the patch and the clock that is recorded outside of both. By the corollary of Theorem~5 in chapter \ch{time} its evolution is that of the patch, with the spins of both species. What has been found is an outcome with a date and does not change the generator, which is that of the mean state of the patch. This state is thermal with respect to $H_0K_1$, and one unit of the modular time is the proper time $2\pi/H_0$. Chapter \ch{gravity} obtains this from the overlap of two points on the line of the observer, which is periodic in imaginary time. The period is the same for every helicity.
+
+The transformation $e^{iH_0tK_1}$ moves every point $u$ in the same way, whatever the cutoff is with which it has been found. It also keeps the length $L$ that $C$ resolves, measured in the metric of de Sitter space. For a finite $\Omega$ both hold up to relative corrections of the order $\Omega$. All clocks in the patch thus show one proper time. The reason is that a region has one density matrix, and therefore one flow. Particles of different kinds that do not interact are uncorrelated in this state, each kind with the generator $H/T$ for the energy $H$ of the observer and the same $T$, so that each is a clock for the other at the same rate. Chapter \ch{gravity} finds the same for clocks with interactions. The clocks do not have to be alike, they do not have to resolve the same length, and they do not have to have the same temperature, because the temperature of a single body is an outcome.
+
+\subsection{Equal amplitudes from the symmetry}
+
+In Sec.~\ref{sec:sub} all sizes have the same amplitude because $C$ is a single subsystem. The conformal symmetry gives the same result independently. Let the number $N$ have the weight $c_N\ge0$, so that the state is $\sum_N\sqrt{c_N}\,\ket{u,N}$, and the overlap is
+\begin{equation}
+ F(u',u)=\sum_{N=0}^\infty c_N\,\text{tr}\,D^{(N/2)}(\up) . \label{eq:Fc}
+\end{equation}
+
+\textit{Theorem.} If for every transformation of SU(2,2) there is a function $\Lambda$ with $F(u_1',u_1)=\Lambda(u')^*\Lambda(u)F(u',u)$, then either all $c_N$ are equal, or $c_N=0$ for all $N\ge1$.
+
+The proof is given in Appendix~\ref{app:theorem}. The symmetry determines the term with $N+1$ from that with $N$, which leaves only the functions $\det(1-\up)^{-p}$ with one free parameter $p=c_1/c_0$. At the second order in $V=\up$ such a function contains
+\begin{equation}
+ \frac{p(p+1)}2\,\text{tr}\,D^{(1)}(V)+\frac{p(p-1)}2\,\det V . \label{eq:second}
+\end{equation}
+The second term is the contribution of two pairs in which the two $A$ spins form a singlet. In $\ket u$ the spins are symmetric and it is absent, so $p=1$ or $p=0$.
+
+By Proposition~3 equal $c_N$ mean that all sizes $k$ of the subsystem have the same weight. The conformal symmetry of spacetime and the fact that the boundary of a subsystem is not a property of the closed system thus select the same state.
+
+\section{Minkowski space}
+\label{sec:minkowski}
+
+So far the positions have formed a three-sphere. Flat space has the same light cones, and in it the states of a subsystem are waves with a definite relation between energy and momentum.
+
+\subsection{Coordinates}
+
+Minkowski space is U(2) with the light cone of one point removed, for which we take $u=-1$ \cite{uhlmann,penrose}. The remaining points have the coordinates
+\begin{equation}
+ u=\frac{1+\frac i2x}{1-\frac i2x},\qquad x=t-\mathbf x\cdot\sigv , \label{eq:cayley}
+\end{equation}
+with a Hermitian matrix $x$ and $-\det x=-t^2+\mathbf x^2$. Near $x=0$ this is $u\simeq1+ix$, so that $t$ and $\mathbf x$ agree with $\eta$ and with $\chi\mathbf n$ in units of the radius of the three-sphere. Under this map
+\begin{equation}
+ 1-\up=\bigl(1+\tfrac i2x'\bigr)^{-1}\,i(x'-x)\,\bigl(1-\tfrac i2x\bigr)^{-1} . \label{eq:diff}
+\end{equation}
+The states
+\begin{equation}
+ \ket x=\frac{\ket u}{\det(1-\frac i2x)}=\frac{\ket{\eta,g}}{|\det(1-\frac i2x)|} \label{eq:ketx}
+\end{equation}
+contain the conformal factor of the map from $\mathbb R\times S^3$ to Minkowski space, and their overlap is
+\begin{align}
+ \braket{x'}x&=\frac1{\det[i(x'-x)+\varepsilon]} \nonumber\\
+ &=\frac1{(\mathbf x'-\mathbf x)^2-(t'-t-i\varepsilon)^2} , \label{eq:xx}
+\end{align}
+which is $4\pi^2$ times the two-point function of the massless scalar field $\varphi$ in Minkowski space.
+
+\subsection{Momentum}
+\label{sec:momentum}
+
+The translations of $x$ are generated by the operators
+\begin{equation}
+ P^0=\xi^\dagger\xi,\qquad\mathbf P=\xi^\dagger\sigv\,\xi,\qquad\xi_\alpha=\tfrac12\bigl(a_\alpha+b^\dagger_\alpha\bigr) , \label{eq:P}
+\end{equation}
+and the state of the point $x$ is
+\begin{equation}
+ \ket x=e^{i(P^0t-\mathbf P\cdot\mathbf x)}\ket{x=0} \label{eq:translate}
+\end{equation}
+(Appendix~\ref{app:momentum}). In terms of Eq.~(\ref{eq:K}) $P^0=\frac12(K_0+K_1)$. All components of $\xi$ and $\xi^\dagger$ commute with each other, because the commutators of $a$ and of $b^\dagger$ cancel. In their common eigenbasis $\xi$ is a vector in $\mathbb C^2$, the operators $a-b^\dagger$ and $b-a^\dagger$ are the derivatives with respect to $\xi^*$ and $\xi$, and $\ket{x=0}$ is the constant function $1/\pi$. The momentum obeys
+\begin{align}
+ \xi\xi^\dagger&=\tfrac12\left(P^0+\mathbf P\cdot\sigv\right), \nonumber\\
+ (P^0)^2-\mathbf P^2&=4\det\xi\xi^\dagger=0 . \label{eq:masslessP}
+\end{align}
+The energy $P^0=|\xi_1|^2+|\xi_2|^2$ is positive, and the momentum is null, $P^0=|\mathbf P|$. The subsystem is one massless particle, and $\ket x$ is $2\pi\,\varphi(x)\vac$ with the field $\varphi$ in Minkowski space. In the basis of $\xi$ the overlap (\ref{eq:xx}) is a Gaussian integral,
+\begin{align}
+ \braket{x'}x&=\int\!\frac{d^4\xi}{\pi^2}\,e^{-i\xi^\dagger(x'-x)\xi} \nonumber\\
+ &=\int\!\frac{d^3p}{4\pi|\mathbf p|}\,e^{-i|\mathbf p|(t'-t)+i\mathbf p\cdot(\mathbf x'-\mathbf x)} . \label{eq:gauss}
+\end{align}
+The equal Schmidt coefficients make the wave function of $\ket{x=0}$ constant in $\xi$, and this gives the Lorentz-invariant measure on the forward light cone in momentum space. The $i\varepsilon$ in Eq.~(\ref{eq:xx}) comes from a factor $e^{-\varepsilon P^0}$, which has the same limit as the factor $e^{-\varepsilon N}$.
+
+The common phase of $\xi_1$ and $\xi_2$ does not enter the momentum. It is conjugate to $N_A-N_B$, which is zero for pairs. In a state in which this difference has a definite value the phase is not observable.
+
+\textit{Example.} The state $\ket0$, in which all spins of $C$ are in singlets, is a wave packet in Minkowski space. It is annihilated by $a$ and $b$, and its wave function in the basis of $\xi$ is proportional to $e^{-2\xi^\dagger\xi}=e^{-2|\mathbf p|}$. Its mean energy is $\frac12$, as follows from $P^0=\frac12(K_0+K_1)$ as well. Its amplitude at the point $x$ is
+\begin{equation}
+ \braket x0=\frac1{(1+\frac i2t)^2+\frac14\mathbf x^2} . \label{eq:packet}
+\end{equation}
+This is a spherical wave that contracts for $t<0$ and expands for $t>0$. On the three-sphere it is the constant mode. The unit of length is the radius of the three-sphere, and 2 is the distance at which the amplitude at $t=0$ has fallen to one half.
+
+\section{Particles from divided pairs}
+\label{sec:fields}
+
+A subsystem of whole pairs is a particle without helicity. This section describes the particles that arise when the boundary of a subsystem divides pairs. It finds their helicity and their wave equations, shows which of them are bosons and which fermions, and finds which of them have a local energy density, which is the source of gravity in chapter \ch{gravity}.
+
+\subsection{Divided pairs}
+\label{sec:divided}
+
+So far $C$ contained whole pairs. A subsystem may be any set of spins, as in chapter \ch{time}, and $C$ can contain one spin of a pair and not the other. Such a pair is called divided. One species can then have more unpaired spins than the other. It is then said to have $|N_A-N_B|$ spins in excess. Let $C$ contain $k$ whole pairs in the state $\ket g^{\otimes k}$ and in addition a $B$ spin, whose partner is found outside in a state for which this spin is in $\ket{\tilde\beta}_B$. If the $B$ spins of the whole pairs have the total spin $\frac N2$, the additional spin changes it to $\frac12(N+1)$ or $\frac12(N-1)$. In the first case it joins the $N$ symmetric $B$ spins. In the second it forms a singlet with one of them, and there is one $A$ spin more than there are $B$ spins. In terms of the operators of Sec.~\ref{sec:sub}, with all $k$ at the same amplitude, the state is
+\begin{equation}
+ \sum_N\frac1{\sqrt{N+1}}\Bigl[\,b^\dagger_\beta\ket{g,N}\otimes\ket{\mu^+_N}+\tilde b_\beta\ket{g,N}\otimes\ket{\mu^-_N}\Bigr] , \label{eq:divided}
+\end{equation}
+with $\tilde b_\beta=\sum_\gamma\epsilon_{\beta\gamma}b_\gamma$ and orthogonal states $\ket{\mu_N^\pm}$ of the multiplicity spaces that have the same norm for all $N$. Since $b_\gamma\ket{g,N}=\sum_\alpha g_{\alpha\gamma}a^\dagger_\alpha\ket{g,N-1}$, the second term has one $A$ spin in excess. For one divided pair $N_A-N_B=\mp1$. The sign depends on the state of $C$, while the difference is odd in any case. It is the same modulo 2 whether the spins in singlets are counted or not. In general $N_A-N_B$ is even or odd with the number of divided pairs, and this parity does not change when whole pairs enter or leave $C$. The operators $a^\dagger_\alpha b^\dagger_\beta$ and $a_\alpha b_\beta$, which generate the conformal transformations, leave $N_A-N_B$ itself unchanged. The exchange of a single spin with one outside can change it by $\pm2$, and so can the transfer of a whole pair if $C$ contains a divided one.
+
+Compared with the whole pairs alone, the energy is higher by $1/2R$ in the first term of Eq.~(\ref{eq:divided}) and lower by $1/2R$ in the second. The probabilities are $(N+2)/(2N+2)$ and $N/(2N+2)$. An additional spin that forms no singlet in $C$ raises the energy by $1/2R$. This is the case in chapters \ch{scales} and \ch{forces}.
+
+The factor $(N+1)^{-1/2}$ arises because the addition of a spin preserves the norm, while $b^\dagger_\beta$ multiplies the amplitude by $\sqrt{N+1}$. Without it the states are mapped to each other by the conformal group. From $U_MZ\,U_M^\dagger=M^{-1}Z$ and Eq.~(\ref{eq:map}) it follows that
+\begin{equation}
+ U_M\,b^\dagger_\beta\ket u=\frac1{\det({\cal C}u+{\cal D})}\sum_\gamma\bigl[({\cal C}u+{\cal D})^{-1}\bigr]_{\beta\gamma}\,b^\dagger_\gamma\ket{u_1} . \label{eq:spinor}
+\end{equation}
+This is the transformation of a field with a spinor index. At $x=0$, where $a\ket u=b^\dagger\ket u$, the states $b^\dagger_\beta\ket u$ are $\xi_\beta\ket x$. They are the covariant states at a point, and the fields below are defined with them. A divided pair as it is found in Eq.~(\ref{eq:divided}) belongs to the same space of states with one spin in excess. With its factor it is a wave packet.
+
+\subsection{Fields of nonzero helicity}
+
+The operators $\xi^\dagger_\alpha$ and $\xi_\alpha$ change $N_A-N_B$ by $+1$ and $-1$ and commute with the translations. Applied $2h$ times to $\ket x$ they give states with $2h$ spins $A$ or $B$ in excess,
+\begin{align}
+ \psi^{(h)\dagger}_{\alpha_1\dots\alpha_{2h}}(x)\vac&=\frac1{2\pi}\,\xi^\dagger_{\alpha_1}\cdots\xi^\dagger_{\alpha_{2h}}\ket x, \nonumber\\
+ \psi^{(h)}_{\alpha_1\dots\alpha_{2h}}(x)\vac&=\frac1{2\pi}\,\xi_{\alpha_1}\cdots\xi_{\alpha_{2h}}\ket x , \label{eq:phi}
+\end{align}
+and define a field $\psi^{(h)}$ with $2h$ symmetric spinor indices. For $h=0$ it is the scalar field $\varphi$. A rotation about the direction of $\mathbf P$ multiplies $\xi$ by a phase, so these states have a definite helicity,
+\begin{equation}
+ \lambda=\tfrac12\left(N_A-N_B\right)=\pm h , \label{eq:helicity}
+\end{equation}
+with $\lambda=h$ for the particle created by $\psi^{(h)\dagger}$ and $\lambda=-h$ for its antiparticle, created by $\psi^{(h)}$. A particle with one $B$ spin in excess has the helicity $-\frac12$ at every momentum, and one with one $A$ spin in excess has $+\frac12$. A reversal of the sign would require the other species. The exchange interaction acts within a species. The first is therefore exchanged between $B$ spins, and the second between $A$ spins. Which spins a subsystem gains or loses in this process is the subject of chapters \ch{scales} and \ch{forces}. The Hilbert space of all states of $A$ and $B$ spins contains the one-particle states of every helicity, each with multiplicity one, and for each helicity they are an irreducible representation of the conformal group \cite{mack69}.
+
+With $y=x'-x$ and $Y=i y+\varepsilon$ the two-point function follows from Eq.~(\ref{eq:gauss}) with $2h$ factors $\xi$ and $\xi^\dagger$ under the integral,
+\begin{align}
+ \langle\psi^{(h)}_{\alpha_1\dots}(x')&\,\psi^{(h)\dagger}_{\beta_1\dots}(x)\rangle \nonumber\\
+ &=\frac1{4\pi^2\det Y}\sum_\tau\prod_{i=1}^{2h}\left(Y^{-1}\right)_{\alpha_i\beta_{\tau(i)}} , \label{eq:Wh}
+\end{align}
+where the sum is over the permutations $\tau$ of the $2h$ indices. This is a derivative of order $2h$ of the overlap (\ref{eq:xx}) with respect to the elements of $x'-x$, so that the overlap of the pairs contains the two-point functions of all these fields. The function is homogeneous of degree $-2(h+1)$ in $y$, and the field has the scaling dimension
+\begin{equation}
+ \Delta=h+1 . \label{eq:dimension}
+\end{equation}
+
+\begin{table*}
+\caption{The massless fields with a local energy-momentum tensor. The first column gives the spins in excess, which determine the helicity. The field equations are those in Minkowski space, with $\Box=-\partial_t^2+\nabla^2$ and the electric and magnetic fields $\mathbf E$ and $\mathbf B$. The fields $\psi$ and $\mathbf f$ contain both signs of the helicity, for the particle and the antiparticle of $\psi$ and for the two circular polarizations of $\mathbf f$. The energy and the degeneracy refer to $\mathbb R\times S^3$ with unit radius, for each sign and with $n=\min(N_A,N_B)=0,1,2,\dots$}
+\label{tab:fields}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$N_A-N_B$ & Helicity $\lambda$ & Dimension $\Delta$ & Field equation & Energy & Degeneracy \\
+\colrule
+$0$ & $0$ & $1$ & $\Box\varphi=0$ & $n+1$ & $(n+1)^2$ \\
+$\pm1$ & $\pm\frac12$ & $\frac32$ & $(\partial_t+\sigv\cdot\nabla)\psi=0$ & $n+\frac32$ & $(n+1)(n+2)$ \\
+$\pm2$ & $\pm1$ & $2$ & $i\,\partial_t\mathbf f=\nabla\times\mathbf f,\ \nabla\cdot\mathbf f=0,\quad\mathbf f=\mathbf E+i\mathbf B$ & $n+2$ & $(n+1)(n+3)$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\textit{Field equations.} By Eq.~(\ref{eq:masslessP}) $\xi$ is the momentum spinor of the spinor-helicity formalism, $(P^0-\mathbf P\cdot\sigv)\,\xi=0$. For every $h>0$ the field therefore obeys
+\begin{equation}
+ \sum_\beta\left(\partial_t+\sigv\cdot\nabla\right)_{\alpha\beta}\psi^{(h)}_{\beta\alpha_2\dots\alpha_{2h}}=0 . \label{eq:wave}
+\end{equation}
+For $h=\frac12$ this is the Weyl equation of a right-handed fermion $\psi=\sqrt2\,\psi^{(1/2)}$, with the Lagrangian ${\cal L}=i\psi^\dagger(\partial_t+\sigv\cdot\nabla)\psi$. For $h=1$ the three components of the symmetric $\psi^{(1)}_{\alpha\beta}$ form a complex vector $\mathbf f=\mathbf E+i\mathbf B$ of the electric and the magnetic field, and Eq.~(\ref{eq:wave}) is equivalent to the source-free Maxwell equations
+\begin{equation}
+ i\,\partial_t\mathbf f=\nabla\times\mathbf f,\qquad\nabla\cdot\mathbf f=0 , \label{eq:maxwell}
+\end{equation}
+with the Lagrangian ${\cal L}=-\frac14F_{\mu\nu}F^{\mu\nu}=\frac12\text{Re}\,\mathbf f^2$. The adjoint fields are left-handed.
+
+\textit{Spectrum on the three-sphere.} The states with $N_A$ and $N_B$ spins have the energy $\frac12(N_A+N_B)+1$ by Eq.~(\ref{eq:H}) and the degeneracy $(N_A+1)(N_B+1)$. For $N_A-N_B=0$, $\pm1$ and $\pm2$ these are the levels of the massless scalar, Weyl and Maxwell fields on $\mathbb R\times S^3$, as shown in Fig.~\ref{fig:numbers} and Table~\ref{tab:fields}. For each helicity the states at the points $(\eta,g)$ and $(\eta+\pi,-g)$ differ by a constant phase, as they do for pairs.
+
+\begin{figure}
+\includegraphics[width=0.94\columnwidth]{fig_numbers}
+\caption{The states with $N_A$ and $N_B$ spins. Each symbol is a multiplet of $(N_A+1)(N_B+1)$ states. The thin falling lines connect multiplets with the same energy $E=\frac12(N_A+N_B)+1$ on $\mathbb R\times S^3$ and are drawn for the integer values of $E$ written on them. Along each rising diagonal the helicity $\lambda=\frac12(N_A-N_B)$ is constant, and the multiplets are the modes of one massless field. Filled symbols are the modes of the fields with a local energy-momentum tensor.}
+\label{fig:numbers}
+\end{figure}
+
+\textit{One subsystem is one particle.} By Wigner's definition a particle is a system whose states are an irreducible unitary representation of the Poincar\'e group with positive energy \cite{wigner}. The states of a subsystem with a given $N_A-N_B$ are such a representation. In the basis of $\xi$ they are the functions on the forward light cone (\ref{eq:masslessP}) that have the helicity (\ref{eq:helicity}). A Lorentz transformation multiplies $\xi$ by a matrix of SL(2,$\mathbb C$). These matrices take every momentum into every other one, and a rotation about the momentum changes a state by a phase only, so that no part of the space is invariant by itself \cite{mack69}. That a subsystem is a particle is therefore no further identification. The number of its pairs is not observed, and its mass is zero. Pairs that do not share one rotation and one phase belong to several subsystems and are several particles.
+
+\textit{Example.} A left-handed fermion in a space of radius $R$ has at least one $B$ spin and no $A$ spin. This is a doublet with the energy $3/2R$, of which $1/2R$ is that of the spin and $1/R$ the zero-point energy. With one more unpaired spin of each species the energy is $5/2R$, and there are $2\cdot3=6$ states, an $A$ spin $\frac12$ and a $B$ spin 1. In terms of the frequency $\omega=\frac32,\frac52,\dots$ the degeneracy is $\omega^2-\frac14$. All states with one $B$ spin in excess are connected by the operators $a^\dagger_\alpha b^\dagger_\beta$ and $a_\alpha b_\beta$, and they are the modes of one Weyl field with one handedness.
+
+\subsection{Several particles}
+\label{sec:several}
+
+Distinct particles occupy subsystems with no spin in common. Their state space is a tensor product, but identical particles occupy only some of its states. Let $c^\dagger$ create a particle in some state. The state of two particles is even or odd under their exchange if $c\,c^\dagger=q\,c^\dagger c+1$ with $q=1$ or $-1$. For three and more particles the permutations also have representations of several dimensions. They are equivalent to bosons or fermions with an additional internal state on which no observable acts \cite{dhr,dr}.
+
+\textit{Proposition 5.} Particles that consist of whole pairs are bosons.
+
+\textit{Proof.} The exchange of two subsystems of whole pairs is a permutation $\Pi$ of the pairs, and $\Pi\Phi=\Phi$. An outcome can say that one of the two is at the point $u$ and the other at $u'$. It cannot say of which pairs each of them consists. This would be a list, which fixes the number of the pairs, and a subsystem with a definite number has no phase and is not at a point. The projector of the outcome commutes with $\Pi$, and the state conditioned on it is even as well. If the sizes differ, the exchange takes the counts $k$ and $k'$ into $k'$ and $k$. By Eq.~(\ref{eq:commonphase}) all divisions of a given number of pairs have the same amplitude, so that the state is even for them as well. $\square$
+
+For whole pairs $N_A=N_B$, and the helicity is zero. If each of two subsystems contains one spin of a divided pair, only their exchange together with the partners is a permutation of whole pairs. The exchange of the subsystems alone is then the same as that of the partners, and $\Phi$ does not fix its sign. Two $A$ spins of $\Phi$ are in an even state with the probability $\frac34$ and in an odd one with $\frac14$ if the number of pairs is large (chapter \ch{singlet}). The sign follows from the light cones.
+
+\subsection{Bosons and fermions}
+\label{sec:statistics}
+
+Particles move on light cones, so nothing that is exchanged can connect two points at a spacelike distance. What is measured at one of them then has no influence on the other (Postulate 1), and the observables at the two points commute. The common phase of the spins in excess is not observable (Sec.~\ref{sec:momentum}), so an observable contains the fields $\psi^{(h)\dagger}$ and $\psi^{(h)}$ in equal numbers.
+
+\textit{Proposition 6.} For $h>0$ the observables at spacelike distances commute if and only if the particles of $\psi^{(h)}$ are bosons for integer $h$ and fermions for half-integer $h$.
+
+\textit{Proof.} The field $\psi^{(h)}$ annihilates a particle and creates an antiparticle. With $c\,c^\dagger=q\,c^\dagger c+1$ for both,
+\begin{equation}
+ \psi_\beta(x)\,\psi^\dagger_\gamma(x')-q\,\psi^\dagger_\gamma(x')\,\psi_\beta(x)=D_{\beta\gamma}(x,x') \label{eq:Dq}
+\end{equation}
+is a number, equal to its vacuum expectation value. The function $\langle\psi^\dagger(x')\,\psi(x)\rangle$ is obtained from Eq.~(\ref{eq:Wh}) by $y\to-y$. At spacelike distances, where the limit $\varepsilon\to0$ is regular, this multiplies it by $(-1)^{2h}$, and
+\begin{equation}
+ D(x,x')=\bigl[1-(-1)^{2h}q\bigr]\,\langle\psi(x)\,\psi^\dagger(x')\rangle . \label{eq:Dspace}
+\end{equation}
+For both signs of $q$ the terms with four fields cancel in the commutator
+\begin{align}
+ [\psi^\dagger_\alpha(x)\psi_\beta(x),&\,\psi^\dagger_\gamma(x')\psi_\delta(x')]=\psi^\dagger_\alpha(x)D_{\beta\gamma}(x,x')\psi_\delta(x') \nonumber\\
+ &-\psi^\dagger_\gamma(x')D_{\delta\alpha}(x',x)\psi_\beta(x) . \label{eq:commute}
+\end{align}
+It vanishes for all components only for $D=0$, that is for $q=(-1)^{2h}$, and then all observables at the two points commute. $\square$
+
+For whole pairs the result is Proposition~5. The fields themselves commute or anticommute at spacelike distances. A single spin in excess, together with the pairs that accompany it, is a fermion. The commutators of $a$ and $b$ describe the symmetric spin states within one subsystem and are not affected. The premise is that of the spin-statistics theorem \cite{pauli}, and here it follows from the light cones of the pairs.
+
+\subsection{Local energy density}
+\label{sec:energy}
+
+A field theory has a local energy density if there is a tensor $T^{\mu\nu}(x)$, a polynomial in the fields at $x$ and a finite number of their derivatives, with
+\begin{equation}
+ \int\!d^3x\;T^{0\mu}=P^\mu . \label{eq:Tint}
+\end{equation}
+This tensor is the source of gravity in chapter \ch{gravity}.
+
+\textit{Proposition 7.} The energy and the momentum of the free field $\psi^{(h)}$ are the integrals of a local density if and only if $h\le1$.
+
+\textit{Proof.} Only the terms quadratic in the fields $\psi^{(h)}$ and $\psi^{(h)\dagger}$ have matrix elements between one-particle states, and a term with $r$ derivatives has the scaling dimension $2(h+1)+r$ by Eq.~(\ref{eq:dimension}). The momentum has the dimension 1 and the volume $-3$, so that only terms of dimension 4 contribute to Eq.~(\ref{eq:Tint}), and
+\begin{equation}
+ r=2-2h . \label{eq:m}
+\end{equation}
+Since the number of derivatives cannot be negative, $h\le1$. For $h=0$, $\frac12$ and 1 there are 2, 1 and 0 derivatives, and Appendix~\ref{app:energy} gives the tensors. $\square$
+
+\textit{The helicities that occur.} The interaction of the spins is the exchange of two spins of one species (chapter \ch{time}). We describe what passes between two subsystems in one exchange as a subsystem, and thus as one particle. Besides whole pairs, whose number is not observed, it contains at most these two spins. It has at most two spins in excess, and its helicity is 0, $\pm\frac12$ or $\pm1$. The transfer of more spins consists of several exchanges, with a particle in each. The energy and the momentum of everything that is exchanged therefore have a local density.
+
+\textit{Agreement with the energy.} The energies of particles and antiparticles are both positive, and this gives the same statistics. In a term of the form $\psi^{(h)\dagger}\partial^r\psi^{(h)}$ of the density the operator $c^\dagger c$ of the particles has a coefficient $\alpha$, and the operator $d\,d^\dagger$ of the antiparticles the coefficient $(-1)^r\alpha$. With the fields in the other order $d^\dagger d$ has a coefficient $\beta$ and $c\,c^\dagger$ the coefficient $(-1)^r\beta$. The coefficients of the numbers of particles and of antiparticles are
+\begin{equation}
+ \alpha+(-1)^rq\,\beta\qquad\text{and}\qquad\beta+(-1)^rq\,\alpha . \label{eq:signs}
+\end{equation}
+They have the same sign for $q=(-1)^r$, which by Eq.~(\ref{eq:m}) is $(-1)^{2h}$. For the other sign of $q$ they are opposite.
+
+\textit{Helicity above 1.} States with more than two spins in excess are massless particles as well. No exchange of two spins contains them, and their energy has no local density. Every other covariant field of the same helicity is a derivative of $\psi^{(h)}$ and has a larger dimension. A potential such as the metric perturbation of linearized gravity has a smaller one, but it is defined only up to gauge transformations. For free fields the bound is an elementary form of the theorem of Weinberg and Witten \cite{weinbergwitten}, which excludes a Lorentz-covariant energy-momentum tensor for massless particles with $|\lambda|>1$ also when they interact. For $h=2$ the field $\psi^{(2)}$ is the linearized Weyl tensor of a gravitational wave, for which no gauge-invariant local energy density exists.
+
+\subsection{Mass}
+\label{sec:mass}
+
+All fields found here are massless, because one subsystem has one spinor $\xi$. With two subsystems the momentum is the sum of two null momenta. For the momentum spinors $\xi$ and $\zeta$ the invariant mass is
+\begin{equation}
+ m=2\,|\xi_1\zeta_2-\xi_2\zeta_1| . \label{eq:mass}
+\end{equation}
+Two particles with opposite momenta and the energy $E$ each have, for example, $\xi=(\sqrt E,0)$ and $\zeta=(0,\sqrt E)$, and $m=2E$. One subsystem alone has no mass. The mass of a quark or a lepton arises when a particle with a $B$ spin in excess turns into one with an $A$ spin in excess and back, by exchange with other spins (chapters \ch{couplings} and \ch{leptons}).
+
+\subsection{Particle and antiparticle}
+\label{sec:cpt}
+
+A particle and its antiparticle have the same mass. For local fields this is the $CPT$ theorem. In the spins it is a statement about partners.
+
+\textit{A pair read from the other end.} By Eq.~(\ref{eq:conditional}) an outcome $w$ of a measurement on $B$ leaves the spin $A$ in the state $uw$. If $A$ is measured and found in $uw$, the spin $B$ is left in the state that belongs to $w=u^\dagger(uw)$. Read from $A$ to $B$ the same pair is therefore described by $u^\dagger$. Let $\Theta$ exchange the two spins of each pair and take the complex conjugate of the amplitudes,
+\begin{equation}
+ \Theta\,a_\alpha\Theta^{-1}=b_\alpha,\qquad\Theta\,b_\alpha\Theta^{-1}=a_\alpha,\qquad\Theta\ket0=\ket0 . \label{eq:theta}
+\end{equation}
+Then $\Theta\ket u=\ket{u^\dagger}$. By Eq.~(\ref{eq:cayley}) this is the point $-x$, so that all four coordinates change their sign. From $\Theta\,\xi_\alpha\Theta^{-1}=\xi_\alpha^\dagger$ and Eq.~(\ref{eq:P}) it follows that the energy and the momentum stay, while $N_A-N_B$ and with it the helicity change their sign. The state $\psi^{(h)\dagger}(x)\vac$ goes over into $\psi^{(h)}(-x)\vac$. The operation takes a particle into its antiparticle with the same momentum. This is $CPT$.
+
+\textit{With all interactions.} A spin that is added to a subsystem is missing in the rest. What is a particle for one part of the vacuum is therefore an antiparticle for the other part, and this holds whatever the interactions are.
+
+\textit{Proposition 8.} Let the state of the whole be pure, and let the vacuum not change if it is rotated by $\pi$. The generator of one half of the vacuum then has the same levels for opposite charges. If the vacuum is Lorentz invariant, so that this generator is that of the boosts, a particle and its antiparticle have the same mass.
+
+\textit{Proof.} A plane divides the vacuum into the parts $C$ and $C'$. With the Schmidt decomposition $\sum_n\sqrt{p_n}\,\ket n\ket{n'}$ of the vacuum let $J$ take the complex conjugate of the amplitudes and exchange $\ket n$ with $\ket{n'}$. The generators of the two parts are $-\ln\rho_C$ and $-\ln\rho_{C'}$ (chapter \ch{time}). Both have the levels $-\ln p_n$, and $J$ takes the levels of one into those of the other. The number of the spins and every charge that is conserved have a definite sum in the vacuum. If $\ket n$ has one spin or one unit of a charge more than the mean, $\ket{n'}$ has one less. A rotation by $\pi$ about an axis in the plane exchanges the two parts and changes neither the vacuum nor a number of spins or a charge. Together with $J$ it takes every level of $C$ into an equal level of $C$ with the opposite charges. In a Lorentz invariant vacuum the generator of one half of flat space is $2\pi$ times that of the boosts (chapter \ch{gravity}), so that a particle with the mass $m$ at rest at the distance $d$ from the plane has the level $2\pi md$. Its antiparticle has the same level at the same distance. $\square$
+
+The operation commutes with the generator of the evolution of $C$. What is left of a particle and of its antiparticle after the same time is therefore the same, and their lifetimes are equal. The rates at which the two decay into single final states can differ, and only their sums are equal. Chapter \ch{matter} uses such a difference.
+
+In a singlet that the plane divides $J$ exchanges the spin with its partner. $CPT$ is thus the exchange of each spin with its partner, and the rotation brings the partner back to the same side. The opposite charges are the opposite directions of the two spins of a singlet.
+
+The equality of the levels uses neither light cones nor local fields. Only their translation into masses uses the boosts. The proof does not require that the interaction treats a spin and a missing spin alike, or that it is the same after the exchange of the species, after a reflection or after a reversal of time alone. The equality holds for the horizon of an observer in de Sitter space as well, whose two sides are the patches of opposite observers. An excess of matter can therefore not arise in the vacuum but only in a state that differs from it (chapter \ch{matter}).
+
+\textit{Example.} On a ladder of 12 places, each empty or with one spin, let spins move with a phase that turns around each square, and let them be exchanged with each other. The ladder is the same after a rotation by $\pi$, but not after a reflection or a reversal of time, and a spin does not behave like a gap. For four spins the lowest state divides into two halves with two spins in the mean. The half with three spins has the levels 2.689, 2.689 and 7.348, and the half with one spin has the same ones, to 12 digits.
+
+\textit{Experiment.} The masses of the neutral kaon and its antiparticle agree to $6\times10^{-19}$ \cite{pdg}. By Proposition~8 they are equal.
+
+\begin{table*}
+\caption{The conformal geometry and the massless fields. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.39\textwidth}>{\raggedright\arraybackslash}p{.55\textwidth}}
+Result & Rests on \\
+\colrule
+Superposition of all sizes, Eq.~(\ref{eq:sizes}), Propositions~1 and 2 & no mixture without a relation (\ch{spin}); nothing records which pairs belong to a subsystem \\
+Point $u=e^{i\eta}g$ and its motion, Proposition~4 & the evolution with $-\ln\rho$ (\ch{time}), for the unpaired spins \\
+Light cones and metric, Eqs.~(\ref{eq:null}) and (\ref{eq:metric}) & spin $\frac12$ (\ch{spin}); overlap of the states of two points \\
+Energy $1/2R$ of an unpaired spin, Eq.~(\ref{eq:H}) & conformal symmetry, a three-sphere at rest \\
+Particles and their fields, Eqs.~(\ref{eq:phi}) and (\ref{eq:wave}) & Wigner's definition; divided pairs; conformal symmetry \\
+Bosons and fermions, Propositions~5 and 6 & $\Phi$ is invariant under exchanges of pairs (\ch{singlet}); light cones \\
+Helicity at most 1 and a local energy, Proposition~7 & the interaction is the exchange of two spins (\ch{time}) \\
+Equal masses of particle and antiparticle, Proposition~8 & a pure state of the whole (\ch{singlet}); a Lorentz invariant vacuum \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Comparison with other work}
+\label{sec:discussion}
+
+The spin $\frac12$ has been related to space in other ways. The angles between the spins of a large spin network are those of three-dimensional space \cite{penrosespin}, and the transformations between observers who compare their descriptions of qubits form the Lorentz group \cite{hoehn}. Both obtain directions and frames of reference. The superselection rule for the electric charge disappears if a second system can take up charge \cite{aharonov}, and the same holds for directions and particle numbers relative to a frame of finite size \cite{bartlett}. Proposition~1 is the corresponding statement for the size of a subsystem. Here the relation between the two spins of a pair gives in addition the position and the time.
+
+In holographic theories the geometry of space is determined by entanglement, and two regions move apart when the entanglement between them is removed \cite{ryu,vanraamsdonk}. There the entanglement is that between regions of space. Here it is that between the $A$ and the $B$ spins. The entangled state determines the point, and by Eq.~(\ref{eq:epsS}) the amount of entanglement determines how sharply the point is resolved.
+
+In twistor theory a point of spacetime is a two-dimensional subspace of twistor space \cite{penrose}, and the states of the pairs are a realization of this structure. The components of a twistor are the operators $a$ and $b^\dagger$ of the two species of spins, the incidence relation is $(a-ub^\dagger)\ket u=0$, and the signature of SU(2,2) is that of the commutators of annihilation and creation operators. That four oscillators carry a unitary representation of SU(2,2) on massless one-particle states is known \cite{mack69,gunaydin,mack77}, as is the corresponding representation of the anti-de Sitter group SO(3,2) on two oscillators \cite{dirac}. There the oscillators are introduced to represent the group. Here they are the spins of the pairs, and the theorem of Sec.~\ref{sec:conformal} shows that the symmetry selects the state in which all numbers of spins have the same Schmidt coefficients.
+
+\textit{Space from systems with two states.} Von Weizs\"acker built physics from binary alternatives, each a quantum system with two states \cite{weizsacker}. In his program the three dimensions of space come from the symmetry SU(2) of an alternative, and the number of alternatives plays the role of time \cite{lyre}. The present chapter shares with it the systems with two states and the three-sphere. It differs in what a place is. There it belongs to a single alternative, and here it is the relation of two spins. Two places then have an overlap, and the overlap gives the light cones. The number of unpaired spins is not the time but generates it.
+
+\textit{$CPT$.} The theorem for local fields rests on the Lorentz symmetry and on the positive energy. In algebraic quantum field theory the operation $J$ of a wedge is $CPT$ together with a rotation \cite{bisognano}, and in two dimensions the theorem follows from the operation without the Lorentz symmetry \cite{borchers92}. Proposition~8 uses the same operation on spins. The new element is what it does there. It exchanges a spin with its partner.
+
+\section{Summary}
+\label{sec:summary}
+
+The relations between spins without positions contain a spacetime with three dimensions of space and one of time. A point is specified by a relative rotation of the two species and a phase. For a single pair the phase is unobservable. In a superposition of sizes it sets a relative phase between terms with different numbers of spins. The overlap becomes singular when one eigenvalue of $u'^\dagger u$ is one. An infinitesimal displacement along the singular surface therefore has zero determinant, which gives the light cone and fixes the conformal class of the metric.
+
+The time follows from the same state. For a single subsystem the frequencies of the sizes are unchanged by a successful removal. Invariance of all observations fixes the relative phases as well. The density matrix of its total $A$ spin is $e^{-\varepsilon N}$, and the evolution that this state determines moves its point in time. The geometric and field properties of this state are collected in Table~\ref{tab:steps}.
+
+In chapter \ch{gravity} the particles found here are exchanged across a horizon, and the entropy and the energy of the horizon determine the conformal factor of the metric. Chapters \ch{expansion} and \ch{scales} use the energy $1/2R$ of a spin, the light cones, the observer of Sec.~\ref{sec:desitter} and the parity of $N_A-N_B$. In chapters \ch{forces} and \ch{families} quarks and leptons are the particles with one spin in excess, and the helicity $\frac12(N_A-N_B)$ is their handedness. The light cones determine which particles are bosons and which are fermions. An exchange of two spins admits only the helicities $|\lambda|\le1$, and for these the energy has a local density. A spin that is added on one side of a horizon is missing on the other. In a vacuum that is the same after a rotation and a boost, a particle and its antiparticle therefore have the same mass. The free fields with $|\lambda|\le1$ are those from which the Standard Model is built.
+
+\appendix
+
+\section{The action of the conformal group}
+\label{app:conformal}
+
+\textit{Annihilators.} Since $[a_\alpha,e^{a^\dagger ub^\dagger}]=(ub^\dagger)_\alpha\,e^{a^\dagger ub^\dagger}$, one has $(a-ub^\dagger)\ket u=0$. Among the states with $N_A=N_B$ this equation fixes the component with $N+1$ pairs in terms of that with $N$ pairs, because no state with $N+1\ge1$ spins $A$ is annihilated by both $a_1$ and $a_2$. The state then follows from $\ket0$ up to a factor. The same holds for every matrix $u$ with $\|u\|<1$, for which $\ket u$ has a finite norm, and the unitary matrices are the limit. Equation (\ref{eq:M}) gives
+\begin{equation}
+ M^{-1}=\Gamma M^\dagger\Gamma=\begin{pmatrix}{\cal A}^\dagger&-{\cal C}^\dagger\\-{\cal B}^\dagger&{\cal D}^\dagger\end{pmatrix} . \label{eq:Minv}
+\end{equation}
+The state $U_M\ket u$ is annihilated by $U_M(a-ub^\dagger)U_M^\dagger=({\cal A}^\dagger+u{\cal B}^\dagger)\,a-(u{\cal D}^\dagger+{\cal C}^\dagger)\,b^\dagger$, and is thus proportional to $\ket{u_1}$ with
+\begin{equation}
+ u_1=({\cal A}^\dagger+u{\cal B}^\dagger)^{-1}(u{\cal D}^\dagger+{\cal C}^\dagger) . \label{eq:u1}
+\end{equation}
+Multiplying out $({\cal A}^\dagger+u{\cal B}^\dagger)({\cal A}u+{\cal B})=(u{\cal D}^\dagger+{\cal C}^\dagger)({\cal C}u+{\cal D})$ and using Eq.~(\ref{eq:M}) shows that this is the form given in Eq.~(\ref{eq:map}). The matrix ${\cal C}u+{\cal D}$ has an inverse, because $M\Gamma M^\dagger=\Gamma$, and with it ${\cal D}{\cal D}^\dagger=1+{\cal C}{\cal C}^\dagger$, gives $\|{\cal D}^{-1}{\cal C}\|<1$.
+
+\textit{Covariance.} The relation $M^\dagger\Gamma M=\Gamma$, multiplied from the right by the $4\times2$ matrix with the blocks $u$ and $1$ and from the left by the adjoint of the one with the blocks $u'$ and $1$, is
+\begin{equation}
+ ({\cal C}u'+{\cal D})^\dagger({\cal C}u+{\cal D})-({\cal A}u'+{\cal B})^\dagger({\cal A}u+{\cal B})=1-\up . \label{eq:rel}
+\end{equation}
+For $u'=u$ the right-hand side vanishes, which shows that $u_1$ is unitary. Division by the two factors gives
+\begin{equation}
+ 1-u_1'^\dagger u_1=({\cal C}u'+{\cal D})^{\dagger-1}\,(1-\up)\,({\cal C}u+{\cal D})^{-1} , \label{eq:covmatrix}
+\end{equation}
+whose determinant is Eq.~(\ref{eq:cov}).
+
+\textit{Factor.} For $K$ with the blocks ${\cal X}$, ${\cal B}$, ${\cal B}^\dagger$ and ${\cal Y}$, the relation $a\ket u=ub^\dagger\ket u$ and the commutators of $b$ and $b^\dagger$ give
+\begin{align}
+ Z^\dagger\Gamma KZ\,\ket u=\bigl[&a^\dagger({\cal B}+{\cal X}u-u{\cal Y}-u{\cal B}^\dagger u)\,b^\dagger \nonumber\\
+ &-\text{tr}({\cal B}^\dagger u+{\cal Y})\bigr]\ket u . \label{eq:gen}
+\end{align}
+The first term changes $u$ to $u_1$ in linear order, and the second is the linear part of $1/\det({\cal C}u+{\cal D})$. Both sides of Eq.~(\ref{eq:map}) have the same composition law, so the equation holds for all $U_M$ that are products of exponentials of the generators.
+
+\section{Proof that all amplitudes are equal}
+\label{app:theorem}
+
+The sum (\ref{eq:Fc}) is a power series in the elements of $u$ and $u'^\dagger$, and we write $F_N$ for the term of order $N$ in each. The generators that create and annihilate pairs act on $u$ as
+\begin{equation}
+ \delta u={\cal B}-u{\cal B}^\dagger u \label{eq:inf}
+\end{equation}
+with an arbitrary complex $2\times2$ matrix ${\cal B}$, by Eq.~(\ref{eq:gen}), and correspondingly $\delta u'^\dagger={\cal B}^\dagger-u'^\dagger{\cal B}u'^\dagger$. For these the symmetry reads
+\begin{equation}
+ \delta F=\left[\ell(u')^*+\ell(u)\right]F , \label{eq:dF}
+\end{equation}
+where $\ell$ is the linear part of $\Lambda$ and depends on ${\cal B}$. Let $\ell_n$ be the part of $\ell$ with $\ell_n(e^{i\theta}u)=e^{in\theta}\ell_n(u)$. Terms of different order acquire different phases if $u$ and $u'$ are multiplied by phases, so that they can be compared separately. The terms of order $N$ in $u'^\dagger$ and $N+1$ in $u$ are
+\begin{align}
+ \text{tr}\Bigl({\cal B}^\dagger\frac{\partial}{\partial u'^\dagger}\Bigr)F_{N+1}&-\text{tr}\Bigl(u{\cal B}^\dagger u\frac{\partial}{\partial u}\Bigr)F_N \nonumber\\
+ &=\ell_1(u)F_N+\ell_{-1}(u')^*F_{N+1} , \label{eq:rec}
+\end{align}
+where $\text{tr}(X\,\partial/\partial u)$ stands for $\sum_{ij}X_{ij}\,\partial/\partial u_{ij}$.
+
+Let $L$ be the lowest order with $c_L\ne0$. For $N+1=L$ only the first and the last term of Eq.~(\ref{eq:rec}) are left. If $L\ge1$, the character $\text{tr}\,D^{(L/2)}(V)$ vanishes for $v_1/v_2=e^{2\pi ik/(L+1)}$ with $k=1,\dots,L$, and these zeros are simple. For a diagonal $V$ with such eigenvalues and ${\cal B}^\dagger=\text{diag}(1,0)\,u'^\dagger$ the last term is zero. The first term is $c_Lv_1\,\partial/\partial v_1$ of the character, which does not vanish at a simple zero. This contradicts Eq.~(\ref{eq:rec}), so $L=0$, and we set $c_0=1$. For $N=-1$ Eq.~(\ref{eq:rec}) then gives $\ell_{-1}=0$, and for $N=0$, with $F_1=c_1\,\text{tr}\,\up$,
+\begin{equation}
+ \ell_1(u)=c_1\,\text{tr}\,{\cal B}^\dagger u . \label{eq:l}
+\end{equation}
+Equation (\ref{eq:rec}) is now a relation between polynomials in $u$ and $u'^\dagger$. It holds for all unitary matrices and therefore for all complex ones. Since ${\cal B}$ is arbitrary, it gives all first derivatives of $F_{N+1}$ with respect to $u'^\dagger$ in terms of $F_N$, and with them $F_{N+1}$, which is homogeneous of degree $N+1$ in $u'^\dagger$. The number $c_1$ determines the whole series. By Eq.~(\ref{eq:covmatrix}) the function
+\begin{equation}
+ \det(1-\up)^{-p}=\exp\Bigl(p\sum_{k=1}^\infty\frac{\text{tr}\,V^k}k\Bigr) \label{eq:detp}
+\end{equation}
+has the required symmetry, and it has $c_1=p$, so it is the solution. Its second order is $\frac12p^2(\text{tr}\,V)^2+\frac12p\,\text{tr}\,V^2$. The characters are $\text{tr}\,D^{(1)}(V)=\frac12[(\text{tr}\,V)^2+\text{tr}\,V^2]$ and $\det V=\frac12[(\text{tr}\,V)^2-\text{tr}\,V^2]$, which gives Eq.~(\ref{eq:second}). In Eq.~(\ref{eq:Fc}) the second order contains $\text{tr}\,D^{(1)}(V)$ only. Therefore $p(p-1)=0$. For $p=1$ all $c_N$ are 1 by Eq.~(\ref{eq:F}), and for $p=0$ all but $c_0$ vanish. $\square$
+
+\section{Momentum space}
+\label{app:momentum}
+
+\textit{Translations.} For $\xi=\frac12(a+b^\dagger)$ the commutators are $[\xi_\alpha,\xi_\beta]=0$ and $[\xi_\alpha,\xi^\dagger_\beta]=\frac14([a_\alpha,a^\dagger_\beta]+[b^\dagger_\alpha,b_\beta])=0$. With $Q=\xi^\dagger x\,\xi=P^0t-\mathbf P\cdot\mathbf x$ one finds $[Q,a]=-\frac12x\,\xi$ and $[Q,b^\dagger]=\frac12x\,\xi$, and since $Q$ commutes with $\xi$,
+\begin{align}
+ e^{iQ}(a-b^\dagger)\,e^{-iQ}&=a-b^\dagger-ix\,\xi \nonumber\\
+ &=\bigl(1-\tfrac i2x\bigr)a-\bigl(1+\tfrac i2x\bigr)b^\dagger . \label{eq:shift}
+\end{align}
+The state $e^{iQ}\ket{u=1}$ has $N_A=N_B$ and is annihilated by this operator. It is therefore proportional to $\ket u$ with the matrix (\ref{eq:cayley}). As $e^{iQ}$ is unitary and the translations form a group, the overlap of two such states depends on $x'-x$ alone. The overlap (\ref{eq:xx}) has the same property, so the state is $\ket x$ up to a factor $e^{ik\cdot x}$ with a constant $k$. With $a\ket{x=0}=b^\dagger\ket{x=0}$ and $b\ket{x=0}=a^\dagger\ket{x=0}$ both states are $(1+i\,a^\dagger xb^\dagger+\frac i2\text{tr}\,x)\ket{x=0}$ to first order in $x$, so that $k=0$.
+
+\textit{Measure.} In polar coordinates $\xi=\sqrt{|\mathbf p|}\,e^{i\theta}w$, with $w$ a normalized spinor in the direction of $\mathbf p$. The volume element of $\mathbb C^2$ is $d^4\xi=d^3p\,d\theta/(8|\mathbf p|)$, and the integral over $\theta$ gives the second form of Eq.~(\ref{eq:gauss}). The first form is $\int d^4\xi\,\pi^{-2}e^{-\xi^\dagger Y\xi}=1/\det Y$ for a matrix $Y$ whose Hermitian part is positive, here $Y=i(x'-x)+\varepsilon$. The normalization agrees with Eq.~(\ref{eq:xx}).
+
+\textit{Fields.} With factors of $\xi$ under the integral
+\begin{align}
+ \int\!\frac{d^4\xi}{\pi^2}\,\xi_{\alpha_1}\cdots\xi_{\alpha_{2h}}\,&\xi^*_{\beta_1}\cdots\xi^*_{\beta_{2h}}\,e^{-\xi^\dagger Y\xi} \nonumber\\
+ &=\frac1{\det Y}\sum_\tau\prod_i\left(Y^{-1}\right)_{\alpha_i\beta_{\tau(i)}} , \label{eq:wick}
+\end{align}
+which is Eq.~(\ref{eq:Wh}). For $h=\frac12$ the result is
+\begin{equation}
+ \langle\psi^{(1/2)}(x')\,\psi^{(1/2)\dagger}(x)\rangle=\frac{i}{4\pi^2}\,\frac{y_0+\mathbf y\cdot\sigv}{(y_0^2-\mathbf y^2)^2} , \label{eq:weylW}
+\end{equation}
+with $y=x'-x=y_0-\mathbf y\cdot\sigv$ and $y_0\to y_0-i\varepsilon$. The field $\psi=\sqrt2\,\psi^{(1/2)}$ has the canonical anticommutator $\{\psi_\alpha,\psi^\dagger_\beta\}=\delta_{\alpha\beta}\,\delta^3(\mathbf y)$ at equal times. For $h=1$ the vector
+\begin{equation}
+ f_k=\sqrt2\sum_{\alpha\beta}(i\sigma_2\sigma_k)_{\alpha\beta}\,\psi^{(1)}_{\alpha\beta} \label{eq:f}
+\end{equation}
+is represented by $\mathbf f\propto\xi^{\sf T}i\sigma_2\sigv\,\xi$, for which $\mathbf p\cdot\mathbf f=0$, $i\,\mathbf p\times\mathbf f=|\mathbf p|\,\mathbf f$ and $|\xi^{\sf T}i\sigma_2\sigv\,\xi|^2=2\mathbf p^2$. The first two relations are Eq.~(\ref{eq:maxwell}), and the third fixes the factor $\sqrt2$, with which $\frac12\mathbf f^\dagger\!\cdot\mathbf f=\frac12(\mathbf E^2+\mathbf B^2)$ is the canonical energy density of the electromagnetic field.
+
+\section{Energy-momentum tensors}
+\label{app:energy}
+
+For each field with $h\le1$ there is a normal ordered tensor of dimension 4 that satisfies Eq.~(\ref{eq:Tint}) and is conserved, symmetric and traceless. For the scalar field it is \cite{callan}
+\begin{equation}
+ T_{\mu\nu}=\partial_\mu\varphi\,\partial_\nu\varphi-\tfrac12g_{\mu\nu}(\partial\varphi)^2-\tfrac16\left(\partial_\mu\partial_\nu-g_{\mu\nu}\Box\right)\varphi^2 , \label{eq:T0}
+\end{equation}
+for the Weyl field, with $\sigma^\mu=(1,\sigv)$ and $\overleftrightarrow\partial=\overrightarrow\partial-\overleftarrow\partial$,
+\begin{equation}
+ T^{\mu\nu}=-\tfrac i4\,\psi^\dagger\bigl(\sigma^\mu\overleftrightarrow{\partial^\nu}+\sigma^\nu\overleftrightarrow{\partial^\mu}\bigr)\psi , \label{eq:T12}
+\end{equation}
+and for the Maxwell field
+\begin{align}
+ T^{00}&=\tfrac12\,\mathbf f^\dagger\!\cdot\mathbf f,\qquad T^{0i}=-\tfrac i2\,(\mathbf f^\dagger\times\mathbf f)_i, \nonumber\\
+ T^{ij}&=\tfrac12\,\delta_{ij}\,\mathbf f^\dagger\!\cdot\mathbf f-\tfrac12\,(f_i^\dagger f_j+f_j^\dagger f_i) . \label{eq:T1}
+\end{align}
+The number of derivatives is 2, 1 and 0, as in Eq.~(\ref{eq:m}). The dimensional argument uses the dilation operator, which multiplies a term with $r$ derivatives in $\int d^3x\,T^{0\mu}$ by $s^{-(2h+r-1)}$ under $x\to sx$ and $P^\mu$ by $s^{-1}$. Terms with two factors $\psi^{(h)}$ or two factors $\psi^{(h)\dagger}$ have the same dimension. If a tensor with Eq.~(\ref{eq:Tint}) exists, its part with $r=2-2h$ satisfies the equation by itself, and for $h>1$ there is no such part.
+
+\section{Numerical checks}
+
+For up to five pairs we construct the spin states explicitly. The transfer and size distribution in Eqs.~(\ref{eq:sizes}) and (\ref{eq:transfer}) determine the change when a pair is removed from $C$ at phase $\eta$ (Propositions~1 and 2). The same basis gives the exchange of a spin with its partner across a cut. The phase in Eq.~(\ref{eq:theta}) is evaluated with four truncated oscillators, and the numbers in Sec.~\ref{sec:relative} with rotations. The calculation of Proposition~8 uses ladders of 8 and 12 places. For the frame of 150 pairs the probabilities follow by integration over the rotations of both species.
+
+Working directly in the product basis avoids imposing a total spin. For up to five spins of each species this gives an independent calculation of the decomposition (\ref{eq:decomp}), the removal of a pair (\ref{eq:remove}) and the divided pair (\ref{eq:divided}). The density matrix (\ref{eq:rhoN}) and its converse for a sharp cutoff follow by summing the multiplicities for up to 900 pairs. We also evaluate the exchange of the partners of two pairs, the generator (\ref{eq:join}), the overlap (\ref{eq:allpairs}) and the motion (\ref{eq:timelike}).
+
+Random elements of U(2,2) test the map of the points in Eq.~(\ref{eq:map}), its generators (\ref{eq:gen}) and the covariance (\ref{eq:covmatrix}). The calculation for the observer of Sec.~\ref{sec:desitter} uses a truncated Fock space. For the transformation (\ref{eq:spinor}) of a state with one excess spin we test the identity of the matrices. The mean number of pairs at given $N$ follows by summing over up to 12\,000 pairs. For the energy-momentum tensors we evaluate the divergence and trace on superpositions of plane waves and the signs of Eq.~(\ref{eq:signs}) on single waves. For six pairs the exchange of two subsystems of equal size is evaluated in $\Phi$.
+
+\begin{thebibliography}{99}
+\bibitem{uhlmann} A. Uhlmann, The closure of Minkowski space, Acta Phys. Pol. \textbf{24}, 295 (1963).
+\bibitem{penrose} R. Penrose, Twistor algebra, J. Math. Phys. \textbf{8}, 345 (1967).
+\bibitem{segal} I. E. Segal, \textit{Mathematical Cosmology and Extragalactic Astronomy} (Academic Press, New York, 1976).
+\bibitem{kuzenko} S. M. Kuzenko, On compactified harmonic/projective superspace, 5D superconformal theories, and all that, Nucl. Phys. \textbf{B745}, 176 (2006), \arx{hep-th/0601177}.
+\bibitem{zeeman} E. C. Zeeman, Causality implies the Lorentz group, J. Math. Phys. \textbf{5}, 490 (1964).
+\bibitem{hkm} S. W. Hawking, A. R. King, and P. J. McCarthy, A new topology for curved space-time which incorporates the causal, differential, and conformal structures, J. Math. Phys. \textbf{17}, 174 (1976).
+\bibitem{malament} D. B. Malament, The class of continuous timelike curves determines the topology of spacetime, J. Math. Phys. \textbf{18}, 1399 (1977).
+\bibitem{vollbrecht} K. G. H. Vollbrecht and R. F. Werner, Why two qubits are special, J. Math. Phys. \textbf{41}, 6772 (2000), \arx{quant-ph/9910064}.
+\bibitem{schwinger} J. Schwinger, On angular momentum, U.S. Atomic Energy Commission Report NYO-3071 (1952).
+\bibitem{bartlett} S. D. Bartlett, T. Rudolph, and R. W. Spekkens, Reference frames, superselection rules, and quantum information, Rev. Mod. Phys. \textbf{79}, 555 (2007), \arx{quant-ph/0610030}.
+\bibitem{aharonov} Y. Aharonov and L. Susskind, Charge superselection rule, Phys. Rev. \textbf{155}, 1428 (1967).
+\bibitem{epr} A. Einstein, B. Podolsky, and N. Rosen, Can quantum-mechanical description of physical reality be considered complete?, Phys. Rev. \textbf{47}, 777 (1935).
+\bibitem{birrell} N. D. Birrell and P. C. W. Davies, \textit{Quantum Fields in Curved Space} (Cambridge University Press, Cambridge, 1982).
+\bibitem{mack69} G. Mack and I. Todorov, Irreducibility of the ladder representations of U(2,2) when restricted to the Poincar\'e subgroup, J. Math. Phys. \textbf{10}, 2078 (1969).
+\bibitem{wigner} E. Wigner, On unitary representations of the inhomogeneous Lorentz group, Ann. Math. \textbf{40}, 149 (1939).
+\bibitem{pauli} W. Pauli, The connection between spin and statistics, Phys. Rev. \textbf{58}, 716 (1940).
+\bibitem{dhr} S. Doplicher, R. Haag, and J. E. Roberts, Local observables and particle statistics I, Commun. Math. Phys. \textbf{23}, 199 (1971).
+\bibitem{dr} S. Doplicher and J. E. Roberts, Why there is a field algebra with a compact gauge group describing the superselection structure in particle physics, Commun. Math. Phys. \textbf{131}, 51 (1990).
+\bibitem{weinbergwitten} S. Weinberg and E. Witten, Limits on massless particles, Phys. Lett. B \textbf{96}, 59 (1980).
+\bibitem{pdg} F. Takahashi \textit{et al.} (Particle Data Group), Review of particle physics, Int. J. Mod. Phys. A \textbf{41}, 2630011 (2026).
+\bibitem{bisognano} J. J. Bisognano and E. H. Wichmann, On the duality condition for quantum fields, J. Math. Phys. \textbf{17}, 303 (1976); J. Mund, The Bisognano-Wichmann theorem for massive theories, Ann. Henri Poincar\'e \textbf{2}, 907 (2001), \href{https://arxiv.org/abs/hep-th/0101227}{arXiv:hep-th/0101227}.
+\bibitem{borchers92} H.-J. Borchers, The CPT-theorem in two-dimensional theories of local observables, Commun. Math. Phys. \textbf{143}, 315 (1992).
+\bibitem{penrosespin} R. Penrose, Angular momentum: An approach to combinatorial space-time, in \textit{Quantum Theory and Beyond}, edited by T. Bastin (Cambridge University Press, Cambridge, 1971).
+\bibitem{hoehn} P. A. H\"ohn and M. P. M\"uller, An operational approach to spacetime symmetries: Lorentz transformations from quantum communication, New J. Phys. \textbf{18}, 063026 (2016), \arx{1412.8462}.
+\bibitem{ryu} S. Ryu and T. Takayanagi, Holographic derivation of entanglement entropy from the anti-de Sitter space/conformal field theory correspondence, Phys. Rev. Lett. \textbf{96}, 181602 (2006), \arx{hep-th/0603001}.
+\bibitem{vanraamsdonk} M. Van Raamsdonk, Building up spacetime with quantum entanglement, Gen. Relativ. Gravit. \textbf{42}, 2323 (2010), \arx{1005.3035}.
+\bibitem{gunaydin} M. G\"unaydin and C. Sa\c{c}l{\i}o\u{g}lu, Oscillator-like unitary representations of non-compact groups with a Jordan structure and the non-compact groups of supergravity, Commun. Math. Phys. \textbf{87}, 159 (1982).
+\bibitem{mack77} G. Mack, All unitary ray representations of the conformal group SU(2,2) with positive energy, Commun. Math. Phys. \textbf{55}, 1 (1977).
+\bibitem{dirac} P. A. M. Dirac, A remarkable representation of the 3+2 de Sitter group, J. Math. Phys. \textbf{4}, 901 (1963).
+\bibitem{callan} C. G. Callan, Jr., S. Coleman, and R. Jackiw, A new improved energy-momentum tensor, Ann. Phys. (N.Y.) \textbf{59}, 42 (1970).
+\bibitem{weizsacker} C. F. von Weizs\"acker, Die Quantentheorie der einfachen Alternative (Komplementarit\"at und Logik II), Z. Naturforsch. A \textbf{13}, 245 (1958).
+\bibitem{lyre} H. Lyre, C. F. von Weizs\"acker's reconstruction of physics: Yesterday, today, tomorrow, in \textit{Time, Quantum and Information}, edited by L. Castell and O. Ischebeck (Springer, Berlin, 2003), \arx{quant-ph/0309183}.
+\end{thebibliography}
+\end{document}

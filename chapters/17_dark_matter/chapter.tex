@@ -1,0 +1,470 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\MP}{M_{\rm Pl}}
+\newcommand{\Mb}{\bar M}
+\newcommand{\Mo}{M_{\rm odd}}
+\newcommand{\BL}{B\!-\!L}
+\newcommand{\Gp}{\Gamma_\varphi}
+\newcommand{\s}{\mathbf s}
+\newcommand{\Jv}{\mathbf J}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\nineTheory}{5}   % 09_gauge_forces prop:theory
+\newtheorem{proposition}{Proposition}
+
+\raggedbottom
+\IfFileExists{../numbering.tex}{\input{../numbering}}{\input{numbering}}
+\begin{document}
+
+\title{Dark matter}
+\author{Carlos Stein Brito}
+\affiliation{NightCity Labs}
+\date{1 January 2027}
+
+\begin{abstract}
+Five sixths of the matter in the Universe is dark. This chapter finds a particle of which it can consist and calculates its amount. A single unpaired spin outside the sites has the quantum numbers required for cold dark matter. It carries no gauge charge and is odd under a conserved parity for which all known particles are even. The lightest odd state is therefore stable. Its mass is $1.54\times10^7$ GeV, half the expansion rate due to the three vectors at the last level. The inflaton produces a pair of these particles in one of $8\times10^{12}$ decays. The resulting density is $\Omega h^2=0.120(1)$, compared with the measured 0.1200(12).
+\end{abstract}
+
+\maketitle
+
+\section{Dark matter and the unpaired spin}
+\label{sec:question}
+
+Galaxies and clusters of galaxies contain more mass than their stars and their gas. The rest does not emit or absorb light, and it is known by its gravity alone. Chapter \ch{matter} treated the ordinary matter, of which stars and planets consist. This chapter asks whether the spins of the vacuum also allow a particle that can be the dark matter.
+
+The microwave background gives $\Omega h^2=0.1200(12)$ for dark matter and 0.0224(1) for ordinary matter \cite{planck}. Most of the matter was already cold before atoms formed. Its gravity is apparent from the motions of stars and galaxies, yet searches for collisions with nuclei have found no signal \cite{lz}. Many extensions of the Standard Model contain a particle with these properties, whose mass and couplings are chosen such that the amount is right. The known particles do not suffice. The neutrinos of chapter \ch{leptons}, with masses 0, 8.6 and 50 meV, contribute only $\Omega h^2=0.0006$.
+
+The quarks and leptons carry spins from one site to another. Consider instead a spin left without a partner outside all sites. With only one internal state it has no color, weak isospin or electric charge. A further property distinguishes it even from a neutral combination of quarks and leptons. A single such spin changes a parity that every known particle preserves. No collection of known particles can carry this parity away in a decay.
+
+Two energy scales enter the abundance. The exchange energy at level 5 sets the mass of the lightest odd state. The inflaton at level 4 supplies the energy to separate the members of a singlet and release two such states. Their mass controls both the energy per particle and the probability of producing a pair.
+
+Section~\ref{sec:parity} finds the parity, and Sec.~\ref{sec:odd} the particle and its mass. Section~\ref{sec:amount} calculates the amount. Sections~\ref{sec:like} and \ref{sec:other} describe what follows for observations.
+
+\subsection*{The argument in brief}
+
+\textit{A parity.} For every state of a site the number of its spins plus $3(\BL)$ is odd. A quark or a lepton connects two sites and is even, and so are the gauge bosons and the Higgs boson. A single spin outside of the sites is odd. Rotations and the gauge symmetry of $\BL$ conserve this parity exactly, so that the lightest odd state is stable (Sec.~\ref{sec:parity}).
+
+\textit{The particle.} The simplest odd state is one unpaired spin. A single spin has a single internal state, on which no gauge force can act. It has no charge and takes part in gravity alone (Sec.~\ref{sec:odd}).
+
+\textit{The gap.} In a closed section every two spins of one species exchange with strength $1/(n_4R_4)$. When a singlet is opened and its ends separate, each end is left with the energy $\frac34/(n_4R_4)=1/(2R_5)$. In growing space the light fields are three vectors and the odd spin itself. We use the vector contribution $\frac{31}{60}T$ to set the gap, excluding the fermion's own waves. The expansion rate scales as the square root of the energy density, so the change from $\frac9{16}T$ to $\frac{31}{60}T$ gives
+\[
+ \Mo=0.958\,\frac1{2R_5}=1.54\times10^7\ {\rm GeV}
+\] (Sec.~\ref{sec:mass}).
+
+\textit{The amount.} The inflaton couples to masses. In one of $8\times10^{12}$ decays it pulls a couple of space apart. With $1.1\times10^{-4}$ inflatons for each unit of entropy the number of odd spins is
+\[
+ 2\times\frac{1.1\times10^{-4}}{7.9\times10^{12}}=2.8\times10^{-17}
+\]
+for each unit of entropy, and their mass gives $\Omega h^2=0.120$, or 0.120(1) with the loops (Sec.~\ref{sec:amount}). The measured value is 0.1200(12).
+
+\subsection*{Comparison with an earlier calculation}
+
+Gorbunov and Panin found that in the Starobinsky model a particle coupled only to gravity would have the observed abundance for a mass near $10^7$ GeV \cite{gorbunov}. The level spacing here supplies an independent mass scale in that range. The abundance is particularly sensitive to the comparison. The decay amplitude contains one power of the mass, the probability contains two and the present energy density contains three. Section~\ref{sec:difference} examines this dependence.
+
+\section{Spin states and the relevant energy scales}
+\label{sec:used}
+
+The chapter uses the following results. We set $\hbar=c=k_B=1$ and use the Planck mass $\MP=1.2209\times10^{19}$ GeV and $\Mb=\MP/\sqrt{8\pi}$.
+
+\textit{Chapter \ch{spacetime}.} A region of the radius $R$ at rest has the energy $1/2R$ for each of its unpaired spins, whichever species they belong to. A quantum of helicity $-\frac12$ carries one $B$ spin, and one of helicity $+\frac12$ one $A$ spin.
+
+\textit{Chapter \ch{scales}.} The levels of the expansion have the radii $1/R_k=\MP\,\varsigma^{1-2^k}$ with $\varsigma=4\sqrt\pi/3$. An unpaired spin that finds no partner at one level is a free spin of the next.
+
+\textit{Chapter \ch{forces}.} A site is of one of eight states $a$ with the charge $q_a=N_A-N_B$, which is 0 for the four states of a full site and $\pm1$ for the two states of each of the other types. A quantum is an entry $(a,b)$ of the matrix of these states with four fermionic modes, each filled or empty, $f_I=0,1$. This gives 1024 states. With the charge
+\begin{equation}
+ Q=q_a-q_b+f_1+f_2+f_3-3f_4 \label{eq:Q}
+\end{equation}
+a site absorbs a quantum with $Q=0$ without any other change. If $Q\ne0$ the interior of the site has to take up or to give off $|Q|$ spins, which remain unpaired. The 168 states with $Q=0$ are the gauge bosons, the three families, and the scalar fields (Proposition~\nineTheory\ there).
+
+\textit{Chapter \ch{condensate}.} The charge $\BL$ is $\frac13$ for the three color states of a full site, $-1$ for its fourth state, and 0 for the other types. It belongs to a gauge field, and the vacuum contains a condensate of pairs that changes it by two units. After level 4 the pairs are at rest in closed sections of the radius $R_5$ and the volume $2\pi^2R_5^3$, with one unpaired $B$ spin in each. The density of these spins gives the mass of the $W$. The spins that levels 4 and 5 leave are exchanged with one another and release their energy.
+
+\textit{Chapters \ch{scales} and \ch{inflation}.} After inflation the coupled fraction $\lambda$ of the pairs oscillates about 1 with the frequency $\mu=0.972/R_4=2.96\times10^{13}$ GeV. This is equivalent to particles of the mass $\mu$ at rest, the quanta $\varphi$ of the inflaton. They couple to the energy-momentum tensor of matter by $\varphi\,T^\nu_\nu/\sqrt6\,\Mb$ and decay into the light scalar field with the rate $\Gp=31.2$ GeV.
+
+\section{A conserved parity}
+\label{sec:parity}
+
+\begin{proposition}
+\label{prop:parity}
+Every one of the 1024 states of a quantum, with the helicity $s$ and the charge $\BL$, has
+\begin{equation}
+ (-1)^Q=(-1)^{3(\BL)+2s} . \label{eq:parity}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The state in which $k$ modes are filled has the helicity $-1+\frac12k$, so that $(-1)^{2s}=(-1)^k$. All four coefficients of the modes in Eq.~(\ref{eq:Q}) are odd, and their contribution to $(-1)^Q$ is $(-1)^k$ as well. It remains to compare $q_a-q_b$ with the change of $3(\BL)$. The four states of a full site have $q=0$ and $3(\BL)=1,1,1,-3$. The other four states have $q=\pm1$ and $3(\BL)=0$. The sum $q+3(\BL)$ is odd for all eight states, and the difference of two such sums is even.
+\end{proof}
+
+The right-hand side is $R$ parity, which is matter parity multiplied by $(-1)^{2s}$. In supersymmetric theories it is a condition that keeps the proton stable \cite{martin}. Here it counts spins: a quantum is odd if an odd number of spins has to be left unpaired when it is absorbed. The charge $Q$ itself is not conserved exactly. The mass term of the triplet modes changes it by two units (chapter \ch{forces}), and what remains of it is this parity.
+
+\begin{proposition}
+\label{prop:stable}
+The parity is conserved exactly. All particles that the sites exchange at low energies are even, and the lightest state with odd matter parity is stable.
+\end{proposition}
+
+\begin{proof}
+The number $2s$ is conserved modulo 2 by the rotations. The charge $\BL$ belongs to a gauge field, so that no process changes it unless the vacuum does. The condensate changes it by two units, which leaves $(-1)^{3(\BL)}$ unchanged. A discrete symmetry that remains of a gauge symmetry is exact, and gravity respects it as well \cite{krauss}. All quanta below $M_3=1/R_3=2.97\times10^{16}$ GeV have $Q=0$ and are even by Proposition~\ref{prop:parity}. The heavy neutrinos and the right-handed $W$ are among them. A state that is odd cannot decay into even ones, and the lightest one can decay into nothing.
+\end{proof}
+
+\section{The lightest odd state}
+\label{sec:odd}
+
+The lightest state with the odd parity cannot decay. This section shows that it is a single spin without any charge, and finds its mass from the energy of an unpaired spin in the vacuum.
+
+\subsection{An unpaired spin without charge}
+
+Let a spin be in no singlet with a spin near it, and let it belong to no site. It has spin $\frac12$ and, by Proposition~\ref{prop:neutral}, neither color, weak isospin, hypercharge nor $\BL$. The right-hand side of Eq.~(\ref{eq:parity}) is $-1$. It is called the odd spin.
+
+Among the quanta the same numbers occur for $|Q|=1$. Of the 336 states with this value those that change no charge of a site have $a=b$ and one triplet mode filled, or its opposite. When a site absorbs one of them, it stays as it is, and one spin of its interior is left without a partner. This costs at least $1/2R_3$, about a thousand times the energy $\frac12\mu$ that a decay of the inflaton has for each of two spins, and it does not happen after inflation. The odd spins that exist have another origin. They are two spins of a couple that was pulled apart (Sec.~\ref{sec:amount}).
+
+\begin{proposition}
+\label{prop:neutral}
+A single unpaired spin that belongs to no site has no gauge charge, and there is one state of it for each helicity.
+\end{proposition}
+
+\begin{proof}
+The gauge group acts on the internal states of equivalent spins. A single spin has one internal state, $w_1=1$ (chapter \ch{forces}), and every generator vanishes on it. With a spin of the other species at a second site it would be a neutrino, which belongs to its sites (see below). The only other possibility is that the spin is equivalent to two spins of the couple beside it. The spin and the couple are then a site of type $L$ or $R$ with two internal states, and a site that moves would be a doublet of SU(2)$_L$ or SU(2)$_R$ with the electric charge $\pm\frac12$. An $A$ spin and its antiparticle are one left-handed doublet. The quarks and leptons have 12 doublets of each SU(2), and 13 are not allowed, because their number has to be even \cite{witten}.
+\end{proof}
+
+The count of sites distinguishes the odd spin from a quark or a lepton. For every state of one site, $q+3(\BL)$ is odd. Quarks and leptons connect two sites and carry the charges of both, so their parity (\ref{eq:parity}) is even. A lone spin outside the sites has odd parity.
+
+There is a second restriction on the production of a charged doublet. A neutral inflaton at rest decays into two fermions of equal helicity with momenta $\mathbf p$ and $-\mathbf p$. The amplitude $[\xi(\mathbf p)\,\xi(-\mathbf p)]$ is antisymmetric under interchange. Fermi statistics then requires a symmetric internal state. The singlet of two doublets is antisymmetric, so this channel is absent.
+
+\textit{Passage through a site.} Follow one of the two odd spins produced in an inflaton decay. Its partner is the other spin of the decay, and the decay leaves a record distinguishing both from the unpaired spins of a site. The incident spin has no site of its own (Proposition~\ref{prop:neutral}). It can interact through its direction.
+
+To incorporate the incident spin, the site would have to change its spin count or its internal state. Charge conservation alone would allow a virtual transition to a lepton or quark accompanied by an odd scalar. The restriction comes from the exchange interaction. On spins $\frac12$ a rotationally invariant interaction is a sum of permutations. Here the interaction follows from the state (chapter \ch{time}), which treats spins of a given species within the site alike (chapters \ch{scales} and \ch{forces}). It commutes with their permutations and preserves the spin count and internal state to all orders, even for an incident spin of the same species.
+
+The remaining possibility is an exchange of directions with the unpaired spin of the site. Such an exchange changes no charge and gives no mass. In fact the incident spin and the spins of the site are uncorrelated. Their product state remains a product even after the odd spin has slowed down (chapter \ch{time}). The odd spin neither changes places with the unpaired spin nor breaks a couple. The sites therefore add nothing to its mass.
+
+During the passage of a quark or lepton the site briefly distinguishes one spin. The odd spin then couples to the total spin of the five participants (chapter \ch{forces}). With its partner recorded, it exchanges with none of the five. The exchange can also be evaluated directly on these spins.
+
+Even the energy scales strongly suppress a virtual transition. A single loop of ordinary strength at $M_3$ would give it $10^{14}$ GeV. An exchange with the odd spin has energy $1/(n_4R_4)=2.1\times10^7$~GeV, whereas leaving a spin open at a site costs $1/(2R_3)=1.5\times10^{16}$~GeV. Their ratio bounds the amplitude by $1.4\times10^{-9}$ and the fractional mass shift by about $10^{-8}$. A heavy neutrino from an inflaton decay also has a partner of its own kind, but couples through its two sites.
+
+\textit{Mixing with the neutrino.} Absorption of a neutrino changes the type of the site. Its unpaired spin becomes one of the spins defining that type, whose change compensates the spin and gives $Q=0$. The neutrino has $\BL=-1$ and even parity. The odd spin has $\BL=0$. The condensate changes $\BL$ by two units, so it cannot mix the two states. A decay of the odd spin into a lepton and the light scalar would violate the same parity (\ref{eq:parity}).
+
+\textit{Spins left at the end of level 4.} Each of the eight states of a site contributes odd parity, as does each lone spin. The parity of a region therefore counts the sites and lone spins together modulo two. A neutrino connects a full site and a site of type $L$ or $R$ and is even. A lone spin beside a couple is odd.
+
+When the free pairs of level 4 have found partners, half the patches contain a lone spin (chapter \ch{scales}). This does not leave a relic particle in half the patches. The count measures the parity of the number of pairs divided by the horizon. As the horizon grows it can enclose both partners of one such pair. The reunited pair is empty space.
+
+The field equation gives the same answer. The neutral quanta crossing the horizon are massless Weyl fields in the metric $\lambda^2g$. For homogeneous expansion this metric is conformally flat for every $\lambda(t)$. The expansion drops out of their rescaled wave equation and produces no particles. The density of lone spins, one per closed section, stays constant. Assigning a mass $1/(2R_5)$ to each would make space expand at $4\times10^4$ GeV for ever. Particle production when the mass begins to act gives only $3\times10^{-7}$ of the abundance (\ref{eq:omega}) (Sec.~\ref{sec:othersources}).
+
+The unpaired spins with the charges of neutrinos, which chapter \ch{condensate} uses, come from the quarks and leptons that cross the horizon. These are even, and their number is odd in half of the patches as well. The density of these spins is a property of the vacuum too. The two kinds differ in what an exchange changes. A site shows the species of its unpaired spin, and nothing shows that of a spin without a site. Only the spins at sites therefore have energy in the vacuum by itself, and only they set the scales of chapter \ch{condensate}. The meetings of these spins at the end of a level take away their energy and do not change this density (chapter \ch{condensate}). Space is not exactly homogeneous, and the ripples that inflation leaves make pairs of massless quanta \cite{frieman}. For the odd spin these are $10^{-13}$ of the amount or less. The entries of a horizon make no such pairs. They are what its area consists of. If they answered to a ripple as fields do, the action would contain the square of the Weyl tensor, with an effect as large as that of Einstein's term, and chapter \ch{expansion} excludes this.
+
+\subsection{The Majorana mass term}
+\label{sec:allowed}
+
+The odd spin is its own antiparticle. Two unpaired spins of the same species can form a singlet, so their number is conserved modulo 2 and not as a number. The two states of helicity are the two species, a $B$ spin with $-\frac12$ and an $A$ spin with $+\frac12$. A quark or a lepton has only one helicity with its charges, and at $M_3$ it can have no mass (chapter \ch{families}). The odd spin has both. With a mass it is a Majorana fermion.
+
+\textit{No conservation law forbids the mass.} It joins two spins of one species, two $A$ or two $B$ spins, and changes the difference $N_A-N_B$ of the unpaired spins by two. Two charges count this difference. The charge $X$ belongs to the sites (chapter \ch{families}), and the condensate conserves it modulo 4. The odd spin belongs to no site and does not carry it. The charge $Q$ of the quanta is $+1$ for the 24 states with $a=b$, one triplet mode filled and the helicity $-\frac12$, and $-1$ for their opposites. The mass term of the triplet modes changes $Q$ by two units, and it joins each of these 24 states with itself (chapter \ch{forces}). The number of families does not rest on $Q$ either.
+
+\textit{What the spins show.} Let an odd spin $A_0$ meet a pair $A_1B_1$. If $A_0$ and $A_1$ form a singlet, which has the amplitude $\frac12$, the spin $B_1$ is left in the state that $A_0$ had. No spin has come or gone, and the singlet is not counted (chapter \ch{spacetime}). In a region with many pairs one cannot tell whether a lone spin is an $A$ or a $B$ spin. This says what can be observed, and it does not give the mass. The exchanges within a species conserve the total spin of each species in a closed section, and none of them leads from an odd $A$ to an odd $B$ spin.
+
+\subsection{The rest energy at level 5}
+\label{sec:mass}
+
+The odd spin has the mass
+\begin{equation}
+ \Mo=\sqrt{f_0}\;\frac1{2R_5}=\sqrt{f_0}\;\frac{\MP}{2\varsigma^{31}}=1.54\times10^7\ {\rm GeV} \label{eq:mass}
+\end{equation}
+with $f_0=\frac{31}{60}/\frac9{16}=\frac{124}{135}$, the share of the three vectors in the energy of a patch.
+The argument has four steps.
+
+\textit{(i) The strength of an exchange.} In a closed section nothing distinguishes the spins of a species. An interaction that consists of exchanges of two spins then has one strength $s$ for all pairs, and its energy is $sJ(J+1)$ with the total spin $J$, up to a constant. In a patch of the dimension $n$ and the radius $R$ one spin more changes the energy by $\pm1/2R$ (chapter \ch{spacetime}). With $2J+1\simeq n$ the step from $J$ to $J+\frac12$ changes it by $\frac12sn$. Hence $s=1/nR$. The gauge couplings measure the same number at level 2, $1/46.79$, where 1/46.79(7) is found (chapters \ch{forces} and \ch{couplings}).
+
+\textit{(ii) The energy of the odd spin at rest.} Odd spins are made in pairs, when the singlet of two spins is opened and its ends go to different regions. Compare the two spins before and after the move. For spins of one region the triplet lies above the singlet by $2s$. In different regions, without an exchange between them, the two states have the same energy. Let $W_0$ be the work of the move in the singlet and $W_1$ in the triplet. The mean over the four states, $\overline W=\frac14(W_0+3W_1)$, is the work for two spins that are not correlated. What the lost singlet costs is therefore
+\begin{equation}
+ W_0-\overline W=\tfrac34(W_0-W_1)=\tfrac32\,s , \label{eq:opened}
+\end{equation}
+and every energy that does not depend on the spins drops out. The two ends are equivalent, and each has the energy $\frac34s$. With $R_5=\frac23n_4R_4$ (chapter \ch{scales}) this is $1/2R_5$.
+
+The mean $\overline W$ itself is zero if the surroundings are large. Let each region have $N$ spins of the species whose partners are all equally likely. Two spins of one region are then partners with the probability $c=1/(N-1)$, and their density matrix has the eigenvalues $\frac14(1+3c)$ in the singlet and $\frac14(1-c)$ in the triplet. For two spins of different regions all four are $\frac14$. Let every pair of places be equally likely. In units of its temperature the modular Hamiltonian of the state then gives $W_0=\ln(1+3c)$ and $2s=\ln[(1+3c)/(1-c)]$, so that
+\begin{equation}
+ \frac{W_0}{2s}=\frac{\ln[(N+2)/(N-1)]}{\ln[(N+2)/(N-2)]}\;\to\;\frac34 . \label{eq:openedstate}
+\end{equation}
+This is the full work for each end in units of $s$, and it approaches $\frac34$ from below.
+
+\textit{(iii) From a gap to a mass.} Suppose the odd excitation gives an isolated one-particle pole in the propagator in the vacuum. The odd spin has this energy wherever it is, and closed space has no rest frame. The only energy of a spin at rest that is the same for all moving observers is the term that joins two spins of one species by the singlet. It gives the energy $\sqrt{p^2+M^2}$ at the momentum $p$. Light has no such term, and quarks and leptons have charges that forbid it.
+
+\textit{(iv) The value in the vacuum.} A mass belongs to the vacuum by itself, which grows at a constant rate, and not to the space in which it is measured (chapter \ch{condensate}). In space that has grown a surface divides couples, no region is closed, and the value $\frac34$ of a closed set of spins does not hold. The energy depends on what fills the space. By (ii) an odd spin has the energy $1/2R$ on a section at rest, with the radius $R$ of this section. We take the same relation to hold for its energy in growing space. A space that grows at the constant rate $H$ has a section at rest, $a(t)=H^{-1}\cosh Ht$, with the radius $1/H$. The energy of the spin is therefore half of the rate, and by Einstein's equation the rate is proportional to the root of the energy density. At rest, with all partners of the vectors, the density gives $1/2R_5$. With the share $f$ of this density it is $\sqrt f/2R_5$.
+
+\textit{Which energy counts.} All light fields of growing space together are three vectors and one fermion, $f=0.946$. We take this fermion to be the odd spin itself.
+
+The square root also follows directly from the exchange energies. In units of $s$ the odd spin costs $\frac34$ and the patch has energy $\frac9{16}T=(\frac34)^2T$. For free pairs the corresponding numbers are $\frac12n$ and $\frac14n^2T$. In either case the odd spin costs half the expansion rate associated with the patch.
+
+In growing space the three vectors have lost their partners (chapter \ch{scales}). We identify the energy that sets the gap with their contribution, $\frac{31}{60}T=f_0\cdot\frac9{16}T$. Excluding the $\frac{11}{720}T$ of the odd spin itself gives the time-independent mass $\sqrt{f_0}/(2R_5)$.
+
+The relevant energy difference is that of the odd and even states at fixed boundary conditions. A common vacuum energy cancels. On small sets of spins the exchange operator connecting a vector to its partner has exactly the weight of the vectors, independent of the free spin. In growing space the size of any shift can be tested through the abundance. Including the fermion's own waves would increase the mass by 1.5\% and the density by 4.5\%. Using the closed-section energy would increase the density by 14\%.
+
+\textit{Where such a factor occurs.} The radius $R_5$ is a number of spins in a volume, which was fixed at rest and has not changed. The mass of the $W$ contains this number, and the energy that sets its rate is that of the exchanged spins themselves (chapter \ch{condensate}). The light fields of a patch have no share in it, and the factor does not occur. These masses test that a mass belongs to the vacuum by itself, to $10^{-4}$ and $5\times10^{-5}$. The rate of inflation and the mass of the inflaton contain the energy of all light fields of growing space, $\frac{383}{720}T$, and with it the factor 0.972. The mass of the odd spin contains that of the vectors alone, and the factor is 0.958.
+
+\textit{No particle of spin $\frac32$.} In supergravity a broken symmetry between bosons and fermions has a massive partner of the graviton with the spin $\frac32$, and the light fermion becomes a part of it. Here the symmetry belongs to the exchange of two spins and not to all particles. Quarks and leptons have no partners. An exchange carries at most the helicity 1 (chapter \ch{spacetime}). Gravitational waves are waves of couples, each of which contributes two spins of a species, so that their helicity is an integer (chapter \ch{gravity}). On couples the generators of the symmetry are zero, as all of their operators are. A graviton with a partner would need an unpaired spin in every wave, and it would cost at least the energy $3/2R_4$ of three spins, three million times the mass of the odd spin. The odd spin is therefore a particle with spin $\frac12$ alone.
+
+\textit{The level that sets the mass.} The energy $1/2R_k$ of an unpaired spin decreases from level to level. The sequence ends with the closed sections of level 5. No further level follows, because its pairs would be too few to keep the condensate of the $A$ spins (chapter \ch{condensate}). The vacuum therefore sets the mass by the time these sections form, at $R_5$. The odd spins are made a million times later.
+
+\textit{The radius.} By chapter \ch{condensate} $M_W=(\varsigma\MP\,G/R_5^3)^{1/2}$. Solved for the radius this gives
+\begin{equation}
+ \Mo=\frac{\sqrt{f_0}}2\Bigl(\frac{M_W^2\,\MP}\varsigma\Bigr)^{1/3} , \label{eq:direct}
+\end{equation}
+which does not contain the levels before the fifth. With the measured $M_W=80.3625(77)$ GeV it is $1.5427(1)\times10^7$ GeV, and it agrees with Eq.~(\ref{eq:mass}) to $10^{-5}$.
+
+\textit{The energy of the spin.} Let an unpaired spin cost the energy $\kappa/R$, where chapter \ch{spacetime} has $\kappa=\frac12$. Take the first level to be the smallest patch whose energy $R/2G$ is sufficient for one unpaired spin (chapter \ch{scales}), so that $R_0^2=2\kappa G$. Each step squares the scale, and $1/R_5$ is proportional to $R_0^{-32}$. Hence
+\begin{equation}
+ M_W=80.361\ {\rm GeV}\times(2\kappa)^{-24} . \label{eq:kappa}
+\end{equation}
+The measured mass requires $2\kappa=1$ to within $5\times10^{-6}$. A spin that cost 4.5\% less, $\kappa=3/2\pi$ for example, would give 243 GeV. The odd spin is an unpaired spin like the one of the first level, which has no charge either (chapter \ch{condensate}), and its cost is the same number at another radius.
+
+\textit{The other spins of the section.} A section contains couples and one last unpaired spin. Several particles are several subsystems, and their energies add (chapter \ch{spacetime}). The odd spin has no correlation with the other spins, and by chapter \ch{time} its energy does not depend on what happens to them. What the last spins determine is the radius of the section. The two spins of a decay are still in a singlet, but no exchange acts between their regions any more, and each has its half of the cost (\ref{eq:opened}).
+
+\textit{No zero-point energy.} The lowest wave of a separate massless particle with one unpaired spin has the energy $3/2R$ on a three-sphere (chapter \ch{spacetime}), of which $1/R$ is the zero-point energy. This energy belongs to the wave and decreases as a whole when space grows. The mass comes from the exchange that was lost, Eq.~(\ref{eq:opened}), and not from a wave. The mass of the $W$ contains another number of the same exchange. The last $B$ spin meets a spin that is not correlated with it, the two are in the triplet with the probability $\frac34$, and the whole energy of this one exchange counts, $\frac34\cdot2/r$ (chapter \ch{condensate}). The count matters, because the density is proportional to the third power of the mass. With twice the mass the density calculated below would be $\Omega h^2=0.96$ and with three times the mass, the cost with the wave, it would be 3.24, which are 8 and 27 times the measured one.
+
+\section{Production during reheating}
+\label{sec:amount}
+
+The particles of the dark matter are produced when the inflaton decays. Their number follows from the small fraction of the decays that separates the two spins of a singlet.
+
+\begin{figure*}
+\includegraphics[width=.98\textwidth]{fig_dark}
+\caption{(a) Density of a stable Majorana fermion that the inflaton produces, as a function of its mass. The dot is half of the rate of level 5. Above $\frac12\mu$ (dotted) the decay is impossible. (b) Number of odd spins in a section of level 5, with the volume $2\pi^2R_5^3$, during the decay of the inflaton. The dot is at $H=\Gp$. Before the expansion rate has decreased to $1/R_5$ (dashed) the sections do not exist.}
+\label{fig:dark}
+\end{figure*}
+
+\subsection{The decay of the inflaton}
+\label{sec:decay}
+
+\textit{What an oscillation can make.} In a closed section the Hamiltonian $s(t)\Jv^2$ commutes with itself at all times. However quickly $s$ changes, a state of given $J$ gains only a phase. This gives the energy of an odd spin at rest and by itself makes no pair. The calculation of a decay needs the motion of the spin as well.
+
+\textit{Propagation in the matter metric.} We use a local, first-order Majorana equation with constant mass $M$ and minimal coupling to the metric $\tilde g=\lambda^2g$ of chapter \ch{expansion}. At tree level the matrix element follows from the rotation of the energy eigenstates as $\lambda$ varies.
+
+In a local inertial frame of $g$ during the decay, the replacement $\chi=\lambda^{3/2}\tilde\chi$ removes the scale factor from the massless kinetic term. The volume contributes $\lambda^4$ to the mass term and the two fields $\lambda^{-3}$, leaving $\lambda M$. For one helicity let $k$ be the magnitude of the momentum, with the sign of the helicity absorbed in the choice of basis. The equation for the mode and its charge conjugate has the Hamiltonian
+\begin{equation}
+ {\cal H}_k=k\sigma_1+\lambda M\sigma_3,\qquad
+ E_k^2=k^2+\lambda^2 M^2 . \label{eq:oddmode}
+\end{equation}
+Indeed, write the two terms as $kA+\lambda M B$, with constant Hermitian matrices of size two. Squaring for every $k$ and $\lambda$ gives $A^2=B^2=1$ and $AB+BA=0$. In the basis in which $B$ is diagonal, $A$ is off diagonal with entries of modulus one. A constant change of phase gives Eq.~(\ref{eq:oddmode}). Thus the local first-order equation fixes the mode Hamiltonian up to a constant change of basis.
+
+For two values of $\lambda$ the commutator is $2ikM(\lambda_1-\lambda_2)\sigma_2$. In the eigenstates at $\lambda=1$ the term that makes a pair is
+\begin{equation}
+ |\langle +|\partial_\lambda{\cal H}_k|-\rangle|
+ =M\,\frac{k}{\sqrt{k^2+M^2}} . \label{eq:oddvertex}
+\end{equation}
+At rest it vanishes. At the decay $2E_k=\mu$ it supplies one power of the speed to the amplitude. The same dispersion relation can give a different decay rate. For example, $E_k(\lambda)\sigma_3$ in a fixed basis gives zero transitions and contains the nonlocal square root of the spatial wave operator. Diagonalizing Eq.~(\ref{eq:oddmode}) at every instant introduces an additional term $-iU^\dagger\dot U$ from the motion of the basis $U$. This term couples the two states.
+
+Since $\lambda=\exp[-\varphi/(\sqrt6\,\Mb)]$, the coupling to the trace has strength $y=M/(\sqrt6\,\Mb)$. The spin sum gives $2y^2(\mu^2-4M^2)$ and the two-body phase space gives $\sqrt{1-4M^2/\mu^2}/(16\pi\mu)$ in the rate. The particles are identical, so there is a further factor $\frac12$. Thus \cite{gorbunov}
+\begin{equation}
+ \Gamma_{\rm odd}=\frac{\mu\,M^2}{96\pi\,\Mb^2}\Bigl(1-\frac{4M^2}{\mu^2}\Bigr)^{3/2}=3.9\times10^{-12}\ {\rm GeV} . \label{eq:partial}
+\end{equation}
+The mass is that of Eq.~(\ref{eq:mass}). It belongs to the vacuum by itself and is the same at the decay and today.
+
+As a fraction of all decays, with $1-6\xi=1.035$ of chapter \ch{inflation}, it is
+\begin{equation}
+ \frac{\Gamma_{\rm odd}}{\Gp}=\frac{M^2}{2(1-6\xi)^2\mu^2}=1.3\times10^{-13} . \label{eq:fraction}
+\end{equation}
+\textit{The two particles in a region.} In opening a couple the two $A$ spins can leave together and the two $B$ spins can stay in their singlet. The strength with which a change of the scale makes this pair is a separate quantity. Let $F(\mu^2)$ be the vacuum-to-pair matrix element of the trace at invariant mass $\mu$ divided by its value in Eq.~(\ref{eq:oddvertex}), for the scalar channel and the same normalization of the two states. A boost changes the momentum of each particle and leaves the invariant mass of the pair unchanged. Thus knowing how one particle moves need not fix this number. For example, a term proportional to $\tilde{\cal R}\,\bar{\tilde\chi}\tilde\chi$ vanishes in flat space and changes the answer when the metric oscillates. The minimal action gives $F=1$.
+
+There is a way of measuring the required matrix element at one time. In a local inertial frame put $\mathcal D=\int x^i T^{0i} d^3x$, summing the three spatial directions. This is the first moment of the momentum measured in the regions of chapter \ch{gravity}. Use outgoing packets and take the boundary outside them. Conservation, followed by integration by parts, gives $\dot{\mathcal D}=\int\sum_i T^{ii}d^3x$. With the trace convention $\Theta=T^{00}-\sum_i T^{ii}$, its spatial integral is the energy minus $\dot{\mathcal D}$. For a pair $f$ of energy $\omega$ above the vacuum the energy operator has zero off-diagonal matrix element. Consequently
+\begin{equation}
+ \langle f|\!\int\Theta\,d^3x|0\rangle
+       =-i\omega\langle f|\mathcal D|0\rangle .
+ \label{eq:pairmoment}
+\end{equation}
+A calculation of the momentum of neighboring regions can therefore test the decay amplitude at $\omega=\mu$.
+
+\textit{Two nearby values of the scale.} Write $\sigma=\ln\lambda$. Suppose the Hamiltonian in a common physical basis depends on $\sigma$ alone, as in Eq.~(\ref{eq:oddmode}). Differentiate its vacuum eigenvalue equation and project onto $f$ at $\sigma=0$. With the states at the two scales referred to the same spins,
+\[
+ \langle f|\partial_\sigma{\cal H}|0\rangle
+  =-\omega\left.\partial_\sigma\langle f|0_\sigma\rangle
+             \right|_{\sigma=0}.
+\]
+For a mode normalized in a box take the outgoing combination of Eq.~(\ref{eq:oddvertex}). Its overlap slope in absolute value at $\omega=\mu$ is
+\[
+ \frac M\mu\sqrt{1-4M^2/\mu^2}=5.205\times10^{-7}.
+\]
+The final state selects the frequency of the response. The rotation of the vacuum supplies the matrix element even when $\lambda$ varies rapidly during the decay.
+
+\textit{The mass follows $\lambda$ in Eq.~(\ref{eq:oddmode}).} Equation~(\ref{eq:partial}) needs a mass that keeps its value in the lengths of matter, so that it is proportional to $\lambda$ in the metric $g_{\mu\nu}$. This is part (a) of the same statement in chapter \ch{expansion}: what stays the same while space expands stays the same when $\lambda$ changes. If it changes there as $\lambda^c$, the rate is $c^2$ times as large. The radius $R_5$ is the distance of the last unpaired spins. The number $n_4$ in the strength of an exchange is that of the closed section, whose pairs stay the same, and the unit of energy of matter goes as $\lambda$. This gives $c=1$. The radius $R_3$ in the strength of the light field, on which the decay rate rests, behaves in the same way (chapter \ch{inflation}). The value of the light field cannot carry the mass, because the plasma keeps it at zero when the inflaton decays (chapter \ch{matter}).
+
+The Planck mass has canceled. Because $\mu$ belongs to level 4 and $\Mo$ to level 5, the fraction is a pure number, $\varsigma^{-32}/8$ times $\frac{372}{383}$ and the factor of the loops.
+
+The inflaton decays when the expansion rate is about $\Gp$. The number of inflatons per unit of entropy follows from the equations of reheating of chapter \ch{matter} and is $1.1\times10^{-4}$. Each decay (\ref{eq:partial}) gives two odd spins. Their number per unit of entropy, $2.8\times10^{-17}$, stays constant from then on, and with the entropy of the microwave background
+\begin{equation}
+ \Omega h^2=0.120 . \label{eq:omega}
+\end{equation}
+With the ends of the loops, $\Gp=31.4(2)$ GeV (chapter \ch{inflation}), and the pressure of the plasma (chapter \ch{matter}) it is
+\begin{equation}
+ \Omega h^2=0.120(1) , \label{eq:omegacorr}
+\end{equation}
+1.00(1) of the measured 0.1200(12). The light fields that contribute to the two masses were identified with both amounts known. The density goes as $\Mo^3\,\Gp^{-1/2}$. One power of the mass comes from the energy today and two from the creation of the pair.
+
+Keeping the total width and reheating history fixed, a general scalar matrix element gives the contribution from decay before any later losses,
+\begin{equation}
+ \Omega_{\rm decay}h^2=0.11999\,|F(\mu^2)|^2 .
+ \label{eq:oddresponse}
+\end{equation}
+The minimal action has $F(\mu^2)=1$.
+The coefficient before the corrections to the width and the pressure is $0.11991$. The extra digits distinguish the two calculations. At the original width, one pair for about $7.9\times10^{12}$ decays suffices. The small branching fraction lets us vary the amplitude in this channel alone at fixed total width near $F=1$.
+
+\subsection{The other levels}
+
+\begin{table}
+\caption{Half of the rate of the levels 3 to 6, and the density that the decay of the inflaton would give for a particle of this mass. The measured value is 0.1200(12).}
+\label{tab:levels}
+\begin{ruledtabular}
+\begin{tabular}{ccc}
+Level & $\sqrt{f_0}/2R_k$ (GeV) & $\Omega h^2$ \\
+\colrule
+3 & $1.4\times10^{16}$ & none, above $\frac12\mu$ \\
+4 & $1.5\times10^{13}$ & $5\times10^{14}$ \\
+5 & $1.54\times10^{7}$ & 0.120 \\
+6 & $1.7\times10^{-5}$ & $2\times10^{-37}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+From one level to the next the energy of an unpaired spin decreases by a factor between $10^3$ and $10^{12}$, and the density by the third power of it (Table~\ref{tab:levels}), except at level 4, which lies close to the threshold. For level 3 the inflaton is too light to produce two of them, and with the mass of level 4 there would be $4\times10^{15}$ times too many. The fifth level, the last one, gives the measured density.
+
+\subsection{Other sources}
+\label{sec:othersources}
+
+\textit{The end of inflation.} The expansion itself creates pairs of a particle whose mass is not small compared with the rate \cite{chung}. A mass is a property of the vacuum alone, the same at all times, and the inflaton that oscillates is not a part of the vacuum (chapter \ch{condensate}). Pairs of the mass $\Mo$ are made when the expansion rate has fallen to this mass, and they are $3\times10^{-7}$ of the amount (\ref{eq:omega}). With the energy $1/2R_4$ at the end of inflation some seven thousand odd spins would be left in the volume of each section of level 5 when these form, 8\% of the amount, and they could not find one another, because they have no gauge charge. The odd spins from the decay of the inflaton are too few to meet. There are 0.06 in a section at the expansion rate $1/R_5$ and $5\times10^{-8}$ at $\Gp$ [Fig.~\ref{fig:dark}(b)].
+
+\textit{The plasma.} The plasma of the known particles is hotter than $\Mo$, with $4.7\times10^9$ GeV at the end of reheating. The odd spin is not produced by it, because it does not enter a site. If odd spins could be made in pairs by the exchange of a state with $Q=\pm1$, whose energy is at least $1/2R_3$, the probability would decrease with the fourth power of this energy, and the contribution would be less than $10^{-4}$ of the amount (\ref{eq:omega}). Production by gravity is smaller still.
+
+\textit{Annihilation.} Two odd spins that meet can form a singlet. Even if their cross section were as large as unitarity allows, the probability that an odd spin has met another since the time of reheating is below $10^{-5}$.
+
+\subsection{Sensitivity of the relic density}
+\label{sec:difference}
+
+The calculated density agrees with the measured one within its error. The equations of reheating are solved to better than 0.1\%. The gauge and fermion terms in the reference calculation increase the decay rate of the inflaton by 1.1\% and decrease the density by 0.5\%. Appendix~\ref{app:loops} includes the smaller scalar term and shows how the dependence on the renormalization scale cancels. The mass of the inflaton and $R_5$ contain no measured quantity but the Planck mass. The ordinary matter (chapter \ch{matter}) rests on the same decay and is a second test of it. In a plasma in equilibrium it increases with the power 1.8 of the decay rate and the dark matter decreases with the power $\frac12$. They are 1.02(6) and 1.00(1) of the measured amounts. Together they ask for 1.00(2) of the calculated decay rate.
+
+\textit{The dispersion relation.} The decay takes place near the smallest length of the fields, $\varepsilon=1/\sqrt\pi\,\mu$ (chapter \ch{expansion}). The oscillation has $\mu\varepsilon=0.56$, so that terms with the rate of change of $\lambda$ would be large. They do not occur, because matter follows $\lambda$ at once. The waves of the products have $k\varepsilon=0.28$. If their frequency were bent by a term of the order $(k\varepsilon)^2=0.08$, the decay rate of the inflaton would change by up to 40\%, because the term enters the density of the states and the coupling. At a finite resolution $\varepsilon$ the density matrix of the spins is $e^{-\varepsilon\hat N}$, and the evolution that follows from it is exactly linear in $\hat N$ (chapter \ch{spacetime}, Proposition 4). The resolution enters the weight of a wave. Varying that weight with $\lambda$ leaves its frequency fixed and produces no pairs.
+
+\textit{The mass is sharp.} It enters with the third power. Equations~(\ref{eq:direct}) and (\ref{eq:kappa}) leave $6\times10^{-5}$ for the radius and $5\times10^{-6}$ for the cost of the spin.
+
+\textit{The two light fields.} The mass of the inflaton contains one light fermion beside the vectors, and that of the odd spin none. If the inflaton had the mass $1/R_4$ of a closed section at rest, the density would be 0.96 of the measured one, and the ordinary matter 1.16. If in addition the odd spin counted itself, the two changes would cancel in the density, 1.00, and the ordinary matter would stay at 1.16. The amount of ordinary matter distinguishes the two cases. It agrees with one light fermion for the inflaton and none for the odd spin.
+
+\textit{The condensate.} If the condensate of the heavy neutrinos formed late, its heat would dilute the dark matter, and more ordinary matter would be made. The dark matter is 1.00 of the measured one for a condensate above $10^{10}$~GeV, 0.99 for one at $7\times10^9$~GeV and 0.95 at $6\times10^9$~GeV. The ordinary matter would be larger by the factors 1.06 and 1.25 in the last two cases (chapter \ch{matter}).
+
+\section{Properties of the dark matter}
+\label{sec:like}
+
+\textit{Composition.} The dark matter consists of single spins whose partners are far away. Space consists of spins in singlets, and quarks, leptons, and the quanta of the forces are exchanged between two sites. The odd spin belongs to no site. It has one internal state and nothing that could carry a charge, and this is why it is dark. Its mass is what an unpaired spin costs, and the mass of the $W$ and the Planck mass determine it [Eq.~(\ref{eq:direct})].
+
+\textit{Stable.} One odd spin cannot disappear alone, because the matter parity is conserved (Proposition~\ref{prop:stable}). Two of them can form a singlet, which is empty space, and their energy goes into gravitons. With gravity as the only force between them they practically never meet.
+
+\textit{Slow.} The odd spins are born with the momentum $\frac12\mu=1.5\times10^{13}$ GeV, a million times their mass. Their momentum decreases with the expansion, and they become slow when the plasma has the temperature 5 TeV. Today the part of their velocity that is left from the production is $10^{-17}$ of the velocity of light. For the formation of galaxies they are cold dark matter without any correction. Since they come from the same decays as the radiation, their density has the same perturbations. Chapter \ch{inflation} (Sec.~``One kind of perturbation'') shows that there are no others, for the ordinary matter as well.
+
+\textit{Few and heavy.} An odd spin has 16 million times the mass of a proton. With the density of the dark matter near the Sun, about 0.4 GeV/cm$^3$, there is one in a cube with a side of 3.4 m. About six thousand pass through a square meter in every second.
+
+\textit{Dark.} The odd spin has no charge of any gauge field, and it takes no part in the exchanges of the sites. It does not scatter off nuclei at a rate that a detector could measure, and in the centers of galaxies pairs of it do not annihilate at a rate that could be seen. No signal is expected in detectors, in cosmic rays or at accelerators.
+
+\textit{Galaxies.} The gravity of the theory is that of Einstein's equation (chapter \ch{gravity}), with no change at small accelerations. The rotation of galaxies, the bending of light by clusters, and the pattern of the microwave background are due to these particles.
+
+\section{Observational tests}
+\label{sec:other}
+
+\begin{table}
+\caption{Alternative sources of dark matter and the constraints on their abundances. Numbers in parentheses refer to chapters.}
+\label{tab:other}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.36\columnwidth}>{\raggedright\arraybackslash}p{.58\columnwidth}}
+Candidate & Reason \\
+\colrule
+Light neutrinos & the sum of the masses is 59 meV, $\Omega h^2=0.0006$ (\ch{leptons}) \\
+Heavy neutrinos & they are even. The one that does not couple to the light field decays through the right-handed $W$ (\ch{matter}) \\
+Axion & there is none, and the strong $CP$ phase vanishes without it (\ch{quarks}) \\
+Goldstone bosons of the condensates & they are components of heavy gauge bosons (\ch{condensate}) \\
+Remnants of black holes & none are needed, the interior keeps the information (\ch{blackholes}) \\
+A rest of the oscillation of $\lambda$ & it decays (\ch{inflation}) \\
+Weakly interacting particles near the weak scale & no light field is odd (Proposition~\ref{prop:stable}) \\
+A change of gravity & Einstein's equation holds (\ch{gravity}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Three observations could distinguish the odd spin from the alternatives in Table~\ref{tab:other}. A nongravitational detection would imply an additional interaction. Decay or annihilation into visible particles would also conflict with the proposed particle. An axion accounting for an appreciable share of dark matter would leave too little room for the predicted density.
+
+The quantitative test involves three measurements. The $W$ mass fixes $R_5$, the primordial tensor amplitude probes the inflaton mass $\mu$ through $r=0.0128$ (chapter \ch{inflation}), and the abundance probes their relation.
+
+\textit{The scale from the $W$ mass.} The measured mass is sensitive to the cost $1/2R$ assigned to an unpaired spin. With $3/4R$, $1/R$ or $3/2R$ the mass of the $W$ would be too small by more than four powers of ten. The measured density agrees with $\frac12$ among the three energies. It also tests the light fields of growing space. It gives 0.958(4) of $1/2R_5$, where the vectors alone give 0.958, one light fermion beside them 0.972, and all three 1. The primordial perturbations test the same number one level earlier, with 0.967(7) (chapter \ch{inflation}). The predicted density is 1.00(1) of the measured value. A second heavy particle with the same mass and gravitational coupling would give the same abundance.
+
+\section{Comparison with other work}
+\label{sec:comparison}
+
+\textit{Fermions from the decay of the inflaton.} Gorbunov and Panin \cite{gorbunov} studied the model of Starobinsky, in which the inflaton has nearly the same mass and the same coupling to the trace. They found that a stable fermion without other interactions has the measured density if its mass is $1.2\times10^7$ GeV, or larger by the factor $2^{1/3}$ if it is its own antiparticle. There the mass is a free parameter. Here the level and the choice of the fields that contribute to the gap give the mass.
+
+\textit{Superheavy dark matter.} Chung, Kolb and Riotto \cite{chung} showed that the expansion at the end of inflation produces stable particles of about $10^{13}$ GeV in the right amount. An odd spin with the energy of level 4 would be such a particle. Purely gravitational production of lighter particles was calculated by Ema, Nakayama and Tang \cite{ema}.
+
+\textit{Matter parity.} In a theory in which $\BL$ is a gauge symmetry and is broken by an even number of units, matter parity is conserved without being imposed \cite{martin,krauss}. In supersymmetric models the lightest odd particle is usually a partner of a gauge boson or of the Higgs boson with a mass near the weak scale. The states with $a=b$ and one filled mode are such partners in the parent theory of chapter \ch{forces}. The projection has removed them from the exchange between the sites. The odd spin has their parity and no charge.
+
+\textit{Unpaired electrons.} In a superconductor of finite size an electron without a partner costs the energy of the gap, and whether there is one depends only on whether the number of electrons is even or odd. The odd spin is the same phenomenon in the vacuum.
+
+\section{Summary}
+\label{sec:summary}
+
+Conservation of matter parity makes the lightest odd state stable. The unpaired spins left at level 4 belong to the vacuum. The particles that survive as cold dark matter are the odd spins produced in pairs during reheating. Their production rate is set by the trace matrix element at level 4, while their rest energy follows from the exchange gap at level 5 (Table~\ref{tab:steps}).
+
+The mass of the odd spin is $1.54\times10^7$ GeV, and the resulting density is $\Omega h^2=0.120(1)$, compared with 0.1200(12) from the microwave background.
+
+\begin{table*}
+\caption{Origin of the conserved parity, the particle mass and the relic density. Numbers in parentheses refer to chapters.}
+\label{tab:steps}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{.29\textwidth}>{\raggedright\arraybackslash}p{.65\textwidth}}
+Result & Rests on \\
+\colrule
+Matter parity $(-1)^Q$, Proposition~\ref{prop:parity} & states of the sites and the four modes (\ch{forces}) \\
+A stable particle without charge, Propositions~\ref{prop:stable} and \ref{prop:neutral} & $\BL$ broken by two units (\ch{condensate}); equivalent spins (\ch{forces}) \\
+Mass, Eq.~(\ref{eq:mass}) & the exchange lost by an opened singlet; the vectors of growing space (\ch{scales}) \\
+Amount, Eq.~(\ref{eq:omega}) & decay of the inflaton (\ch{inflation}); reheating (\ch{matter}) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\appendix
+
+\section{The decay rate of the inflaton at one loop}
+\label{app:loops}
+
+The inflaton decays through the operator $h_ah_a$ of the light field with the coefficient $1-6\xi$, which chapter \ch{inflation} calculates at the scale $\mu'=\frac12\mu$. The inclusive rate combines virtual interactions of the two quanta with the decays in which a gauge boson or a fermion pair is emitted. Here the outgoing particles are treated as massless and the largest Yukawa coupling is retained. We use dimensional regularization and the \mbox{$\overline{\rm MS}$} scheme, in which $\xi$ is defined.
+
+\textit{Gauge bosons.} Let $C\alpha=\frac34(\alpha_L+\alpha_R)$. In units of $C\alpha/2\pi$ the virtual part is $-2/\epsilon^2-1/\epsilon-2+\pi^2$ and the renormalization of the operator $-3/\epsilon$. The emission of a gauge boson from two scalar particles with the energies $\frac12\mu x_1$ and $\frac12\mu x_2$ has the distribution $2(x_1+x_2-1)/(1-x_1)(1-x_2)$, whose integral is $2/\epsilon^2+4/\epsilon+12-\pi^2$. The poles cancel, and the sum is $10+3\ln(\mu'^2/\mu^2)$.
+
+\textit{Fermions.} The spectral function of $h$ contains pairs of fermions with the distribution $\kappa\,ds/s$ in the square $s$ of their mass. The phase space reduces it by $1-s/\mu^2$, and the renormalized propagator takes away the same amount up to $\ln s=\ln\mu'^2+2$. For each of the two quanta this gives $-\kappa\,[3+\ln(\mu'^2/\mu^2)]$. The dependence on $\mu'$ has to cancel that of $\xi$ in chapter \ch{inflation}, so that $2\kappa=12y_q^2/16\pi^2$, with the coupling $y_q$ of the heaviest quarks.
+
+\textit{Scalar scattering.} The two outgoing quanta can scatter through $\lambda_H(h_a h_a)^2/4$. The contraction of the quartic vertex with the singlet source gives $N+2=6$ for $N=4$ real components, after including the symmetry factor of the two internal lines. Put $L=\ln(\mu'/\mu)$. The finite part of the massless bubble is
+\[
+ -\int_0^1\ln\!\left[\frac{-\mu^2x(1-x)-i0}{\mu'^2}\right]dx
+ =2+2L+i\pi .
+\]
+The amplitude contains this factor times $-6\lambda_H/(16\pi^2)$. Interference with the tree amplitude takes twice its real part. A final state with four scalars first contributes at order $\lambda_H^2$.
+
+Write $A=C\alpha/\pi$, $J=12y_q^2/(16\pi^2)$ and $K=12\lambda_H/(16\pi^2)$. The inclusive rate into the light field, relative to the tree rate evaluated at $\mu'$, is
+\begin{equation}
+ 1+A(5+3L)-J(3+2L)-K(2+2L) . \label{eq:loops}
+\end{equation}
+There is a check on the three logarithms. The rate at tree level contains the square of $1-6\xi$, whose logarithmic derivative with respect to $\mu'$ is $J+K-3A/2$ for the amplitude (chapter \ch{inflation}). Thus the derivative of the rate vanishes at this order,
+\[
+ 2(J+K-3A/2)+3A-2J-2K=0 .
+\]
+At $\mu'=\frac12\mu$ the gauge bosons contribute $+3.3\%$ and the fermions $-2.2\%$. With $\lambda_H=-0.00347$ the scalar term adds $0.016\%$, about $0.005$~GeV. The smallness of this last correction follows in part from $\lambda_H(M_3)=0$. The quartic itself comes from running. Adding this term to the reference rate changes the dark matter density by about $-0.008\%$, well below the precision of the quoted abundance.
+
+\section{Numerical checks}
+\label{app:checks}
+
+Enumerating all 1024 states verifies Eq.~(\ref{eq:parity}) for each of them. The number of odd spins from the end of inflation is obtained from the Dirac equation in the metric of matter, with the solution of chapter \ch{inflation} for $\lambda$. Their states of short wavelength, for which the calculation gives occupation numbers below $10^{-4}$, are left out.
+
+\begin{thebibliography}{99}
+\bibitem{planck} N. Aghanim \textit{et al.} (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. \textbf{641}, A6 (2020); \textbf{652}, C4(E) (2021), \arx{1807.06209}.
+\bibitem{lz} J. Aalbers \textit{et al.} (LUX-ZEPLIN Collaboration), Dark matter search results from 4.2 tonne-years of exposure of the LUX-ZEPLIN (LZ) experiment, Phys. Rev. Lett. \textbf{135}, 011802 (2025), \arx{2410.17036}.
+\bibitem{martin} S. P. Martin, Some simple criteria for gauged $R$ parity, Phys. Rev. D \textbf{46}, R2769 (1992), \arx{hep-ph/9207218}.
+\bibitem{krauss} L. M. Krauss and F. Wilczek, Discrete gauge symmetry in continuum theories, Phys. Rev. Lett. \textbf{62}, 1221 (1989).
+\bibitem{gorbunov} D. S. Gorbunov and A. G. Panin, Scalaron the mighty: Producing dark matter and baryon asymmetry at reheating, Phys. Lett. B \textbf{700}, 157 (2011), \arx{1009.2448}.
+\bibitem{chung} D. J. H. Chung, E. W. Kolb, and A. Riotto, Superheavy dark matter, Phys. Rev. D \textbf{59}, 023501 (1998), \arx{hep-ph/9802238}.
+\bibitem{witten} E. Witten, An SU(2) anomaly, Phys. Lett. B \textbf{117}, 324 (1982).
+\bibitem{ema} Y. Ema, K. Nakayama, and Y. Tang, Production of purely gravitational dark matter, J. High Energy Phys. \textbf{09} (2018) 135, \arx{1804.07471}.
+\bibitem{frieman} J. A. Frieman, Particle creation in inhomogeneous spacetimes, Phys. Rev. D \textbf{39}, 389 (1989).
+\end{thebibliography}
+\end{document}
