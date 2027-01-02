@@ -4,7 +4,7 @@ Carlos Stein Brito, NightCity Labs
 
 The Universe is described by a single quantum state, a singlet of pairs of spins ½. Quantum mechanics follows from the relations between its parts, and Einstein's equation from the balance of heat at their horizons. From the Planck mass the theory calculates the scales of physics, the gauge couplings, the masses and mixing of the particles, inflation, dark matter and dark energy. The results are compared with 26 measured quantities.
 
-**[Manuscript (PDF)](manuscript.pdf)**
+**[Manuscript (PDF)](manuscript.pdf)** · **DOI: [10.5281/zenodo.25859615](https://doi.org/10.5281/zenodo.25859615)**
 
 This repository has the manuscript, its source, and the programs that calculate its numbers and figures.
 
@@ -33,7 +33,7 @@ The figures of a chapter are made by `figures.py` in its folder. `python3 chapte
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff).
+C. Stein Brito, *The Singlet Universe* (2027), [doi:10.5281/zenodo.25859615](https://doi.org/10.5281/zenodo.25859615). The same in [CITATION.cff](CITATION.cff).
 
 ## License
 
